@@ -148,6 +148,20 @@
   .tree-row.dnd-after{box-shadow:0 2px 0 0 var(--cyan);}
   .tree-row.dnd-invalid{background:rgba(209,71,71,.08);border:1px dashed var(--red);cursor:not-allowed;}
   .tree-scroll.dnd-root-target{outline:2px dashed var(--cyan);outline-offset:-4px;}
+  .mw-backdrop{position:fixed;inset:0;background:rgba(16,33,46,.45);display:none;align-items:center;justify-content:center;z-index:60;}
+  .mw-backdrop.open{display:flex;}
+  .mw-box{background:#FFF5F5;border:2px solid #C62828;border-radius:8px;width:min(460px,92vw);box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:hidden;}
+  .mw-head{display:flex;align-items:center;gap:10px;background:#C62828;color:#fff;padding:12px 16px;font-weight:600;font-size:14.5px;}
+  .mw-icon{width:24px;height:24px;color:#FFD54F;flex:0 0 auto;}
+  .mw-body{padding:14px 18px 4px;color:#8E1B1B;font-size:13px;line-height:1.5;}
+  .mw-body p{margin:0 0 6px;}
+  .mw-lbl{display:inline-block;width:42px;font-weight:600;}
+  .mw-note{font-size:11.5px;color:#A94442;margin-top:8px !important;}
+  .mw-question{padding:6px 18px 0;color:#C62828;font-weight:700;font-size:14px;}
+  .mw-actions{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px 16px;}
+  .mw-actions .mw-cancel{background:#fff;border:1px solid #C9A3A3;color:#5A2A2A;}
+  .mw-actions .mw-yes{background:#C62828;border:1px solid #C62828;color:#fff;}
+  .mw-actions .mw-yes:hover{background:#A51F1F;}
   .dnd-hint{font-size:10.5px;color:var(--text-faint);padding:0 16px 6px;}
 
   .detail-panel{overflow-y:auto;padding:22px 26px 60px;background:var(--bg-panel);}
@@ -1438,6 +1452,35 @@
     treeRootEl.classList.remove("dnd-root-target");
   }
   function dndCancelExpand(){ clearTimeout(dndExpandTimer); dndExpandTimer = null; dndExpandId = null; }
+  /* red warning modal used to confirm a drag-and-drop move */
+  let moveWarnEl = null;
+  function showMoveWarning(o){
+    if(!moveWarnEl){
+      moveWarnEl = document.createElement("div");
+      moveWarnEl.className = "mw-backdrop";
+      moveWarnEl.innerHTML = `<div class="mw-box" role="alertdialog" aria-modal="true" aria-labelledby="mw-title">
+        <div class="mw-head"><svg class="mw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5z" fill="currentColor"/><path d="M12 9v5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="#fff"/></svg>
+        <span id="mw-title">Warning: you are about to move an item</span></div>
+        <div class="mw-body"></div>
+        <div class="mw-question">Do you want to make this change?</div>
+        <div class="mw-actions"><button class="btn mw-cancel">No, cancel</button><button class="btn mw-yes">Yes, move it</button></div>
+      </div>`;
+      document.body.appendChild(moveWarnEl);
+    }
+    const close = ()=>{ moveWarnEl.classList.remove("open"); document.removeEventListener("keydown", onKey, true); };
+    const onKey = (e)=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } };
+    moveWarnEl.querySelector(".mw-body").innerHTML =
+      `<p><b>${esc(o.item)}</b>${o.sub ? ' ' + esc(o.sub) : ''} will be moved</p>
+       <p><span class="mw-lbl">From:</span> ${esc(o.from)}</p>
+       <p><span class="mw-lbl">To:</span> ${esc(o.to)}</p>
+       <p class="mw-note">Its level and parent item number will change in the BOM when you save.</p>`;
+    moveWarnEl.querySelector(".mw-cancel").onclick = close;
+    moveWarnEl.querySelector(".mw-yes").onclick = ()=>{ close(); o.onConfirm(); };
+    moveWarnEl.onclick = (e)=>{ if(e.target === moveWarnEl) close(); };
+    document.addEventListener("keydown", onKey, true);
+    moveWarnEl.classList.add("open");
+    setTimeout(()=> moveWarnEl.querySelector(".mw-cancel").focus(), 0);
+  }
   function moveNode(srcId, targetId, zone){
     if(targetId && isSameOrDescendant(srcId, targetId)){
       showToast("Can't move an item into itself or one of its own sub-items.", "error");
@@ -1450,23 +1493,30 @@
     if(!targetId && !src.parent && src.siblings[src.siblings.length-1] === src.node) return false;
     if(targetId && zone === "into" && src.parent && src.parent.id === targetId &&
        src.siblings[src.siblings.length-1] === src.node) return false;
-    // warn and ask for confirmation before changing anything
-    {
-      const nm = (n)=> '"' + (n.description || n.itemNumber || "item") + (n.itemNumber && n.description ? ' (' + n.itemNumber + ')' : '') + '"';
-      const subCount = countAll(src.node.children);
-      const what = nm(src.node) + (subCount ? ` and its ${subCount} sub-item${subCount>1?'s':''}` : '');
-      const from = src.parent ? 'from under ' + nm(src.parent) : 'from the top level';
-      let to;
-      if(!targetId) to = 'to the top level';
-      else {
-        const t = locate(targetId);
-        if(!t) return false;
-        if(zone === "into") to = 'under ' + nm(t.node);
-        else to = (zone === "before" ? 'just above ' : 'just below ') + nm(t.node) +
-          (t.parent ? ' (under ' + nm(t.parent) + ')' : ' (top level)');
-      }
-      if(!confirm(`Move ${what}\n${from}\n${to}?\n\nThis changes the BOM structure (levels and parent item numbers) when you save.`)) return false;
+    // warn (red modal) and ask for confirmation before changing anything
+    const nm = (n)=> (n.description || n.itemNumber || "item") + (n.itemNumber && n.description ? ' (' + n.itemNumber + ')' : '');
+    const subCount = countAll(src.node.children);
+    let toText;
+    if(!targetId) toText = 'the top level';
+    else {
+      const t = locate(targetId);
+      if(!t) return false;
+      if(zone === "into") toText = 'under ' + nm(t.node);
+      else toText = (zone === "before" ? 'just above ' : 'just below ') + nm(t.node) +
+        (t.parent ? ' (under ' + nm(t.parent) + ')' : ' (top level)');
     }
+    showMoveWarning({
+      item: nm(src.node),
+      sub: subCount ? `together with its ${subCount} sub-item${subCount>1?'s':''}` : '',
+      from: src.parent ? 'under ' + nm(src.parent) : 'the top level',
+      to: toText,
+      onConfirm: ()=> applyMove(srcId, targetId, zone),
+    });
+    return false;
+  }
+  function applyMove(srcId, targetId, zone){
+    const src = locate(srcId);
+    if(!src) return false;
     // detach
     src.siblings.splice(src.siblings.indexOf(src.node), 1);
     // attach
