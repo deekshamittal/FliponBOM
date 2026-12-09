@@ -148,6 +148,8 @@
   .tree-row.dnd-after{box-shadow:0 2px 0 0 var(--cyan);}
   .tree-row.dnd-invalid{background:rgba(209,71,71,.08);border:1px dashed var(--red);cursor:not-allowed;}
   .tree-scroll.dnd-root-target{outline:2px dashed var(--cyan);outline-offset:-4px;}
+  .btn-undo{display:inline-flex;align-items:center;gap:4px;}
+  .btn-undo:disabled{opacity:.45;cursor:not-allowed;}
   .mw-backdrop{position:fixed;inset:0;background:rgba(16,33,46,.45);display:none;align-items:center;justify-content:center;z-index:60;}
   .mw-backdrop.open{display:flex;}
   .mw-box{background:#FFF5F5;border:2px solid #C62828;border-radius:8px;width:min(460px,92vw);box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:hidden;}
@@ -492,6 +494,7 @@
     <div style="display:flex;align-items:center;gap:12px;padding:8px 20px;border-bottom:1px solid var(--line);background:var(--bg-panel);">
       <span id="save-status" class="hint"></span>
       <div class="spacer"></div>
+      <button class="btn btn-undo" id="btn-undo" disabled title="Undo the last change to this BOM (Ctrl+Z / ⌘Z)">&#8630; Undo last change</button>
       <button class="btn btn-accent" id="btn-save">Save BOM</button>
     </div>
 
@@ -1310,6 +1313,7 @@
     renderTree();
     renderDetail();
     updateSaveStatus();
+    resetUndo();
   }
   function backToLibrary(){
     if(dirty && !confirm("You have unsaved changes. Leave without saving?")) return;
@@ -1323,7 +1327,65 @@
     document.getElementById("save-status").textContent = dirty ? "Unsaved changes" : "Saved";
     document.getElementById("save-status").style.color = dirty ? "var(--amber)" : "var(--text-faint)";
   }
-  function markDirty(){ dirty = true; updateSaveStatus(); }
+  /* ---- undo: snapshot of the BOM before each change (typing in one field counts as one change) ---- */
+  const UNDO_LIMIT = 50;
+  let undoStack = [], undoBase = null, lastEditEl = null, lastEditTime = 0;
+  let savedSignature = null; // BOM content as last loaded/saved, so undo can tell when you're back at the saved version
+  const bomSignature = (b)=> JSON.stringify(b, (k,v)=> k === "expanded" ? undefined : v);
+  function markSavedState(){ savedSignature = currentBOM ? bomSignature(currentBOM) : null; }
+  const btnUndo = document.getElementById("btn-undo");
+  function cloneBOM(b){ return structuredClone(b); }
+  function updateUndoBtn(){
+    btnUndo.disabled = undoStack.length === 0;
+    btnUndo.title = undoStack.length
+      ? `Undo the last change (${undoStack.length} step${undoStack.length>1?'s':''} available) — Ctrl+Z / ⌘Z`
+      : "Nothing to undo yet";
+  }
+  function resetUndo(){
+    undoStack = []; lastEditEl = null; lastEditTime = 0;
+    undoBase = currentBOM ? cloneBOM(currentBOM) : null;
+    markSavedState();
+    updateUndoBtn();
+  }
+  function recordUndo(){
+    if(!currentBOM) return;
+    const ae = document.activeElement;
+    const typing = ae && (ae.tagName === "TEXTAREA" || (ae.tagName === "INPUT" && ae.type !== "file"));
+    const now = Date.now();
+    const sameTyping = typing && ae === lastEditEl && (now - lastEditTime) < 1500;
+    if(!sameTyping && undoBase){
+      undoStack.push(undoBase);
+      if(undoStack.length > UNDO_LIMIT) undoStack.shift();
+    }
+    lastEditEl = typing ? ae : null;
+    lastEditTime = now;
+    undoBase = cloneBOM(currentBOM);
+    updateUndoBtn();
+  }
+  function undoLastChange(){
+    if(!undoStack.length || !currentBOM) return;
+    // keep the current expand/collapse state of rows; it isn't a BOM change
+    const expanded = {};
+    (function walk(l){ (l||[]).forEach(n=>{ expanded[n.id] = n.expanded; walk(n.children); }); })(currentBOM.tree);
+    currentBOM = undoStack.pop();
+    (function walk(l){ (l||[]).forEach(n=>{ if(n.id in expanded) n.expanded = expanded[n.id]; walk(n.children); }); })(currentBOM.tree);
+    undoBase = cloneBOM(currentBOM);
+    lastEditEl = null;
+    if(!selectedId || !locate(selectedId)) selectedId = currentBOM.tree[0] ? currentBOM.tree[0].id : null;
+    fillHeaderForm(); renderTree(); renderDetail();
+    dirty = bomSignature(currentBOM) !== savedSignature; updateSaveStatus(); updateUndoBtn();
+    showToast("Last change undone" + (undoStack.length ? ` (${undoStack.length} more step${undoStack.length>1?'s':''} can be undone)` : ""), "success");
+  }
+  btnUndo.addEventListener("click", undoLastChange);
+  document.addEventListener("keydown", (e)=>{
+    if(!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== "z") return;
+    if(viewWorkspace.hidden || !currentBOM) return;
+    const ae = document.activeElement;
+    if(ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.isContentEditable)) return; // let fields undo their own typing
+    if(document.querySelector(".mw-backdrop.open")) return;
+    e.preventDefault(); undoLastChange();
+  });
+  function markDirty(){ dirty = true; updateSaveStatus(); recordUndo(); }
 
   function renderTypeLegend(){
     const el = document.getElementById("type-legend");
@@ -1861,6 +1923,7 @@
       await fsWriteFile(currentFileHandle, buf);
       dirty = false;
       updateSaveStatus();
+      markSavedState(); // undo history is kept after saving
       if(wb._imageErrors && wb._imageErrors.length){
         console.error("Flipon BOM: image embed failures on save:", wb._imageErrors);
         showToast(`Saved, but ${wb._imageErrors.length} image(s) failed to embed \u2014 open the browser console (F12) for details.`, "error");
