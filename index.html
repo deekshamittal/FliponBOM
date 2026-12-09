@@ -107,6 +107,7 @@
   .main.tree-collapsed .tree-panel-head,
   .main.tree-collapsed .tree-scroll,
   .main.tree-collapsed .btn-add-root,
+  .main.tree-collapsed .dnd-hint,
   .main.tree-collapsed .legend,
   .main.tree-collapsed .resize-handle{display:none;}
   .main.tree-collapsed .tree-toggle-btn{right:-13px; transform:rotate(180deg);}
@@ -138,6 +139,16 @@
   .row-line2{display:flex;align-items:center;gap:8px;margin-top:2px;color:var(--text-faint);font-size:11px;}
   .row-itemnum{font-family:var(--font-mono);}
   .row-dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto;}
+
+  /* ---- drag-and-drop re-parenting ---- */
+  .tree-row[draggable="true"]{cursor:grab;}
+  .tree-row.dnd-source{opacity:.45;}
+  .tree-row.dnd-into{background:var(--cyan-dim);border:1px dashed var(--cyan);}
+  .tree-row.dnd-before{box-shadow:0 -2px 0 0 var(--cyan);}
+  .tree-row.dnd-after{box-shadow:0 2px 0 0 var(--cyan);}
+  .tree-row.dnd-invalid{background:rgba(209,71,71,.08);border:1px dashed var(--red);cursor:not-allowed;}
+  .tree-scroll.dnd-root-target{outline:2px dashed var(--cyan);outline-offset:-4px;}
+  .dnd-hint{font-size:10.5px;color:var(--text-faint);padding:0 16px 6px;}
 
   .detail-panel{overflow-y:auto;padding:22px 26px 60px;background:var(--bg-panel);}
   .detail-empty{color:var(--text-faint);padding:60px 10px;text-align:center;font-size:13px;}
@@ -481,6 +492,7 @@
           </div>
         </div>
         <div id="tree-root" class="tree-scroll" role="tree"></div>
+        <div class="dnd-hint">Tip: drag an item onto another to move it (with its sub-items) under that item. Drop on a row's top or bottom edge to place it beside it.</div>
         <button class="btn-add-root" id="btn-add-root">+ Add top-level item</button>
         <div class="legend" id="type-legend"></div>
       </section>
@@ -1374,7 +1386,7 @@
       : '<span class="chevron chevron--empty"></span>';
     const thumb = n.image ? `<img class="row-thumb thumb-clickable" src="${n.image}">` : '';
     let html = '<li class="tree-li"><div class="tree-row-wrap">';
-    html += `<div class="tree-row${selected?' selected':''}" data-id="${n.id}" tabindex="0">`;
+    html += `<div class="tree-row${selected?' selected':''}${n.id===dndSourceId?' dnd-source':''}" data-id="${n.id}" tabindex="0" draggable="true" title="Drag onto another item to move it (with its sub-items) under that item">`;
     html += chevron;
     html += `<span class="chip" style="color:${meta.color};border-color:${meta.color};" title="${esc(n.itemType)}">${meta.code}</span>`;
     if(thumb) html += thumb;
@@ -1402,6 +1414,127 @@
     const row = e.target.closest(".tree-row");
     if(row){ selectedId = row.dataset.id; renderTree(); renderDetail(); }
   });
+  /* ---- drag-and-drop: move an item (and its whole subtree) elsewhere in the hierarchy ----
+     Drop on the middle of a row  -> becomes the last child of that row
+     Drop on the top/bottom edge  -> inserted before/after that row, as its sibling
+     Drop on empty tree space     -> moved to the top level
+     An item can't be dropped onto itself or any of its own descendants. */
+  let dndSourceId = null;
+  let dndExpandTimer = null, dndExpandId = null;
+  function isSameOrDescendant(ancestorId, id){
+    const loc = locate(ancestorId);
+    if(!loc) return false;
+    if(ancestorId === id) return true;
+    return (function has(list){ return list.some(c => c.id===id || has(c.children||[])); })(loc.node.children||[]);
+  }
+  function dndZone(row, clientY){
+    const r = row.getBoundingClientRect();
+    const y = (clientY - r.top) / r.height;
+    return y < 0.25 ? "before" : (y > 0.75 ? "after" : "into");
+  }
+  function dndClear(){
+    treeRootEl.querySelectorAll(".dnd-into,.dnd-before,.dnd-after,.dnd-invalid").forEach(el=>
+      el.classList.remove("dnd-into","dnd-before","dnd-after","dnd-invalid"));
+    treeRootEl.classList.remove("dnd-root-target");
+  }
+  function dndCancelExpand(){ clearTimeout(dndExpandTimer); dndExpandTimer = null; dndExpandId = null; }
+  function moveNode(srcId, targetId, zone){
+    if(targetId && isSameOrDescendant(srcId, targetId)){
+      showToast("Can't move an item into itself or one of its own sub-items.", "error");
+      return false;
+    }
+    const src = locate(srcId);
+    if(!src) return false;
+    if(targetId === srcId) return false;
+    // no-op checks
+    if(!targetId && !src.parent && src.siblings[src.siblings.length-1] === src.node) return false;
+    if(targetId && zone === "into" && src.parent && src.parent.id === targetId &&
+       src.siblings[src.siblings.length-1] === src.node) return false;
+    // detach
+    src.siblings.splice(src.siblings.indexOf(src.node), 1);
+    // attach
+    let newParent = null;
+    if(!targetId){
+      currentBOM.tree.push(src.node);
+    } else {
+      const tgt = locate(targetId);
+      if(!tgt){ src.siblings.push(src.node); return false; }
+      if(zone === "into"){
+        tgt.node.children = tgt.node.children || [];
+        tgt.node.children.push(src.node);
+        tgt.node.expanded = true;
+        newParent = tgt.node;
+      } else {
+        const i = tgt.siblings.indexOf(tgt.node);
+        tgt.siblings.splice(zone === "before" ? i : i+1, 0, src.node);
+        newParent = tgt.parent || null;
+      }
+    }
+    selectedId = src.node.id;
+    renderTree(); renderDetail(); markDirty();
+    const label = src.node.description || src.node.itemNumber || "Item";
+    const sub = countAll(src.node.children);
+    showToast(`Moved "${label}"${sub ? ` and ${sub} sub-item${sub>1?'s':''}` : ''} ${newParent ? 'under "' + (newParent.description || newParent.itemNumber || "item") + '"' : 'to the top level'}.`, "success");
+    return true;
+  }
+  treeRootEl.addEventListener("dragstart", (e)=>{
+    const row = e.target.closest && e.target.closest(".tree-row");
+    if(!row){ e.preventDefault(); return; }
+    dndSourceId = row.dataset.id;
+    e.dataTransfer.effectAllowed = "move";
+    try{ e.dataTransfer.setData("text/plain", dndSourceId); }catch(_){}
+    requestAnimationFrame(()=> row.classList.add("dnd-source"));
+  });
+  treeRootEl.addEventListener("dragover", (e)=>{
+    if(!dndSourceId) return;
+    e.preventDefault();
+    dndClear();
+    const row = e.target.closest(".tree-row");
+    if(!row){
+      treeRootEl.classList.add("dnd-root-target");
+      e.dataTransfer.dropEffect = "move";
+      dndCancelExpand();
+      return;
+    }
+    const tid = row.dataset.id;
+    if(isSameOrDescendant(dndSourceId, tid)){
+      row.classList.add("dnd-invalid");
+      e.dataTransfer.dropEffect = "none";
+      dndCancelExpand();
+      return;
+    }
+    const zone = dndZone(row, e.clientY);
+    row.classList.add("dnd-" + zone);
+    e.dataTransfer.dropEffect = "move";
+    // hovering on a collapsed parent for a moment expands it so you can drop deeper
+    if(zone === "into"){
+      const loc = locate(tid);
+      if(loc && !loc.node.expanded && loc.node.children && loc.node.children.length && dndExpandId !== tid){
+        dndCancelExpand();
+        dndExpandId = tid;
+        dndExpandTimer = setTimeout(()=>{ loc.node.expanded = true; renderTree(); }, 700);
+      }
+    } else dndCancelExpand();
+  });
+  treeRootEl.addEventListener("dragleave", (e)=>{
+    if(!treeRootEl.contains(e.relatedTarget)) dndClear();
+  });
+  treeRootEl.addEventListener("drop", (e)=>{
+    if(!dndSourceId) return;
+    e.preventDefault();
+    const srcId = dndSourceId;
+    const row = e.target.closest(".tree-row");
+    dndClear(); dndCancelExpand();
+    dndSourceId = null;
+    if(row) moveNode(srcId, row.dataset.id, dndZone(row, e.clientY));
+    else moveNode(srcId, null, "into");
+    renderTree();
+  });
+  treeRootEl.addEventListener("dragend", ()=>{
+    dndClear(); dndCancelExpand();
+    if(dndSourceId){ dndSourceId = null; renderTree(); }
+  });
+
   document.getElementById("btn-expand-all").addEventListener("click", ()=>{
     (function walk(l){l.forEach(n=>{n.expanded=true; walk(n.children);});})(currentBOM.tree);
     renderTree();
