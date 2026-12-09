@@ -1450,6 +1450,23 @@
     if(!targetId && !src.parent && src.siblings[src.siblings.length-1] === src.node) return false;
     if(targetId && zone === "into" && src.parent && src.parent.id === targetId &&
        src.siblings[src.siblings.length-1] === src.node) return false;
+    // warn and ask for confirmation before changing anything
+    {
+      const nm = (n)=> '"' + (n.description || n.itemNumber || "item") + (n.itemNumber && n.description ? ' (' + n.itemNumber + ')' : '') + '"';
+      const subCount = countAll(src.node.children);
+      const what = nm(src.node) + (subCount ? ` and its ${subCount} sub-item${subCount>1?'s':''}` : '');
+      const from = src.parent ? 'from under ' + nm(src.parent) : 'from the top level';
+      let to;
+      if(!targetId) to = 'to the top level';
+      else {
+        const t = locate(targetId);
+        if(!t) return false;
+        if(zone === "into") to = 'under ' + nm(t.node);
+        else to = (zone === "before" ? 'just above ' : 'just below ') + nm(t.node) +
+          (t.parent ? ' (under ' + nm(t.parent) + ')' : ' (top level)');
+      }
+      if(!confirm(`Move ${what}\n${from}\n${to}?\n\nThis changes the BOM structure (levels and parent item numbers) when you save.`)) return false;
+    }
     // detach
     src.siblings.splice(src.siblings.indexOf(src.node), 1);
     // attach
