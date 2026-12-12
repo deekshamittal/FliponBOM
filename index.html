@@ -747,7 +747,7 @@
           <svg class="proc-empty-icon" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="8.5" y="15" width="7" height="7" rx="1"/><path d="M6.5 11v2a2 2 0 002 2h1M17.5 11v2a2 2 0 01-2 2h-1"/></svg>
           <div class="proc-empty-title" id="proc-empty-title">No production process file found</div>
           <div class="proc-empty-sub" id="proc-empty-sub">This product's folder doesn't have a routing sheet yet. Choose one to add it to this folder.</div>
-          <button class="btn btn-accent" id="btn-proc-choose">Choose routing sheet&hellip;</button>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-accent" id="btn-proc-choose">Choose routing sheet&hellip;</button><button class="btn" id="btn-proc-new">Start a new process</button></div>
         </div>
         <div id="proc-legend" class="hide">
           <div id="proc-legend-header">
@@ -1206,7 +1206,7 @@
         let n = 0;
         for await (const [nm, h] of map[s.key].entries()){
           if(h.kind === "file" && !nm.startsWith(".") && !nm.startsWith("~$")) n++;
-          else if(h.kind === "directory") n++;
+          else if(h.kind === "directory" && !/^[_.]/.test(nm)) n++;
         }
         counts[s.key] = n;
       }
@@ -2946,6 +2946,7 @@
   let PROC_ORDER = [];
   let PROC_LAYOUT = {};
   let PROC_SELECTED = null;
+  let PROC_FILE = null;   // the open product's routing sheet, when it can be edited (not a variant)
   let PROC_ZOOM = 1;
   let PROC_ISSUES = [];
 
@@ -3244,6 +3245,8 @@
     document.getElementById("btn-proc-replace").hidden = false;
     document.getElementById("btn-proc-choose").hidden = false;
     document.getElementById("proc-variant-bar").innerHTML = "";
+    document.getElementById("btn-proc-new").hidden = !!currentVariant;
+    PROC_FILE = null;
     if(currentVariant){ await loadVariantProcessTab(); return; }
     if(currentProductFiles && currentProductFiles.process){
       currentProcessFileHandle = currentProductFiles.process.handle;
@@ -3256,7 +3259,7 @@
     }
   }
 
-  async function renderProcessFromHandle(fileHandle, fileName){
+  async function renderProcessFromHandle(fileHandle, fileName, opts){
     try{
       const buf = await fsReadFile(fileHandle);
       const data = new Uint8Array(buf);
@@ -3264,6 +3267,13 @@
       const parsed = procParseWorkbook(wb);
       PROC_STEPS = parsed.steps;
       PROC_ORDER = parsed.order;
+      if(!currentVariant){
+        const keepBackup = PROC_FILE && PROC_FILE.handle === fileHandle && PROC_FILE.backedUp;
+        PROC_FILE = { handle:fileHandle, name:fileName, sheetName:parsed.sheetName, backedUp:!!keepBackup };
+        const bar = document.getElementById("proc-variant-bar");
+        bar.innerHTML = `<button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
+        bar.querySelector('[data-act="add-step"]').addEventListener("click", () => openStepForm(null));
+      }
 
       document.getElementById("proc-file-name").textContent = fileName;
       document.getElementById("proc-meta-part").textContent = parsed.productPart || "\u2014";
@@ -3280,7 +3290,15 @@
       document.getElementById("proc-empty-state").classList.add("hide");
       deselectProcessStep();
       renderProcessDiagram();
-      setTimeout(()=>document.getElementById("proc-zoom-fit").click(), 30);
+      if(!PROC_ORDER.length){
+        document.getElementById("proc-empty-title").textContent = "No steps yet";
+        document.getElementById("proc-empty-sub").textContent = "Use + Add step to add the first step of this production process.";
+        document.getElementById("btn-proc-choose").hidden = true;
+        document.getElementById("btn-proc-new").hidden = true;
+        document.getElementById("proc-empty-state").classList.remove("hide");
+      }
+      if(opts && opts.select && PROC_STEPS[opts.select]){ selectProcessStep(opts.select); scrollToProcessStep(opts.select); }
+      else if(!(opts && opts.keepView)) setTimeout(()=>document.getElementById("proc-zoom-fit").click(), 30);
     }catch(err){
       showToast("Couldn't read this routing sheet: " + err.message, "error");
       document.getElementById("proc-empty-title").textContent = "Couldn't read this routing sheet";
@@ -3815,6 +3833,7 @@
 
     wrap.innerHTML = html;
     if(currentVariant) attachVariantStepActions(wrap, step);
+    else if(PROC_FILE) attachBaseStepActions(wrap, step);
     document.getElementById("proc-drawer-close").addEventListener("click", deselectProcessStep);
     wrap.querySelectorAll("[data-goto]").forEach(chip=>{
       chip.addEventListener("click", () => {
@@ -4958,6 +4977,7 @@
     if(fit) setTimeout(() => document.getElementById("proc-zoom-fit").click(), 30);
   }
   function variantStepActionsHTML(step){
+    if(!currentVariant && PROC_FILE) return `<div class="pdrawer-section v-step-actions"><div class="v-step-btns"><button class="btn btn-sm" data-sact="edit">Edit step</button><button class="btn btn-sm btn-danger" data-sact="delete">Delete step</button></div></div>`;
     if(!currentVariant || !currentVariant.baseProc) return "";
     const s = step._vstatus || "base";
     const note = { base:`Base step from ${esc(currentVariant.basePN)}.`, replaced:"Replaced in this variant.", added:"Added in this variant.", deleted:"Deleted from this variant." }[s];
@@ -4998,8 +5018,13 @@
       ["description","Step Description",false,true],["inputs","Inputs: one per line, e.g. Bracket (Component)",false,true],["qc","QC & final steps",false,true],["notes","Notes",false,true]];
     const ov = document.createElement("div");
     ov.className = "ap-overlay";
-    ov.innerHTML = `<div class="ap-modal" role="dialog"><h3>${isNew ? "Add a step to this variant" : (isAddedStep ? "Edit added step " : "Replace step ") + esc(step.id)}</h3>
-      <div class="ap-sub">${isNew ? "The new step is drawn after its predecessor steps." : isAddedStep ? "" : `This replaces ${esc(step.id)} for this variant only. ${esc(currentVariant.basePN)} keeps its original step.`}</div>
+    const baseMode = !currentVariant;
+    const title = baseMode ? (isNew ? "Add a step" : "Edit step " + esc(step.id))
+      : (isNew ? "Add a step to this variant" : (isAddedStep ? "Edit added step " : "Replace step ") + esc(step.id));
+    const sub = baseMode ? (isNew ? `The new step is drawn after its predecessor steps and saved to ${esc(PROC_FILE.name)}.` : `Changes are saved to ${esc(PROC_FILE.name)}.`)
+      : (isNew ? "The new step is drawn after its predecessor steps." : isAddedStep ? "" : `This replaces ${esc(step.id)} for this variant only. ${esc(currentVariant.basePN)} keeps its original step.`);
+    ov.innerHTML = `<div class="ap-modal" role="dialog"><h3>${title}</h3>
+      <div class="ap-sub">${sub}</div>
       <div class="ap-grid">${F.map(([k, label, req, area]) => `<label class="${area ? "ap-wide" : ""}"><span>${esc(label)}${req ? ' <span class="ap-req">*</span>' : ""}</span>
         ${area ? `<textarea class="input" rows="2" data-f="${k}"></textarea>`
           : k === "execution" ? `<select class="input" data-f="execution"><option>In-house</option><option>Outsourced</option><option>QC</option><option value="">Unspecified</option></select>`
@@ -5028,6 +5053,14 @@
       if(badPred.length){ warn.textContent = "Unknown predecessor step(s): " + badPred.join(", "); return; }
       const s = { id, name:g("name"), parentSubAssembly:g("parentSubAssembly"), predecessorRaw:g("predecessorRaw"), execution:g("execution"), vendor:g("vendor"),
         flowType:g("flowType"), description:g("description"), inputs:parseInputs(g("inputs").replace(/\n/g,";")), outputCode:g("outputCode"), outputName:g("outputName"), qc:g("qc"), notes:g("notes") };
+      if(baseMode){
+        const okBtn = ov.querySelector('[data-act="ok"]'); okBtn.disabled = true;
+        try{
+          await saveBaseStep(s, isNew);
+          close();
+        }catch(e){ okBtn.disabled = false; warn.textContent = "Couldn't save to the routing sheet: " + e.message; }
+        return;
+      }
       setProcChange(id, changeFromStep(s, (isNew || isAddedStep) ? "Add" : "Replace"));
       close();
       renderVariantProcess(false); renderVariantBar();
@@ -5035,6 +5068,166 @@
       await persistProcChanges();
     });
   }
+
+  /* =========================================================
+     EDITING THE PRODUCTION PROCESS OF A PRODUCT (not a variant)
+     Steps are added, edited and deleted directly in the routing
+     sheet (Excel). The rest of the workbook is left as it is, and a
+     backup of the original file is kept the first time it is edited.
+  ========================================================= */
+  const cellText = (v) => v == null ? "" : typeof v === "object"
+    ? (v.richText ? v.richText.map(t => t.text).join("") : v.result != null ? String(v.result) : v.text != null ? String(v.text) : v instanceof Date ? v.toISOString().slice(0,10) : "")
+    : String(v);
+  function attachBaseStepActions(wrap, step){
+    wrap.querySelectorAll("[data-sact]").forEach(b => b.addEventListener("click", async () => {
+      if(b.dataset.sact === "edit"){ openStepForm(step); return; }
+      if(b.dataset.sact === "delete") await deleteBaseStep(step);
+    }));
+  }
+  async function backupRoutingOnce(buf){
+    if(PROC_FILE.backedUp) return;
+    const folder = (await getSectionFolder("process", false)) || currentProductHandle;
+    const bdir = await folder.getDirectoryHandle("_Process Backups", { create:true });
+    const d = new Date(), pad = (n) => String(n).padStart(2, "0");
+    const stamp = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}${pad(d.getMinutes())}`;
+    const h = await fsCreateFile(bdir, PROC_FILE.name.replace(/\.(xlsx|xlsm|xls)$/i, "") + " - before edits " + stamp + ".xlsx");
+    await fsWriteFile(h, buf);
+    PROC_FILE.backedUp = true;
+  }
+  // Opens the routing workbook, finds the header row and each step's block of rows, runs fn, then saves
+  async function editRoutingFile(fn){
+    if(!/\.(xlsx|xlsm)$/i.test(PROC_FILE.name)) throw new Error("Only .xlsx routing sheets can be edited in the app. Save the file as .xlsx in Excel first.");
+    const buf = await fsReadFile(PROC_FILE.handle);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(buf);
+    const ws = wb.getWorksheet(PROC_FILE.sheetName) || wb.worksheets[0];
+    let hdr = -1;
+    for(let r = 1; r <= Math.min(ws.rowCount, 40) && hdr < 0; r++){
+      ws.getRow(r).eachCell((c) => { if(procNormHeader(cellText(c.value)) === "step id") hdr = r; });
+    }
+    if(hdr < 0) throw new Error("Couldn't find the Step ID header row.");
+    const headerVals = [];
+    ws.getRow(hdr).eachCell({ includeEmpty:true }, (c, col) => { headerVals[col-1] = cellText(c.value); });
+    for(let i = 0; i < headerVals.length; i++) if(headerVals[i] === undefined) headerVals[i] = "";
+    const cols = procMatchColumns(headerVals);
+    const width = Math.max(ws.columnCount, headerVals.length);
+    const blocks = [];
+    let cur = null;
+    for(let r = hdr + 1; r <= ws.rowCount; r++){
+      const row = ws.getRow(r);
+      const id = cellText(row.getCell(cols.stepId + 1).value).trim();
+      if(id){ cur = { id, start:r, end:r }; blocks.push(cur); continue; }
+      let has = false;
+      row.eachCell((c) => { if(cellText(c.value).trim()) has = true; });
+      if(cur && has) cur.end = r; else if(!has) cur = null;
+    }
+    const ctx = { ws, cols, hdr, width, blocks, block:(id) => blocks.find(b => b.id === id) };
+    await backupRoutingOnce(buf);
+    fn(ctx);
+    const out = await wb.xlsx.writeBuffer();
+    await fsWriteFile(PROC_FILE.handle, out);
+  }
+  function routingSet(ctx, row, key, val){
+    if(ctx.cols[key] === undefined) return;
+    row.getCell(ctx.cols[key] + 1).value = (val === "" || val == null) ? null : val;
+  }
+  // Writes a step into `count` existing rows starting at `start` (count 0 = insert), adding or removing rows as needed
+  function routingWriteStep(ctx, start, count, step){
+    const { ws, cols } = ctx;
+    const inputs = cols.inputItem !== undefined && step.inputs.length ? step.inputs : [null];
+    const need = inputs.length;
+    const styleRow = ws.getRow(count ? start : Math.max(ctx.hdr + 1, start - 1));
+    const styles = [];
+    for(let c = 1; c <= ctx.width; c++) styles[c] = styleRow.getCell(c).style ? JSON.parse(JSON.stringify(styleRow.getCell(c).style)) : {};
+    if(need > count) ws.spliceRows(start + count, 0, ...Array.from({ length:need - count }, () => []));
+    else if(need < count) ws.spliceRows(start + need, count - need);
+    for(let i = 0; i < need; i++){
+      const row = ws.getRow(start + i);
+      if(i >= count && ctx.hdr + 1 < start + i) for(let c = 1; c <= ctx.width; c++) row.getCell(c).style = styles[c];
+      const first = i === 0;
+      routingSet(ctx, row, "stepId", first ? step.id : "");
+      routingSet(ctx, row, "parentSubAssembly", first ? step.parentSubAssembly : "");
+      routingSet(ctx, row, "stepName", first ? step.name : "");
+      routingSet(ctx, row, "description", first ? step.description : "");
+      routingSet(ctx, row, "predecessor", first ? step.predecessorRaw : "");
+      routingSet(ctx, row, "flowType", first ? step.flowType : "");
+      routingSet(ctx, row, "execution", first ? step.execution : "");
+      routingSet(ctx, row, "vendor", first ? step.vendor : "");
+      routingSet(ctx, row, "outputCode", first ? step.outputCode : "");
+      routingSet(ctx, row, "outputName", first ? step.outputName : "");
+      routingSet(ctx, row, "qc", first ? step.qc : "");
+      routingSet(ctx, row, "notes", first ? step.notes : "");
+      routingSet(ctx, row, "inputItem", inputs[i] ? inputs[i].item : "");
+      routingSet(ctx, row, "inputType", inputs[i] && inputs[i].type !== "\u2014" ? inputs[i].type : "");
+      row.commit && row.commit();
+    }
+  }
+  async function saveBaseStep(step, isNew){
+    await editRoutingFile((ctx) => {
+      if(isNew){
+        const preds = step.predecessorRaw.split(",").map(x => x.trim()).map(id => ctx.block(id)).filter(Boolean);
+        const after = preds.length ? Math.max(...preds.map(b => b.end)) : (ctx.blocks.length ? ctx.blocks[ctx.blocks.length - 1].end : ctx.hdr);
+        routingWriteStep(ctx, after + 1, 0, step);
+      } else {
+        const b = ctx.block(step.id);
+        if(!b) throw new Error(`Step ${step.id} wasn't found in the file.`);
+        routingWriteStep(ctx, b.start, b.end - b.start + 1, step);
+      }
+    });
+    showToast(`Step ${step.id} ${isNew ? "added" : "saved"} in ${PROC_FILE.name}`, "success");
+    await renderProcessFromHandle(PROC_FILE.handle, PROC_FILE.name, { select:step.id });
+  }
+  async function deleteBaseStep(step){
+    const followers = Object.values(PROC_STEPS).filter(s => (s.predecessors || []).includes(step.id));
+    const preds = step.predecessors || [];
+    const relink = followers.length
+      ? ` The step${followers.length > 1 ? "s" : ""} that came after it (${followers.map(f => f.id).join(", ")}) will follow ${preds.length ? preds.join(", ") : "nothing (they become starting steps)"} instead.`
+      : "";
+    const ok = await choiceDialog(`Delete step ${step.id}${step.name ? " (" + step.name + ")" : ""}?`,
+      `The step and its inputs will be removed from ${PROC_FILE.name}.${relink} A copy of the file as it was before your first edit is kept in the _Process Backups folder.`,
+      [{ v:true, label:"Delete step", cls:"btn-danger" }, { v:null, label:"Cancel" }]);
+    if(!ok) return;
+    try{
+      await editRoutingFile((ctx) => {
+        followers.forEach(f => {
+          const b = ctx.block(f.id); if(!b || ctx.cols.predecessor === undefined) return;
+          const cell = ctx.ws.getRow(b.start).getCell(ctx.cols.predecessor + 1);
+          const list = cellText(cell.value).split(/[,\n]/).map(x => x.trim()).filter(Boolean);
+          const next = [...new Set(list.flatMap(p => p === step.id ? preds : [p]))];
+          cell.value = next.length ? next.join(", ") : null;
+        });
+        const b = ctx.block(step.id);
+        if(!b) throw new Error(`Step ${step.id} wasn't found in the file.`);
+        ctx.ws.spliceRows(b.start, b.end - b.start + 1);
+      });
+      showToast(`Step ${step.id} deleted from ${PROC_FILE.name}`, "success");
+      await renderProcessFromHandle(PROC_FILE.handle, PROC_FILE.name, { keepView:true });
+    }catch(e){ showToast("Couldn't delete the step: " + e.message, "error"); }
+  }
+  // A new, empty routing sheet for a product that has none
+  async function startNewProcess(){
+    try{
+      const pn = (currentBOM && currentBOM.header && currentBOM.header.partNumber) || currentProductName;
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet("Routing");
+      ws.getCell("A1").value = "Product Part"; ws.getCell("B1").value = pn;
+      ws.getCell("A1").font = { bold:true };
+      const H = ["Step ID","Parent Sub-Assembly","Step Name","Inputs","Input Type","Step Description","Predecessor","Execution","Work Center / Vendor","Output Item Code","Output Item Name","QC","Notes"];
+      const hr = ws.getRow(3); H.forEach((h, i) => { const c = hr.getCell(i + 1); c.value = h; c.font = { bold:true, color:{ argb:"FFFFFFFF" } }; c.fill = { type:"pattern", pattern:"solid", fgColor:{ argb:"FF1F4E78" } }; });
+      ws.columns.forEach((c, i) => { c.width = [9,20,24,22,14,30,13,12,20,15,20,18,20][i] || 14; });
+      const name = safeFolderName(pn) + " routing.xlsx";
+      const folder = (await getSectionFolder("process", true)) || currentProductHandle;
+      const h = await fsCreateFile(folder, name);
+      if((await h.getFile()).size > 0){ showToast(`${name} already exists in this folder`, "error"); return; }
+      await fsWriteFile(h, await wb.xlsx.writeBuffer());
+      currentProcessFileHandle = h; currentProcessFileName = name;
+      if(currentProductFiles) currentProductFiles.process = { name, handle:h };
+      PROC_FILE = { handle:h, name, sheetName:"Routing", backedUp:true };
+      await renderProcessFromHandle(h, name);
+      openStepForm(null);
+    }catch(e){ showToast("Couldn't start a new process: " + e.message, "error"); }
+  }
+  document.getElementById("btn-proc-new").addEventListener("click", startNewProcess);
 
   /* =========================================================
      INIT
