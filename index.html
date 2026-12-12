@@ -223,7 +223,7 @@
   .lightbox-zoom button{min-width:32px;height:30px;border-radius:15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16px;cursor:pointer;padding:0 10px;}
   .lightbox-zoom button:hover{background:rgba(255,255,255,.24);}
   .lightbox-zoom .lz-pct{color:#fff;font-size:12.5px;min-width:46px;text-align:center;font-variant-numeric:tabular-nums;}
-  .img-remove{margin-left:4px;}
+  .img-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .lightbox-close{z-index:3;position:absolute;top:18px;right:22px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
   .lightbox-close:hover{background:rgba(255,255,255,.22);}
 
@@ -2773,7 +2773,7 @@
     html += `<label class="span-2">Material Specification<input class="input" data-field="spec" value="${esc(n.spec)}"></label>`;
     html += `<label class="span-2">Item Image
       <div class="image-field"><div class="image-thumb" id="node-image-thumb">${n.image?`<img src="${n.image}" class="thumb-clickable" id="node-image-current">`:'<span class="placeholder">no image</span>'}</div>
-      <input type="file" accept="image/*" id="node-image-input">${n.image ? `<button type="button" class="btn btn-sm btn-danger img-remove" id="node-image-remove">Remove picture</button>` : ""}</div>
+      <div class="img-actions"><input type="file" accept="image/*" id="node-image-input" style="display:none;"><button type="button" class="btn btn-sm" id="node-image-choose">${n.image ? "Change picture" : "Choose picture"}</button>${n.image ? `<button type="button" class="btn btn-sm btn-danger" id="node-image-remove">Remove picture</button>` : ""}</div></div>
       ${n.image ? `<span class="hint" style="display:block;">Click the picture to open it full size, then zoom in or out.</span>` : ""}</label>`;
     html += '</div>';
 
@@ -2884,6 +2884,8 @@
         renderTree(); renderDetail(); markDirty();
       });
     }
+    const imgChoose = document.getElementById("node-image-choose");
+    if(imgChoose && imgInput) imgChoose.addEventListener("click", (e) => { e.preventDefault(); imgInput.click(); });
     const imgRemove = document.getElementById("node-image-remove");
     if(imgRemove){
       imgRemove.addEventListener("click", async () => {
@@ -4207,7 +4209,7 @@
     return !!(b && b.node.children && b.node.children.length);
   }
   function lockSubAssemblyFields(){
-    detailEl.querySelectorAll("[data-field], [data-vendor-select], .seg-btn, #node-image-input, #node-image-remove").forEach(el => {
+    detailEl.querySelectorAll("[data-field], [data-vendor-select], .seg-btn, #node-image-input, #node-image-choose, #node-image-remove").forEach(el => {
       if(el.dataset && el.dataset.field === "itemNumber") return;
       el.disabled = true; el.classList.add("v-locked");
       el.title = "Sub-assemblies can't be replaced in a variant. Change, add or delete the items inside it instead.";
