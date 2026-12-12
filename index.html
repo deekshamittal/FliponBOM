@@ -449,6 +449,8 @@
   .cat-stat{background:var(--bg-panel);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-width:110px;}
   .cat-stat b{display:block;font-size:18px;font-weight:600;}
   .cat-stat span{font-size:10.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;}
+  .cat-stat{max-width:240px;}
+  .cat-stat em{display:block;font-style:normal;font-size:11px;color:var(--text-faint);margin-top:2px;}
 
 
 
@@ -2043,19 +2045,35 @@
     }
   }
 
+  // Families that are not finished products of their own
+  function isNonCoreRow(r){
+    const f = normKey(r.family);
+    return ["looseparts","accessor","packaging","misc","carton","archive"].some(p => f.startsWith(p)) || normKey(r.category).startsWith("packaging");
+  }
+  // BOM and production process both documented (a variant counts when its base product has a process)
+  function isDocumented(r){
+    const s = rowStatus(r);
+    if(!s || !(s.counts.bom > 0)) return false;
+    if(s.counts.process > 0) return true;
+    if(s.variantOf){
+      const base = catalogState.rows.find(x => normKey(x.partNumber) === normKey(s.variantOf));
+      const bs = base && rowStatus(base);
+      return !!(bs && bs.counts.process > 0);
+    }
+    return false;
+  }
   function renderCatalogStats(){
     const el = document.getElementById("cat-stats");
     if(!el) return;
     const rows = catalogState.rows;
-    const withFolder = rows.filter(r => r.folder).length;
-    const bomStarted = rows.filter(r => { const s = rowStatus(r); return s && (s.counts.bom||0) > 0; }).length;
-    const complete = rows.filter(r => filledCount(rowStatus(r)) === SECTIONS.length).length;
+    const core = rows.filter(r => !isNonCoreRow(r));
+    const documented = rows.filter(isDocumented).length;
+    const coreDocumented = core.filter(isDocumented).length;
     el.innerHTML = [
-      [withFolder, "have a folder"],
-      [rows.length - withFolder, "missing folder"],
-      [bomStarted, "BOM Tree started"],
-      [complete, "all sections filled"],
-    ].map(([n,l]) => `<div class="cat-stat"><b>${n}</b><span>${l}</span></div>`).join("");
+      [rows.length, "products in catalog", ""],
+      [core.length, "core products", "Excludes loose parts, accessories, packaging, cartons, misc &amp; archived"],
+      [documented, "with BOM &amp; production process", `${coreDocumented} of the ${core.length} core products`],
+    ].map(([n,l,sub]) => `<div class="cat-stat"><b>${n}</b><span>${l}</span>${sub ? `<em>${sub}</em>` : ""}</div>`).join("");
   }
 
   function renderCatalogOrphans(){
