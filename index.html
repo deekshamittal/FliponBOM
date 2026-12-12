@@ -486,6 +486,7 @@
   .cat-table .sub-row.open .g-chev{transform:rotate(90deg);}
   .cat-table .g-sub{font-weight:600;color:var(--text);}
   .cat-table .sub-cell{padding-left:48px;color:var(--text-faint);font-size:11.5px;}
+  .cat-table .cat-cell{color:var(--text-muted);font-size:11.5px;}
   .sec-dots{display:flex;gap:3px;}
   .sec-dot{width:19px;height:17px;border-radius:3px;border:1px solid var(--line);background:var(--bg-panel-2);font-family:var(--font-mono);font-size:8.5px;display:flex;align-items:center;justify-content:center;color:var(--text-faint);}
   .sec-dot.on{background:var(--green-dim);border-color:var(--green);color:var(--green);font-weight:600;}
@@ -1583,7 +1584,7 @@
      Founders Notes, Archived BOMs, Original Factory BOM.
   ========================================================= */
   let catalogState = null;
-  const catUI = { q:"", category:"", family:"", subcat:"", status:"all", sort:"sl", dir:1, group:true, expanded:new Set(), collapsedSubs:new Set() };
+  const catUI = { q:"", category:"", family:"", subcat:"", status:"all", sort:"sl", dir:1, group:true, expanded:new Set(), openSubs:new Set() };
   let catScanGen = 0;
 
   function parseCatalogWorkbook(buf){
@@ -1738,9 +1739,9 @@
     document.getElementById("cat-subcat").addEventListener("change", (e) => { catUI.subcat = e.target.value; renderCatalogRows(); });
     document.getElementById("cat-status").addEventListener("change", (e) => { catUI.status = e.target.value; renderCatalogRows(); });
     document.getElementById("cat-expand-all").addEventListener("click", () => {
-      catalogState.rows.forEach(r => catUI.expanded.add(famKey(r))); catUI.collapsedSubs.clear(); renderCatalogRows();
+      catalogState.rows.forEach(r => { catUI.expanded.add(famKey(r)); catUI.openSubs.add(subKey(r)); }); renderCatalogRows();
     });
-    document.getElementById("cat-collapse-all").addEventListener("click", () => { catUI.expanded.clear(); catUI.collapsedSubs.clear(); renderCatalogRows(); });
+    document.getElementById("cat-collapse-all").addEventListener("click", () => { catUI.expanded.clear(); catUI.openSubs.clear(); renderCatalogRows(); });
     document.getElementById("cat-add-product").addEventListener("click", openAddProductForm);
     renderCatalogOrphans();
     renderCatalogStats();
@@ -1759,8 +1760,9 @@
   function rowStatus(r){ return r.folder ? catalogState.status.get(r.folder.name) : null; }
   function filledCount(s){ return s ? SECTIONS.filter(x => (s.counts[x.key]||0) > 0).length : 0; }
 
-  const famKey = (r) => "F||" + r.category + "||" + r.family;
-  const subKey = (r) => "S||" + r.category + "||" + r.family + "||" + r.subcat;
+  // Groups are by Product Family only (not category); spelling differences in case and spacing are ignored
+  const famKey = (r) => "F||" + normKey(r.family);
+  const subKey = (r) => "S||" + normKey(r.family) + "||" + normKey(r.subcat);
   function lastRank(name){
     const k = normKey(name);
     if(k.startsWith("accessor")) return 1;
@@ -1792,8 +1794,10 @@
     // within a sub-category). Accessories, Misc, Packaging Material / Cartons and Archived always go last, in that order.
     const cmp = (x, y) => String(x||"").localeCompare(String(y||""), undefined, { sensitivity:"base", numeric:true });
     const famRank = (r) => Math.max(lastRank(r.family), normKey(r.category).startsWith("packaging") ? 3 : 0);
-    rows.sort((a,b) => (famRank(a) - famRank(b)) || cmp(a.family, b.family) || cmp(a.category, b.category)
-      || (lastRank(a.subcat) - lastRank(b.subcat)) || cmp(a.subcat, b.subcat));
+    const famRankOf = new Map();   // a family goes last if any of its rows does (keeps each family in one group)
+    rows.forEach(r => { const k = normKey(r.family); famRankOf.set(k, Math.max(famRankOf.get(k) || 0, famRank(r))); });
+    rows.sort((a,b) => (famRankOf.get(normKey(a.family)) - famRankOf.get(normKey(b.family))) || cmp(normKey(a.family), normKey(b.family))
+      || (lastRank(a.subcat) - lastRank(b.subcat)) || cmp(normKey(a.subcat), normKey(b.subcat)));
     return rows;
   }
 
@@ -1813,7 +1817,7 @@
   }
 
   // Landing table: Product Family (level 1) > Sub-category (level 2) > product rows.
-  // Families start collapsed, sub-categories start expanded; a search opens every group that has a match.
+  // Families and sub-categories start collapsed; a search opens every group that has a match.
   function renderCatalogRows(){
     const table = document.getElementById("cat-table");
     if(!table) return;
@@ -1821,12 +1825,12 @@
     document.getElementById("cat-count").textContent = rows.length + " of " + catalogState.rows.length + " products";
     const forceOpen = !!catUI.q.trim();
     ["cat-expand-all","cat-collapse-all"].forEach(id => { const b = document.getElementById(id); if(b) b.style.display = forceOpen ? "none" : ""; });
-    // families start collapsed; sub-categories start expanded
-    const isOpen = (k) => forceOpen || (k.startsWith("S||") ? !catUI.collapsedSubs.has(k) : catUI.expanded.has(k));
+    // families and sub-categories both start collapsed
+    const isOpen = (k) => forceOpen || (k.startsWith("S||") ? catUI.openSubs.has(k) : catUI.expanded.has(k));
     const th = (k, label) => `<th data-sort="${k}">${label}${catUI.sort===k ? `<span class="arrow">${catUI.dir>0?"&#9650;":"&#9660;"}</span>` : ""}</th>`;
-    let html = `<colgroup><col style="width:230px"><col style="width:220px"><col><col style="width:300px"></colgroup>
-      <thead><tr><th class="nosort">Sub-category</th>${th("partNumber","Part Number")}${th("description","Product Description")}${th("sections","Sections")}</tr></thead><tbody>`;
-    if(!rows.length) html += `<tr><td colspan="4" class="cat-empty">No products match these filters.</td></tr>`;
+    let html = `<colgroup><col style="width:200px"><col style="width:170px"><col style="width:170px"><col><col style="width:300px"></colgroup>
+      <thead><tr><th class="nosort">Sub-category</th>${th("category","Product Category")}${th("partNumber","Part Number")}${th("description","Product Description")}${th("sections","Sections")}</tr></thead><tbody>`;
+    if(!rows.length) html += `<tr><td colspan="5" class="cat-empty">No products match these filters.</td></tr>`;
     const stats = new Map();
     const bump = (k, r) => { const s = stats.get(k) || { n:0, folders:0, subs:new Set() }; s.n++; if(r.folder) s.folders++; s.subs.add(r.subcat); stats.set(k, s); };
     rows.forEach(r => { bump(famKey(r), r); bump(subKey(r), r); });
@@ -1837,22 +1841,22 @@
       if(fk !== lastF){
         lastF = fk; lastS = null;
         const s = stats.get(fk);
-        html += `<tr class="group-row${isOpen(fk) ? " open" : ""}" data-toggle="${esc(fk)}"><td colspan="4">
+        html += `<tr class="group-row${isOpen(fk) ? " open" : ""}" data-toggle="${esc(fk)}"><td colspan="5">
           <span class="g-chev">&#9656;</span><span class="g-fam">${esc(r.family || "—")}</span>
-          <span class="g-cat">${esc(r.category || "Uncategorised")}</span>
           <span class="g-meta">${s.subs.size} sub-categor${s.subs.size>1?"ies":"y"} &middot; ${meta(s)}</span></td></tr>`;
       }
       if(!isOpen(fk)) return;
       if(sk !== lastS){
         lastS = sk;
         const s = stats.get(sk);
-        html += `<tr class="sub-row${isOpen(sk) ? " open" : ""}" data-toggle="${esc(sk)}"><td colspan="4">
+        html += `<tr class="sub-row${isOpen(sk) ? " open" : ""}" data-toggle="${esc(sk)}"><td colspan="5">
           <span class="g-chev">&#9656;</span><span class="g-sub">${esc(r.subcat || "(no sub-category)")}</span>
           <span class="g-meta">${meta(s)}</span></td></tr>`;
       }
       if(!isOpen(sk)) return;
       html += `<tr class="cat-row${r.folder?"":" nofolder"}" data-id="${r.id}">
         <td class="sub-cell">${esc(r.subcat)}</td>
+        <td class="cat-cell">${esc(r.category)}</td>
         <td class="pn">${esc(r.partNumber)}</td>
         <td class="desc">${esc(r.description)}</td>
         <td data-dots="${r.id}">${sectionDotsHTML(r)}</td></tr>`;
@@ -1866,7 +1870,7 @@
     table.querySelectorAll("tr[data-toggle]").forEach(tr => tr.addEventListener("click", () => {
       if(forceOpen) return;
       const k = tr.dataset.toggle;
-      const set = k.startsWith("S||") ? catUI.collapsedSubs : catUI.expanded;
+      const set = k.startsWith("S||") ? catUI.openSubs : catUI.expanded;
       if(set.has(k)) set.delete(k); else set.add(k);
       renderCatalogRows();
     }));
@@ -2016,7 +2020,7 @@
     if(!catalogState || !catalogState.rows) return;
     const r = catalogState.rows.find(x => x.key === normKey(partNumber));
     if(!r) return;
-    catUI.expanded.add(famKey(r)); catUI.collapsedSubs.delete(subKey(r));
+    catUI.expanded.add(famKey(r)); catUI.openSubs.add(subKey(r));
     renderCatalogRows();
     const tr = libraryContent.querySelector(`tr.cat-row[data-id="${r.id}"]`);
     if(tr){ tr.scrollIntoView({ block:"center" }); tr.classList.add("flash"); setTimeout(() => tr.classList.remove("flash"), 2600); }
