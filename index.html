@@ -198,6 +198,21 @@
   .nid-replaced{color:#B7791F;border-color:#E9C46A;background:#FFF8E6;}
   .nid-deleted{color:#C53030;border-color:#F5A3A3;background:#FFF1F1;}
   .nid-added{color:#2F855A;border-color:#9AE6B4;background:#F0FFF4;}
+  .vb-linked{color:#5B3FA0;border-color:#C9B8EE;background:#F4EFFD;}
+  .tree-row.is-linked{box-shadow:inset 3px 0 0 #8B6FD1;}
+  .tree-row.is-linked-part{opacity:.72;}
+  .tree-row.is-linked-part .row-desc{font-style:italic;}
+  .v-detail-linked{background:#F4EFFD;border-color:#C9B8EE;color:#3E2A78;}
+  .sp-list{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:6px;}
+  .sp-row{display:grid;grid-template-columns:150px 1fr 140px 90px;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px;align-items:center;}
+  .sp-row:hover{background:var(--bg-panel-3);}
+  .sp-row.on{background:#EAF3FB;box-shadow:inset 3px 0 0 var(--cyan);}
+  .sp-row .pn{font-family:var(--mono, monospace);font-weight:600;}
+  .sp-row .d{color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .sp-row .f{color:var(--text-faint);font-size:11.5px;}
+  .sp-row .b{font-size:11px;color:var(--text-faint);text-align:right;}
+  .sp-row .b.yes{color:var(--green);font-weight:600;}
+  .pnode.is-linked-step{border-style:dashed !important;}
   .v-locked{opacity:.55;cursor:not-allowed;}
   .hint{font-size:10.5px;color:var(--text-faint);margin-top:5px;}
   .breakdown{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
@@ -421,6 +436,7 @@
   #proc-legend.collapsed #proc-legend-body{ display:none; }
   .plegend-row{ display:flex; align-items:center; gap:8px; color:var(--text-muted); }
   .plegend-swatch{ width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+  .plegend-shared{ background:#E4DAF8; border:1.5px dashed #5B3FA0; box-sizing:border-box; }
 
   .proc-file-missing{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; flex:1; padding:60px; text-align:center; }
 
@@ -684,6 +700,7 @@
     </div>
 
     <div id="variant-bar" class="variant-bar" hidden></div>
+    <div id="used-in-bar" class="variant-bar base" hidden></div>
     <div class="main" id="main-split">
       <section class="tree-panel" id="tree-panel">
         <button class="tree-toggle-btn" id="btn-toggle-tree" title="Collapse structure panel">&#9664;</button>
@@ -764,6 +781,7 @@
             <div class="plegend-row"><div class="plegend-swatch" style="background:var(--green)"></div>In-house step</div>
             <div class="plegend-row"><div class="plegend-swatch" style="background:var(--amber)"></div>Outsourced step</div>
             <div class="plegend-row"><div class="plegend-swatch" style="background:var(--violet)"></div>QC step</div>
+            <div class="plegend-row" title="Steps that come from another product's own production process (linked as a shared sub-assembly)"><div class="plegend-swatch plegend-shared"></div>Shared assembly</div>
           </div>
         </div>
       </div>
@@ -972,7 +990,7 @@
   }
   function unitCost(n){
     if(!n.children || n.children.length===0) return Number(n.unitCost)||0;
-    return n.children.reduce((s,c)=> (isVariantDeleted(c) && !(c.children && c.children.length)) ? s : s + qtyNum(c.qty) * unitCost(c), 0);
+    return n.children.reduce((s,c)=> (isVariantDeleted(c) && (c.linkPN || !(c.children && c.children.length))) ? s : s + qtyNum(c.qty) * unitCost(c), 0);
   }
   function extCost(n){ return qtyNum(n.qty) * unitCost(n); }
   function countAll(list){ let c=0; (list||[]).forEach(n=>{c+=1+countAll(n.children);}); return c; }
@@ -1440,7 +1458,9 @@
     ws.getRow(HEADER_ROW).height = 26;
 
     let r = HEADER_ROW + 1;
-    function writeNode(n, level, parentNum){
+    const LINK_COL = COLS.length + 1;
+    let hasLinks = false;
+    function writeNode(n, level, parentNum, snapOf){
       const row = r++;
       const indented = "   ".repeat(Math.max(level-1, 0)) + (n.description || "");
       const vals = [level, n.itemNumber, parentNum||"", indented, n.partDescription||"",
@@ -1448,17 +1468,35 @@
         Number(unitCost(n).toFixed(4)), Number(extCost(n).toFixed(4)), n.leadTime==null?"":n.leadTime, n.comments];
       vals.forEach((v,i)=>{ ws.getCell(row, i+1).value = v; });
       ws.getRow(row).height = 20;
-      if(n.image){
+      if(snapOf){
+        ws.getCell(row, LINK_COL).value = "\u21b3 " + snapOf;
+        for(let c = 1; c <= LINK_COL; c++) ws.getCell(row, c).font = {name:"Arial", size:10, italic:true, color:{argb:"FF8A97A8"}};
+      } else if(n.linkPN){
+        hasLinks = true;
+        ws.getCell(row, LINK_COL).value = n.linkPN;
+        ws.getCell(row, LINK_COL).font = {name:"Arial", size:10, bold:true, color:{argb:"FF5B3FA0"}};
+      }
+      if(n.image && !snapOf){
         try{
           const {base64, extension} = dataURLtoBase64(n.image);
           const imgId = wb.addImage({ base64, extension });
           ws.addImage(imgId, { tl:{col:8, row:row-1}, ext:{width:18, height:18} });
         }catch(e){ console.error("Flipon BOM: item image embed failed for", n.itemNumber||n.description, e); imageErrors.push((n.itemNumber||n.description||"item") + ": " + e.message); }
       }
-      (n.children||[]).forEach(c => writeNode(c, level+1, n.itemNumber));
+      (n.children||[]).forEach(c => writeNode(c, level+1, n.itemNumber, snapOf || (n.linkPN ? n.linkPN : null)));
     }
     (bom.tree||[]).forEach(n => writeNode(n, 1, ""));
     wb._imageErrors = imageErrors;
+    // Linked (shared) sub-assemblies: column 20 holds the source part number on the linked row,
+    // and "↳ <part number>" on the snapshot rows of its parts (written so the file reads as a full BOM)
+    if(hasLinks){
+      const hc = ws.getCell(HEADER_ROW, LINK_COL);
+      hc.value = "Linked To";
+      hc.font = {name:"Arial", size:10, bold:true, color:{argb:"FFFFFFFF"}};
+      hc.fill = {type:"pattern", pattern:"solid", fgColor:{argb:"FF5B3FA0"}};
+      hc.alignment = {horizontal:"center", vertical:"middle", wrapText:true};
+      ws.getColumn(LINK_COL).width = 16;
+    }
 
     const notesRow = r + 1;
     ws.getCell(notesRow, 1).value = "Product Notes / Specs / Founder Notes";
@@ -1506,6 +1544,8 @@
     if(imagesByRow[11] !== undefined) bom.header.productImage = imagesByRow[11];
 
     const HEADER_ROW = 22;
+    const LINK_COL = COLS.length + 1;
+    const hasLinkCol = /^linked\s*to$/i.test(String(ws.getCell(HEADER_ROW, LINK_COL).value || "").trim());
     const rows = [];
     let rIdx = HEADER_ROW + 1;
     while(true){
@@ -1525,6 +1565,7 @@
         unitCost:Number(row.getCell(16).value)||0,
         leadTime: row.getCell(18).value===""||row.getCell(18).value==null ? null : Number(row.getCell(18).value),
         comments:String(row.getCell(19).value||""),
+        link: hasLinkCol ? String(row.getCell(LINK_COL).value || "").trim() : "",
       });
       rIdx++;
     }
@@ -1538,8 +1579,11 @@
         leadTime: rw.leadTime, comments: rw.comments,
         image: imagesByRow[rw.rowIdx-1] || null, children: [],
       });
-      n._parentNum = rw.parentItemNumber;
-      byItemNumber[rw.itemNumber] = n;
+      const snap = /^\u21b3/.test(rw.link);
+      if(snap){ n._linked = rw.link.replace(/^\u21b3\s*/, ""); n.expanded = false; }
+      else if(rw.link) n.linkPN = rw.link;
+      n._parentNum = snap ? "" : rw.parentItemNumber;   // snapshot rows of a linked part are placed by Level only
+      if(!snap) byItemNumber[rw.itemNumber] = n;
       return n;
     });
     // Parent Item Number wins when it points at a real item; otherwise the Level column decides
@@ -2237,6 +2281,8 @@
         currentBOM = await workbookToBOM(buf);
         currentFileHandle = currentProductFiles.bom.handle;
         dirty = false;
+        linkCache.clear();
+        await refreshLinkedNodes(currentBOM.tree, [normKey(currentProductName)]);
       }catch(e){
         showToast("Couldn't read the BOM file in this folder: " + e.message, "error");
         currentBOM = makeBOM(currentProductName);
@@ -2248,6 +2294,7 @@
     }
     openEditor();
     renderVariantBar();
+    renderUsedIn();
   }
 
   document.getElementById("btn-make-variant").addEventListener("click", openMakeVariantForm);
@@ -2279,6 +2326,7 @@
       const tab = btn.dataset.tab;
       setActiveTab(tab);
       if(tab === "process" && !processTabLoaded){ processTabLoaded = true; await loadProcessTab(); }
+      else if(tab === "process") refreshProcLinkHint();
       if(tab === "media" && !mediaTabLoaded){ mediaTabLoaded = true; await loadMediaTab(); }
       if(FILE_SECTION_TABS[tab] && !fileTabLoaded[tab]){ fileTabLoaded[tab] = true; await renderFileSection(tab); }
     });
@@ -2442,12 +2490,12 @@
     const thumb = n.image ? `<img class="row-thumb thumb-clickable" src="${n.image}">` : '';
     let html = '<li class="tree-li"><div class="tree-row-wrap">';
     const vst = variantStatus(n);
-    html += `<div class="tree-row${selected?' selected':''}${n.id===dndSourceId?' dnd-source':''}${vst ? ' v-'+vst : ''}" data-id="${n.id}" tabindex="0" draggable="true" title="Drag onto another item to move it (with its sub-items) under that item">`;
+    html += `<div class="tree-row${selected?' selected':''}${n.id===dndSourceId?' dnd-source':''}${vst ? ' v-'+vst : ''}${n._linked ? ' is-linked-part' : ''}${n.linkPN ? ' is-linked' : ''}" data-id="${n.id}" tabindex="0" draggable="${n._linked ? "false" : "true"}" title="${n._linked ? "Part of the shared sub-assembly " + esc(n._linked) + ". Edit it in " + esc(n._linked) + "." : "Drag onto another item to move it (with its sub-items) under that item"}">`;
     html += chevron;
     html += `<span class="chip" style="color:${meta.color};border-color:${meta.color};" title="${esc(n.itemType)}">${meta.code}</span>`;
     if(thumb) html += thumb;
     html += '<div class="row-main">';
-    html += `<div class="row-line1"><span class="row-desc">${esc(n.description||"(untitled)")}</span>${variantBadgeHTML(n)}<span class="row-cost">${fmtCurrency(ext)}</span></div>`;
+    html += `<div class="row-line1"><span class="row-desc">${esc(n.description||"(untitled)")}</span>${n.linkPN ? `<span class="vb vb-linked" title="Shared sub-assembly: parts come from ${esc(n.linkPN)}">${n._linkMissing ? "Linked (not found)" : n._linkCycle ? "Linked (loop)" : "Linked"}</span>` : ""}${variantBadgeHTML(n)}<span class="row-cost">${fmtCurrency(ext)}</span></div>`;
     html += `<div class="row-line2"><span class="row-itemnum">${esc(n.itemNumber||"\u2014")}</span>`;
     if(qtyNum(n.qty)!==1 || isFractionQty(n.qty)) html += `<span>&times; ${esc(qtyText(n.qty))}${n.uom?' '+esc(n.uom):''}</span>`;
     html += `<span class="row-dot" style="background:${n.makeBuy==='Buy'?'var(--amber)':'var(--green)'};" title="${esc(n.makeBuy)}"></span>`;
@@ -2525,6 +2573,9 @@
   }
   function moveNode(srcId, targetId, zone){
     if(variantBlocksMove(srcId)) return false;
+    { const s0 = locate(srcId), t0 = targetId ? locate(targetId) : null;
+      if(s0 && s0.node._linked){ showToast("Parts of a shared sub-assembly can't be moved. Edit them in " + s0.node._linked + ".", "error"); return false; }
+      if(t0 && (t0.node._linked || (zone === "into" && t0.node.linkPN))){ showToast("Items can't be added inside a shared sub-assembly here. Edit it in " + (t0.node.linkPN || t0.node._linked) + ".", "error"); return false; } }
     if(targetId && isSameOrDescendant(srcId, targetId)){
       showToast("Can't move an item into itself or one of its own sub-items.", "error");
       return false;
@@ -2782,11 +2833,14 @@
     html += `<input class="input input-mono input-itemnum" data-field="itemNumber" value="${esc(n.itemNumber)}" placeholder="Item number">`;
     html += '</div></div>';
     html += variantDetailBannerHTML(n);
+    html += linkDetailBannerHTML(n);
 
     html += '<div class="detail-actions">';
-    html += '<button class="btn btn-sm btn-accent" data-action="add-child">+ Add child</button>';
-    html += '<button class="btn btn-sm btn-ghost" data-action="duplicate">Duplicate</button>';
-    html += `<button class="btn btn-sm btn-danger" data-action="delete">${currentVariant && variantStatus(n) === "deleted" ? "Undo delete" : currentVariant && variantStatus(n) !== "added" ? "Delete in this variant" : "Delete"}</button>`;
+    if(!n._linked && !n.linkPN) html += '<button class="btn btn-sm btn-accent" data-action="add-child">+ Add child</button>';
+    if(!n._linked) html += '<button class="btn btn-sm" data-action="add-shared" title="Add a product from the catalog as a shared sub-assembly under this item">+ Add existing sub-assembly</button>';
+    if(!n._linked && !n.linkPN && n.children.length && !currentVariant) html += '<button class="btn btn-sm btn-ghost" data-action="make-shared" title="Make this sub-assembly a catalog product of its own and link it here">Convert to shared</button>';
+    if(!n._linked) html += '<button class="btn btn-sm btn-ghost" data-action="duplicate">Duplicate</button>';
+    if(!n._linked) html += `<button class="btn btn-sm btn-danger" data-action="delete">${currentVariant && variantStatus(n) === "deleted" ? "Undo delete" : currentVariant && variantStatus(n) !== "added" ? "Delete in this variant" : "Delete"}</button>`;
     html += '</div>';
 
     html += '<div class="detail-grid">';
@@ -2832,6 +2886,7 @@
 
     detailEl.innerHTML = html;
     if(currentVariant && isBaseSubAssembly(n)) lockSubAssemblyFields();
+    if(n._linked || n.linkPN) lockLinkedFields(n);
     attachDetailListeners(n);
     if(currentVariant) attachVariantDetailActions(n);
   }
@@ -2897,6 +2952,10 @@
       btn.addEventListener("click", ()=>{
         const a = btn.dataset.action;
         if(a==="add-child") addChild(n.id);
+        else if(a==="add-shared") openAddSharedPicker(n.id);
+        else if(a==="make-shared") convertToShared(n);
+        else if(a==="open-link") openLinkedProduct(n.linkPN || n._linked);
+        else if(a==="unlink") unlinkNode(n);
         else if(a==="duplicate") duplicateNode(n.id);
         else if(a==="delete") deleteNode(n.id);
       });
@@ -2935,6 +2994,7 @@
   /* ---- save ---- */
   document.getElementById("btn-save").addEventListener("click", async ()=>{
     if(!currentProductHandle){ showToast("No product folder open", "error"); return; }
+    usedInCache.clear();
     if(currentVariant){
       try{ await saveVariant(); }catch(e){ showToast("Save failed: " + e.message, "error"); }
       return;
@@ -2968,7 +3028,8 @@
   let PROC_ORDER = [];
   let PROC_LAYOUT = {};
   let PROC_SELECTED = null;
-  let PROC_FILE = null;   // the open product's routing sheet, when it can be edited (not a variant)
+  let PROC_FILE = null;
+  let PROC_RAW = null;    // steps as written in the routing sheet (or resolved for a variant), before shared sub-assemblies are drawn in   // the open product's routing sheet, when it can be edited (not a variant)
   let PROC_ZOOM = 1;
   let PROC_ISSUES = [];
 
@@ -3269,6 +3330,8 @@
     document.getElementById("proc-variant-bar").innerHTML = "";
     document.getElementById("btn-proc-new").hidden = !!currentVariant;
     PROC_FILE = null;
+    PROC_RAW = null;
+    procLinkCache.clear();
     if(currentVariant){ await loadVariantProcessTab(); return; }
     if(currentProductFiles && currentProductFiles.process){
       currentProcessFileHandle = currentProductFiles.process.handle;
@@ -3287,14 +3350,20 @@
       const data = new Uint8Array(buf);
       const wb = XLSX.read(data, {type:"array"});
       const parsed = procParseWorkbook(wb);
-      PROC_STEPS = parsed.steps;
-      PROC_ORDER = parsed.order;
+      const fileIssues = PROC_ISSUES.slice();
+      PROC_RAW = parsed.steps;
+      await ensureProcLinkSources(parsed.steps, [normKey(currentProductName)]);
+      const ex = expandLinkedProcess(parsed.steps, parsed.order);
+      PROC_STEPS = ex.steps;
+      PROC_ORDER = ex.order;
+      PROC_ISSUES = fileIssues;
       if(!currentVariant){
         const keepBackup = PROC_FILE && PROC_FILE.handle === fileHandle && PROC_FILE.backedUp;
         PROC_FILE = { handle:fileHandle, name:fileName, sheetName:parsed.sheetName, backedUp:!!keepBackup };
         const bar = document.getElementById("proc-variant-bar");
-        bar.innerHTML = `<button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
+        bar.innerHTML = procLinkHintHTML() + `<button class="btn btn-sm" data-act="add-link">+ Add shared sub-assembly</button><button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
         bar.querySelector('[data-act="add-step"]').addEventListener("click", () => openStepForm(null));
+        attachProcLinkBar(bar);
       }
 
       document.getElementById("proc-file-name").textContent = fileName;
@@ -3388,12 +3457,13 @@
         outputEls[id] = box;
       }
 
-      const node = pEl("div","pnode exec-"+step.execClass + (step._vstatus ? " v-"+step._vstatus : ""));
+      const node = pEl("div","pnode exec-"+step.execClass + (step._vstatus ? " v-"+step._vstatus : "") + (step._linked || step._linkStep ? " is-linked-step" : ""));
       node.dataset.id = id;
       node.innerHTML = `
         <div class="pnode-id">${esc(id)}</div>
         <div class="pnode-name">${esc(step.name)}</div>
         <div class="pnode-vendor"><span class="pexec-dot"></span><span>${esc(step.vendor || step.execution || "\u2014")}</span></div>
+        ${step._linked || step._linkStep ? `<div class="vb vb-linked" style="margin-top:5px;">${step._linkStep ? (step._linkNote || "Shared") : "Shared: " + esc(step._linked)}</div>` : ""}
         ${step._vstatus ? `<div class="vb vb-${step._vstatus}" style="margin-top:5px;">${step._vstatus === "added" ? "Added" : step._vstatus === "replaced" ? "Replaced" : "Deleted"}</div>` : ""}
       `;
       node.addEventListener("click", () => selectProcessStep(id));
@@ -3854,7 +3924,8 @@
     html = html.replace('<div class="pdrawer-badges">', variantStepActionsHTML(step) + '<div class="pdrawer-badges">');
 
     wrap.innerHTML = html;
-    if(currentVariant) attachVariantStepActions(wrap, step);
+    if(step._linked || step._linkStep) attachLinkStepActions(wrap, step);
+    else if(currentVariant) attachVariantStepActions(wrap, step);
     else if(PROC_FILE) attachBaseStepActions(wrap, step);
     document.getElementById("proc-drawer-close").addEventListener("click", deselectProcessStep);
     wrap.querySelectorAll("[data-goto]").forEach(chip=>{
@@ -4267,11 +4338,11 @@
   ========================================================= */
   const VARIANT_FILE_NAME = "Variant Definition.xlsx";
   const VARIANT_ITEM_FIELDS = ["itemNumber","description","partDescription","itemType","qty","uom","spec","makeBuy",
-    "vendor","vendorId","vendorPN","processSteps","unitCost","leadTime","comments"];
+    "vendor","vendorId","vendorPN","processSteps","unitCost","leadTime","comments","linkPN"];
   const BOM_CHANGE_COLS = [["Change","change"],["Target (base item)","target"],["Parent (for Add)","parent"],["Key","key"],
     ["Item Number","itemNumber"],["Item Description","description"],["Description","partDescription"],["Item Type","itemType"],
     ["Qty per Parent","qty"],["UOM","uom"],["Material Spec","spec"],["Make/Buy","makeBuy"],["Vendor","vendor"],["Vendor ID","vendorId"],
-    ["Vendor Part # / Tool #","vendorPN"],["Process Steps","processSteps"],["Unit Cost","unitCost"],["Lead Time (Days)","leadTime"],["Comments","comments"]];
+    ["Vendor Part # / Tool #","vendorPN"],["Process Steps","processSteps"],["Unit Cost","unitCost"],["Lead Time (Days)","leadTime"],["Comments","comments"],["Linked To","linkPN"]];
   const PROC_CHANGE_COLS = [["Change","change"],["Step ID","id"],["Step Name","name"],["Parent Sub-Assembly","parentSubAssembly"],
     ["Predecessor(s)","predecessorRaw"],["Execution","execution"],["Work Center / Vendor","vendor"],["Flow Type","flowType"],
     ["Step Description","description"],["Inputs","inputs"],["Output Item Code","outputCode"],["Output Item Name","outputName"],["QC","qc"],["Notes","notes"]];
@@ -4307,6 +4378,7 @@
 
   function variantStatus(n){
     if(!currentVariant) return null;
+    if(n._linked) return "base";
     if(!n._v || n._v.added || !currentVariant.baseMap.has(n._v.key)) return "added";
     if(n._v.deleted) return "deleted";
     return itemDiffers(n, currentVariant.baseMap.get(n._v.key).node) ? "replaced" : "base";
@@ -4384,13 +4456,13 @@
           const key = keyFor(n);
           n._v = Object.assign({}, n._v || {}, { key, added:true });
           out.push({ change:"Add", key, parent:parentKey || "", item:pickItem(n) });
-          walk(n.children || [], key);
+          if(!n.linkPN) walk(n.children || [], key);
           return;
         }
         const key = n._v.key;
         if(st === "deleted") out.push({ change:"Delete", target:key, item:pickItem(currentVariant.baseMap.get(key).node) });
         else if(st === "replaced") out.push({ change:"Replace", target:key, item:pickItem(n) });
-        walk(n.children || [], key);
+        if(!n.linkPN) walk(n.children || [], key);
       });
     })(tree, "");
     return out;
@@ -4493,6 +4565,8 @@
     if(files.variant && !files.bom) throw new Error(`"${basePN}" is itself a variant. Choose its base product instead`);
     if(!files.bom) throw new Error(`"${basePN}" has no BOM Tree yet. Build and save the base BOM first`);
     const bom = await workbookToBOM(await fsReadFile(files.bom.handle));
+    linkCache.clear();
+    await refreshLinkedNodes(bom.tree, [normKey(basePN)]);
     const baseMap = assignBaseKeys(bom.tree);
     return { folder, files, bom, baseMap };
   }
@@ -4514,6 +4588,7 @@
       currentVariant.warnings = res.warnings;
       header.productImage = header.productImage || base.bom.header.productImage || null;
       currentBOM = { header, notes:def.head.notes || "", tree:res.tree };
+      try{ await refreshLinkedNodes(currentBOM.tree, [normKey(currentVariant.basePN), normKey(currentProductName||"")]); }catch(e2){ console.warn(e2); }
     }catch(e){
       currentVariant.warnings = ["Couldn't load the base product: " + e.message + "."];
       currentBOM = { header, notes:def.head.notes || "", tree:[] };
@@ -4640,6 +4715,7 @@
   }
   async function exportVariantFullBOM(){
     const strip = (list, mult) => list.flatMap(n => {
+      if(isVariantDeleted(n) && n.linkPN) return [];
       if(isVariantDeleted(n)){
         const m = qtyNum(n.qty) * (mult || 1);
         return strip(n.children || [], m);
@@ -4690,6 +4766,7 @@
         if(st === "deleted"){
           const kids = countAll(c.children || []);
           const allGone = kids && (c.children||[]).every(function all(k){ return variantStatus(k) === "deleted" && (k.children||[]).every(all); });
+          if(c.linkPN){ out.push({ kind:"Deleted", text: name + where }); return; }
           out.push({ kind:"Deleted", text: name + (kids ? (allGone ? ` and its ${kids} child item${kids>1?"s":""}` : " (its child items are kept)") : "") + where });
           if(!allGone) walk(c.children || [], path.concat(name));
           return;
@@ -4832,6 +4909,7 @@
     if(s === "added") return false;              // parts added in the variant are really removed
     const refresh = () => { renderTree(); renderDetail(); markDirty(); renderVariantBar(); };
     if(n._v.deleted){ restoreVariantNode(n); refresh(); return true; }
+    if(n.linkPN){ n._v.deleted = true; refresh(); return true; }   // a shared sub-assembly goes as a whole
     const kids = countAll(n.children);
     if(!kids){ n._v.deleted = true; refresh(); return true; }
     const label = n.description || n.itemNumber || "this sub-assembly";
@@ -4974,7 +5052,10 @@
   }
   function renderVariantProcess(fit){
     const res = resolveVariantProcess(currentVariant.baseProc, currentVariant.procChanges);
-    PROC_STEPS = res.steps; PROC_ORDER = res.order;
+    PROC_RAW = res.steps;
+    if(!ensureProcLinkSourcesSync(res.steps)){ ensureProcLinkSources(res.steps, [normKey(currentProductName)]).then(() => renderVariantProcess(false)); }
+    const ex = expandLinkedProcess(res.steps, res.order);
+    PROC_STEPS = ex.steps; PROC_ORDER = ex.order;
     PROC_ISSUES = (currentVariant.baseProcIssues || []).concat(res.issues);
     document.getElementById("proc-file-name").textContent = currentVariant.baseProcFile + " (from " + currentVariant.basePN + ")";
     document.getElementById("proc-meta-part").textContent = currentBOM && currentBOM.header.partNumber || currentProductName;
@@ -4989,8 +5070,9 @@
     bar.innerHTML = `<span class="v-pill">Variant</span> of ${esc(currentVariant.basePN)}
       <span class="vb vb-replaced">${counts.replaced} replaced</span><span class="vb vb-added">${counts.added} added</span><span class="vb vb-deleted">${counts.deleted} deleted</span>
       ${res.deleted.map(s => `<span class="v-del-step" title="${esc(s.name)}">${esc(s.id)} deleted <a href="#" data-restore="${esc(s.id)}">Restore</a></span>`).join("")}
-      <button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
+      ${procLinkHintHTML()}<button class="btn btn-sm" data-act="add-link">+ Add shared sub-assembly</button><button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
     bar.querySelector('[data-act="add-step"]').addEventListener("click", () => openStepForm(null));
+    attachProcLinkBar(bar);
     bar.querySelectorAll("[data-restore]").forEach(a => a.addEventListener("click", async (e) => {
       e.preventDefault(); setProcChange(a.dataset.restore, null); renderVariantProcess(false); await persistProcChanges();
     }));
@@ -4999,6 +5081,12 @@
     if(fit) setTimeout(() => document.getElementById("proc-zoom-fit").click(), 30);
   }
   function variantStepActionsHTML(step){
+    if(step._linked || step._linkStep){
+      const pn = step._linked || step.id;
+      const canRemove = currentVariant ? !!currentVariant.baseProc : !!PROC_FILE;
+      return `<div class="pdrawer-section v-step-actions"><div class="pdrawer-section-title">Shared sub-assembly</div><div class="pdrawer-body-text">${step._linkStep && step._linkNote ? esc(step._linkNote) + ". " : ""}These steps come from <b>${esc(pn)}</b>'s own Production Process. Change them there, and the change shows up in every product that uses it.</div>
+        <div class="v-step-btns"><button class="btn btn-sm" data-lact="open">Open ${esc(pn)}</button>${canRemove ? `<button class="btn btn-sm" data-lact="edit">Edit link</button><button class="btn btn-sm btn-danger" data-lact="remove">${currentVariant ? "Remove in this variant" : "Remove from this process"}</button>` : ""}</div></div>`;
+    }
     if(!currentVariant && PROC_FILE) return `<div class="pdrawer-section v-step-actions"><div class="v-step-btns"><button class="btn btn-sm" data-sact="edit">Edit step</button><button class="btn btn-sm btn-danger" data-sact="delete">Delete step</button></div></div>`;
     if(!currentVariant || !currentVariant.baseProc) return "";
     const s = step._vstatus || "base";
@@ -5033,8 +5121,10 @@
     const isNew = !step;
     const isAddedStep = step && step._vstatus === "added";
     const lanes = [...new Set(Object.values(PROC_STEPS).map(s => s.parentSubAssembly).filter(Boolean))];
-    const ids = PROC_ORDER.slice();
-    const v = step || { id:"", name:"", parentSubAssembly:"", predecessorRaw: PROC_SELECTED || "", execution:"In-house", vendor:"", flowType:"", description:"", inputs:[], outputCode:"", outputName:"", qc:"", notes:"" };
+    const ids = Object.keys(PROC_RAW || PROC_STEPS);
+    const selStep = PROC_SELECTED && PROC_STEPS[PROC_SELECTED];
+    const defPred = selStep ? (selStep._linked || selStep.id) : "";
+    const v = step || { id:"", name:"", parentSubAssembly:"", predecessorRaw: defPred, execution:"In-house", vendor:"", flowType:"", description:"", inputs:[], outputCode:"", outputName:"", qc:"", notes:"" };
     const F = [["id","Step ID",true],["name","Step Name"],["parentSubAssembly","Parent Sub-Assembly (lane)"],["predecessorRaw","Predecessor step(s), comma separated"],
       ["execution","Execution"],["vendor","Work Center / Vendor"],["flowType","Flow Type"],["outputCode","Output Item Code"],["outputName","Output Item Name"],
       ["description","Step Description",false,true],["inputs","Inputs: one per line, e.g. Bracket (Component)",false,true],["qc","QC & final steps",false,true],["notes","Notes",false,true]];
@@ -5070,8 +5160,8 @@
       const id = g("id");
       const warn = ov.querySelector("[data-warn]");
       if(!id){ warn.textContent = "Step ID is required."; return; }
-      if(isNew && PROC_STEPS[id]){ warn.textContent = `Step ${id} already exists. Pick another Step ID.`; return; }
-      const badPred = g("predecessorRaw").split(",").map(x => x.trim()).filter(x => x && !PROC_STEPS[x] && x !== id);
+      if(isNew && procKnownId(id)){ warn.textContent = `Step ${id} already exists. Pick another Step ID.`; return; }
+      const badPred = g("predecessorRaw").split(",").map(x => x.trim()).filter(x => x && !procKnownId(x) && x !== id);
       if(badPred.length){ warn.textContent = "Unknown predecessor step(s): " + badPred.join(", "); return; }
       const s = { id, name:g("name"), parentSubAssembly:g("parentSubAssembly"), predecessorRaw:g("predecessorRaw"), execution:g("execution"), vendor:g("vendor"),
         flowType:g("flowType"), description:g("description"), inputs:parseInputs(g("inputs").replace(/\n/g,";")), outputCode:g("outputCode"), outputName:g("outputName"), qc:g("qc"), notes:g("notes") };
@@ -5088,6 +5178,474 @@
       renderVariantProcess(false); renderVariantBar();
       selectProcessStep(id); scrollToProcessStep(id);
       await persistProcChanges();
+    });
+  }
+
+  /* =========================================================
+     SHARED SUB-ASSEMBLIES
+     Any catalog product can be used inside another product's BOM as a
+     linked sub-assembly. The linked row keeps only its quantity; its
+     parts come from that product's own BOM every time the BOM is
+     opened, so a change to it shows up everywhere it is used.
+  ========================================================= */
+  const linkCache = new Map();   // part number key -> Promise of { found, root, list, variant } for this open
+  function catalogRowFor(pn){
+    return catalogState && catalogState.rows ? catalogState.rows.find(r => r.key === normKey(pn)) : null;
+  }
+  async function folderForPN(pn){
+    let f = findCatalogFolder(pn);
+    if(!f && rootDirHandle){
+      for await (const [name, handle] of rootDirHandle.entries()){
+        if(handle.kind === "directory" && normKey(name) === normKey(pn)){ f = { name, handle }; break; }
+      }
+    }
+    return f;
+  }
+  // Loads a product's BOM as the contents of a linked sub-assembly (variants are resolved from their base)
+  function getLinkSource(pn, chain){
+    const key = normKey(pn);
+    if(linkCache.has(key)) return linkCache.get(key);
+    const p = (async () => {
+      const folder = await folderForPN(pn);
+      if(!folder) return { found:false, reason:"no folder" };
+      const files = await classifyProductFolder(folder.handle);
+      let tree = null, isVariant = false;
+      if(files.bom){
+        tree = (await workbookToBOM(await fsReadFile(files.bom.handle))).tree;
+      } else if(files.variant){
+        const def = parseVariantWorkbook(await fsReadFile(files.variant.handle));
+        const bf = await folderForPN(def.head.base || "");
+        const bfiles = bf ? await classifyProductFolder(bf.handle) : null;
+        if(bfiles && bfiles.bom){
+          const bbom = await workbookToBOM(await fsReadFile(bfiles.bom.handle));
+          assignBaseKeys(bbom.tree);
+          const strip = (list) => list.flatMap(n => n._v && n._v.deleted && !n._v.added ? [] : [Object.assign(n, { children:strip(n.children || []) })]);
+          tree = strip(resolveVariantBOM(bbom, def.bom).tree);
+          isVariant = true;
+        }
+      }
+      if(!tree) return { found:true, empty:true };
+      await refreshLinkedNodes(tree, chain.concat(key));
+      const contains = new Set();
+      (function walk(list){ list.forEach(n => { if(n.linkPN) contains.add(normKey(n.linkPN)); walk(n.children || []); }); })(tree);
+      const root = tree.length === 1 ? tree[0] : null;
+      return { found:true, empty:false, root, list: root ? root.children : tree, isVariant, contains };
+    })().catch(e => ({ found:false, reason:e.message }));
+    linkCache.set(key, p);
+    return p;
+  }
+  function markLinked(list, pn){
+    return (list || []).map(c => {
+      const n = Object.assign({}, c, { id:newId(), expanded:false });
+      delete n._v;
+      n._linked = pn;
+      n.children = markLinked(c.children, pn);
+      return n;
+    });
+  }
+  // Fills every linked node in a tree with its source's current parts (chain = products already open above it, to stop loops)
+  async function refreshLinkedNodes(tree, chain){
+    for(const n of tree){
+      if(n._linked) continue;
+      if(n.linkPN){
+        delete n._linkMissing; delete n._linkCycle; delete n._linkEmpty;
+        const key = normKey(n.linkPN);
+        if(chain.includes(key)){ n._linkCycle = true; n.children = []; continue; }
+        const src = await getLinkSource(n.linkPN, chain);
+        if(!src.found){ n._linkMissing = true; n.children = markLinked(n.children, n.linkPN); continue; }
+        if(src.contains && chain.some(k => src.contains.has(k))){ n._linkCycle = true; n.children = []; continue; }
+        if(src.empty){ n._linkEmpty = true; n.children = []; continue; }
+        const row = catalogRowFor(n.linkPN);
+        if(src.root){
+          n.description = src.root.description || (row && row.description) || n.description;
+          n.partDescription = src.root.partDescription || n.partDescription;
+          n.makeBuy = src.root.makeBuy || n.makeBuy;
+          if(!src.root.children.length) n.unitCost = src.root.unitCost;
+          if(src.root.image) n.image = src.root.image;
+        }
+        n.children = markLinked(src.list, n.linkPN);
+        continue;
+      }
+      if(n.children && n.children.length) await refreshLinkedNodes(n.children, chain);
+    }
+  }
+  function linkDetailBannerHTML(n){
+    if(n._linked) return `<div class="v-detail v-detail-linked">Part of the shared sub-assembly <b>${esc(n._linked)}</b>. It can only be changed in ${esc(n._linked)}'s own BOM, and the change then shows up in every product that uses it.
+      <button class="btn btn-sm" data-action="open-link">Open ${esc(n._linked)}</button></div>`;
+    if(!n.linkPN) return "";
+    const why = n._linkMissing ? ` <b>${esc(n.linkPN)} wasn't found</b> (no folder or BOM could be read), so the parts shown are the copy saved in this file.`
+      : n._linkCycle ? ` <b>${esc(n.linkPN)} contains this product</b>, so it can't be shown inside it.`
+      : n._linkEmpty ? ` ${esc(n.linkPN)} has no BOM yet, so it counts as a single part; set its unit cost here until its BOM is filled in.` : "";
+    return `<div class="v-detail v-detail-linked">Shared sub-assembly: the parts and cost come from <b>${esc(n.linkPN)}</b>'s own BOM and update automatically. Only the quantity is set here.${why}
+      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sm" data-action="open-link">Open ${esc(n.linkPN)}</button>
+      ${currentVariant ? "" : `<button class="btn btn-sm btn-ghost" data-action="unlink" title="Turn it into a normal sub-assembly that you can edit in this BOM only">Unlink (make a copy)</button>`}</div></div>`;
+  }
+  function lockLinkedFields(n){
+    const editable = n.linkPN ? new Set(["qty", "comments"].concat(n._linkEmpty ? ["unitCost"] : [])) : new Set();
+    detailEl.querySelectorAll("[data-field], [data-vendor-select], .seg-btn, #node-image-input, #node-image-choose, #node-image-remove").forEach(el => {
+      if(el.dataset && editable.has(el.dataset.field)) return;
+      el.disabled = true; el.classList.add("v-locked");
+      el.title = n._linked ? `Edit this in ${n._linked}` : `Comes from ${n.linkPN}. Open it to change.`;
+    });
+  }
+  async function openLinkedProduct(pn){
+    const f = await folderForPN(pn);
+    if(!f){ showToast(`${pn} has no product folder yet`, "error"); return; }
+    await openOtherProduct(f.name, f.handle);
+  }
+  function unlinkNode(n){
+    const strip = (list) => (list || []).forEach(c => { delete c._linked; strip(c.children); });
+    strip(n.children);
+    delete n.linkPN; delete n._linkMissing; delete n._linkCycle; delete n._linkEmpty;
+    if(!n.itemType || n.itemType === "Sub-Assembly"){} else if(n.children.length) n.itemType = "Sub-Assembly";
+    renderTree(); renderDetail(); markDirty();
+    showToast("Unlinked. This is now a normal sub-assembly in this BOM only.", "success");
+  }
+  // Picker: choose a catalog product to add as a shared sub-assembly under parentId
+  function openAddSharedPicker(parentId){
+    if(!catalogState || !catalogState.rows){ showToast("Open the catalog folder first", "error"); return; }
+    const me = normKey(currentProductName);
+    const ov = document.createElement("div");
+    ov.className = "ap-overlay";
+    ov.innerHTML = `<div class="ap-modal" role="dialog" style="width:min(760px,100%);"><h3>Add an existing sub-assembly</h3>
+      <div class="ap-sub">Pick any product from the catalog. Its parts and cost come from its own BOM and update automatically when it changes. It keeps its own family and category.</div>
+      <div style="display:flex;gap:8px;margin:10px 0;"><input class="input" data-f="q" placeholder="Search part number, description or family" style="flex:1;">
+        <select class="input" data-f="fam" style="max-width:220px;"><option value="">All product families</option></select></div>
+      <div class="sp-list" data-list></div>
+      <div class="ap-grid" style="margin-top:10px;"><label><span>Qty per parent</span><input class="input" data-f="qty" value="1"></label><div></div></div>
+      <div class="ap-warn" data-warn></div>
+      <div class="ap-actions"><span class="hint" style="margin:0;" data-picked>Nothing chosen yet</span><div class="spacer"></div>
+        <button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok" disabled>Add sub-assembly</button></div></div>`;
+    document.body.appendChild(ov);
+    const fams = [...new Map(catalogState.rows.map(r => [normKey(r.family), r.family])).values()].filter(Boolean).sort((a,b) => a.localeCompare(b));
+    const famSel = ov.querySelector('[data-f="fam"]');
+    famSel.innerHTML += fams.map(f => `<option value="${esc(normKey(f))}">${esc(f)}</option>`).join("");
+    const listEl = ov.querySelector("[data-list]"), q = ov.querySelector('[data-f="q"]');
+    let picked = null;
+    const draw = () => {
+      const t = q.value.trim().toLowerCase(), tk = normKey(t), fk = famSel.value;
+      const rows = catalogState.rows.filter(r => r.key !== me && (!fk || normKey(r.family) === fk)
+        && (!t || r.partNumber.toLowerCase().includes(t) || normKey(r.partNumber).includes(tk) || String(r.description).toLowerCase().includes(t) || String(r.family).toLowerCase().includes(t))).slice(0, 80);
+      listEl.innerHTML = rows.length ? rows.map(r => { const st = rowStatus(r); const hasBom = st && st.counts.bom > 0;
+        return `<div class="sp-row${picked === r ? " on" : ""}" data-id="${r.id}"><span class="pn">${esc(r.partNumber)}</span><span class="d">${esc(r.description)}</span>
+          <span class="f">${esc(r.family || "")}</span><span class="b ${hasBom ? "yes" : ""}">${hasBom ? (st.variantOf ? "Variant BOM" : "Has BOM") : r.folder ? "No BOM yet" : "No folder"}</span></div>`; }).join("")
+        : `<div class="hint" style="padding:12px;">No products match.</div>`;
+      listEl.querySelectorAll(".sp-row").forEach(el => el.addEventListener("click", () => {
+        picked = catalogState.rows[Number(el.dataset.id)];
+        ov.querySelector("[data-picked]").textContent = "Chosen: " + picked.partNumber;
+        ov.querySelector('[data-act="ok"]').disabled = false; draw();
+      }));
+    };
+    q.addEventListener("input", draw); famSel.addEventListener("change", draw); draw(); q.focus();
+    const close = () => ov.remove();
+    ov.querySelector('[data-act="cancel"]').addEventListener("click", close);
+    ov.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
+    ov.querySelector('[data-act="ok"]').addEventListener("click", async () => {
+      const warn = ov.querySelector("[data-warn]");
+      const qraw = ov.querySelector('[data-f="qty"]').value.trim();
+      if(isNaN(parseQty(qraw)) || parseQty(qraw) <= 0){ warn.textContent = "Enter a quantity, such as 2 or 1/100."; return; }
+      const node = makeNode({ itemNumber:picked.partNumber, description:picked.description || picked.partNumber, itemType:"Sub-Assembly",
+        qty: qraw.includes("/") ? qraw.replace(/\s*\/\s*/,"/") : parseQty(qraw), linkPN:picked.partNumber, expanded:false });
+      const chain = [normKey(currentProductName)];
+      (function up(id){ const l = locate(id); if(l){ if(l.node.linkPN) chain.push(normKey(l.node.linkPN)); if(l.parent) up(l.parent.id); } })(parentId);
+      linkCache.delete(normKey(picked.partNumber));
+      await refreshLinkedNodes([node], chain);
+      if(node._linkCycle){ warn.textContent = `${picked.partNumber} already contains this product, so it can't be added inside it.`; return; }
+      const parent = parentId ? locate(parentId) : null;
+      if(parent){ parent.node.children.push(node); parent.node.expanded = true; if(parent.node.itemType !== "Finished Product") parent.node.itemType = parent.node.itemType || "Sub-Assembly"; }
+      else currentBOM.tree.push(node);
+      close();
+      selectedId = node.id; renderTree(); renderDetail(); markDirty(); if(currentVariant) renderVariantBar();
+      showToast(`${picked.partNumber} added as a shared sub-assembly`, "success");
+    });
+  }
+  async function refreshCatalogAfterAdd(){ catalogState = null; await renderLibrary(); }
+  // "Used in": which products link to this one (their BOM rows, or variant additions, name it in "Linked To")
+  const usedInCache = new Map();
+  async function findUsedIn(pn){
+    const key = normKey(pn);
+    if(usedInCache.has(key)) return usedInCache.get(key);
+    const out = [];
+    const folders = catalogState && catalogState.folders ? catalogState.folders : [];
+    for(const f of folders){
+      if(normKey(f.name) === key) continue;
+      try{
+        const secs = await findSectionFolders(f.handle);
+        const dirs = [secs.bom, f.handle].filter(Boolean);
+        let hit = false;
+        for(const d of dirs){
+          for await (const [name, h] of d.entries()){
+            if(hit || h.kind !== "file" || !/\.(xlsx|xlsm)$/i.test(name) || name.startsWith("~$")) continue;
+            const wb = XLSX.read(new Uint8Array(await (await h.getFile()).arrayBuffer()), { type:"array" });
+            const check = (ws) => {
+              if(!ws) return false;
+              const rows = XLSX.utils.sheet_to_json(ws, { header:1, defval:null });
+              const hi = rows.findIndex(r => (r||[]).some(c => /^linked\s*to$/i.test(String(c||"").trim())));
+              if(hi < 0) return false;
+              const ci = rows[hi].findIndex(c => /^linked\s*to$/i.test(String(c||"").trim()));
+              return rows.slice(hi + 1).some(r => r && r[ci] && !/^\u21b3/.test(String(r[ci])) && normKey(r[ci]) === key);
+            };
+            if(check(wb.Sheets[wb.SheetNames[0]]) || check(wb.Sheets["BOM Changes"])) hit = true;
+          }
+          if(hit) break;
+        }
+        if(hit){ const row = catalogState.byFolderKey.get(normKey(f.name)); out.push({ folderName:f.name, pn: row ? row.partNumber : f.name }); }
+      }catch(e){ /* unreadable folder: skip */ }
+    }
+    usedInCache.set(key, out);
+    return out;
+  }
+  function renderUsedIn(){
+    const el = document.getElementById("used-in-bar");
+    if(!el || !catalogState) return;
+    const pn = (currentBOM && currentBOM.header.partNumber) || currentProductName;
+    el.hidden = false;
+    el.innerHTML = `<span class="hint" style="margin:0;">Checking where ${esc(pn)} is used&hellip;</span>`;
+    const ask = currentProductName;
+    findUsedIn(currentProductName).then(list => {
+      if(ask !== currentProductName) return;
+      if(!list.length){ el.hidden = true; el.innerHTML = ""; return; }
+      el.innerHTML = `<b>Used in:</b> ${list.map(u => `<a href="#" class="v-link" data-open="${esc(u.folderName)}">${esc(u.pn)}</a>`).join(" ")}
+        <span class="hint" style="margin:0;">These products use ${esc(pn)} as a shared sub-assembly, so changes to its BOM and process show up in them too.</span>`;
+      el.querySelectorAll("[data-open]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); openOtherProduct(a.dataset.open); }));
+    });
+  }
+  // Makes a sub-assembly built in this BOM into a catalog product of its own, then links it here
+  async function convertToShared(n){
+    if(!catalogState || !catalogState.rows){ showToast("Open the catalog folder first", "error"); return; }
+    const me = catalogRowFor(currentProductName);
+    const pnDefault = n.itemNumber || "";
+    const ov = document.createElement("div");
+    ov.className = "ap-overlay";
+    ov.innerHTML = `<div class="ap-modal" role="dialog"><h3>Convert "${esc(n.description || n.itemNumber || "sub-assembly")}" to a shared sub-assembly</h3>
+      <div class="ap-sub">It becomes a product of its own: a new row in the catalog and a folder with this sub-assembly's BOM. This BOM then links to it, so any change made there shows up here and everywhere else it's used.</div>
+      <div class="ap-grid">
+        <label><span>Part number <span class="ap-req">*</span></span><input class="input input-mono" data-f="pn" value="${esc(pnDefault)}"></label>
+        <label><span>Product family</span><input class="input" data-f="family" value="${esc(me ? me.family : "")}"></label>
+        <label><span>Category</span><input class="input" data-f="category" value="${esc(me ? me.category : "")}"></label>
+        <label><span>Sub-category</span><input class="input" data-f="subcat" value="${esc(me ? me.subcat : "")}"></label>
+        <label class="ap-wide"><span>Description</span><input class="input" data-f="description" value="${esc(n.description || "")}"></label></div>
+      <div class="ap-warn" data-warn></div>
+      <div class="ap-actions"><div class="spacer"></div><button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok">Create and link</button></div></div>`;
+    document.body.appendChild(ov);
+    const g = (k) => ov.querySelector(`[data-f="${k}"]`).value.trim();
+    const close = () => ov.remove();
+    ov.querySelector('[data-act="cancel"]').addEventListener("click", close);
+    ov.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
+    ov.querySelector('[data-act="ok"]').addEventListener("click", async (e) => {
+      const warn = ov.querySelector("[data-warn]");
+      const pn = g("pn");
+      if(!pn){ warn.textContent = "Enter a part number for the new product."; return; }
+      if(catalogRowFor(pn)){ warn.textContent = `${pn} is already in the catalog. To use that product here, delete this sub-assembly and use + Add existing sub-assembly.`; return; }
+      e.currentTarget.disabled = true;
+      try{
+        await appendCatalogRow({ sl:"", category:g("category"), family:g("family"), subcat:g("subcat"), partNumber:pn, description:g("description") });
+        const folder = await createProductFolderWithSections(pn);
+        const sub = deepClone(n);
+        sub.itemNumber = pn; sub.qty = 1; sub.itemType = "Sub-Assembly";
+        const bom = makeBOM(pn);
+        bom.header.productDescription = g("description");
+        bom.tree = [sub];
+        const wb = await bomToWorkbook(bom);
+        const bomDir = await folder.getDirectoryHandle("BOM Tree", { create:true });
+        const fh = await fsCreateFile(bomDir, safeFolderName(pn) + ".xlsx");
+        await fsWriteFile(fh, await wb.xlsx.writeBuffer());
+        n.linkPN = pn; n.itemNumber = pn; n.itemType = "Sub-Assembly";
+        linkCache.delete(normKey(pn));
+        await refreshCatalogAfterAdd();
+        await refreshLinkedNodes([n], [normKey(currentProductName)]);
+        close();
+        renderTree(); renderDetail(); markDirty();
+        showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
+      }catch(err){ warn.textContent = "Couldn't create it: " + err.message; e.currentTarget.disabled = false; }
+    });
+  }
+
+  /* ---- shared sub-assemblies in the production process ----
+     A routing row whose Flow Type is "Linked sub-assembly" and whose Step ID is a part number
+     stands for that product's whole production process. It is drawn as that product's steps
+     (in their own lane, read-only), feeding the steps that list the part number as a predecessor. */
+  const procLinkCache = new Map();   // part number key -> parsed process { steps, order } | null (none) ; Promise while loading
+  // marked in Flow Type and/or Execution (not every routing sheet has a Flow Type column)
+  const isLinkStep = (st) => /linked\s*sub/i.test(String(st.flowType || "") + " " + String(st.execution || ""));
+  const procKnownId = (x) => !!(PROC_STEPS[x] || (PROC_RAW && PROC_RAW[x]));
+  async function loadProcLinkSource(pn, chain){
+    const folder = await folderForPN(pn);
+    if(!folder) return null;
+    const files = await classifyProductFolder(folder.handle);
+    let parsed = null;
+    if(files.process){
+      parsed = procParseWorkbook(XLSX.read(new Uint8Array(await fsReadFile(files.process.handle)), { type:"array" }));
+    } else if(files.variant){
+      const def = parseVariantWorkbook(await fsReadFile(files.variant.handle));
+      const bf = await folderForPN(def.head.base || "");
+      const bfiles = bf ? await classifyProductFolder(bf.handle) : null;
+      if(bfiles && bfiles.process){
+        const base = procParseWorkbook(XLSX.read(new Uint8Array(await fsReadFile(bfiles.process.handle)), { type:"array" }));
+        const r = resolveVariantProcess(base, def.proc);
+        parsed = { steps:r.steps, order:r.order };
+      }
+    }
+    if(!parsed || !parsed.order.length) return null;
+    await ensureProcLinkSources(parsed.steps, chain.concat(normKey(pn)));
+    return expandLinkedProcess(parsed.steps, parsed.order, chain.concat(normKey(pn)));
+  }
+  function ensureProcLinkSourcesSync(steps){
+    return Object.values(steps).every(st => !isLinkStep(st) || (procLinkCache.has(normKey(st.id)) && !(procLinkCache.get(normKey(st.id)) instanceof Promise)));
+  }
+  async function ensureProcLinkSources(steps, chain){
+    const issues = PROC_ISSUES.slice();
+    for(const st of Object.values(steps)){
+      if(!isLinkStep(st)) continue;
+      const key = normKey(st.id);
+      if(chain.includes(key)){ continue; }
+      if(!procLinkCache.has(key)){
+        const p = loadProcLinkSource(st.id, chain).catch(() => null);
+        procLinkCache.set(key, p);
+        procLinkCache.set(key, await p);
+      } else if(procLinkCache.get(key) instanceof Promise){
+        await procLinkCache.get(key);
+      }
+    }
+    PROC_ISSUES = issues;
+  }
+  function expandLinkedProcess(steps, order, chain){
+    chain = chain || [normKey(currentProductName)];
+    if(!Object.values(steps).some(isLinkStep)) return { steps, order };
+    const out = {}, outOrder = [];
+    const replaceWith = {};   // link step id -> ids that stand in for it as a predecessor
+    order.forEach(id => {
+      const st = steps[id];
+      if(!isLinkStep(st)){ out[id] = Object.assign({}, st, { predecessors:[...st.predecessors] }); outOrder.push(id); return; }
+      const key = normKey(id);
+      const src = chain.includes(key) ? "loop" : procLinkCache.get(key);
+      if(!src || src === "loop" || src instanceof Promise){
+        out[id] = Object.assign({}, st, { predecessors:[...st.predecessors], _linkStep:true,
+          _linkNote: src === "loop" ? `${id} contains this product` : src instanceof Promise ? `Loading ${id}` : `${id} has no production process yet`,
+          parentSubAssembly: st.parentSubAssembly || id + " (shared)", execClass: st.execClass || "unspecified" });
+        outOrder.push(id);
+        return;
+      }
+      const prefix = id + ":";
+      const srcIds = src.order;
+      const isPred = new Set(); srcIds.forEach(sid => src.steps[sid].predecessors.forEach(p => isPred.add(p)));
+      const ends = srcIds.filter(sid => !isPred.has(sid)).map(sid => prefix + sid);
+      srcIds.forEach(sid => {
+        const s0 = src.steps[sid];
+        const preds = s0.predecessors.map(p => prefix + p);
+        out[prefix + sid] = Object.assign({}, s0, { id:prefix + sid, _srcId:sid, _linked:id, _vstatus:undefined,
+          predecessors: preds.length ? preds : [...st.predecessors],
+          parentSubAssembly: id + " (shared)" + (s0.parentSubAssembly ? " \u00b7 " + s0.parentSubAssembly : "") });
+        outOrder.push(prefix + sid);
+      });
+      replaceWith[id] = ends;
+    });
+    Object.values(out).forEach(s => { s.predecessors = [...new Set(s.predecessors.flatMap(p => replaceWith[p] || [p]))].filter(p => out[p]); });
+    return { steps:out, order:outOrder };
+  }
+  // Shared sub-assemblies used in the BOM that are not in the process yet
+  function procLinkHintHTML(){
+    if(!currentBOM) return "";
+    const inProc = new Set(Object.values(PROC_RAW || {}).filter(isLinkStep).map(s => normKey(s.id)));
+    const missing = [];
+    (function walk(list){ list.forEach(n => { if(n._linked) return; if(n.linkPN && !inProc.has(normKey(n.linkPN)) && !missing.includes(n.linkPN) && !(currentVariant && isVariantDeleted(n))) missing.push(n.linkPN); walk(n.children || []); }); })(currentBOM.tree);
+    return missing.length ? `<span class="v-del-step" title="These are shared sub-assemblies in the BOM">In the BOM but not in this process: ${missing.map(pn => `<a href="#" data-addlink="${esc(pn)}">${esc(pn)}</a>`).join(", ")}</span>` : "";
+  }
+  function refreshProcLinkHint(){
+    const btn = document.querySelector('[data-tabpanel="process"] [data-act="add-link"]');
+    if(!btn) return;
+    const bar = btn.parentElement;
+    bar.querySelectorAll('span[title="These are shared sub-assemblies in the BOM"]').forEach(x => x.remove());
+    const html = procLinkHintHTML();
+    if(!html) return;
+    btn.insertAdjacentHTML("beforebegin", html);
+    bar.querySelectorAll("[data-addlink]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); openProcLinkForm(a.dataset.addlink, null); }));
+  }
+  function attachProcLinkBar(bar){
+    const b = bar.querySelector('[data-act="add-link"]');
+    if(b) b.addEventListener("click", () => openProcLinkForm(null, null));
+    bar.querySelectorAll("[data-addlink]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); openProcLinkForm(a.dataset.addlink, null); }));
+  }
+  function attachLinkStepActions(wrap, step){
+    const pn = step._linked || step.id;
+    wrap.querySelectorAll("[data-lact]").forEach(b => b.addEventListener("click", async () => {
+      const a = b.dataset.lact;
+      if(a === "open"){ await openLinkedProduct(pn); return; }
+      const raw = (PROC_RAW || {})[pn];
+      if(!raw){ showToast("Couldn't find the link row for " + pn, "error"); return; }
+      if(a === "edit"){ openProcLinkForm(pn, raw); return; }
+      if(a === "remove"){
+        if(currentVariant){
+          const isAdded = raw._vstatus === "added";
+          setProcChange(pn, isAdded ? null : { change:"Delete", id:pn, name:raw.name });
+          renderVariantProcess(false); renderVariantBar(); await persistProcChanges();
+        } else await deleteBaseStep(raw);
+      }
+    }));
+  }
+  // Add (or edit) a shared sub-assembly in the process: one routing row, plus which step it feeds into
+  function openProcLinkForm(pnPreset, existing){
+    if(!catalogState || !catalogState.rows){ showToast("Open the catalog folder first", "error"); return; }
+    const raw = PROC_RAW || PROC_STEPS;
+    const normalIds = Object.keys(raw).filter(id => !isLinkStep(raw[id]));
+    const feeds = existing ? normalIds.filter(id => (raw[id].predecessors || []).includes(existing.id)) : [];
+    const ov = document.createElement("div");
+    ov.className = "ap-overlay";
+    ov.innerHTML = `<div class="ap-modal" role="dialog"><h3>${existing ? "Edit shared sub-assembly " + esc(existing.id) : "Add a shared sub-assembly to this process"}</h3>
+      <div class="ap-sub">Its steps come from that product's own Production Process and are drawn in their own lane. They update automatically when it changes.</div>
+      <div class="ap-grid">
+        <label class="ap-wide"><span>Product part number <span class="ap-req">*</span></span><input class="input input-mono" data-f="pn" list="pl-products" autocomplete="off" value="${esc(existing ? existing.id : (pnPreset || ""))}" ${existing ? "readonly" : ""}>
+          <datalist id="pl-products">${catalogState.rows.filter(r => r.folder && r.key !== normKey(currentProductName)).map(r => `<option value="${esc(r.partNumber)}">${esc(String(r.description).slice(0,70))}</option>`).join("")}</datalist></label>
+        <label><span>Starts after step(s), comma separated</span><input class="input" data-f="pred" value="${esc(existing ? existing.predecessorRaw : "")}" placeholder="optional"></label>
+        <label><span>Feeds into step</span><select class="input" data-f="feeds"><option value="">(none)</option>${normalIds.map(id => `<option value="${esc(id)}" ${feeds.includes(id) ? "selected" : ""}>${esc(id)} ${esc(raw[id].name || "")}</option>`).join("")}</select></label>
+      </div>
+      <div class="ap-warn" data-warn></div>
+      <div class="ap-actions"><div class="spacer"></div><button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok">${existing ? "Save" : "Add to process"}</button></div></div>`;
+    document.body.appendChild(ov);
+    const close = () => ov.remove();
+    ov.querySelector('[data-act="cancel"]').addEventListener("click", close);
+    ov.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
+    ov.querySelector('[data-f="pn"]').focus();
+    ov.querySelector('[data-act="ok"]').addEventListener("click", async (e) => {
+      const warn = ov.querySelector("[data-warn]");
+      const pnIn = ov.querySelector('[data-f="pn"]').value.trim();
+      const row = catalogRowFor(pnIn);
+      if(!row){ warn.textContent = "Pick a product from the catalog."; return; }
+      const pn = existing ? existing.id : row.partNumber;
+      if(!existing && raw[pn]){ warn.textContent = `${pn} is already in this process.`; return; }
+      const pred = ov.querySelector('[data-f="pred"]').value.trim();
+      const bad = pred.split(",").map(x => x.trim()).filter(x => x && !raw[x]);
+      if(bad.length){ warn.textContent = "Unknown step(s): " + bad.join(", "); return; }
+      const feed = ov.querySelector('[data-f="feeds"]').value;
+      const linkStep = { id:pn, name:row.description || pn, parentSubAssembly:pn + " (shared)", predecessorRaw:pred, execution:"Linked sub-assembly", vendor:"",
+        flowType:"Linked sub-assembly", description:"", inputs:[], outputCode:pn, outputName:row.description || "", qc:"", notes:"" };
+      const withPred = (st, add) => { const list = String(st.predecessorRaw || "").split(/[,\n]/).map(x => x.trim()).filter(Boolean);
+        const next = add ? [...new Set(list.concat(pn))] : list.filter(x => x !== pn); return Object.assign({}, st, { predecessorRaw: next.join(", ") }); };
+      const feedChanges = normalIds.filter(id => (id === feed) !== feeds.includes(id)).map(id => withPred(raw[id], id === feed));
+      e.currentTarget.disabled = true;
+      try{
+        if(currentVariant){
+          const isAdded = existing ? existing._vstatus === "added" : true;
+          setProcChange(pn, changeFromStep(linkStep, isAdded ? "Add" : "Replace"));
+          feedChanges.forEach(st => setProcChange(st.id, changeFromStep(st, st._vstatus === "added" ? "Add" : "Replace")));
+          close();
+          renderVariantProcess(false); renderVariantBar(); await persistProcChanges();
+        } else {
+          await editRoutingFile((ctx) => {
+            // predecessor edits first: they don't move rows, while writing the link row can
+            feedChanges.forEach(st => { const b = ctx.block(st.id); if(b && ctx.cols.predecessor !== undefined){ ctx.ws.getRow(b.start).getCell(ctx.cols.predecessor + 1).value = st.predecessorRaw || null; } });
+            if(existing){ const b = ctx.block(pn); if(b) routingWriteStep(ctx, b.start, b.end - b.start + 1, linkStep); }
+            else {
+              const preds = pred.split(",").map(x => x.trim()).map(id => ctx.block(id)).filter(Boolean);
+              const after = preds.length ? Math.max(...preds.map(b => b.end)) : ctx.hdr;
+              routingWriteStep(ctx, after + 1, 0, linkStep);
+            }
+          });
+          close();
+          showToast(`${pn} ${existing ? "updated" : "added"} in ${PROC_FILE.name}`, "success");
+          await renderProcessFromHandle(PROC_FILE.handle, PROC_FILE.name, { keepView:true });
+        }
+      }catch(err){ warn.textContent = "Couldn't save: " + err.message; e.currentTarget.disabled = false; }
     });
   }
 
@@ -5200,12 +5758,18 @@
     await renderProcessFromHandle(PROC_FILE.handle, PROC_FILE.name, { select:step.id });
   }
   async function deleteBaseStep(step){
-    const followers = Object.values(PROC_STEPS).filter(s => (s.predecessors || []).includes(step.id));
-    const preds = step.predecessors || [];
+    const raw = PROC_RAW || PROC_STEPS;
+    const followers = Object.values(raw).filter(s => (s.predecessors || []).includes(step.id));
+    const preds = (raw[step.id] || step).predecessors || [];
     const relink = followers.length
       ? ` The step${followers.length > 1 ? "s" : ""} that came after it (${followers.map(f => f.id).join(", ")}) will follow ${preds.length ? preds.join(", ") : "nothing (they become starting steps)"} instead.`
       : "";
-    const ok = await choiceDialog(`Delete step ${step.id}${step.name ? " (" + step.name + ")" : ""}?`,
+    const isLink = isLinkStep(step);
+    const ok = isLink
+      ? await choiceDialog(`Remove the shared sub-assembly ${step.id} from this process?`,
+        `Its steps will no longer be drawn here${followers.length ? `, and ${followers.map(f => f.id).join(", ")} will no longer wait for it` : ""}. ${step.id}'s own production process is not changed. The link row is removed from ${PROC_FILE.name}.`,
+        [{ v:true, label:"Remove from process", cls:"btn-danger" }, { v:null, label:"Cancel" }])
+      : await choiceDialog(`Delete step ${step.id}${step.name ? " (" + step.name + ")" : ""}?`,
       `The step and its inputs will be removed from ${PROC_FILE.name}.${relink} A copy of the file as it was before your first edit is kept in the _Process Backups folder.`,
       [{ v:true, label:"Delete step", cls:"btn-danger" }, { v:null, label:"Cancel" }]);
     if(!ok) return;
