@@ -756,6 +756,7 @@
      CONSTANTS
   ========================================================= */
   const TYPE_META = {
+    "Finished Product": { code:"FP", color:"#1F4E78" },
     "Sub-Assembly":  { code:"SA", color:"#0D7DA3" },
     "Semi-Finished": { code:"SF", color:"#C17A1E" },
     "Raw Material":  { code:"RM", color:"#64748B" },
@@ -773,7 +774,27 @@
   const newId = () => "n" + (idCounter++);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const currencyFmt = new Intl.NumberFormat("en-US", { style:"currency", currency:"USD" });
-  const fmtCurrency = (v) => currencyFmt.format(Number(v)||0);
+  // very small amounts (e.g. a 1/100 share of a raw material) show up to 4 decimals instead of rounding to $0.00
+  const currencyFmtSmall = new Intl.NumberFormat("en-US", { style:"currency", currency:"USD", minimumFractionDigits:2, maximumFractionDigits:4 });
+  const fmtCurrency = (v) => { const n = Number(v)||0; return (n !== 0 && Math.abs(n) < 1 ? currencyFmtSmall : currencyFmt).format(n); };
+
+  /* ---- Quantity per parent: a number (2, 0.5) or a fraction (1/100, 1 1/2).
+     "1/100" means one unit of this item makes 100 of its parent, so each parent uses 0.01 of it.
+     The text the user typed is kept (so it saves and shows as "1/100"); qtyNum() gives the value used for costing. ---- */
+  function parseQty(v){
+    if(typeof v === "number") return isFinite(v) && v >= 0 ? v : NaN;
+    const s = String(v == null ? "" : v).trim().replace(/\s+/g," ");
+    if(s === "") return 0;
+    let m;
+    if((m = s.match(/^(\d+(?:\.\d+)?)$/))) return Number(m[1]);
+    if((m = s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/))) return Number(m[2]) > 0 ? Number(m[1]) / Number(m[2]) : NaN;
+    if((m = s.match(/^(\d+) (\d+)\s*\/\s*(\d+)$/))) return Number(m[3]) > 0 ? Number(m[1]) + Number(m[2]) / Number(m[3]) : NaN;
+    if((m = s.match(/^\.(\d+)$/))) return Number("0." + m[1]);
+    return NaN;
+  }
+  const qtyNum = (v) => { const n = parseQty(v); return isNaN(n) ? 0 : n; };
+  const isFractionQty = (v) => typeof v === "string" && v.includes("/");
+  const qtyText = (v) => (v == null || v === "") ? "0" : String(v).trim();
 
   let toastTimer;
   function showToast(msg, type){
@@ -829,9 +850,9 @@
   }
   function unitCost(n){
     if(!n.children || n.children.length===0) return Number(n.unitCost)||0;
-    return n.children.reduce((s,c)=> s + (Number(c.qty)||0) * unitCost(c), 0);
+    return n.children.reduce((s,c)=> s + qtyNum(c.qty) * unitCost(c), 0);
   }
-  function extCost(n){ return (Number(n.qty)||0) * unitCost(n); }
+  function extCost(n){ return qtyNum(n.qty) * unitCost(n); }
   function countAll(list){ let c=0; (list||[]).forEach(n=>{c+=1+countAll(n.children);}); return c; }
   function locate(id, nodes, parent){
     nodes = nodes || currentBOM.tree;
@@ -1269,8 +1290,8 @@
       const row = r++;
       const indented = "   ".repeat(Math.max(level-1, 0)) + (n.description || "");
       const vals = [level, n.itemNumber, parentNum||"", indented, n.partDescription||"",
-        n.itemType, n.qty, n.uom, "", n.spec, n.makeBuy, n.vendor, n.vendorId||"", n.vendorPN, n.processSteps,
-        Number(unitCost(n).toFixed(2)), Number(extCost(n).toFixed(2)), n.leadTime==null?"":n.leadTime, n.comments];
+        n.itemType, isFractionQty(n.qty) ? qtyText(n.qty) : qtyNum(n.qty), n.uom, "", n.spec, n.makeBuy, n.vendor, n.vendorId||"", n.vendorPN, n.processSteps,
+        Number(unitCost(n).toFixed(4)), Number(extCost(n).toFixed(4)), n.leadTime==null?"":n.leadTime, n.comments];
       vals.forEach((v,i)=>{ ws.getCell(row, i+1).value = v; });
       ws.getRow(row).height = 20;
       if(n.image){
@@ -1342,7 +1363,7 @@
         parentItemNumber:String(row.getCell(3).value||""),
         description:String(row.getCell(4).value||"").replace(/^\s+/, ""),
         partDescription:String(row.getCell(5).value||""),
-        itemType:String(row.getCell(6).value||"Component"), qty:Number(row.getCell(7).value)||0,
+        itemType:String(row.getCell(6).value||"Component"), qty:(()=>{ const v = row.getCell(7).value; return (typeof v === "string" && v.includes("/") && !isNaN(parseQty(v))) ? v.trim() : (Number(v)||0); })(),
         uom:String(row.getCell(8).value||""), spec:String(row.getCell(10).value||""),
         makeBuy:String(row.getCell(11).value||"Buy"), vendor:String(row.getCell(12).value||""),
         vendorId:String(row.getCell(13).value||""),
@@ -2240,7 +2261,7 @@
     html += '<div class="row-main">';
     html += `<div class="row-line1"><span class="row-desc">${esc(n.description||"(untitled)")}</span><span class="row-cost">${fmtCurrency(ext)}</span></div>`;
     html += `<div class="row-line2"><span class="row-itemnum">${esc(n.itemNumber||"\u2014")}</span>`;
-    if(Number(n.qty)!==1) html += `<span>&times; ${n.qty}${n.uom?' '+esc(n.uom):''}</span>`;
+    if(qtyNum(n.qty)!==1 || isFractionQty(n.qty)) html += `<span>&times; ${esc(qtyText(n.qty))}${n.uom?' '+esc(n.uom):''}</span>`;
     html += `<span class="row-dot" style="background:${n.makeBuy==='Buy'?'var(--amber)':'var(--green)'};" title="${esc(n.makeBuy)}"></span>`;
     html += '</div></div></div></div>';
     if(hasChildren && n.expanded){
@@ -2545,7 +2566,7 @@
   }
   function breakdownHTML(n){
     const rows = n.children.map(c=>
-      `<div class="breakdown-row"><span>${c.qty} \u00d7 ${esc(c.description||c.itemNumber||"item")}</span><span>${fmtCurrency((Number(c.qty)||0)*unitCost(c))}</span></div>`
+      `<div class="breakdown-row"><span>${esc(qtyText(c.qty))} \u00d7 ${esc(c.description||c.itemNumber||"item")}${isFractionQty(c.qty) ? ` <span class="hint" style="display:inline;">(${+qtyNum(c.qty).toFixed(6)} \u00d7 ${fmtCurrency(unitCost(c))})</span>` : ""}</span><span>${fmtCurrency(qtyNum(c.qty)*unitCost(c))}</span></div>`
     ).join("");
     return `<div class="breakdown"><div class="breakdown-title">How this cost is calculated</div>${rows}
       <div class="breakdown-total"><span>Unit cost (1\u00d7 ${esc(n.description||"this item")})</span><span>${fmtCurrency(unitCost(n))}</span></div></div>`;
@@ -2584,7 +2605,8 @@
       <button type="button" class="seg-btn ${n.makeBuy!=='Buy'?'active':''}" data-value="Make">Make</button>
       <button type="button" class="seg-btn ${n.makeBuy==='Buy'?'active':''}" data-value="Buy">Buy</button>
       </div></label>`;
-    html += `<label>${qtyLabel}<input class="input" type="number" min="0" step="any" data-field="qty" value="${n.qty}"></label>`;
+    html += `<label>${qtyLabel}<input class="input" inputmode="decimal" data-field="qty" value="${esc(qtyText(n.qty))}" placeholder="e.g. 2, 0.5 or 1/100" title="A number (2, 0.5) or a fraction. 1/100 means one unit of this item makes 100 of the parent.">
+      <span class="hint" id="qty-hint">${qtyHintText(n.qty, !!loc.parent)}</span></label>`;
     html += `<label>UOM<input class="input" list="uom-options" data-field="uom" value="${esc(n.uom)}"></label>`;
     html += `<label class="span-2">Material Specification<input class="input" data-field="spec" value="${esc(n.spec)}"></label>`;
     html += `<label class="span-2">Item Image
@@ -2619,13 +2641,34 @@
     detailEl.innerHTML = html;
     attachDetailListeners(n);
   }
-  const NUMERIC_FIELDS = new Set(["qty","unitCost","leadTime"]);
+  const NUMERIC_FIELDS = new Set(["unitCost","leadTime"]);
+  function qtyHintText(q, hasParent){
+    const v = parseQty(q);
+    if(isNaN(v)) return '<span style="color:var(--red);">Use a number (2, 0.5) or a fraction (1/100)</span>';
+    if(isFractionQty(q)){
+      const parts = String(q).split("/");
+      const per = parseQty(parts[1]) / (parseQty(parts[0]) || 1);
+      return `= ${+v.toFixed(6)} each${hasParent ? ` \u00b7 1 unit makes ${+per.toFixed(4)} parent${per===1?"":"s"}` : ""}`;
+    }
+    return hasParent ? "Number or fraction, e.g. 1/100" : "";
+  }
   const TREE_AFFECTING = new Set(["description","itemNumber","qty","unitCost"]);
   function attachDetailListeners(n){
     detailEl.querySelectorAll("[data-field]").forEach(el=>{
       const field = el.dataset.field;
       const evt = el.tagName === "SELECT" ? "change" : "input";
       el.addEventListener(evt, ()=>{
+        if(field === "qty"){
+          // keep fractions as typed ("1/100"); store plain numbers as numbers
+          const raw = el.value.trim();
+          const v = parseQty(raw);
+          const hint = document.getElementById("qty-hint");
+          const loc2 = locate(n.id);
+          if(hint) hint.innerHTML = qtyHintText(raw, !!(loc2 && loc2.parent));
+          el.style.borderColor = isNaN(v) ? "var(--red)" : "";
+          if(isNaN(v)) return;   // don't change the BOM until the value makes sense
+          n.qty = raw.includes("/") ? raw.replace(/\s*\/\s*/,"/") : v;
+        } else
         n[field] = NUMERIC_FIELDS.has(field)
           ? (el.value===""?(field==="leadTime"?null:0):Number(el.value))
           : el.value;
