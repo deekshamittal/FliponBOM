@@ -1152,7 +1152,12 @@
       // older layout: BOM / process / media sitting loose in the product folder itself
       for await (const [nm, h] of productHandle.entries()){
         if(h.kind !== "file") continue;
-        if(/\.xlsx$/i.test(nm) && !nm.startsWith("~$")){ counts.bom = counts.bom || 1; }
+        if(XL_FILE_RE.test(nm) && !nm.startsWith("~$")){
+          let sig = null;
+          try{ sig = classifyXlsxSignature(new Uint8Array(await (await h.getFile()).arrayBuffer())); }catch(e){}
+          if(sig === "process" || (!sig && ROUTING_NAME_RE.test(nm))) counts.process = (counts.process||0) + 1;
+          else counts.bom = (counts.bom||0) + 1;
+        }
         else if(MEDIA_IMAGE_RE.test(nm) || MEDIA_VIDEO_RE.test(nm)){ counts.media = (counts.media||0) + 1; }
       }
     }catch(e){ /* unreadable -- leave empty */ }
@@ -1186,14 +1191,20 @@
       if(bomHeaderRow && String(bomHeaderRow[0]||"").trim()==="Level" && String(bomHeaderRow[1]||"").trim()==="Item Number"){
         return "bom";
       }
-      for(let i=0; i<Math.min(rows.length,15); i++){
-        const row = rows[i] || [];
-        if(row.some(c => String(c||"").trim().toLowerCase() === "step id")) return "process";
+      // a routing sheet may sit on any sheet of the workbook (e.g. after a cover sheet)
+      for(const sn of wb.SheetNames){
+        const r2 = sn === sheetName ? rows : XLSX.utils.sheet_to_json(wb.Sheets[sn], { header:1, defval:null });
+        for(let i=0; i<Math.min(r2.length,15); i++){
+          const row = r2[i] || [];
+          if(row.some(c => procNormHeader(c) === "step id")) return "process";
+        }
       }
     }catch(e){ /* unreadable/corrupt -- treat as unclassified */ }
     return null;
   }
 
+  const XL_FILE_RE = /\.(xlsx|xlsm|xls)$/i;
+  const ROUTING_NAME_RE = /rout|process|operation/i;
   // Scan one product folder: find its BOM file, its Process file, its media
   // files, and (if present) a "media" sub-folder to also pull media from.
   async function classifyProductFolder(folderHandle){
@@ -1207,7 +1218,7 @@
       if(!sec) continue;
       const xl = [];
       for await (const [name, handle] of sec.entries()){
-        if(handle.kind === "file" && /\.xlsx$/i.test(name) && !name.startsWith("~$")) xl.push({ name, handle });
+        if(handle.kind === "file" && XL_FILE_RE.test(name) && !name.startsWith("~$")) xl.push({ name, handle });
       }
       xl.sort((a,b)=> a.name.localeCompare(b.name));
       for(const f of xl){
@@ -1216,6 +1227,7 @@
           if(sig === "bom" && !result.bom) result.bom = f;
           else if(sig === "process" && !result.process) result.process = f;
           else if(sig === "variant" && !result.variant) result.variant = f;
+          else if(!sig && key === "bom" && ROUTING_NAME_RE.test(f.name) && !result.process) result.process = f;
         }catch(e){ /* skip unreadable */ }
       }
       // a routing sheet in its own folder may not carry the "Step ID" header -- still use it
@@ -1228,12 +1240,13 @@
     }
     for(const { name, handle } of entries){
       if(handle.kind === "directory") continue;
-      if(/\.xlsx$/i.test(name) && !name.startsWith("~$") && !(result.bom && result.process)){
+      if(XL_FILE_RE.test(name) && !name.startsWith("~$") && !(result.bom && result.process)){
         try{
           const buf = await fsReadFile(handle);
           const sig = classifyXlsxSignature(buf);
           if(sig === "bom" && !result.bom) result.bom = { name, handle };
           else if(sig === "process" && !result.process) result.process = { name, handle };
+          else if(!sig && ROUTING_NAME_RE.test(name) && !result.process) result.process = { name, handle };
         }catch(e){ /* skip unreadable file */ }
       } else if(MEDIA_IMAGE_RE.test(name)){
         result.media.push({ name, handle, kind:"image" });
