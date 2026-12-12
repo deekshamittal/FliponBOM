@@ -204,6 +204,14 @@
   .tree-row.is-linked-part .row-desc{font-style:italic;}
   .v-detail-linked{background:#F4EFFD;border-color:#C9B8EE;color:#3E2A78;}
   .sp-list{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:6px;}
+  .item-suggest{position:fixed;z-index:3000;max-height:320px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(15,30,45,.18);font-size:12.5px;}
+  .item-suggest .is-row{display:grid;grid-template-columns:120px 1fr 70px 130px;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);cursor:pointer;align-items:center;}
+  .item-suggest .is-row.active,.item-suggest .is-row:hover{background:#EAF5F9;}
+  .item-suggest .is-id{font-family:var(--mono, monospace);font-weight:600;}
+  .item-suggest .is-desc i{font-style:normal;color:var(--muted, #6B7A89);font-size:11px;margin-left:4px;}
+  .item-suggest .is-cost{text-align:right;font-family:var(--mono, monospace);}
+  .item-suggest .is-used{color:var(--muted, #6B7A89);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .item-suggest .is-status{padding:8px 10px;color:var(--muted, #6B7A89);}
   .sp-row{display:grid;grid-template-columns:150px 1fr 140px 90px;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px;align-items:center;}
   .sp-row:hover{background:var(--bg-panel-3);}
   .sp-row.on{background:#EAF3FB;box-shadow:inset 3px 0 0 var(--cyan);}
@@ -630,6 +638,8 @@
     <span id="vendor-status" class="hint" style="color:var(--text-faint);"></span>
     <button class="btn btn-ghost" id="btn-pick-vendors">Choose Vendor List</button>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
+    <span id="itemlib-status" class="hint" style="color:var(--text-faint);"></span>
+    <button class="btn btn-ghost" id="btn-rebuild-items" hidden title="Read every product's BOM again and update Item Master.xlsx (values you typed in the file are kept)">Rebuild Item Master</button>
     <button class="btn btn-ghost" id="btn-refresh-catalog" title="Re-read the catalog Excel file and product folders">&#8635; Refresh</button>
     <button class="btn" id="btn-pick-folder">Choose Catalog Folder</button>
   </header>
@@ -1720,6 +1730,7 @@
       libraryContent.innerHTML = '<div class="library-empty"><p>Reading product catalog&hellip;</p></div>';
       try{ catalogState = await loadCatalogState(); }
       catch(e){ showToast("Couldn't read the folder: " + e.message, "error"); catalogState = null; await renderFolderGrid(); return; }
+      scheduleItemLibrary();
     }
     if(!catalogState.rows){
       await renderFolderGrid();
@@ -2301,6 +2312,7 @@
   document.getElementById("btn-pick-folder").addEventListener("click", async () => {
     if(await fsPickFolder()){ catalogState = null; renderLibrary(); }
   });
+  document.getElementById("btn-rebuild-items").addEventListener("click", () => rebuildItemMaster());
   document.getElementById("btn-refresh-catalog").addEventListener("click", () => { catalogState = null; renderLibrary(); });
   document.getElementById("btn-pick-vendors").addEventListener("click", async () => {
     if(await fsPickVendorFile()) await loadVendorList();
@@ -2888,6 +2900,7 @@
     if(currentVariant && isBaseSubAssembly(n)) lockSubAssemblyFields();
     if(n._linked || n.linkPN) lockLinkedFields(n);
     attachDetailListeners(n);
+    attachItemSuggest(n);
     if(currentVariant) attachVariantDetailActions(n);
   }
   const NUMERIC_FIELDS = new Set(["unitCost","leadTime"]);
@@ -3012,6 +3025,7 @@
       dirty = false;
       updateSaveStatus();
       markSavedState(); // undo history is kept after saving
+      itemMasterSaveTree(currentBOM.tree, currentProductPNForItems());
       if(wb._imageErrors && wb._imageErrors.length){
         console.error("Flipon BOM: image embed failures on save:", wb._imageErrors);
         showToast(`Saved, but ${wb._imageErrors.length} image(s) failed to embed \u2014 open the browser console (F12) for details.`, "error");
@@ -4852,6 +4866,7 @@
     await writeVariantFile(bomChanges, currentVariant.procChanges);
     currentVariant.savedBomChanges = bomChanges;
     dirty = false; updateSaveStatus(); markSavedState();
+    itemMasterSaveTree(currentBOM.tree, currentProductPNForItems());
     renderVariantBar();
     showToast(`Variant saved: ${bomChanges.length} BOM change${bomChanges.length === 1 ? "" : "s"}`, "success");
   }
@@ -5362,6 +5377,285 @@
   async function refreshCatalogAfterAdd(){ catalogState = null; await renderLibrary(); }
   // "Used in": which products link to this one (their BOM rows, or variant additions, name it in "Linked To")
   const usedInCache = new Map();
+
+  /* =========================================================
+     ITEM LIBRARY: Item IDs and descriptions from every product's BOM, offered as a
+     searchable list on the Item ID and Item description fields. Built once in the
+     background after the folder opens (one file at a time, so the page stays responsive),
+     kept in memory, and updated from the open BOM whenever it is saved.
+  ========================================================= */
+  const ITEM_LIB_FIELDS = ["itemNumber","description","partDescription","itemType","uom","spec","makeBuy","vendor","vendorId","vendorPN","processSteps","unitCost","leadTime"];
+  const ITEM_LIB_HEAD = { "item number":"itemNumber", "item description":"description", "description":"partDescription", "item type":"itemType",
+    "uom":"uom", "material spec":"spec", "make/buy":"makeBuy", "vendor":"vendor", "vendor id":"vendorId", "vendor part # / tool #":"vendorPN",
+    "process steps":"processSteps", "unit cost":"unitCost", "lead time (days)":"leadTime", "linked to":"_link", "change":"_change", "used in":"_usedIn" };
+  const itemLib = { map:new Map(), ready:false, building:null, done:0, total:0, gen:0 };
+  function itemLibKey(it){
+    const id = String(it.itemNumber || "").trim();
+    if(id) return "id:" + normKey(id);
+    const d = String(it.description || "").trim().toLowerCase().replace(/\s+/g," ");
+    return d ? "d:" + d : "";
+  }
+  function itemLibAdd(it, product, overwrite, map){
+    map = map || itemLib.map;
+    if(!it || it._link && /^\u21b3/.test(String(it._link))) return;
+    const k = itemLibKey(it); if(!k) return;
+    let e = map.get(k);
+    if(!e){ e = { products:new Set() }; ITEM_LIB_FIELDS.forEach(f => e[f] = ""); map.set(k, e); }
+    ITEM_LIB_FIELDS.forEach(f => {
+      let v = it[f]; if(v == null) return; if(typeof v !== "number") v = String(v).trim();
+      if(v === "") return;
+      if(f === "unitCost" || f === "leadTime"){ const nv = Number(v); if(!isFinite(nv)) return; v = nv; }
+      if(overwrite || e[f] === "" || e[f] == null) e[f] = v;
+    });
+    if(Array.isArray(product)) product.forEach(p => p && e.products.add(p)); else if(product) e.products.add(product);
+  }
+  function itemLibAddTree(tree, product, map){
+    (function walk(list){ (list || []).forEach(n => { if(n._linked) return; itemLibAdd(n, product, true, map); if(!n.linkPN) walk(n.children); }); })(tree);
+  }
+  function itemLibReadSheet(ws, product, map){
+    if(!ws) return;
+    const rows = XLSX.utils.sheet_to_json(ws, { header:1, defval:null, raw:true });
+    const hi = rows.findIndex(r => (r||[]).some(c => /^item\s*number$/i.test(String(c||"").trim())) && (r||[]).some(c => /^item\s*description$/i.test(String(c||"").trim())));
+    if(hi < 0) return;
+    const cols = rows[hi].map(c => ITEM_LIB_HEAD[String(c||"").trim().toLowerCase().replace(/\s+/g," ")] || null);
+    rows.slice(hi + 1).forEach(r => {
+      if(!r) return;
+      const it = {}; cols.forEach((f, i) => { if(f && r[i] != null && it[f] == null) it[f] = r[i]; });
+      if(it._change && /^delete$/i.test(String(it._change).trim())) return;
+      const prods = it._usedIn ? String(it._usedIn).split(/\s*,\s*/).filter(Boolean) : product;
+      itemLibAdd(it, prods, false, map);
+    });
+  }
+  const ITEM_MASTER_FILE = "Item Master.xlsx";
+  const ITEM_MASTER_COLS = [["Item Number","itemNumber",18],["Item Description","description",34],["Description","partDescription",34],["Item Type","itemType",15],
+    ["UOM","uom",8],["Material Spec","spec",20],["Make/Buy","makeBuy",9],["Vendor","vendor",20],["Vendor ID","vendorId",11],["Vendor Part # / Tool #","vendorPN",18],
+    ["Process Steps","processSteps",20],["Unit Cost","unitCost",11],["Lead Time (Days)","leadTime",10],["Used In","_usedIn",40]];
+  async function itemMasterHandle(create){
+    if(!rootDirHandle) return null;
+    try{ return await rootDirHandle.getFileHandle(ITEM_MASTER_FILE, create ? { create:true } : undefined); }catch(e){ return null; }
+  }
+  async function readItemMaster(){
+    const h = await itemMasterHandle(false);
+    if(!h) return null;
+    const wb = XLSX.read(new Uint8Array(await (await h.getFile()).arrayBuffer()), { type:"array" });
+    const m = new Map();
+    itemLibReadSheet(wb.Sheets["Items"] || wb.Sheets[wb.SheetNames[0]], null, m);
+    return m;
+  }
+  async function writeItemMaster(map){
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet("Items", { views:[{ state:"frozen", ySplit:1 }] });
+    ws.columns = ITEM_MASTER_COLS.map(([h, , w]) => ({ header:h, width:w }));
+    const head = ws.getRow(1);
+    head.font = { bold:true, color:{ argb:"FFFFFFFF" } };
+    head.eachCell(c => { c.fill = { type:"pattern", pattern:"solid", fgColor:{ argb:"FF0E7A9E" } }; c.alignment = { vertical:"middle" }; });
+    const list = [...map.values()].sort((a, b) => String(a.itemNumber || "~").localeCompare(String(b.itemNumber || "~"), undefined, { numeric:true }) || String(a.description).localeCompare(String(b.description)));
+    list.forEach(e => ws.addRow(ITEM_MASTER_COLS.map(([, f]) => f === "_usedIn" ? [...e.products].sort().join(", ") : (e[f] === "" || e[f] == null ? null : e[f]))));
+    ws.getColumn(12).numFmt = "$#,##0.00##";
+    ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:1, column:ITEM_MASTER_COLS.length } };
+    const h = await itemMasterHandle(true);
+    await fsWriteFile(h, await wb.xlsx.writeBuffer());
+  }
+  async function scanAllBOMs(m, gen){
+    const folders = catalogState && catalogState.folders ? catalogState.folders.slice() : [];
+    itemLib.total = folders.length; itemLib.done = 0;
+    for(const f of folders){
+      if(gen !== itemLib.gen) return false;
+      const row = catalogState && catalogState.byFolderKey ? catalogState.byFolderKey.get(normKey(f.name)) : null;
+      const pn = row ? row.partNumber : f.name;
+      try{
+        const secs = await findSectionFolders(f.handle);
+        for(const d of [secs.bom, f.handle].filter(Boolean)){
+          for await (const [name, h] of d.entries()){
+            if(h.kind !== "file" || !/\.(xlsx|xlsm)$/i.test(name) || name.startsWith("~$")) continue;
+            await new Promise(r => setTimeout(r, 0));   // let the page breathe between files
+            const wb = XLSX.read(new Uint8Array(await (await h.getFile()).arrayBuffer()), { type:"array" });
+            if(name === VARIANT_FILE_NAME) itemLibReadSheet(wb.Sheets["BOM Changes"], pn, m);
+            else itemLibReadSheet(wb.Sheets[wb.SheetNames[0]], pn, m);
+          }
+        }
+      }catch(e){ /* unreadable folder or file: skip */ }
+      itemLib.done++;
+      updateItemSuggest(); renderItemLibStatus();
+    }
+    return true;
+  }
+  // Opening the folder: read Item Master.xlsx (one file). Only if it doesn't exist yet, build it once from every BOM.
+  function buildItemLibrary(){
+    if(itemLib.building) return itemLib.building;
+    if(!catalogState || !catalogState.folders) return Promise.resolve();
+    const gen = ++itemLib.gen;
+    itemLib.building = (async () => {
+      let m = null;
+      try{ m = await readItemMaster(); }catch(e){ console.warn("Item Master unreadable:", e); showToast("Couldn't read " + ITEM_MASTER_FILE + ": " + e.message, "error"); }
+      if(m){
+        if(gen !== itemLib.gen) return;
+        itemLib.map = m; itemLib.ready = true; itemLib.source = "file";
+      } else {
+        itemLib.scanning = true; renderItemLibStatus();
+        m = new Map();
+        const ok = await scanAllBOMs(m, gen);
+        itemLib.scanning = false;
+        if(!ok || gen !== itemLib.gen) return;
+        itemLib.map = m; itemLib.ready = true;
+        try{ await writeItemMaster(m); itemLib.source = "file"; showToast(`Created ${ITEM_MASTER_FILE} with ${m.size} items from your BOMs`, "success"); }
+        catch(e){ itemLib.source = "memory"; showToast("Couldn't create " + ITEM_MASTER_FILE + ": " + e.message, "error"); }
+      }
+      updateItemSuggest(); renderItemLibStatus();
+    })().finally(() => { if(gen === itemLib.gen) itemLib.building = null; });
+    return itemLib.building;
+  }
+  // Save BOM: re-read the file (so edits made in Excel are kept), add or update this BOM's items, write it back.
+  function currentProductPNForItems(){
+    const row = catalogState && catalogState.byFolderKey ? catalogState.byFolderKey.get(normKey(currentProductName || "")) : null;
+    return row ? row.partNumber : ((currentBOM && currentBOM.header.partNumber) || currentProductName);
+  }
+  async function itemMasterSaveTree(tree, pn){
+    try{
+      if(itemLib.building) await itemLib.building;
+      let m = null;
+      try{ m = await readItemMaster(); }catch(e){ m = null; }
+      if(!m) m = itemLib.map;
+      itemLibAddTree(tree, pn, m);
+      itemLib.map = m; itemLib.ready = true;
+      await writeItemMaster(m);
+      renderItemLibStatus();
+    }catch(e){ showToast(`BOM saved, but ${ITEM_MASTER_FILE} couldn't be updated (is it open in Excel?): ${e.message}`, "error"); }
+  }
+  // Rebuild: scan every BOM again. Values typed into the Excel file win; items only in the file are kept; Used In is refreshed.
+  async function rebuildItemMaster(){
+    if(itemLib.scanning) return;
+    const gen = ++itemLib.gen; itemLib.building = null;
+    itemLib.scanning = true; renderItemLibStatus();
+    const m = new Map();
+    const ok = await scanAllBOMs(m, gen);
+    itemLib.scanning = false;
+    if(!ok || gen !== itemLib.gen){ renderItemLibStatus(); return; }
+    let file = null; try{ file = await readItemMaster(); }catch(e){}
+    if(file) for(const [k, fe] of file){
+      const e = m.get(k);
+      if(!e){ m.set(k, fe); continue; }
+      ITEM_LIB_FIELDS.forEach(f => { if(fe[f] !== "" && fe[f] != null) e[f] = fe[f]; });
+    }
+    itemLib.map = m; itemLib.ready = true;
+    try{ await writeItemMaster(m); showToast(`${ITEM_MASTER_FILE} rebuilt: ${m.size} items`, "success"); }
+    catch(e){ showToast("Couldn't write " + ITEM_MASTER_FILE + " (is it open in Excel?): " + e.message, "error"); }
+    renderItemLibStatus();
+  }
+  function renderItemLibStatus(){
+    const el = document.getElementById("itemlib-status"); if(!el) return;
+    el.textContent = itemLib.scanning ? `Building Item Master… ${itemLib.done} of ${itemLib.total} products`
+      : itemLib.ready ? `Item Master: ${itemLib.map.size} items` : "";
+    const b = document.getElementById("btn-rebuild-items"); if(b){ b.hidden = !rootDirHandle; b.disabled = !!itemLib.scanning; }
+  }
+  function scheduleItemLibrary(){
+    itemLib.gen++; itemLib.building = null; itemLib.ready = false; itemLib.map = new Map(); itemLib.scanning = false;
+    renderItemLibStatus();
+    const go = () => buildItemLibrary();
+    if(window.requestIdleCallback) requestIdleCallback(go, { timeout:3000 }); else setTimeout(go, 800);
+  }
+  function itemLibSearch(q){
+    const words = String(q || "").toLowerCase().split(/\s+/).filter(Boolean);
+    const qk = normKey(q);
+    const out = [];
+    for(const e of itemLib.map.values()){
+      const id = String(e.itemNumber || ""), idl = id.toLowerCase();
+      const hay = (id + " " + e.description + " " + e.partDescription).toLowerCase();
+      if(words.length && !words.every(w => hay.includes(w)) && !(qk && normKey(id).includes(qk))) continue;
+      let score = 3;
+      if(qk && normKey(id) === qk) score = 0; else if(qk && normKey(id).startsWith(qk)) score = 1; else if(words.length && String(e.description).toLowerCase().startsWith(words[0])) score = 2;
+      out.push({ e, score });
+    }
+    out.sort((a, b) => a.score - b.score || String(a.e.itemNumber || "~").localeCompare(String(b.e.itemNumber || "~")) || String(a.e.description).localeCompare(String(b.e.description)));
+    return out.slice(0, 40).map(x => x.e);
+  }
+  let itemSuggest = null;   // { el, input, node, list, active }
+  function closeItemSuggest(){ if(itemSuggest){ itemSuggest.el.remove(); itemSuggest = null; } }
+  function positionItemSuggest(){
+    if(!itemSuggest) return;
+    const r = itemSuggest.input.getBoundingClientRect();
+    const el = itemSuggest.el;
+    el.style.left = Math.max(8, r.left) + "px";
+    el.style.width = Math.max(r.width, 560) + "px";
+    const below = window.innerHeight - r.bottom;
+    if(below < 260 && r.top > below){ el.style.top = ""; el.style.bottom = (window.innerHeight - r.top + 4) + "px"; }
+    else { el.style.bottom = ""; el.style.top = (r.bottom + 4) + "px"; }
+  }
+  function updateItemSuggest(){
+    if(!itemSuggest) return;
+    const { el, input } = itemSuggest;
+    const q = input.value.trim();
+    let html = "";
+    const status = itemLib.ready ? "" : itemLib.scanning ? `<div class="is-status">Building the Item Master from all BOMs (first time only)&hellip; ${itemLib.done} of ${itemLib.total || "?"} products</div>` : `<div class="is-status">Loading the Item Master&hellip;</div>`;
+    if(!q){
+      html = status + (itemLib.ready ? `<div class="is-status">Type to search ${itemLib.map.size} items in the Item Master</div>` : "");
+      itemSuggest.list = [];
+    } else {
+      const list = itemLibSearch(q);
+      itemSuggest.list = list;
+      if(itemSuggest.active >= list.length) itemSuggest.active = list.length ? 0 : -1;
+      html = status + (list.length ? list.map((e, i) => {
+        const prods = [...e.products]; const used = prods.slice(0, 2).join(", ") + (prods.length > 2 ? ` +${prods.length - 2}` : "");
+        return `<div class="is-row${i === itemSuggest.active ? " active" : ""}" data-i="${i}">
+          <span class="is-id">${esc(e.itemNumber || "—")}</span>
+          <span class="is-desc">${esc(e.description || e.partDescription || "")}${e.itemType ? ` <i>${esc(e.itemType)}</i>` : ""}</span>
+          <span class="is-cost">${e.unitCost !== "" && e.unitCost != null ? fmtCurrency(e.unitCost) : ""}</span>
+          <span class="is-used" title="Used in ${esc(prods.join(", "))}">${esc(used)}</span></div>`;
+      }).join("") : (itemLib.ready ? `<div class="is-status">No existing item matches. Keep typing to create a new one.</div>` : ""));
+    }
+    el.innerHTML = html;
+    el.hidden = !html;
+    el.querySelectorAll(".is-row").forEach(row => {
+      row.addEventListener("mousedown", (ev) => { ev.preventDefault(); applyLibraryItem(itemSuggest.node, itemSuggest.list[+row.dataset.i]); });
+    });
+    positionItemSuggest();
+  }
+  function openItemSuggest(input, node){
+    if(input.disabled || input.readOnly) return;
+    if(itemSuggest && itemSuggest.input === input){ updateItemSuggest(); return; }
+    closeItemSuggest();
+    const el = document.createElement("div"); el.className = "item-suggest"; el.hidden = true;
+    document.body.appendChild(el);
+    itemSuggest = { el, input, node, list:[], active:0 };
+    if(!itemLib.ready && !itemLib.building) buildItemLibrary();
+    updateItemSuggest();
+  }
+  function attachItemSuggest(n){
+    if(n._linked || n.linkPN) return;
+    detailEl.querySelectorAll('[data-field="itemNumber"], [data-field="description"]').forEach(input => {
+      input.setAttribute("autocomplete", "off");
+      input.addEventListener("focus", () => openItemSuggest(input, n));
+      input.addEventListener("input", () => { if(itemSuggest && itemSuggest.input === input){ itemSuggest.active = 0; updateItemSuggest(); } else openItemSuggest(input, n); });
+      input.addEventListener("blur", () => setTimeout(() => { if(itemSuggest && itemSuggest.input === input) closeItemSuggest(); }, 120));
+      input.addEventListener("keydown", (ev) => {
+        if(!itemSuggest || itemSuggest.input !== input || !itemSuggest.list.length) { if(ev.key === "Escape") closeItemSuggest(); return; }
+        if(ev.key === "ArrowDown"){ ev.preventDefault(); itemSuggest.active = (itemSuggest.active + 1) % itemSuggest.list.length; updateItemSuggest(); }
+        else if(ev.key === "ArrowUp"){ ev.preventDefault(); itemSuggest.active = (itemSuggest.active - 1 + itemSuggest.list.length) % itemSuggest.list.length; updateItemSuggest(); }
+        else if(ev.key === "Enter" && itemSuggest.active >= 0){ ev.preventDefault(); applyLibraryItem(n, itemSuggest.list[itemSuggest.active]); }
+        else if(ev.key === "Escape"){ ev.preventDefault(); closeItemSuggest(); }
+      });
+    });
+  }
+  function applyLibraryItem(n, e){
+    if(!n || !e) return;
+    closeItemSuggest();
+    const isLeaf = !n.children || !n.children.length;
+    ITEM_LIB_FIELDS.forEach(f => {
+      if(f === "unitCost"){ if(isLeaf && e.unitCost !== "" && e.unitCost != null) n.unitCost = Number(e.unitCost) || 0; return; }
+      if(f === "leadTime"){ if(e.leadTime !== "" && e.leadTime != null) n.leadTime = Number(e.leadTime); return; }
+      if(f === "itemNumber" || f === "description"){ n[f] = e[f] == null ? "" : String(e[f]); return; }
+      if(f === "itemType"){ if(e.itemType && TYPE_META[e.itemType]) n.itemType = e.itemType; return; }
+      if(e[f] !== "" && e[f] != null) n[f] = String(e[f]);
+    });
+    renderTree(); renderDetail();
+    if(currentVariant) renderVariantBar();
+    markDirty();
+    const prods = [...e.products];
+    showToast(`Filled in from ${e.itemNumber || e.description}${prods.length ? " (used in " + prods.slice(0,3).join(", ") + (prods.length > 3 ? " and " + (prods.length - 3) + " more" : "") + ")" : ""}`, "success");
+  }
+  window.addEventListener("resize", positionItemSuggest);
+  document.addEventListener("scroll", positionItemSuggest, true);
+
   async function findUsedIn(pn){
     const key = normKey(pn);
     if(usedInCache.has(key)) return usedInCache.get(key);
