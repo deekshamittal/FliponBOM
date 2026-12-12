@@ -519,6 +519,23 @@
   .fs-sheet tr:first-child td{background:var(--bg-panel-2);}
   .fs-empty{max-width:440px;margin:60px auto;text-align:center;color:var(--text-muted);}
   .fs-empty h2{color:var(--text);font-size:17px;}
+
+  /* ---- Add new product form ---- */
+  .ap-overlay{position:fixed;inset:0;background:rgba(22,33,46,.45);display:flex;align-items:center;justify-content:center;z-index:2000;padding:20px;}
+  .ap-modal{background:var(--bg-panel);border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.25);width:min(720px,100%);padding:22px 24px;max-height:92vh;overflow:auto;}
+  .ap-modal h3{margin:0 0 4px;font-size:18px;}
+  .ap-sub{color:var(--text-muted);font-size:12.5px;margin-bottom:16px;}
+  .ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;}
+  .ap-grid label{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;}
+  .ap-grid label .input{text-transform:none;letter-spacing:0;font-weight:400;}
+  .ap-grid .ap-wide{grid-column:1/-1;}
+  .ap-req{color:var(--red);}
+  .ap-warn{color:var(--amber);font-size:12.5px;min-height:18px;margin:10px 0 4px;}
+  .ap-check{display:flex;gap:8px;align-items:center;font-size:12.5px;margin-bottom:14px;}
+  .ap-actions{display:flex;gap:10px;align-items:center;}
+  .ap-actions .btn{white-space:nowrap;}
+  .ap-grid textarea.input{font-family:var(--font-ui);}
+  .cat-table tr.cat-row.flash td{background:var(--amber-dim);transition:background 1s;}
 </style>
 </head>
 <body>
@@ -1065,7 +1082,8 @@
   async function fsListProductFolders(){
     const folders = [];
     for await (const [name, handle] of rootDirHandle.entries()){
-      if(handle.kind === "directory") folders.push({ name, handle });
+      // folders starting with "_" or "." (e.g. "_Catalog Backups") are not products
+      if(handle.kind === "directory" && !/^[_.]/.test(name)) folders.push({ name, handle });
     }
     folders.sort((a,b)=> a.name.localeCompare(b.name));
     return folders;
@@ -1422,7 +1440,7 @@
           const best = new Map([...tally].map(([k,m]) => [k, [...m].sort((a,b)=> b[1]-a[1])[0][0]]));
           out.forEach(r => { if(r[f]) r[f] = best.get(r[f].toLowerCase()); });
         });
-        return { sheet:sn, rows:out };
+        return { sheet:sn, rows:out, headerRow:i, idx };
       }
     }
     return null;
@@ -1450,6 +1468,7 @@
     const folderByKey = new Map();
     folders.forEach(f => { const k = normKey(f.name); if(k && !folderByKey.has(k)) folderByKey.set(k, f); });
     const st = { file: found ? found.file : null, sheet: found ? found.sheet : "", rows: found ? found.rows : null,
+      headerRow: found ? found.headerRow : 0, idx: found ? found.idx : {},
       folders, folderByKey, byFolderKey:new Map(), status:new Map(), orphans:[] };
     if(st.rows){
       st.rows.forEach(r => {
@@ -1502,6 +1521,7 @@
         <div><h1>Product Catalog</h1>
           <div class="cat-src">${esc(st.file.name)} &middot; sheet "${esc(st.sheet)}" &middot; ${st.rows.length} products</div></div>
         <div class="spacer"></div>
+        <button class="btn btn-accent" id="cat-add-product">+ Add New Product</button>
         <div class="cat-stats" id="cat-stats"></div>
       </div>
       <div class="cat-filters">
@@ -1541,6 +1561,7 @@
       catalogState.rows.forEach(r => catUI.expanded.add(famKey(r))); catUI.collapsedSubs.clear(); renderCatalogRows();
     });
     document.getElementById("cat-collapse-all").addEventListener("click", () => { catUI.expanded.clear(); catUI.collapsedSubs.clear(); renderCatalogRows(); });
+    document.getElementById("cat-add-product").addEventListener("click", openAddProductForm);
     renderCatalogOrphans();
     renderCatalogStats();
   }
@@ -1675,6 +1696,149 @@
       if(link) e.preventDefault();
       openCatalogRow(row, !!createBtn, link ? link.dataset.section : null);
     }));
+  }
+
+  /* =========================================================
+     ADD NEW PRODUCT
+     A form for one catalog row. On Save the row is appended to the
+     catalog Excel file (formatting copied from the row above), after a
+     backup copy of the file is saved in "_Catalog Backups".
+  ========================================================= */
+  const CATALOG_BACKUP_FOLDER = "_Catalog Backups";
+  const CAT_FIELDS = [
+    { k:"sl", label:"SL. No." },
+    { k:"category", label:"Category", list:true },
+    { k:"family", label:"Product Family", list:true },
+    { k:"subcat", label:"Sub-category", list:true },
+    { k:"partNumber", label:"Part Number", required:true },
+    { k:"description", label:"Description", area:true },
+  ];
+
+  function openAddProductForm(){
+    const st = catalogState;
+    if(!st || !st.rows) return;
+    const nextSl = st.rows.reduce((m,r) => Math.max(m, Number(r.sl) || 0), 0) + 1;
+    const fields = CAT_FIELDS.filter(f => f.k === "partNumber" || st.idx[f.k] >= 0);
+    const ov = document.createElement("div");
+    ov.className = "ap-overlay";
+    ov.innerHTML = `<div class="ap-modal" role="dialog" aria-label="Add new product">
+      <h3>Add new product</h3>
+      <div class="ap-sub">This adds a new row to <b>${esc(st.file.name)}</b>.</div>
+      <div class="ap-grid">
+        ${fields.map(f => `<label class="${f.area ? "ap-wide" : ""}"><span>${esc(f.label)}${f.required ? ' <span class="ap-req">*</span>' : ""}</span>
+          ${f.area ? `<textarea class="input" rows="3" data-f="${f.k}"></textarea>`
+                   : `<input class="input${f.k==="partNumber" ? " input-mono" : ""}" data-f="${f.k}" ${f.list ? `list="ap-list-${f.k}"` : ""} autocomplete="off">`}
+          ${f.list ? `<datalist id="ap-list-${f.k}"></datalist>` : ""}</label>`).join("")}
+      </div>
+      <div class="ap-warn" data-warn></div>
+      <label class="ap-check"><input type="checkbox" data-f="mkfolder" checked> Also create the product folder with its six section folders</label>
+      <div class="ap-actions">
+        <span class="hint" style="margin:0;">A backup of the catalog is saved in "${CATALOG_BACKUP_FOLDER}" first. Close the file in Excel before saving.</span>
+        <div class="spacer"></div>
+        <button class="btn" data-act="cancel">Cancel</button>
+        <button class="btn btn-accent" data-act="save">Save to catalog</button>
+      </div></div>`;
+    document.body.appendChild(ov);
+    const get = (k) => { const el = ov.querySelector(`[data-f="${k}"]`); return el ? el.value.replace(/\s+/g," ").trim() : ""; };
+    const setVal = (k, v) => { const el = ov.querySelector(`[data-f="${k}"]`); if(el) el.value = v; };
+    setVal("sl", String(nextSl));
+    // Suggest existing values; family and sub-category lists narrow to the category / family typed above
+    const fillLists = () => {
+      const cat = get("category").toLowerCase(), fam = get("family").toLowerCase();
+      const opts = (field, rows) => [...new Set(rows.map(r => r[field]).filter(Boolean))].sort().map(v => `<option value="${esc(v)}">`).join("");
+      const byCat = st.rows.filter(r => !cat || r.category.toLowerCase() === cat);
+      const byFam = byCat.filter(r => !fam || r.family.toLowerCase() === fam);
+      const set = (k, html) => { const dl = ov.querySelector(`#ap-list-${k}`); if(dl) dl.innerHTML = html; };
+      set("category", opts("category", st.rows));
+      set("family", opts("family", byCat.length ? byCat : st.rows));
+      set("subcat", opts("subcat", byFam.length ? byFam : byCat));
+    };
+    fillLists();
+    ["category","family"].forEach(k => { const el = ov.querySelector(`[data-f="${k}"]`); if(el) el.addEventListener("input", fillLists); });
+    const warn = ov.querySelector("[data-warn]");
+    const checkPn = () => {
+      const pn = get("partNumber");
+      const dup = pn && st.rows.find(r => r.key === normKey(pn));
+      warn.textContent = dup ? `A product with part number "${dup.partNumber}" is already in the catalog (${dup.family || "no family"}). Saving will add a second row that shares its folder.` : "";
+    };
+    ov.querySelector('[data-f="partNumber"]').addEventListener("input", checkPn);
+    const close = () => ov.remove();
+    ov.querySelector('[data-act="cancel"]').addEventListener("click", close);
+    ov.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
+    ov.querySelector('[data-f="category"]') ? ov.querySelector('[data-f="category"]').focus() : ov.querySelector('[data-f="partNumber"]').focus();
+    ov.querySelector('[data-act="save"]').addEventListener("click", async (e) => {
+      const vals = {}; fields.forEach(f => vals[f.k] = get(f.k));
+      if(!vals.partNumber){ warn.textContent = "Part Number is required."; ov.querySelector('[data-f="partNumber"]').focus(); return; }
+      const btn = e.currentTarget; btn.disabled = true; btn.textContent = "Saving…";
+      try{
+        await appendCatalogRow(vals);
+        if(ov.querySelector('[data-f="mkfolder"]').checked){
+          const key = normKey(vals.partNumber);
+          if(!st.folderByKey.has(key)) await createProductFolderWithSections(vals.partNumber);
+        }
+        close();
+        showToast(`Added ${vals.partNumber} to the catalog`, "success");
+        // reload so the table reflects the file exactly, then show the new row
+        catUI.q = "";
+        catalogState = null;
+        await renderLibrary();
+        revealCatalogProduct(vals.partNumber);
+      }catch(err){
+        console.error("Flipon: add product failed", err);
+        const locked = /NoModificationAllowed|InvalidState|being used|locked|NotReadable/i.test(err.name + " " + err.message);
+        warn.textContent = locked ? "Couldn't write to the catalog file. It's probably open in Excel: close it there and press Save again."
+                                  : "Couldn't save to the catalog: " + err.message;
+        btn.disabled = false; btn.textContent = "Save to catalog";
+      }
+    });
+  }
+
+  async function appendCatalogRow(vals){
+    const st = catalogState;
+    if(!/\.xlsx$|\.xlsm$/i.test(st.file.name)) throw new Error("only .xlsx catalog files can be updated from the app; save the catalog as .xlsx in Excel first");
+    const fh = st.file.handle;
+    const buf = await fsReadFile(fh);
+    // 1) backup copy, so a bad write can always be undone
+    const stamp = new Date().toISOString().replace(/[:T]/g,"-").slice(0,19);
+    const bdir = await rootDirHandle.getDirectoryHandle(CATALOG_BACKUP_FOLDER, { create:true });
+    const bname = st.file.name.replace(/(\.[^.]+)$/, ` ${stamp}$1`);
+    await fsWriteFile(await fsCreateFile(bdir, bname), buf);
+    // 2) append the row with ExcelJS, keeping the sheet's formatting
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(buf);
+    const ws = wb.getWorksheet(st.sheet) || wb.worksheets[0];
+    const col = (k) => st.idx[k] >= 0 ? st.idx[k] + 1 : 0;   // ExcelJS columns are 1-based
+    const hasData = (r) => { let any = false; ws.getRow(r).eachCell({ includeEmpty:false }, c => { if(c.value !== null && c.value !== "") any = true; }); return any; };
+    let last = ws.rowCount;
+    while(last > st.headerRow + 1 && !hasData(last)) last--;
+    const target = last + 1;
+    const src = ws.getRow(last), dst = ws.getRow(target);
+    const maxCol = Math.max(ws.columnCount, ...Object.values(st.idx).map(i => i + 1));
+    for(let c = 1; c <= maxCol; c++){
+      const s = src.getCell(c).style;
+      if(s && Object.keys(s).length) dst.getCell(c).style = JSON.parse(JSON.stringify(s));
+    }
+    if(src.height) dst.height = src.height;
+    const put = (k, v) => { if(col(k) && v !== "") dst.getCell(col(k)).value = v; };
+    put("sl", vals.sl && /^\d+$/.test(vals.sl) ? Number(vals.sl) : (vals.sl || ""));
+    put("category", vals.category || "");
+    put("family", vals.family || "");
+    put("subcat", vals.subcat || "");
+    put("pn", vals.partNumber);
+    put("description", vals.description || "");
+    dst.commit();
+    const out = await wb.xlsx.writeBuffer();
+    await fsWriteFile(fh, out);
+  }
+
+  function revealCatalogProduct(partNumber){
+    if(!catalogState || !catalogState.rows) return;
+    const r = catalogState.rows.find(x => x.key === normKey(partNumber));
+    if(!r) return;
+    catUI.expanded.add(famKey(r)); catUI.collapsedSubs.delete(subKey(r));
+    renderCatalogRows();
+    const tr = libraryContent.querySelector(`tr.cat-row[data-id="${r.id}"]`);
+    if(tr){ tr.scrollIntoView({ block:"center" }); tr.classList.add("flash"); setTimeout(() => tr.classList.remove("flash"), 2600); }
   }
 
   async function openCatalogRow(row, fromCreateButton, sectionKey){
