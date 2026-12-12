@@ -3992,7 +3992,9 @@
         if(FILE_SECTION_TABS[tab].canWrite && f.path.indexOf("/") === -1 && /\.(txt|md|markdown)$/i.test(name)){
           body.innerHTML = `<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;">
             <button class="btn btn-accent btn-sm" data-act="save-note">Save note</button>
-            <span class="hint" style="margin:0;" data-act="note-status">Saved</span></div>
+            <span class="hint" style="margin:0;" data-act="note-status">Saved</span>
+            <div class="spacer" style="flex:1;"></div>
+            <button class="btn btn-danger btn-sm" data-act="delete-note">Delete note</button></div>
             <textarea class="input fs-note"></textarea>`;
           const ta = body.querySelector("textarea"), status = body.querySelector('[data-act="note-status"]');
           ta.value = text;
@@ -4004,6 +4006,19 @@
               f.file = await f.handle.getFile();
               showToast("Note saved", "success");
             }catch(e){ showToast("Couldn't save note: " + e.message, "error"); }
+          });
+          body.querySelector('[data-act="delete-note"]').addEventListener("click", async () => {
+            const choice = await choiceDialog(`Delete "${name}"?`,
+              `This note will be deleted forever and cannot be restored. The file ${name} will be removed from the ${SECTION_BY_KEY[tab].folder} folder.`,
+              [{ v:"del", label:"Delete forever", cls:"btn-danger" }, { v:null, label:"Cancel" }]);
+            if(choice !== "del") return;
+            try{
+              const folder = await getSectionFolder(tab, false);
+              await folder.removeEntry(name);
+              fsNoteDirty = false;
+              showToast(`Deleted ${name}`, "success");
+              await renderFileSection(tab);
+            }catch(e){ showToast("Couldn't delete note: " + e.message, "error"); }
           });
         } else {
           const pre = document.createElement("pre"); pre.textContent = text; body.appendChild(pre);
