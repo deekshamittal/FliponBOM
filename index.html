@@ -536,6 +536,41 @@
   .ap-actions .btn{white-space:nowrap;}
   .ap-grid textarea.input{font-family:var(--font-ui);}
   .cat-table tr.cat-row.flash td{background:var(--amber-dim);transition:background 1s;}
+
+  /* ---- Variants ---- */
+  .variant-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 20px;background:#F4F0FB;border-bottom:1px solid var(--line);font-size:12.5px;}
+  .variant-bar[hidden]{display:none;}
+  .variant-bar.base{background:var(--bg-panel-2);}
+  .v-pill{background:var(--violet);color:#fff;border-radius:3px;padding:2px 7px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+  .v-link{color:var(--cyan);font-weight:600;font-family:var(--font-mono);}
+  .v-count{display:inline-flex;gap:6px;align-items:center;}
+  .vb{display:inline-block;font-size:10px;font-weight:600;padding:1px 6px;border-radius:3px;border:1px solid;margin-left:6px;white-space:nowrap;}
+  .vb-added{color:var(--green);border-color:var(--green);background:var(--green-dim);}
+  .vb-replaced{color:var(--amber);border-color:var(--amber);background:var(--amber-dim);}
+  .vb-deleted{color:var(--red);border-color:var(--red);background:var(--red-dim);}
+  .v-warn{width:100%;color:var(--red);font-size:12px;}
+  .v-help{width:100%;color:var(--text-muted);font-size:11.5px;}
+  .tree-row.v-deleted .row-desc,.tree-row.v-deleted .row-cost{text-decoration:line-through;color:var(--text-faint);}
+  .tree-row.v-deleted{opacity:.7;}
+  .tree-row.v-added{box-shadow:inset 3px 0 0 var(--green);}
+  .tree-row.v-replaced{box-shadow:inset 3px 0 0 var(--amber);}
+  .v-detail{margin:0 0 12px;padding:8px 12px;border-radius:4px;font-size:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .v-detail-base{background:var(--bg-panel-2);color:var(--text-muted);}
+  .v-detail-added{background:var(--green-dim);color:var(--green);}
+  .v-detail-replaced{background:var(--amber-dim);color:var(--text);}
+  .v-detail-deleted{background:var(--red-dim);color:var(--red);}
+  #proc-variant-bar{display:inline-flex;align-items:center;gap:4px;font-size:12px;}
+  #proc-variant-bar:empty{display:none;}
+  #proc-variant-bar .btn{margin-left:8px;}
+  .pnode.v-added{outline:2px solid var(--green);outline-offset:2px;}
+  .pnode.v-replaced{outline:2px solid var(--amber);outline-offset:2px;}
+  .pnode.v-deleted{opacity:.45;outline:2px dashed var(--red);outline-offset:2px;}
+  .pnode.v-deleted .pnode-name{text-decoration:line-through;}
+  .v-del-step{font-size:11px;color:var(--red);margin-left:8px;white-space:nowrap;}
+  .v-del-step a{color:var(--cyan);}
+  .v-step-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .cat-variant{font-size:11px;color:var(--violet);margin-bottom:4px;}
+  [hidden]{display:none !important;}
 </style>
 </head>
 <body>
@@ -618,10 +653,12 @@
     <div style="display:flex;align-items:center;gap:12px;padding:8px 20px;border-bottom:1px solid var(--line);background:var(--bg-panel);">
       <span id="save-status" class="hint"></span>
       <div class="spacer"></div>
+      <button class="btn btn-ghost" id="btn-make-variant" hidden title="Build this product from another product's BOM and production process, with changes">Make this a variant&hellip;</button>
       <button class="btn btn-undo" id="btn-undo" disabled title="Undo the last change to this BOM (Ctrl+Z / ⌘Z)">&#8630; Undo last change</button>
       <button class="btn btn-accent" id="btn-save">Save BOM</button>
     </div>
 
+    <div id="variant-bar" class="variant-bar" hidden></div>
     <div class="main" id="main-split">
       <section class="tree-panel" id="tree-panel">
         <button class="tree-toggle-btn" id="btn-toggle-tree" title="Collapse structure panel">&#9664;</button>
@@ -672,6 +709,7 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
         <span id="proc-issues-count">0 data notes</span>
       </div>
+      <span id="proc-variant-bar"></span>
       <button class="btn btn-sm btn-ghost" id="btn-proc-replace">Replace file&hellip;</button>
       <div class="icon-btn" id="proc-zoom-out" title="Zoom out">&minus;</div>
       <span class="proc-zoom-readout" id="proc-zoom-readout">100%</span>
@@ -850,7 +888,7 @@
   }
   function unitCost(n){
     if(!n.children || n.children.length===0) return Number(n.unitCost)||0;
-    return n.children.reduce((s,c)=> s + qtyNum(c.qty) * unitCost(c), 0);
+    return n.children.reduce((s,c)=> isVariantDeleted(c) ? s : s + qtyNum(c.qty) * unitCost(c), 0);
   }
   function extCost(n){ return qtyNum(n.qty) * unitCost(n); }
   function countAll(list){ let c=0; (list||[]).forEach(n=>{c+=1+countAll(n.children);}); return c; }
@@ -863,7 +901,7 @@
     }
     return null;
   }
-  function deepClone(n){ return Object.assign({}, n, {id:newId(), children:(n.children||[]).map(deepClone)}); }
+  function deepClone(n){ const c = Object.assign({}, n, {id:newId(), children:(n.children||[]).map(deepClone)}); delete c._v; return c; }
 
   /* =========================================================
      STATE
@@ -1078,6 +1116,7 @@
   async function sectionFileCounts(productHandle){
     const counts = {};
     const present = {};
+    let variantOf = "";
     try{
       const map = await findSectionFolders(productHandle);
       for(const s of SECTIONS){
@@ -1090,6 +1129,19 @@
         }
         counts[s.key] = n;
       }
+      // is this product a variant? (its BOM Tree holds a "Variant Definition" file)
+      if(map.bom){
+        for await (const [nm, h] of map.bom.entries()){
+          if(h.kind !== "file" || !/^variant definition.*\.xlsx$/i.test(nm)) continue;
+          try{
+            const wb = XLSX.read(new Uint8Array(await (await h.getFile()).arrayBuffer()), { type:"array", sheets:["Variant"] });
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets["Variant"], { header:1, defval:null });
+            const r = rows.find(x => x && normKey(x[0]) === "basepartnumber");
+            if(r && r[1]) variantOf = String(r[1]).trim();
+          }catch(e){ /* unreadable -- ignore */ }
+          break;
+        }
+      }
       // older layout: BOM / process / media sitting loose in the product folder itself
       for await (const [nm, h] of productHandle.entries()){
         if(h.kind !== "file") continue;
@@ -1097,7 +1149,7 @@
         else if(MEDIA_IMAGE_RE.test(nm) || MEDIA_VIDEO_RE.test(nm)){ counts.media = (counts.media||0) + 1; }
       }
     }catch(e){ /* unreadable -- leave empty */ }
-    return { counts, present };
+    return { counts, present, variantOf };
   }
 
   async function fsListProductFolders(){
@@ -1118,6 +1170,10 @@
       const wb = XLSX.read(buf, { type:"array" });
       const sheetName = wb.SheetNames[0];
       if(!sheetName) return null;
+      if(wb.Sheets["Variant"]){
+        const a1 = wb.Sheets["Variant"]["A1"];
+        if(a1 && /variant definition/i.test(String(a1.v))) return "variant";
+      }
       const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header:1, defval:null });
       const bomHeaderRow = rows[21]; // row 22, 0-indexed
       if(bomHeaderRow && String(bomHeaderRow[0]||"").trim()==="Level" && String(bomHeaderRow[1]||"").trim()==="Item Number"){
@@ -1134,7 +1190,7 @@
   // Scan one product folder: find its BOM file, its Process file, its media
   // files, and (if present) a "media" sub-folder to also pull media from.
   async function classifyProductFolder(folderHandle){
-    const result = { bom:null, process:null, media:[], mediaFolderHandle:null, sections:{} };
+    const result = { bom:null, process:null, variant:null, media:[], mediaFolderHandle:null, sections:{} };
     const entries = [];
     let mediaFolderHandle = null;
     result.sections = await findSectionFolders(folderHandle);
@@ -1152,6 +1208,7 @@
           const sig = classifyXlsxSignature(await fsReadFile(f.handle));
           if(sig === "bom" && !result.bom) result.bom = f;
           else if(sig === "process" && !result.process) result.process = f;
+          else if(sig === "variant" && !result.variant) result.variant = f;
         }catch(e){ /* skip unreadable */ }
       }
       // a routing sheet in its own folder may not carry the "Step ID" header -- still use it
@@ -1388,9 +1445,15 @@
       byItemNumber[rw.itemNumber] = n;
       return n;
     });
-    nodes.forEach(n=>{
-      if(n._parentNum && byItemNumber[n._parentNum]) byItemNumber[n._parentNum].children.push(n);
-      else bom.tree.push(n);
+    // Parent Item Number wins when it points at a real item; otherwise the Level column decides
+    // (so items without item numbers keep their place in the tree when the file is reopened).
+    const levelStack = [];
+    nodes.forEach((n, i)=>{
+      const lvl = Math.max(1, rows[i].level || 1);
+      let parent = (n._parentNum && byItemNumber[n._parentNum] && byItemNumber[n._parentNum] !== n) ? byItemNumber[n._parentNum] : null;
+      if(!parent && lvl > 1) parent = levelStack[lvl - 2] || null;
+      if(parent) parent.children.push(n); else bom.tree.push(n);
+      levelStack[lvl - 1] = n; levelStack.length = lvl;
       delete n._parentNum;
     });
 
@@ -1649,7 +1712,8 @@
     }).join("");
     const note = !r.folder ? `<div class="sec-note"><span class="cat-nofolder">No folder yet</span> <button class="btn btn-sm btn-ghost" data-create="${r.id}">Create folder</button></div>`
       : !s ? `<div class="sec-note muted">checking&hellip;</div>` : "";
-    return note + `<div class="sec-links${r.folder ? "" : " nofolder"}">${links}</div>`;
+    const vt = s && s.variantOf ? `<div class="cat-variant">Variant of <b>${esc(s.variantOf)}</b></div>` : "";
+    return vt + note + `<div class="sec-links${r.folder ? "" : " nofolder"}">${links}</div>`;
   }
 
   // Landing table: Product Family (level 1) > Sub-category (level 2) > product rows.
@@ -2028,6 +2092,7 @@
     document.getElementById("media-grid").innerHTML = "";
     processTabLoaded = false; mediaTabLoaded = false;
     fileTabLoaded = {};
+    currentVariant = null;
     ["founders","archived","factory"].forEach(k => { document.getElementById("tab-"+k).innerHTML = ""; });
 
     libraryContent.scrollTop = 0;
@@ -2046,6 +2111,10 @@
   }
 
   async function loadBomTab(){
+    currentVariant = null;
+    if(currentProductFiles && currentProductFiles.variant && !currentProductFiles.bom){
+      if(await loadVariantForCurrentProduct()) return;
+    }
     if(currentProductFiles && currentProductFiles.bom){
       try{
         const buf = await fsReadFile(currentProductFiles.bom.handle);
@@ -2062,8 +2131,10 @@
       currentFileHandle = null;
     }
     openEditor();
+    renderVariantBar();
   }
 
+  document.getElementById("btn-make-variant").addEventListener("click", openMakeVariantForm);
   document.getElementById("btn-pick-folder").addEventListener("click", async () => {
     if(await fsPickFolder()){ catalogState = null; renderLibrary(); }
   });
@@ -2254,12 +2325,13 @@
       : '<span class="chevron chevron--empty"></span>';
     const thumb = n.image ? `<img class="row-thumb thumb-clickable" src="${n.image}">` : '';
     let html = '<li class="tree-li"><div class="tree-row-wrap">';
-    html += `<div class="tree-row${selected?' selected':''}${n.id===dndSourceId?' dnd-source':''}" data-id="${n.id}" tabindex="0" draggable="true" title="Drag onto another item to move it (with its sub-items) under that item">`;
+    const vst = variantStatus(n);
+    html += `<div class="tree-row${selected?' selected':''}${n.id===dndSourceId?' dnd-source':''}${vst ? ' v-'+vst : ''}" data-id="${n.id}" tabindex="0" draggable="true" title="Drag onto another item to move it (with its sub-items) under that item">`;
     html += chevron;
     html += `<span class="chip" style="color:${meta.color};border-color:${meta.color};" title="${esc(n.itemType)}">${meta.code}</span>`;
     if(thumb) html += thumb;
     html += '<div class="row-main">';
-    html += `<div class="row-line1"><span class="row-desc">${esc(n.description||"(untitled)")}</span><span class="row-cost">${fmtCurrency(ext)}</span></div>`;
+    html += `<div class="row-line1"><span class="row-desc">${esc(n.description||"(untitled)")}</span>${variantBadgeHTML(n)}<span class="row-cost">${fmtCurrency(ext)}</span></div>`;
     html += `<div class="row-line2"><span class="row-itemnum">${esc(n.itemNumber||"\u2014")}</span>`;
     if(qtyNum(n.qty)!==1 || isFractionQty(n.qty)) html += `<span>&times; ${esc(qtyText(n.qty))}${n.uom?' '+esc(n.uom):''}</span>`;
     html += `<span class="row-dot" style="background:${n.makeBuy==='Buy'?'var(--amber)':'var(--green)'};" title="${esc(n.makeBuy)}"></span>`;
@@ -2336,6 +2408,7 @@
     setTimeout(()=> moveWarnEl.querySelector(".mw-cancel").focus(), 0);
   }
   function moveNode(srcId, targetId, zone){
+    if(variantBlocksMove(srcId)) return false;
     if(targetId && isSameOrDescendant(srcId, targetId)){
       showToast("Can't move an item into itself or one of its own sub-items.", "error");
       return false;
@@ -2545,6 +2618,7 @@
     renderTree(); renderDetail(); markDirty();
   }
   function deleteNode(id){
+    if(variantHandleDelete(id)) return;
     const loc = locate(id);
     if(!loc) return;
     const descCount = countAll(loc.node.children);
@@ -2565,7 +2639,7 @@
     return TYPE_NAMES.map(t=>`<option value="${t}"${t===current?' selected':''}>${t}</option>`).join("");
   }
   function breakdownHTML(n){
-    const rows = n.children.map(c=>
+    const rows = n.children.filter(c => !isVariantDeleted(c)).map(c=>
       `<div class="breakdown-row"><span>${esc(qtyText(c.qty))} \u00d7 ${esc(c.description||c.itemNumber||"item")}${isFractionQty(c.qty) ? ` <span class="hint" style="display:inline;">(${+qtyNum(c.qty).toFixed(6)} \u00d7 ${fmtCurrency(unitCost(c))})</span>` : ""}</span><span>${fmtCurrency(qtyNum(c.qty)*unitCost(c))}</span></div>`
     ).join("");
     return `<div class="breakdown"><div class="breakdown-title">How this cost is calculated</div>${rows}
@@ -2591,6 +2665,7 @@
     html += `<input class="input input-title" data-field="description" value="${esc(n.description)}" placeholder="Item description">`;
     html += `<input class="input input-mono input-itemnum" data-field="itemNumber" value="${esc(n.itemNumber)}" placeholder="Item number">`;
     html += '</div></div>';
+    html += variantDetailBannerHTML(n);
 
     html += '<div class="detail-actions">';
     html += '<button class="btn btn-sm btn-accent" data-action="add-child">+ Add child</button>';
@@ -2640,6 +2715,7 @@
 
     detailEl.innerHTML = html;
     attachDetailListeners(n);
+    if(currentVariant) attachVariantDetailActions(n);
   }
   const NUMERIC_FIELDS = new Set(["unitCost","leadTime"]);
   function qtyHintText(q, hasParent){
@@ -2676,7 +2752,8 @@
           const ecEl = document.getElementById("ext-cost-readout");
           if(ecEl) ecEl.textContent = fmtCurrency(extCost(n));
         }
-        if(TREE_AFFECTING.has(field)) renderTree();
+        if(TREE_AFFECTING.has(field) || currentVariant) renderTree();
+        if(currentVariant){ renderVariantBar(); const vb = detailEl.querySelector(".v-detail"); if(vb && !vb.contains(el)){ vb.outerHTML = variantDetailBannerHTML(n); attachVariantDetailActions(n); } }
         if(el.tagName === "SELECT") renderDetail();
         markDirty();
       });
@@ -2725,6 +2802,10 @@
   /* ---- save ---- */
   document.getElementById("btn-save").addEventListener("click", async ()=>{
     if(!currentProductHandle){ showToast("No product folder open", "error"); return; }
+    if(currentVariant){
+      try{ await saveVariant(); }catch(e){ showToast("Save failed: " + e.message, "error"); }
+      return;
+    }
     try{
       if(!currentFileHandle){
         // first save for this product -- create the BOM file inside its folder
@@ -3049,6 +3130,10 @@
   }
 
   async function loadProcessTab(){
+    document.getElementById("btn-proc-replace").hidden = false;
+    document.getElementById("btn-proc-choose").hidden = false;
+    document.getElementById("proc-variant-bar").innerHTML = "";
+    if(currentVariant){ await loadVariantProcessTab(); return; }
     if(currentProductFiles && currentProductFiles.process){
       currentProcessFileHandle = currentProductFiles.process.handle;
       currentProcessFileName = currentProductFiles.process.name;
@@ -3152,12 +3237,13 @@
         outputEls[id] = box;
       }
 
-      const node = pEl("div","pnode exec-"+step.execClass);
+      const node = pEl("div","pnode exec-"+step.execClass + (step._vstatus ? " v-"+step._vstatus : ""));
       node.dataset.id = id;
       node.innerHTML = `
         <div class="pnode-id">${esc(id)}</div>
         <div class="pnode-name">${esc(step.name)}</div>
         <div class="pnode-vendor"><span class="pexec-dot"></span><span>${esc(step.vendor || step.execution || "\u2014")}</span></div>
+        ${step._vstatus ? `<div class="vb vb-${step._vstatus}" style="margin-top:5px;">${step._vstatus === "added" ? "Added" : step._vstatus === "replaced" ? "Replaced" : "Deleted"}</div>` : ""}
       `;
       node.addEventListener("click", () => selectProcessStep(id));
       canvas.appendChild(node);
@@ -3184,17 +3270,23 @@
     // ---- pass 4: lane row heights + Y positions (swimlanes replace the
     // old free vertical packing — every step's Y is fixed by which lane
     // it belongs to, so hand-offs between lanes read as a clean row jump)
-    const laneTop = [], laneHeight = [], laneTopExt = [], laneNodeHMax = [];
+    const laneTop = [], laneHeight = [], laneTopExt = [], laneNodeHMax = [], laneUnit = [];
+    // steps that share a lane AND a column (parallel steps) are stacked in "slots" so they never overlap
+    const SLOT_GAP = 24, slotOf = {}, laneSlots = lanes.map(() => 1);
+    { const seen = {}; PROC_ORDER.forEach(id => { const li = laneIndexOf[id], k = li + "|" + depth[id]; const n = seen[k] || 0; slotOf[id] = n; seen[k] = n + 1; laneSlots[li] = Math.max(laneSlots[li], n + 1); }); }
     let curY = PROC_ROW_MARGIN_T;
-    lanes.forEach(lane => {
+    lanes.forEach((lane, li) => {
       const topExt = Math.max(0, ...lane.memberIds.map(id => size[id].inputH ? size[id].inputH + PROC_IO_GAP : 0));
       const botExt = Math.max(0, ...lane.memberIds.map(id => size[id].outputH ? size[id].outputH + PROC_IO_GAP : 0));
       const nodeHMax = Math.max(...lane.memberIds.map(id => size[id].nodeH));
       laneTopExt.push(topExt);
       laneNodeHMax.push(nodeHMax);
       laneTop.push(curY);
-      laneHeight.push(topExt + nodeHMax + botExt);
-      curY += topExt + nodeHMax + botExt + PROC_LANE_GAP;
+      const unit = topExt + nodeHMax + botExt;
+      laneUnit.push(unit);
+      const hgt = unit * laneSlots[li] + SLOT_GAP * (laneSlots[li] - 1);
+      laneHeight.push(hgt);
+      curY += hgt + PROC_LANE_GAP;
     });
 
     const layout = {};
@@ -3203,7 +3295,7 @@
       const d = depth[id];
       const centerX = colX[d] + colWidth[d]/2;
       const li = laneIndexOf[id];
-      const nodeCenterY = laneTop[li] + laneTopExt[li] + laneNodeHMax[li]/2;
+      const nodeCenterY = laneTop[li] + slotOf[id] * (laneUnit[li] + SLOT_GAP) + laneTopExt[li] + laneNodeHMax[li]/2;
       const ySt = nodeCenterY - s.nodeH/2;
       const nodeX = centerX - s.nodeW/2;
       layout[id] = {
@@ -3608,8 +3700,10 @@
     if(step.description) html += `<div class="pdrawer-section"><div class="pdrawer-section-title">Description</div><div class="pdrawer-body-text">${esc(step.description)}</div></div>`;
     if(step.qc) html += `<div class="pdrawer-section"><div class="pdrawer-section-title">QC &amp; final steps</div><div class="pdrawer-body-text">${esc(step.qc)}</div></div>`;
     if(step.notes) html += `<div class="pdrawer-section"><div class="pdrawer-section-title">Notes</div><div class="pdrawer-body-text">${esc(step.notes)}</div></div>`;
+    html = html.replace('<div class="pdrawer-badges">', variantStepActionsHTML(step) + '<div class="pdrawer-badges">');
 
     wrap.innerHTML = html;
+    if(currentVariant) attachVariantStepActions(wrap, step);
     document.getElementById("proc-drawer-close").addEventListener("click", deselectProcessStep);
     wrap.querySelectorAll("[data-goto]").forEach(chip=>{
       chip.addEventListener("click", () => {
@@ -3930,6 +4024,623 @@
     }
   }
 
+
+  /* =========================================================
+     PRODUCT VARIANTS
+     A variant is its own catalog product and folder. Instead of a full
+     BOM it keeps a "Variant Definition.xlsx" in its BOM Tree folder:
+       - which base product it comes from
+       - BOM changes: Replace / Add / Delete parts of the base BOM
+       - Process changes: Replace / Add / Delete steps of the base routing
+     The variant's BOM and process are rebuilt from the base every time
+     it is opened, so changes to the base flow through automatically.
+  ========================================================= */
+  const VARIANT_FILE_NAME = "Variant Definition.xlsx";
+  const VARIANT_ITEM_FIELDS = ["itemNumber","description","partDescription","itemType","qty","uom","spec","makeBuy",
+    "vendor","vendorId","vendorPN","processSteps","unitCost","leadTime","comments"];
+  const BOM_CHANGE_COLS = [["Change","change"],["Target (base item)","target"],["Parent (for Add)","parent"],["Key","key"],
+    ["Item Number","itemNumber"],["Item Description","description"],["Description","partDescription"],["Item Type","itemType"],
+    ["Qty per Parent","qty"],["UOM","uom"],["Material Spec","spec"],["Make/Buy","makeBuy"],["Vendor","vendor"],["Vendor ID","vendorId"],
+    ["Vendor Part # / Tool #","vendorPN"],["Process Steps","processSteps"],["Unit Cost","unitCost"],["Lead Time (Days)","leadTime"],["Comments","comments"]];
+  const PROC_CHANGE_COLS = [["Change","change"],["Step ID","id"],["Step Name","name"],["Parent Sub-Assembly","parentSubAssembly"],
+    ["Predecessor(s)","predecessorRaw"],["Execution","execution"],["Work Center / Vendor","vendor"],["Flow Type","flowType"],
+    ["Step Description","description"],["Inputs","inputs"],["Output Item Code","outputCode"],["Output Item Name","outputName"],["QC","qc"],["Notes","notes"]];
+  const VARIANT_HEADER_ROWS = [["Base Part Number","base"],["Variant Part Number","partNumber"],["Internal Project Name","internalProjectName"],
+    ["Date","date"],["Created By","createdBy"],["Approved By","approvedBy"],["Product Description","productDescription"],["Notes","notes"]];
+
+  let currentVariant = null;   // set while the open product is a variant
+
+  /* ---- base BOM keys: how a change points at a base item ----
+     The item number when it is unique in the base BOM, otherwise the path of descriptions ("Frame > Bracket"). */
+  function assignBaseKeys(tree){
+    const counts = {};
+    (function count(list){ list.forEach(n => { const k = String(n.itemNumber||"").trim(); if(k) counts[k] = (counts[k]||0) + 1; count(n.children||[]); }); })(tree);
+    const used = new Set(), map = new Map();
+    (function walk(list, path, parentKey){
+      list.forEach(n => {
+        const desc = String(n.description||"(untitled)").trim();
+        const p = path ? path + " > " + desc : desc;
+        const inum = String(n.itemNumber||"").trim();
+        let key = inum && counts[inum] === 1 ? inum : "path:" + p;
+        if(used.has(key)){ let i = 2; while(used.has(key + " #" + i)) i++; key = key + " #" + i; }
+        used.add(key);
+        n._v = { key };
+        map.set(key, { node:n, parentKey });
+        walk(n.children || [], p, key);
+      });
+    })(tree, "", "");
+    return map;
+  }
+  const pickItem = (n) => { const o = {}; VARIANT_ITEM_FIELDS.forEach(f => o[f] = n[f]); return o; };
+  const sameVal = (a, b) => String(a == null ? "" : a).trim() === String(b == null ? "" : b).trim();
+  const itemDiffers = (n, base) => VARIANT_ITEM_FIELDS.some(f => !sameVal(n[f], base[f]));
+
+  function variantStatus(n){
+    if(!currentVariant) return null;
+    if(!n._v || n._v.added || !currentVariant.baseMap.has(n._v.key)) return "added";
+    if(n._v.deleted) return "deleted";
+    return itemDiffers(n, currentVariant.baseMap.get(n._v.key).node) ? "replaced" : "base";
+  }
+  const isVariantDeleted = (n) => !!(currentVariant && n._v && n._v.deleted && !n._v.added);
+
+  function resolveVariantBOM(baseBOM, changes){
+    const tree = structuredClone(baseBOM.tree);
+    const reIds = (list) => list.forEach(n => { n.id = newId(); reIds(n.children || []); });
+    reIds(tree);
+    const map = new Map();
+    (function index(list, parent){ list.forEach(n => { map.set(n._v.key, { node:n, siblings:list, parent }); index(n.children || [], n); }); })(tree, null);
+    const warnings = [];
+    changes.forEach(ch => {
+      const c = String(ch.change||"").toLowerCase();
+      if(c === "add"){
+        const node = makeNode(Object.assign({}, cleanItem(ch.item), { expanded:true }));
+        node._v = { key: ch.key || ("NEW-" + node.id), added:true };
+        let parentEntry = ch.parent ? map.get(ch.parent) : null;
+        if(ch.parent && !parentEntry) warnings.push(`Added part "${node.description}" was under "${ch.parent}", which is no longer in the base BOM. It is shown at the top level.`);
+        (parentEntry ? parentEntry.node.children : tree).push(node);
+        map.set(node._v.key, { node, siblings: parentEntry ? parentEntry.node.children : tree, parent: parentEntry ? parentEntry.node : null });
+        return;
+      }
+      const e = map.get(ch.target);
+      if(!e){ warnings.push(`${c === "delete" ? "Deleted" : "Replaced"} part "${ch.target.replace(/^path:/,"")}" is no longer in the base BOM, so this change was skipped.`); return; }
+      if(c === "delete") e.node._v.deleted = true;
+      else if(c === "replace") Object.assign(e.node, cleanItem(ch.item));
+    });
+    return { tree, warnings };
+  }
+  function cleanItem(it){
+    const o = {};
+    VARIANT_ITEM_FIELDS.forEach(f => { if(it && it[f] !== undefined) o[f] = it[f]; });
+    if(o.unitCost !== undefined) o.unitCost = Number(o.unitCost) || 0;
+    if(o.leadTime !== undefined) o.leadTime = (o.leadTime === "" || o.leadTime == null) ? null : Number(o.leadTime);
+    if(o.qty !== undefined) o.qty = (typeof o.qty === "string" && o.qty.includes("/")) ? o.qty.trim() : qtyNum(o.qty);
+    return o;
+  }
+
+  function computeVariantChanges(tree){
+    const out = [];
+    const used = new Set(currentVariant.baseMap.keys());
+    const keyFor = (n) => {
+      if(n._v && n._v.key && n._v.added && !currentVariant.baseMap.has(n._v.key)) { used.add(n._v.key); return n._v.key; }
+      const inum = String(n.itemNumber||"").trim();
+      let k = inum && !used.has(inum) ? inum : null;
+      for(let i = 1; !k; i++){ if(!used.has("NEW-" + i)) k = "NEW-" + i; }
+      used.add(k);
+      return k;
+    };
+    (function walk(list, parentKey){
+      list.forEach(n => {
+        const st = variantStatus(n);
+        if(st === "added"){
+          const key = keyFor(n);
+          n._v = Object.assign({}, n._v || {}, { key, added:true });
+          out.push({ change:"Add", key, parent:parentKey || "", item:pickItem(n) });
+          walk(n.children || [], key);
+          return;
+        }
+        const key = n._v.key;
+        if(st === "deleted") out.push({ change:"Delete", target:key, item:pickItem(currentVariant.baseMap.get(key).node) });
+        else if(st === "replaced") out.push({ change:"Replace", target:key, item:pickItem(n) });
+        walk(n.children || [], key);
+      });
+    })(tree, "");
+    return out;
+  }
+
+  /* ---- reading and writing the variant definition file ---- */
+  function readSheetRows(wb, name){
+    const ws = wb.Sheets[name];
+    if(!ws) return [];
+    const rows = XLSX.utils.sheet_to_json(ws, { header:1, defval:null, raw:true });
+    const hi = rows.findIndex(r => (r||[]).some(c => normKey(c) === "change"));
+    if(hi < 0) return [];
+    const hdr = rows[hi].map(c => normKey(c));
+    return rows.slice(hi + 1).filter(r => r && r.some(c => c !== null && c !== "")).map(r => {
+      const o = {}; hdr.forEach((h, i) => { o[h] = r[i]; }); return o;
+    });
+  }
+  function parseVariantWorkbook(buf){
+    const wb = XLSX.read(buf, { type:"array" });
+    const ws = wb.Sheets["Variant"];
+    if(!ws) throw new Error("this isn't a variant definition file (no \"Variant\" sheet)");
+    const rows = XLSX.utils.sheet_to_json(ws, { header:1, defval:null, raw:true });
+    const head = {};
+    rows.forEach(r => { if(!r) return; const lab = VARIANT_HEADER_ROWS.find(([l]) => normKey(l) === normKey(r[0])); if(lab) head[lab[1]] = r[1] == null ? "" : String(r[1]); });
+    const str = (v) => v == null ? "" : String(v).trim();
+    const bom = readSheetRows(wb, "BOM Changes").map(o => {
+      const g = (label) => o[normKey(label)];
+      const item = {};
+      BOM_CHANGE_COLS.slice(4).forEach(([label, f]) => { const v = g(label); item[f] = (f === "unitCost" || f === "leadTime") ? v : str(v); });
+      if(typeof g("Qty per Parent") === "number") item.qty = g("Qty per Parent");
+      return { change:str(g("Change")), target:str(g("Target (base item)")), parent:str(g("Parent (for Add)")), key:str(g("Key")), item };
+    }).filter(c => /^(add|replace|delete)$/i.test(c.change));
+    const proc = readSheetRows(wb, "Process Changes").map(o => {
+      const s = {}; PROC_CHANGE_COLS.forEach(([label, f]) => s[f] = str(o[normKey(label)])); return s;
+    }).filter(c => /^(add|replace|delete)$/i.test(c.change) && c.id);
+    return { head, bom, proc };
+  }
+
+  async function writeVariantFile(bomChanges, procChanges){
+    const wb = new ExcelJS.Workbook();
+    const navy = "FF1F4E78";
+    const styleHeader = (row) => row.eachCell(c => { c.font = { bold:true, color:{ argb:"FFFFFFFF" } }; c.fill = { type:"pattern", pattern:"solid", fgColor:{ argb:navy } }; c.alignment = { vertical:"middle", wrapText:true }; });
+    const ws = wb.addWorksheet("Variant");
+    ws.getColumn(1).width = 26; ws.getColumn(2).width = 60;
+    ws.getCell("A1").value = "Variant Definition"; ws.getCell("A1").font = { bold:true, size:14 };
+    const h = currentBOM.header;
+    const vals = { base:currentVariant.basePN, partNumber:h.partNumber, internalProjectName:h.internalProjectName, date:h.date,
+      createdBy:h.createdBy, approvedBy:h.approvedBy, productDescription:h.productDescription, notes:currentBOM.notes };
+    VARIANT_HEADER_ROWS.forEach(([label, f], i) => { ws.getCell(3 + i, 1).value = label; ws.getCell(3 + i, 1).font = { bold:true }; ws.getCell(3 + i, 2).value = vals[f] || ""; ws.getCell(3 + i, 2).alignment = { wrapText:true, vertical:"top" }; });
+    ws.getCell(13, 1).value = "This product uses its base product's BOM and production process, with the changes listed on the \"BOM Changes\" and \"Process Changes\" sheets. Edit it in the Flipon Product Workspace app.";
+    ws.mergeCells(13, 1, 13, 2); ws.getCell(13, 1).alignment = { wrapText:true }; ws.getRow(13).height = 32;
+
+    const wsB = wb.addWorksheet("BOM Changes");
+    wsB.addRow(BOM_CHANGE_COLS.map(c => c[0])); styleHeader(wsB.getRow(1));
+    BOM_CHANGE_COLS.forEach((c, i) => wsB.getColumn(i + 1).width = [9,26,22,14,14,28,28,14,12,9,18,10,16,11,16,18,11,11,24][i] || 14);
+    bomChanges.forEach(ch => {
+      const it = ch.item || {};
+      wsB.addRow(BOM_CHANGE_COLS.map(([label, f]) => {
+        if(f === "change") return ch.change;
+        if(f === "target") return ch.target || "";
+        if(f === "parent") return ch.parent || "";
+        if(f === "key") return ch.key || "";
+        if(f === "qty") return isFractionQty(it.qty) ? qtyText(it.qty) : qtyNum(it.qty);
+        if(f === "unitCost") return Number(it.unitCost) || 0;
+        if(f === "leadTime") return it.leadTime == null ? "" : it.leadTime;
+        return it[f] == null ? "" : it[f];
+      }));
+    });
+    wsB.views = [{ state:"frozen", ySplit:1 }];
+
+    const wsP = wb.addWorksheet("Process Changes");
+    wsP.addRow(PROC_CHANGE_COLS.map(c => c[0])); styleHeader(wsP.getRow(1));
+    PROC_CHANGE_COLS.forEach((c, i) => wsP.getColumn(i + 1).width = [9,10,24,20,14,12,18,12,32,30,14,20,20,24][i] || 14);
+    procChanges.forEach(ch => wsP.addRow(PROC_CHANGE_COLS.map(([, f]) => ch[f] == null ? "" : ch[f])));
+    wsP.views = [{ state:"frozen", ySplit:1 }];
+
+    if(!currentVariant.fileHandle){
+      const folder = (await getSectionFolder("bom", true)) || currentProductHandle;
+      currentVariant.fileHandle = await fsCreateFile(folder, VARIANT_FILE_NAME);
+      if(currentProductFiles) currentProductFiles.variant = { name:VARIANT_FILE_NAME, handle:currentVariant.fileHandle };
+    }
+    await fsWriteFile(currentVariant.fileHandle, await wb.xlsx.writeBuffer());
+  }
+
+  /* ---- loading a base product ---- */
+  function findCatalogFolder(pn){
+    const key = normKey(pn);
+    if(catalogState && catalogState.folderByKey && catalogState.folderByKey.has(key)) return catalogState.folderByKey.get(key);
+    return null;
+  }
+  async function loadBaseProduct(basePN){
+    let folder = findCatalogFolder(basePN);
+    if(!folder && rootDirHandle){
+      for await (const [name, handle] of rootDirHandle.entries()){
+        if(handle.kind === "directory" && normKey(name) === normKey(basePN)){ folder = { name, handle }; break; }
+      }
+    }
+    if(!folder) throw new Error(`the base product "${basePN}" has no folder`);
+    const files = await classifyProductFolder(folder.handle);
+    if(files.variant && !files.bom) throw new Error(`"${basePN}" is itself a variant. Choose its base product instead`);
+    if(!files.bom) throw new Error(`"${basePN}" has no BOM Tree yet. Build and save the base BOM first`);
+    const bom = await workbookToBOM(await fsReadFile(files.bom.handle));
+    const baseMap = assignBaseKeys(bom.tree);
+    return { folder, files, bom, baseMap };
+  }
+
+  async function loadVariantForCurrentProduct(){
+    const vf = currentProductFiles.variant;
+    let def;
+    try{ def = parseVariantWorkbook(await fsReadFile(vf.handle)); }
+    catch(e){ showToast("Couldn't read the variant definition: " + e.message, "error"); return false; }
+    currentVariant = { basePN:def.head.base || "", fileHandle:vf.handle, procChanges:def.proc, savedBomChanges:def.bom, warnings:[], base:null, baseMap:new Map() };
+    const header = Object.assign(makeBOM(currentProductName).header, {
+      partNumber:def.head.partNumber || currentProductName, internalProjectName:def.head.internalProjectName || "",
+      date:def.head.date || new Date().toISOString().slice(0,10), createdBy:def.head.createdBy || "", approvedBy:def.head.approvedBy || "",
+      productDescription:def.head.productDescription || "" });
+    try{
+      const base = await loadBaseProduct(currentVariant.basePN);
+      currentVariant.base = base; currentVariant.baseMap = base.baseMap;
+      const res = resolveVariantBOM(base.bom, def.bom);
+      currentVariant.warnings = res.warnings;
+      header.productImage = header.productImage || base.bom.header.productImage || null;
+      currentBOM = { header, notes:def.head.notes || "", tree:res.tree };
+    }catch(e){
+      currentVariant.warnings = ["Couldn't load the base product: " + e.message + "."];
+      currentBOM = { header, notes:def.head.notes || "", tree:[] };
+    }
+    currentFileHandle = null;
+    dirty = false;
+    openEditor();
+    renderVariantBar();
+    return true;
+  }
+
+  /* ---- "Make this a variant" ---- */
+  function suggestBaseFor(row){
+    if(!row || !catalogState || !catalogState.rows) return "";
+    const m = /same as\s+(.+)/i.exec(row.description || "");
+    if(!m) return "";
+    const words = m[1].replace(/[,;].*$/, "").split(/\s+/);
+    for(let n = Math.min(words.length, 4); n >= 1; n--){
+      const k = normKey(words.slice(0, n).join(" "));
+      const hit = catalogState.rows.find(r => r.key === k);
+      if(hit) return hit.partNumber;
+    }
+    return "";
+  }
+  function openMakeVariantForm(){
+    const catRow = catalogState && catalogState.byFolderKey ? catalogState.byFolderKey.get(normKey(currentProductName)) : null;
+    const pn = catRow ? catRow.partNumber : currentProductName;
+    const ov = document.createElement("div");
+    ov.className = "ap-overlay";
+    const candidates = catalogState && catalogState.rows ? catalogState.rows.filter(r => r.folder && r.key !== normKey(pn)) : [];
+    ov.innerHTML = `<div class="ap-modal" role="dialog" aria-label="Make this a variant">
+      <h3>Make ${esc(pn)} a variant</h3>
+      <div class="ap-sub">The variant starts with the base product's BOM Tree and production process. You then replace, add or delete parts and steps. Later changes to the base flow through to the variant automatically.</div>
+      <div class="ap-grid"><label class="ap-wide"><span>Base product part number <span class="ap-req">*</span></span>
+        <input class="input input-mono" data-f="base" list="mv-bases" autocomplete="off" value="${esc(suggestBaseFor(catRow))}" placeholder="e.g. AH300">
+        <datalist id="mv-bases">${candidates.map(r => `<option value="${esc(r.partNumber)}">${esc(r.description.slice(0,80))}</option>`).join("")}</datalist></label></div>
+      <div class="ap-warn" data-warn></div>
+      <div class="ap-actions"><div class="spacer"></div>
+        <button class="btn" data-act="cancel">Cancel</button>
+        <button class="btn btn-accent" data-act="ok">Create variant</button></div></div>`;
+    document.body.appendChild(ov);
+    const input = ov.querySelector('[data-f="base"]'), warn = ov.querySelector("[data-warn]");
+    input.focus();
+    ov.querySelector('[data-act="cancel"]').addEventListener("click", () => ov.remove());
+    ov.addEventListener("keydown", (e) => { if(e.key === "Escape") ov.remove(); });
+    ov.querySelector('[data-act="ok"]').addEventListener("click", async (e) => {
+      const basePN = input.value.trim();
+      if(!basePN){ warn.textContent = "Enter the base product's part number."; return; }
+      if(normKey(basePN) === normKey(pn)){ warn.textContent = "A product can't be a variant of itself."; return; }
+      e.currentTarget.disabled = true;
+      try{
+        const base = await loadBaseProduct(basePN);
+        const baseRow = catalogState && catalogState.byFolderKey ? catalogState.byFolderKey.get(normKey(base.folder.name)) : null;
+        currentVariant = { basePN: baseRow ? baseRow.partNumber : basePN, fileHandle:null, procChanges:[], savedBomChanges:[], warnings:[], base, baseMap:base.baseMap };
+        const header = Object.assign({}, currentBOM.header, { partNumber:pn,
+          productDescription: currentBOM.header.productDescription || (catRow ? catRow.description : ""),
+          productImage: currentBOM.header.productImage || base.bom.header.productImage || null });
+        currentBOM = { header, notes:currentBOM.notes || "", tree:resolveVariantBOM(base.bom, []).tree };
+        currentFileHandle = null;
+        ov.remove();
+        openEditor();
+        dirty = true; updateSaveStatus();
+        renderVariantBar();
+        processTabLoaded = false;
+        showToast(`Started from ${currentVariant.basePN}. Make your changes, then press Save BOM.`, "success");
+      }catch(err){ warn.textContent = "Couldn't use that base: " + err.message + "."; e.currentTarget.disabled = false; }
+    });
+  }
+
+  /* ---- variant bar above the BOM tree ---- */
+  function variantCounts(){
+    const c = { replaced:0, added:0, deleted:0 };
+    (function walk(list){ list.forEach(n => { const s = variantStatus(n); if(c[s] !== undefined) c[s]++; walk(n.children || []); }); })(currentBOM ? currentBOM.tree : []);
+    return c;
+  }
+  function variantsOfCurrent(){
+    if(!catalogState || !catalogState.rows) return [];
+    const me = normKey(currentProductName);
+    const out = [];
+    catalogState.status.forEach((s, folderName) => {
+      if(s.variantOf && normKey(s.variantOf) === me){
+        const row = catalogState.byFolderKey.get(normKey(folderName));
+        out.push({ folderName, pn: row ? row.partNumber : folderName });
+      }
+    });
+    return out;
+  }
+  function renderVariantBar(){
+    const bar = document.getElementById("variant-bar");
+    const mk = document.getElementById("btn-make-variant");
+    if(mk) mk.hidden = !!currentVariant || !!currentFileHandle;
+    if(!bar) return;
+    if(!currentVariant){
+      const vs = variantsOfCurrent();
+      bar.hidden = !vs.length;
+      bar.className = "variant-bar base";
+      bar.innerHTML = vs.length ? `<b>Variants of this product:</b> ${vs.map(v => `<a href="#" class="v-link" data-open="${esc(v.folderName)}">${esc(v.pn)}</a>`).join(" ")}
+        <span class="hint" style="margin:0;">They use this BOM and process with their own changes, so edits here flow through to them.</span>` : "";
+    } else {
+      const c = variantCounts();
+      const pc = currentVariant.procChanges.length;
+      bar.hidden = false;
+      bar.className = "variant-bar";
+      bar.innerHTML = `<span class="v-pill">Variant</span> of <a href="#" class="v-link" data-open-base="1">${esc(currentVariant.basePN || "?")}</a>
+        <span class="v-count"><span class="vb vb-replaced">${c.replaced} replaced</span><span class="vb vb-added">${c.added} added</span><span class="vb vb-deleted">${c.deleted} deleted</span>
+        <span class="hint" style="margin:0 0 0 6px;">${pc} process change${pc === 1 ? "" : "s"}</span></span>
+        <div class="spacer"></div>
+        <button class="btn btn-sm btn-ghost" data-act="v-export" title="Download this variant's complete BOM (base plus changes) as a normal BOM Excel file">Export full BOM</button>
+        ${currentVariant.warnings.length ? `<div class="v-warn">${currentVariant.warnings.map(w => "&#9888; " + esc(w)).join("<br>")}</div>` : ""}
+        <div class="v-help">Edit any base part to <b>replace</b> it, use <b>+ Add child</b> to <b>add</b> parts, and <b>Delete</b> to remove a base part from this variant (it stays listed, struck through, so you can restore it). Press <b>Save BOM</b> to save the changes.</div>`;
+    }
+    bar.querySelectorAll("[data-open]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); openOtherProduct(a.dataset.open); }));
+    const ob = bar.querySelector("[data-open-base]");
+    if(ob) ob.addEventListener("click", (e) => { e.preventDefault(); if(currentVariant.base) openOtherProduct(currentVariant.base.folder.name, currentVariant.base.folder.handle); });
+    const ex = bar.querySelector('[data-act="v-export"]');
+    if(ex) ex.addEventListener("click", exportVariantFullBOM);
+  }
+  async function openOtherProduct(folderName, handle){
+    if(dirty && !confirm("You have unsaved changes. Leave without saving?")) return;
+    const f = handle ? { name:folderName, handle } : (catalogState && catalogState.folders.find(x => x.name === folderName));
+    if(!f){ showToast("Couldn't find that product's folder", "error"); return; }
+    dirty = false;
+    await openProduct({ name:f.name, handle:f.handle });
+  }
+  async function exportVariantFullBOM(){
+    const strip = (list) => list.filter(n => !isVariantDeleted(n)).map(n => { const c = Object.assign({}, n); delete c._v; c.children = strip(n.children || []); return c; });
+    const bom = { header:currentBOM.header, notes:currentBOM.notes, tree:strip(currentBOM.tree) };
+    const wb = await bomToWorkbook(bom);
+    const blob = new Blob([await wb.xlsx.writeBuffer()], { type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = safeFolderName(currentBOM.header.partNumber || currentProductName) + " - full BOM.xlsx";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  async function saveVariant(){
+    const bomChanges = computeVariantChanges(currentBOM.tree);
+    await writeVariantFile(bomChanges, currentVariant.procChanges);
+    currentVariant.savedBomChanges = bomChanges;
+    dirty = false; updateSaveStatus(); markSavedState();
+    renderVariantBar();
+    showToast(`Variant saved: ${bomChanges.length} BOM change${bomChanges.length === 1 ? "" : "s"}`, "success");
+  }
+
+  /* ---- tree / detail hooks ---- */
+  function variantBadgeHTML(n){
+    const s = variantStatus(n);
+    if(!s || s === "base") return "";
+    return `<span class="vb vb-${s}">${s === "added" ? "Added" : s === "replaced" ? "Replaced" : "Deleted"}</span>`;
+  }
+  function variantDetailBannerHTML(n){
+    const s = variantStatus(n);
+    if(!s) return "";
+    const baseName = esc(currentVariant.basePN);
+    if(s === "base") return `<div class="v-detail v-detail-base">Base part from ${baseName}. Editing any field replaces it in this variant only.</div>`;
+    if(s === "added") return `<div class="v-detail v-detail-added">Added in this variant (not in ${baseName}).</div>`;
+    const b = currentVariant.baseMap.get(n._v.key).node;
+    if(s === "deleted") return `<div class="v-detail v-detail-deleted">Deleted from this variant. <button class="btn btn-sm" data-vact="restore">Restore</button></div>`;
+    const diffs = VARIANT_ITEM_FIELDS.filter(f => !sameVal(n[f], b[f]));
+    const label = { itemNumber:"Item number", description:"Item description", partDescription:"Description", itemType:"Item type", qty:"Qty", uom:"UOM", spec:"Material spec", makeBuy:"Make/Buy", vendor:"Vendor", vendorId:"Vendor ID", vendorPN:"Vendor part #", processSteps:"Process steps", unitCost:"Unit cost", leadTime:"Lead time", comments:"Comments" };
+    return `<div class="v-detail v-detail-replaced">Replaced in this variant. In ${baseName}: ${diffs.map(f => `${label[f]} <b>${esc(f === "unitCost" ? fmtCurrency(b[f]) : (b[f] == null || b[f] === "" ? "(blank)" : b[f]))}</b>`).join(", ")}.
+      <button class="btn btn-sm" data-vact="restore">Restore base part</button></div>`;
+  }
+  function attachVariantDetailActions(n){
+    const btn = detailEl.querySelector('[data-vact="restore"]');
+    if(!btn) return;
+    btn.addEventListener("click", () => {
+      const b = currentVariant.baseMap.get(n._v.key).node;
+      n._v.deleted = false;
+      VARIANT_ITEM_FIELDS.forEach(f => n[f] = b[f]);
+      renderTree(); renderDetail(); markDirty(); renderVariantBar();
+    });
+  }
+  // Returns true when the variant handled the delete itself
+  function variantHandleDelete(id){
+    if(!currentVariant) return false;
+    const loc = locate(id);
+    if(!loc) return true;
+    const s = variantStatus(loc.node);
+    if(s === "added") return false;              // parts added in the variant are really removed
+    loc.node._v.deleted = !loc.node._v.deleted;  // base parts are marked, so they can be restored
+    renderTree(); renderDetail(); markDirty(); renderVariantBar();
+    return true;
+  }
+  function variantBlocksMove(srcId){
+    if(!currentVariant) return false;
+    const loc = locate(srcId);
+    if(loc && variantStatus(loc.node) !== "added"){
+      showToast("Base parts can't be moved in a variant. Delete it here and add a new part where you need it.", "error");
+      return true;
+    }
+    return false;
+  }
+
+  /* ---- production process for variants ---- */
+  function procExecClass(step){
+    const e = String(step.execution||"").toLowerCase();
+    if(/\bqc\b/i.test(step.name) || e === "qc") return "qc";
+    if(e.includes("outsourc")) return "outsourced";
+    if(e.includes("house")) return "inhouse";
+    return "unspecified";
+  }
+  const parseInputs = (s) => String(s||"").split(/[;\n]/).map(x => x.trim()).filter(Boolean).map(x => { const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(x); return m ? { item:m[1], type:m[2] || "—" } : { item:x, type:"—" }; });
+  const inputsText = (arr) => (arr || []).map(i => i.type && i.type !== "—" ? `${i.item} (${i.type})` : i.item).join("; ");
+  function stepFromChange(ch){
+    return { id:ch.id, parentSubAssembly:ch.parentSubAssembly||"", name:ch.name||"", description:ch.description||"", predecessorRaw:ch.predecessorRaw||"",
+      predecessors:[], flowType:ch.flowType||"", execution:ch.execution||"", vendor:ch.vendor||"", outputCode:ch.outputCode||null,
+      outputName:ch.outputName||null, qc:ch.qc||"", notes:ch.notes||"", inputs:parseInputs(ch.inputs) };
+  }
+  function changeFromStep(step, change){
+    const o = { change };
+    PROC_CHANGE_COLS.forEach(([, f]) => { if(f !== "change") o[f] = f === "inputs" ? inputsText(step.inputs) : (step[f] == null ? "" : String(step[f])); });
+    return o;
+  }
+  function resolveVariantProcess(base, changes){
+    const steps = structuredClone(base.steps), order = [...base.order], issues = [];
+    changes.forEach(ch => {
+      const c = ch.change.toLowerCase();
+      if(c === "add"){
+        if(steps[ch.id]){ issues.push(`Added step ${ch.id} has the same Step ID as a base step; it replaces that step.`); }
+        const s = stepFromChange(ch); s._vstatus = "added";
+        if(!steps[ch.id]){
+          const preds = s.predecessorRaw.split(/[,\n]/).map(x => x.trim()).filter(x => steps[x]);
+          const after = preds.length ? Math.max(...preds.map(p => order.indexOf(p))) : order.length - 1;
+          order.splice(after + 1, 0, ch.id);
+        }
+        steps[ch.id] = s;
+        return;
+      }
+      if(!steps[ch.id]){ issues.push(`${c === "delete" ? "Deleted" : "Replaced"} step ${ch.id} is no longer in the base process, so this change was skipped.`); return; }
+      if(c === "delete") steps[ch.id]._vstatus = "deleted";
+      else { const s = stepFromChange(ch); s._vstatus = "replaced"; steps[ch.id] = s; }
+    });
+    Object.values(steps).forEach(s => {
+      s.predecessors = String(s.predecessorRaw||"").split(/[,\n]/).map(x => x.trim()).filter(p => p && p !== s.id && steps[p]);
+      s.execClass = procExecClass(s);
+    });
+    // Deleted steps leave the diagram; whatever followed them now follows their predecessors
+    const deleted = order.filter(id => steps[id]._vstatus === "deleted").map(id => steps[id]);
+    const gone = new Set(deleted.map(s => s.id));
+    const expand = (id, seen) => { if(!gone.has(id)) return [id]; if(seen.has(id)) return []; seen.add(id); return steps[id].predecessors.flatMap(p => expand(p, seen)); };
+    const liveOrder = order.filter(id => !gone.has(id));
+    const live = {};
+    liveOrder.forEach(id => { const s = steps[id]; s.predecessors = [...new Set(s.predecessors.flatMap(p => expand(p, new Set())))]; live[id] = s; });
+    return { steps:live, order:liveOrder, issues, deleted };
+  }
+
+  async function loadVariantProcessTab(){
+    const bar = document.getElementById("proc-variant-bar");
+    document.getElementById("btn-proc-replace").hidden = true;
+    const base = currentVariant.base;
+    if(!base || !base.files.process){
+      document.getElementById("proc-empty-title").textContent = "The base product has no production process";
+      document.getElementById("proc-empty-sub").textContent = `Add a routing sheet to ${currentVariant.basePN}'s Production Process folder. This variant will then use it, with its own changes.`;
+      document.getElementById("btn-proc-choose").hidden = true;
+      document.getElementById("proc-empty-state").classList.remove("hide");
+      if(bar) bar.innerHTML = "";
+      return;
+    }
+    try{
+      if(!currentVariant.baseProc){
+        const wb = XLSX.read(new Uint8Array(await fsReadFile(base.files.process.handle)), { type:"array" });
+        currentVariant.baseProc = procParseWorkbook(wb);
+        currentVariant.baseProcIssues = PROC_ISSUES.slice();
+        currentVariant.baseProcFile = base.files.process.name;
+      }
+      renderVariantProcess(true);
+    }catch(err){
+      showToast("Couldn't read the base routing sheet: " + err.message, "error");
+    }
+  }
+  function renderVariantProcess(fit){
+    const res = resolveVariantProcess(currentVariant.baseProc, currentVariant.procChanges);
+    PROC_STEPS = res.steps; PROC_ORDER = res.order;
+    PROC_ISSUES = (currentVariant.baseProcIssues || []).concat(res.issues);
+    document.getElementById("proc-file-name").textContent = currentVariant.baseProcFile + " (from " + currentVariant.basePN + ")";
+    document.getElementById("proc-meta-part").textContent = currentBOM && currentBOM.header.partNumber || currentProductName;
+    document.getElementById("proc-meta-steps").textContent = PROC_ORDER.length + " steps";
+    const issuesBtn = document.getElementById("proc-issues-btn");
+    if(PROC_ISSUES.length){ document.getElementById("proc-issues-count").textContent = PROC_ISSUES.length + " data note" + (PROC_ISSUES.length>1?"s":""); issuesBtn.classList.add("show"); }
+    else issuesBtn.classList.remove("show");
+    document.getElementById("proc-empty-state").classList.add("hide");
+    const counts = { added:0, replaced:0, deleted:res.deleted.length };
+    Object.values(PROC_STEPS).forEach(s => { if(counts[s._vstatus] !== undefined && s._vstatus !== "deleted") counts[s._vstatus]++; });
+    const bar = document.getElementById("proc-variant-bar");
+    bar.innerHTML = `<span class="v-pill">Variant</span> of ${esc(currentVariant.basePN)}
+      <span class="vb vb-replaced">${counts.replaced} replaced</span><span class="vb vb-added">${counts.added} added</span><span class="vb vb-deleted">${counts.deleted} deleted</span>
+      ${res.deleted.map(s => `<span class="v-del-step" title="${esc(s.name)}">${esc(s.id)} deleted <a href="#" data-restore="${esc(s.id)}">Restore</a></span>`).join("")}
+      <button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
+    bar.querySelector('[data-act="add-step"]').addEventListener("click", () => openStepForm(null));
+    bar.querySelectorAll("[data-restore]").forEach(a => a.addEventListener("click", async (e) => {
+      e.preventDefault(); setProcChange(a.dataset.restore, null); renderVariantProcess(false); await persistProcChanges();
+    }));
+    deselectProcessStep();
+    renderProcessDiagram();
+    if(fit) setTimeout(() => document.getElementById("proc-zoom-fit").click(), 30);
+  }
+  function variantStepActionsHTML(step){
+    if(!currentVariant || !currentVariant.baseProc) return "";
+    const s = step._vstatus || "base";
+    const note = { base:`Base step from ${esc(currentVariant.basePN)}.`, replaced:"Replaced in this variant.", added:"Added in this variant.", deleted:"Deleted from this variant." }[s];
+    const btns = s === "base" ? `<button class="btn btn-sm" data-sact="replace">Replace in this variant</button><button class="btn btn-sm btn-danger" data-sact="delete">Delete in this variant</button>`
+      : s === "added" ? `<button class="btn btn-sm" data-sact="edit">Edit step</button><button class="btn btn-sm btn-danger" data-sact="remove">Remove step</button>`
+      : s === "replaced" ? `<button class="btn btn-sm" data-sact="edit">Edit replacement</button><button class="btn btn-sm" data-sact="restore">Restore base step</button>`
+      : `<button class="btn btn-sm" data-sact="restore">Restore step</button>`;
+    return `<div class="pdrawer-section v-step-actions"><div class="pdrawer-section-title">Variant</div><div class="pdrawer-body-text">${note}</div><div class="v-step-btns">${btns}</div></div>`;
+  }
+  async function persistProcChanges(){
+    try{
+      await writeVariantFile(currentVariant.savedBomChanges || [], currentVariant.procChanges);
+      showToast("Process change saved", "success");
+    }catch(e){ showToast("Couldn't save the process change: " + e.message, "error"); }
+  }
+  function setProcChange(id, change){
+    currentVariant.procChanges = currentVariant.procChanges.filter(c => c.id !== id);
+    if(change) currentVariant.procChanges.push(change);
+  }
+  function attachVariantStepActions(wrap, step){
+    wrap.querySelectorAll("[data-sact]").forEach(b => b.addEventListener("click", async () => {
+      const a = b.dataset.sact;
+      if(a === "replace" || a === "edit"){ openStepForm(step); return; }
+      if(a === "delete") setProcChange(step.id, { change:"Delete", id:step.id, name:step.name });
+      if(a === "remove" || a === "restore") setProcChange(step.id, null);
+      renderVariantProcess(false); renderVariantBar();
+      await persistProcChanges();
+    }));
+  }
+  function openStepForm(step){
+    const isNew = !step;
+    const isAddedStep = step && step._vstatus === "added";
+    const lanes = [...new Set(Object.values(PROC_STEPS).map(s => s.parentSubAssembly).filter(Boolean))];
+    const ids = PROC_ORDER.slice();
+    const v = step || { id:"", name:"", parentSubAssembly:"", predecessorRaw: PROC_SELECTED || "", execution:"In-house", vendor:"", flowType:"", description:"", inputs:[], outputCode:"", outputName:"", qc:"", notes:"" };
+    const F = [["id","Step ID",true],["name","Step Name"],["parentSubAssembly","Parent Sub-Assembly (lane)"],["predecessorRaw","Predecessor step(s), comma separated"],
+      ["execution","Execution"],["vendor","Work Center / Vendor"],["flowType","Flow Type"],["outputCode","Output Item Code"],["outputName","Output Item Name"],
+      ["description","Step Description",false,true],["inputs","Inputs: one per line, e.g. Bracket (Component)",false,true],["qc","QC & final steps",false,true],["notes","Notes",false,true]];
+    const ov = document.createElement("div");
+    ov.className = "ap-overlay";
+    ov.innerHTML = `<div class="ap-modal" role="dialog"><h3>${isNew ? "Add a step to this variant" : (isAddedStep ? "Edit added step " : "Replace step ") + esc(step.id)}</h3>
+      <div class="ap-sub">${isNew ? "The new step is drawn after its predecessor steps." : isAddedStep ? "" : `This replaces ${esc(step.id)} for this variant only. ${esc(currentVariant.basePN)} keeps its original step.`}</div>
+      <div class="ap-grid">${F.map(([k, label, req, area]) => `<label class="${area ? "ap-wide" : ""}"><span>${esc(label)}${req ? ' <span class="ap-req">*</span>' : ""}</span>
+        ${area ? `<textarea class="input" rows="2" data-f="${k}"></textarea>`
+          : k === "execution" ? `<select class="input" data-f="execution"><option>In-house</option><option>Outsourced</option><option>QC</option><option value="">Unspecified</option></select>`
+          : `<input class="input" data-f="${k}" autocomplete="off" ${k === "parentSubAssembly" ? 'list="sf-lanes"' : ""} ${k === "id" && !isNew ? "readonly" : ""}>`}</label>`).join("")}
+        <datalist id="sf-lanes">${lanes.map(l => `<option value="${esc(l)}">`).join("")}</datalist></div>
+      <div class="ap-warn" data-warn></div>
+      <div class="ap-actions"><span class="hint" style="margin:0;">Steps: ${esc(ids.join(", "))}</span><div class="spacer"></div>
+        <button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok">${isNew ? "Add step" : "Save step"}</button></div></div>`;
+    document.body.appendChild(ov);
+    const set = (k, val) => { const el = ov.querySelector(`[data-f="${k}"]`); if(el) el.value = val == null ? "" : val; };
+    F.forEach(([k]) => set(k, k === "inputs" ? (v.inputs || []).map(i => i.type && i.type !== "—" ? `${i.item} (${i.type})` : i.item).join("\n") : v[k]));
+    const ex = ov.querySelector('[data-f="execution"]');
+    const exv = String(v.execution||"").toLowerCase();
+    ex.value = exv.includes("outsourc") ? "Outsourced" : exv.includes("house") ? "In-house" : exv === "qc" ? "QC" : (isNew ? "In-house" : "");
+    const close = () => ov.remove();
+    ov.querySelector('[data-act="cancel"]').addEventListener("click", close);
+    ov.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
+    (isNew ? ov.querySelector('[data-f="id"]') : ov.querySelector('[data-f="name"]')).focus();
+    ov.querySelector('[data-act="ok"]').addEventListener("click", async () => {
+      const g = (k) => { const el = ov.querySelector(`[data-f="${k}"]`); return el ? el.value.trim() : ""; };
+      const id = g("id");
+      const warn = ov.querySelector("[data-warn]");
+      if(!id){ warn.textContent = "Step ID is required."; return; }
+      if(isNew && PROC_STEPS[id]){ warn.textContent = `Step ${id} already exists. Pick another Step ID.`; return; }
+      const badPred = g("predecessorRaw").split(",").map(x => x.trim()).filter(x => x && !PROC_STEPS[x] && x !== id);
+      if(badPred.length){ warn.textContent = "Unknown predecessor step(s): " + badPred.join(", "); return; }
+      const s = { id, name:g("name"), parentSubAssembly:g("parentSubAssembly"), predecessorRaw:g("predecessorRaw"), execution:g("execution"), vendor:g("vendor"),
+        flowType:g("flowType"), description:g("description"), inputs:parseInputs(g("inputs").replace(/\n/g,";")), outputCode:g("outputCode"), outputName:g("outputName"), qc:g("qc"), notes:g("notes") };
+      setProcChange(id, changeFromStep(s, (isNew || isAddedStep) ? "Add" : "Replace"));
+      close();
+      renderVariantProcess(false); renderVariantBar();
+      selectProcessStep(id); scrollToProcessStep(id);
+      await persistProcChanges();
+    });
+  }
 
   /* =========================================================
      INIT
