@@ -1385,7 +1385,7 @@
      Founders Notes, Archived BOMs, Original Factory BOM.
   ========================================================= */
   let catalogState = null;
-  const catUI = { q:"", category:"", family:"", subcat:"", status:"all", sort:"sl", dir:1, group:true, expanded:new Set() };
+  const catUI = { q:"", category:"", family:"", subcat:"", status:"all", sort:"sl", dir:1, group:true, expanded:new Set(), collapsedSubs:new Set() };
   let catScanGen = 0;
 
   function parseCatalogWorkbook(buf){
@@ -1538,9 +1538,9 @@
     document.getElementById("cat-subcat").addEventListener("change", (e) => { catUI.subcat = e.target.value; renderCatalogRows(); });
     document.getElementById("cat-status").addEventListener("change", (e) => { catUI.status = e.target.value; renderCatalogRows(); });
     document.getElementById("cat-expand-all").addEventListener("click", () => {
-      catalogState.rows.forEach(r => { catUI.expanded.add(famKey(r)); catUI.expanded.add(subKey(r)); }); renderCatalogRows();
+      catalogState.rows.forEach(r => catUI.expanded.add(famKey(r))); catUI.collapsedSubs.clear(); renderCatalogRows();
     });
-    document.getElementById("cat-collapse-all").addEventListener("click", () => { catUI.expanded.clear(); renderCatalogRows(); });
+    document.getElementById("cat-collapse-all").addEventListener("click", () => { catUI.expanded.clear(); catUI.collapsedSubs.clear(); renderCatalogRows(); });
     renderCatalogOrphans();
     renderCatalogStats();
   }
@@ -1611,7 +1611,7 @@
   }
 
   // Landing table: Product Family (level 1) > Sub-category (level 2) > product rows.
-  // Both levels start collapsed; a search opens every group that has a match.
+  // Families start collapsed, sub-categories start expanded; a search opens every group that has a match.
   function renderCatalogRows(){
     const table = document.getElementById("cat-table");
     if(!table) return;
@@ -1619,7 +1619,8 @@
     document.getElementById("cat-count").textContent = rows.length + " of " + catalogState.rows.length + " products";
     const forceOpen = !!catUI.q.trim();
     ["cat-expand-all","cat-collapse-all"].forEach(id => { const b = document.getElementById(id); if(b) b.style.display = forceOpen ? "none" : ""; });
-    const isOpen = (k) => forceOpen || catUI.expanded.has(k);
+    // families start collapsed; sub-categories start expanded
+    const isOpen = (k) => forceOpen || (k.startsWith("S||") ? !catUI.collapsedSubs.has(k) : catUI.expanded.has(k));
     const th = (k, label) => `<th data-sort="${k}">${label}${catUI.sort===k ? `<span class="arrow">${catUI.dir>0?"&#9650;":"&#9660;"}</span>` : ""}</th>`;
     let html = `<colgroup><col style="width:230px"><col style="width:220px"><col><col style="width:300px"></colgroup>
       <thead><tr><th class="nosort">Sub-category</th>${th("partNumber","Part Number")}${th("description","Product Description")}${th("sections","Sections")}</tr></thead><tbody>`;
@@ -1663,7 +1664,8 @@
     table.querySelectorAll("tr[data-toggle]").forEach(tr => tr.addEventListener("click", () => {
       if(forceOpen) return;
       const k = tr.dataset.toggle;
-      if(catUI.expanded.has(k)) catUI.expanded.delete(k); else catUI.expanded.add(k);
+      const set = k.startsWith("S||") ? catUI.collapsedSubs : catUI.expanded;
+      if(set.has(k)) set.delete(k); else set.add(k);
       renderCatalogRows();
     }));
     table.querySelectorAll("tr.cat-row").forEach(tr => tr.addEventListener("click", (e) => {
