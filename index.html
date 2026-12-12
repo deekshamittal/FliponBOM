@@ -215,8 +215,16 @@
   .thumb-clickable{cursor:zoom-in;}
   .lightbox{position:fixed;inset:0;background:rgba(13,20,31,.9);display:none;align-items:center;justify-content:center;z-index:200;padding:40px;}
   .lightbox.open{display:flex;}
-  .lightbox img{max-width:90vw;max-height:90vh;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5);}
-  .lightbox-close{position:absolute;top:18px;right:22px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .lightbox{overflow:hidden;}
+  .lightbox img{max-width:90vw;max-height:84vh;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5);transform-origin:center center;transition:transform .08s ease-out;user-select:none;-webkit-user-drag:none;cursor:zoom-in;}
+  .lightbox.zoomed img{cursor:grab;}
+  .lightbox.dragging img{cursor:grabbing;transition:none;}
+  .lightbox-zoom{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(13,20,31,.75);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 8px;z-index:2;}
+  .lightbox-zoom button{min-width:32px;height:30px;border-radius:15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16px;cursor:pointer;padding:0 10px;}
+  .lightbox-zoom button:hover{background:rgba(255,255,255,.24);}
+  .lightbox-zoom .lz-pct{color:#fff;font-size:12.5px;min-width:46px;text-align:center;font-variant-numeric:tabular-nums;}
+  .img-remove{margin-left:4px;}
+  .lightbox-close{z-index:3;position:absolute;top:18px;right:22px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
   .lightbox-close:hover{background:rgba(255,255,255,.22);}
 
   @media (max-width: 860px){
@@ -773,7 +781,13 @@
 
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
-  <img id="lightbox-img" src="" alt="Full size preview">
+  <img id="lightbox-img" src="" alt="Full size preview" draggable="false">
+  <div class="lightbox-zoom" id="lightbox-zoom">
+    <button type="button" data-z="out" title="Zoom out (-)">&minus;</button>
+    <span class="lz-pct" id="lightbox-pct">100%</span>
+    <button type="button" data-z="in" title="Zoom in (+)">+</button>
+    <button type="button" data-z="fit" title="Fit to screen (0)" style="font-size:12.5px;">Fit</button>
+  </div>
 </div>
 
 <div id="proc-issues-overlay">
@@ -853,18 +867,71 @@
   /* ---------- image lightbox (click any thumbnail to view full size) ---------- */
   const lightboxEl = document.getElementById("lightbox");
   const lightboxImgEl = document.getElementById("lightbox-img");
+  // Zoom (buttons, mouse wheel, + / - / 0 keys, click to zoom in) and drag to move around when zoomed
+  const lbZoom = { scale:1, x:0, y:0 };
+  const LB_MIN = 1, LB_MAX = 8;
+  function lbApply(){
+    lbZoom.scale = Math.min(LB_MAX, Math.max(LB_MIN, lbZoom.scale));
+    if(lbZoom.scale === 1){ lbZoom.x = 0; lbZoom.y = 0; }
+    lightboxImgEl.style.transform = `translate(${lbZoom.x}px, ${lbZoom.y}px) scale(${lbZoom.scale})`;
+    lightboxEl.classList.toggle("zoomed", lbZoom.scale > 1);
+    document.getElementById("lightbox-pct").textContent = Math.round(lbZoom.scale * 100) + "%";
+  }
+  function lbZoomBy(f){ lbZoom.x *= f; lbZoom.y *= f; lbZoom.scale *= f; lbApply(); }
+  function lbReset(){ lbZoom.scale = 1; lbZoom.x = 0; lbZoom.y = 0; lbApply(); }
   function openLightbox(src){
     if(!src) return;
     lightboxImgEl.src = src;
+    lbReset();
     lightboxEl.classList.add("open");
   }
   function closeLightbox(){
     lightboxEl.classList.remove("open");
     lightboxImgEl.src = "";
+    lbReset();
   }
   document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
   lightboxEl.addEventListener("click", (e)=>{ if(e.target === lightboxEl) closeLightbox(); });
-  document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeLightbox(); });
+  document.addEventListener("keydown", (e)=>{
+    if(e.key === "Escape") closeLightbox();
+    if(!lightboxEl.classList.contains("open")) return;
+    if(e.key === "+" || e.key === "=") lbZoomBy(1.25);
+    else if(e.key === "-" || e.key === "_") lbZoomBy(1/1.25);
+    else if(e.key === "0") lbReset();
+  });
+  document.getElementById("lightbox-zoom").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-z]"); if(!b) return;
+    e.stopPropagation();
+    if(b.dataset.z === "in") lbZoomBy(1.25); else if(b.dataset.z === "out") lbZoomBy(1/1.25); else lbReset();
+  });
+  lightboxEl.addEventListener("wheel", (e) => {
+    if(!lightboxEl.classList.contains("open")) return;
+    e.preventDefault();
+    lbZoomBy(e.deltaY < 0 ? 1.15 : 1/1.15);
+  }, { passive:false });
+  (function(){
+    let drag = null, moved = false;
+    lightboxImgEl.addEventListener("pointerdown", (e) => {
+      moved = false;
+      if(lbZoom.scale <= 1) return;
+      drag = { sx:e.clientX, sy:e.clientY, x:lbZoom.x, y:lbZoom.y };
+      lightboxEl.classList.add("dragging");
+      lightboxImgEl.setPointerCapture(e.pointerId);
+    });
+    lightboxImgEl.addEventListener("pointermove", (e) => {
+      if(!drag) return;
+      const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if(Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      lbZoom.x = drag.x + dx; lbZoom.y = drag.y + dy; lbApply();
+    });
+    const end = () => { drag = null; lightboxEl.classList.remove("dragging"); };
+    lightboxImgEl.addEventListener("pointerup", end);
+    lightboxImgEl.addEventListener("pointercancel", end);
+    lightboxImgEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if(!moved && lbZoom.scale === 1) lbZoomBy(2);
+    });
+  })();
 
   function setThumb(el, src){
     if(src){
@@ -1278,7 +1345,7 @@
     });
   }
   // downscale to a max dimension before embedding, to keep the .xlsx small
-  function downscaleDataURL(dataURL, maxDim){
+  function downscaleDataURL(dataURL, maxDim, mime){
     return new Promise((resolve)=>{
       const img = new Image();
       img.onload = () => {
@@ -1290,7 +1357,7 @@
         const canvas = document.createElement("canvas");
         canvas.width = width; canvas.height = height;
         canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL("image/png"));
+        resolve(mime === "image/jpeg" ? canvas.toDataURL("image/jpeg", 0.88) : canvas.toDataURL("image/png"));
       };
       img.onerror = () => resolve(dataURL);
       img.src = dataURL;
@@ -2706,7 +2773,8 @@
     html += `<label class="span-2">Material Specification<input class="input" data-field="spec" value="${esc(n.spec)}"></label>`;
     html += `<label class="span-2">Item Image
       <div class="image-field"><div class="image-thumb" id="node-image-thumb">${n.image?`<img src="${n.image}" class="thumb-clickable" id="node-image-current">`:'<span class="placeholder">no image</span>'}</div>
-      <input type="file" accept="image/*" id="node-image-input"></div></label>`;
+      <input type="file" accept="image/*" id="node-image-input">${n.image ? `<button type="button" class="btn btn-sm btn-danger img-remove" id="node-image-remove">Remove picture</button>` : ""}</div>
+      ${n.image ? `<span class="hint" style="display:block;">Click the picture to open it full size, then zoom in or out.</span>` : ""}</label>`;
     html += '</div>';
 
     html += '<div class="detail-section cost-section"><div class="cost-row">';
@@ -2810,10 +2878,23 @@
         const file = e.target.files[0];
         if(!file) return;
         const raw = await fileToDataURL(file);
-        const small = await downscaleDataURL(raw, 300);
+        // keep enough detail to zoom in on the full-size view
+        const small = await downscaleDataURL(raw, 1600, /png|gif|svg/i.test(file.type) ? "image/png" : "image/jpeg");
         n.image = small;
-        setThumb(document.getElementById("node-image-thumb"), small);
-        renderTree(); markDirty();
+        renderTree(); renderDetail(); markDirty();
+      });
+    }
+    const imgRemove = document.getElementById("node-image-remove");
+    if(imgRemove){
+      imgRemove.addEventListener("click", async () => {
+        const label = n.description || n.itemNumber || "this item";
+        const ok = await choiceDialog(`Remove the picture from "${label}"?`,
+          "The picture will be taken off this item. It is removed from the BOM file when you press Save BOM (until then, Undo last change brings it back).",
+          [{ v:true, label:"Remove picture", cls:"btn-danger" }, { v:null, label:"Cancel" }]);
+        if(!ok) return;
+        n.image = null;
+        renderTree(); renderDetail(); markDirty();
+        showToast("Picture removed. Press Save BOM to save.", "success");
       });
     }
     const currentThumbImg = document.getElementById("node-image-current");
@@ -4126,7 +4207,7 @@
     return !!(b && b.node.children && b.node.children.length);
   }
   function lockSubAssemblyFields(){
-    detailEl.querySelectorAll("[data-field], [data-vendor-select], .seg-btn, #node-image-input").forEach(el => {
+    detailEl.querySelectorAll("[data-field], [data-vendor-select], .seg-btn, #node-image-input, #node-image-remove").forEach(el => {
       if(el.dataset && el.dataset.field === "itemNumber") return;
       el.disabled = true; el.classList.add("v-locked");
       el.title = "Sub-assemblies can't be replaced in a variant. Change, add or delete the items inside it instead.";
