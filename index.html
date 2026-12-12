@@ -223,6 +223,8 @@
   .lightbox-zoom button{min-width:32px;height:30px;border-radius:15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16px;cursor:pointer;padding:0 10px;}
   .lightbox-zoom button:hover{background:rgba(255,255,255,.24);}
   .lightbox-zoom .lz-pct{color:#fff;font-size:12.5px;min-width:46px;text-align:center;font-variant-numeric:tabular-nums;}
+  .fs-cell-img{display:block;max-width:180px;max-height:120px;margin:4px 0;border-radius:3px;cursor:zoom-in;background:#fff;}
+  .fs-loose-imgs{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;}
   .img-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .lightbox-close{z-index:3;position:absolute;top:18px;right:22px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
   .lightbox-close:hover{background:rgba(255,255,255,.22);}
@@ -522,6 +524,11 @@
   .fs-preview-head{padding:10px 18px;border-bottom:1px solid var(--line);background:var(--bg-panel);display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
   .fs-preview-head .title{font-weight:600;font-size:13px;word-break:break-all;}
   .fs-preview-body{flex:1;overflow:auto;padding:18px;}
+  .fs-preview.fs-full{position:fixed;inset:0;z-index:150;background:var(--bg-panel);box-shadow:0 0 0 100vmax rgba(13,20,31,.4);}
+  .fs-preview.fs-full .fs-preview-body{padding:22px 28px;}
+  .fs-preview.fs-full .fs-preview-body iframe{height:calc(100vh - 110px);}
+  body.fs-full-open{overflow:hidden;}
+  .fs-preview.fs-full .fs-cell-img{max-width:260px;max-height:200px;}
   .fs-preview-body img{max-width:100%;border-radius:4px;cursor:zoom-in;}
   .fs-preview-body video{max-width:100%;}
   .fs-preview-body iframe{width:100%;height:100%;min-height:70vh;border:1px solid var(--line);border-radius:4px;background:#fff;}
@@ -3993,6 +4000,7 @@
     const cfg = FILE_SECTION_TABS[tab], sec = SECTION_BY_KEY[tab];
     const panel = document.getElementById("tab-" + tab);
     fsNoteDirty = false;
+    document.body.classList.remove("fs-full-open");
     panel.innerHTML = `<div class="fs-panel">
       <div class="fs-list">
         <div class="fs-list-head">
@@ -4064,6 +4072,21 @@
     select(want >= 0 ? want : 0);
   }
 
+  // Full-screen file preview: the preview pane covers the whole window; Esc or the button exits
+  function setPreviewFullScreen(previewEl, on){
+    previewEl.classList.toggle("fs-full", on);
+    document.body.classList.toggle("fs-full-open", on);
+    const b = previewEl.querySelector('[data-act="fullscreen"]');
+    if(b) b.textContent = on ? "Exit full screen" : "Full screen";
+  }
+  function exitPreviewFullScreen(){
+    document.querySelectorAll(".fs-preview.fs-full").forEach(el => setPreviewFullScreen(el, false));
+  }
+  document.addEventListener("keydown", (e) => {
+    if(e.key !== "Escape" || !document.querySelector(".fs-preview.fs-full")) return;
+    if(document.getElementById("lightbox").classList.contains("open") || document.querySelector(".ap-overlay")) return;
+    exitPreviewFullScreen();
+  }, true);
   async function previewFile(tab, f, previewEl){
     if(fsPreviewUrl){ URL.revokeObjectURL(fsPreviewUrl); fsPreviewUrl = null; }
     const file = f.file || await f.handle.getFile();
@@ -4072,7 +4095,10 @@
         <span class="title">${esc(f.path)}</span><div class="spacer"></div>
         <span class="hint" style="margin:0;">${fmtSize(file.size)} &middot; ${fmtDate(file.lastModified)}</span>
         <a class="btn btn-sm" href="${url}" download="${esc(f.name)}">Download copy</a>
+        <button class="btn btn-sm" data-act="fullscreen" title="View this file full screen (Esc to exit)">${previewEl.classList.contains("fs-full") ? "Exit full screen" : "Full screen"}</button>
       </div><div class="fs-preview-body"></div>`;
+    const fsBtn = previewEl.querySelector('[data-act="fullscreen"]');
+    fsBtn.addEventListener("click", () => setPreviewFullScreen(previewEl, !previewEl.classList.contains("fs-full")));
     const body = previewEl.querySelector(".fs-preview-body");
     const name = f.name;
     try{
@@ -4124,8 +4150,52 @@
         const tabs = document.createElement("div"); tabs.className = "fs-sheet-tabs";
         const holder = document.createElement("div"); holder.className = "fs-sheet";
         body.appendChild(tabs); body.appendChild(holder);
+        // Pictures embedded in the workbook (SheetJS doesn't read them; ExcelJS does)
+        let sheetImages = null;
+        if(/\.(xlsx|xlsm)$/i.test(name) && typeof ExcelJS !== "undefined"){
+          try{
+            const xwb = new ExcelJS.Workbook();
+            await xwb.xlsx.load(await file.arrayBuffer());
+            sheetImages = {};
+            xwb.eachSheet(ws => {
+              sheetImages[ws.name] = ws.getImages().map(im => {
+                const media = xwb.getImage(Number(im.imageId));
+                if(!media || !media.buffer) return null;
+                const ext = String(media.extension || "png").toLowerCase();
+                const url = URL.createObjectURL(new Blob([media.buffer], { type: "image/" + (ext === "jpg" ? "jpeg" : ext) }));
+                const tl = im.range.tl, br = im.range.br;
+                return { url, r: tl.nativeRow != null ? tl.nativeRow : Math.floor(tl.row), c: tl.nativeCol != null ? tl.nativeCol : Math.floor(tl.col),
+                  rows: br ? Math.max(1, Math.ceil(br.row) - Math.floor(tl.row)) : 1 };
+              }).filter(Boolean);
+            });
+          }catch(e){ console.warn("Couldn't read pictures from " + name, e); sheetImages = null; }
+        }
+        const placeImages = (sn) => {
+          const imgs = sheetImages && sheetImages[sn];
+          if(!imgs || !imgs.length) return;
+          const ws = wb.Sheets[sn];
+          const merges = ws["!merges"] || [];
+          const loose = [];
+          imgs.forEach(im => {
+            let r = im.r, c = im.c;
+            const m = merges.find(m => r >= m.s.r && r <= m.e.r && c >= m.s.c && c <= m.e.c);
+            if(m){ r = m.s.r; c = m.s.c; }
+            const td = holder.querySelector("#" + CSS.escape("sjs-" + XLSX.utils.encode_cell({ r, c })));
+            const img = document.createElement("img");
+            img.src = im.url; img.className = "fs-cell-img thumb-clickable"; img.alt = "Picture";
+            img.addEventListener("click", () => openLightbox(im.url));
+            if(td) td.appendChild(img); else loose.push(img);
+          });
+          if(loose.length){
+            const strip = document.createElement("div"); strip.className = "fs-loose-imgs";
+            strip.innerHTML = '<div class="hint" style="margin:0 0 6px;">Pictures in this sheet</div>';
+            loose.forEach(i => strip.appendChild(i));
+            holder.appendChild(strip);
+          }
+        };
         const show = (sn) => {
           holder.innerHTML = XLSX.utils.sheet_to_html(wb.Sheets[sn], { header:"", footer:"" });
+          placeImages(sn);
           tabs.querySelectorAll("button").forEach(b => b.classList.toggle("btn-accent", b.dataset.sn === sn));
         };
         wb.SheetNames.forEach(sn => {
