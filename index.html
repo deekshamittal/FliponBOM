@@ -212,6 +212,7 @@
   .item-suggest .is-cost{text-align:right;font-family:var(--mono, monospace);}
   .item-suggest .is-used{color:var(--muted, #6B7A89);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .item-suggest .is-status{padding:8px 10px;color:var(--muted, #6B7A89);}
+  .app-version{margin-left:8px;font-size:10.5px;color:var(--text-faint);font-family:var(--mono, monospace);}
   .sp-row{display:grid;grid-template-columns:150px 1fr 140px 90px;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px;align-items:center;}
   .sp-row:hover{background:var(--bg-panel-3);}
   .sp-row.on{background:#EAF3FB;box-shadow:inset 3px 0 0 var(--cyan);}
@@ -632,7 +633,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.12-4</span></div>
     </div>
     <div class="spacer"></div>
     <span id="vendor-status" class="hint" style="color:var(--text-faint);"></span>
@@ -1172,6 +1173,17 @@
   }
   const isStaleFileError = (e) => !!e && (e.name === "InvalidStateError" || e.name === "NotReadableError" || /state had changed|could not be read/i.test(e.message || ""));
   const fsPause = (ms) => new Promise(r => setTimeout(r, ms));
+  function fsNamedError(e, doing, h){
+    const home = handleHome.get(h);
+    const where = (home && home.dir && home.dir.name ? home.dir.name + "/" : "") + ((h && h.name) || "a file");
+    const hint = doing === "saving"
+      ? " The file is probably open in Excel (or still syncing in Dropbox/OneDrive). Close it in Excel, wait a few seconds and try again."
+      : " The file may still be downloading or syncing. Wait a few seconds and try again.";
+    const err = new Error(`Couldn't ${doing === "saving" ? "save" : "read"} ${where}.${hint} [${e.name || "error"}: ${e.message}]`);
+    err.name = e.name; err.cause = e;
+    console.error("Flipon file error while " + doing + " " + where, e);
+    return err;
+  }
   // A File copied into memory, so a preview keeps working even if the file changes on disk afterwards.
   async function fsSnapshotFile(fileHandle){
     let h = fileHandle;
@@ -1198,7 +1210,7 @@
         const file = await h.getFile();
         return await file.arrayBuffer();
       }catch(e){
-        if(!isStaleFileError(e) || attempt >= 3) throw e;
+        if(!isStaleFileError(e) || attempt >= 3) throw fsNamedError(e, "reading", fileHandle);
         await fsPause(250 * (attempt + 1));
       }
     }
@@ -1215,8 +1227,8 @@
         return h;
       }catch(e){
         if(writable){ try{ await writable.abort(); }catch(_){} }
-        if(!isStaleFileError(e) || attempt >= 3) throw e;
-        await fsPause(250 * (attempt + 1));
+        if(!(isStaleFileError(e) || e.name === "NoModificationAllowedError") || attempt >= 5) throw fsNamedError(e, "saving", fileHandle);
+        await fsPause(400 * (attempt + 1));
       }
     }
   }
@@ -2107,7 +2119,7 @@
     if(col("pn")){
       const want = normKey(vals.partNumber); let dup = false;
       ws.eachRow((row, r) => { if(r > st.headerRow + 1 && normKey(String(row.getCell(col("pn")).text || "")) === want) dup = true; });
-      if(dup) return;
+      if(dup) return false;
     }
     const hasData = (r) => { let any = false; ws.getRow(r).eachCell({ includeEmpty:false }, c => { if(c.value !== null && c.value !== "") any = true; }); return any; };
     let last = ws.rowCount;
@@ -2130,6 +2142,29 @@
     dst.commit();
     const out = await wb.xlsx.writeBuffer();
     await fsWriteFile(fh, out);
+    return true;
+  }
+  // Undo of a "Convert to shared": take the row back out of the catalog (with a backup first, like adding).
+  async function removeCatalogRow(partNumber){
+    const st = catalogState;
+    if(!st || !st.file || !/\.xlsx$|\.xlsm$/i.test(st.file.name)) return false;
+    const fh = st.file.handle;
+    const buf = await fsReadFile(fh);
+    const stamp = new Date().toISOString().replace(/[:T]/g,"-").slice(0,19);
+    const bdir = await rootDirHandle.getDirectoryHandle(CATALOG_BACKUP_FOLDER, { create:true });
+    await fsWriteFile(await fsCreateFile(bdir, st.file.name.replace(/(\.[^.]+)$/, ` ${stamp}$1`)), buf);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(buf);
+    const ws = wb.getWorksheet(st.sheet) || wb.worksheets[0];
+    const pc = st.idx.pn >= 0 ? st.idx.pn + 1 : 0;
+    if(!pc) return false;
+    const want = normKey(partNumber);
+    let target = 0;
+    ws.eachRow((row, r) => { if(r > st.headerRow + 1 && normKey(String(row.getCell(pc).text || "")) === want) target = r; });
+    if(!target) return false;
+    ws.spliceRows(target, 1);
+    await fsWriteFile(fh, await wb.xlsx.writeBuffer());
+    return true;
   }
 
   function revealCatalogProduct(partNumber){
@@ -2462,8 +2497,44 @@
     undoBase = cloneBOM(currentBOM);
     updateUndoBtn();
   }
+  /* ---- conversions made with "Convert to shared" in this BOM, so Undo can take them back ---- */
+  let convertedShared = [];
+  const linkedPNsIn = (tree) => { const set = new Set(); (function walk(l){ (l||[]).forEach(n => { if(n.linkPN) set.add(normKey(n.linkPN)); if(!n.linkPN) walk(n.children); }); })(tree); return set; };
+  async function revertConversion(c){
+    const notes = [];
+    try{ if(c.rowAdded && await removeCatalogRow(c.pn)) notes.push("removed from the catalog"); }
+    catch(e){ notes.push("couldn't be removed from the catalog (" + e.message + ")"); }
+    if(c.folderCreated){
+      try{
+        const dir = await rootDirHandle.getDirectoryHandle(c.folderName);
+        // only delete the folder if it still holds nothing but what the convert created
+        let clean = true;
+        for await (const [name, h] of dir.entries()){
+          if(h.kind !== "directory" || !SECTIONS.some(sc => sc.folder === name)){ clean = false; break; }
+          for await (const [fn, fh] of h.entries()){
+            if(!(name === "BOM Tree" && fh.kind === "file" && (fn === c.bomFile || fn.endsWith(".crswap")))){ clean = false; break; }
+          }
+          if(!clean) break;
+        }
+        if(clean){ await rootDirHandle.removeEntry(c.folderName, { recursive:true }); notes.push("its folder deleted"); }
+        else notes.push("its folder kept because other files were added to it");
+      }catch(e){ if(e.name !== "NotFoundError") notes.push("its folder couldn't be deleted (" + e.message + ")"); }
+    }
+    linkCache.delete(normKey(c.pn)); usedInCache.clear();
+    try{ await refreshCatalogAfterAdd(); }catch(e){}
+    showToast(`${c.pn} ${notes.join(", ") || "undone"}`, notes.some(x => /couldn't/.test(x)) ? "error" : "success");
+  }
   function undoLastChange(){
     if(!undoStack.length || !currentBOM) return;
+    // undoing a "Convert to shared"? that also takes the new product back out of the catalog, so ask first
+    const nowLinks = linkedPNsIn(currentBOM.tree), thenLinks = linkedPNsIn(undoStack[undoStack.length - 1].tree);
+    const undone = convertedShared.filter(c => c.product === currentProductName && nowLinks.has(normKey(c.pn)) && !thenLinks.has(normKey(c.pn)));
+    if(undone.length){
+      const names = undone.map(c => c.pn).join(", ");
+      if(!confirm(`Undoing this also removes ${names} from the product catalog and deletes the folder that was created for it (if nothing else was added to it). Continue?`)) return;
+      convertedShared = convertedShared.filter(c => !undone.includes(c));
+      undone.forEach(c => { revertConversion(c); });
+    }
     // keep the current expand/collapse state of rows; it isn't a BOM change
     const expanded = {};
     (function walk(l){ (l||[]).forEach(n=>{ expanded[n.id] = n.expanded; walk(n.children); }); })(currentBOM.tree);
@@ -3482,7 +3553,7 @@
       const [handle] = await window.showOpenFilePicker({
         types:[{ description:"Excel files", accept:{ "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":[".xlsx"] } }],
       });
-      const buf = await (await handle.getFile()).arrayBuffer();
+      const buf = await fsReadFile(handle);
       // copy it into this product's folder so the folder stays self-contained
       const targetName = currentProcessFileName || handle.name;
       const targetHandle = await fsCreateFile((await getSectionFolder("process", true)) || currentProductHandle, targetName);
@@ -5766,6 +5837,19 @@
     });
   }
   // Makes a sub-assembly built in this BOM into a catalog product of its own, then links it here
+  const SUBASSEMBLY_GROUP = "Sub-Assemblies";
+  function catalogValues(field, filter){
+    const seen = new Map();
+    seen.set(normKey(SUBASSEMBLY_GROUP), SUBASSEMBLY_GROUP);
+    ((catalogState && catalogState.rows) || []).forEach(r => {
+      if(filter && !filter(r)) return;
+      const v = String(r[field] || "").trim().replace(/\s+/g, " ");
+      if(v && !seen.has(normKey(v))) seen.set(normKey(v), v);
+    });
+    const list = [...seen.values()];
+    return [SUBASSEMBLY_GROUP].concat(list.filter(v => v !== SUBASSEMBLY_GROUP).sort((a, b) => a.localeCompare(b)));
+  }
+  const csOpts = (list) => list.map(v => `<option value="${esc(v)}">`).join("");
   async function convertToShared(n){
     if(!catalogState || !catalogState.rows){ showToast("Open the catalog folder first", "error"); return; }
     const me = catalogRowFor(currentProductName);
@@ -5776,43 +5860,67 @@
       <div class="ap-sub">It becomes a product of its own: a new row in the catalog and a folder with this sub-assembly's BOM. This BOM then links to it, so any change made there shows up here and everywhere else it's used.</div>
       <div class="ap-grid">
         <label><span>Part number <span class="ap-req">*</span></span><input class="input input-mono" data-f="pn" value="${esc(pnDefault)}"></label>
-        <label><span>Product family</span><input class="input" data-f="family" value="${esc(me ? me.family : "")}"></label>
-        <label><span>Category</span><input class="input" data-f="category" value="${esc(me ? me.category : "")}"></label>
-        <label><span>Sub-category</span><input class="input" data-f="subcat" value="${esc(me ? me.subcat : "")}"></label>
+        <label><span>Product family <span class="ap-req">*</span></span><input class="input" data-f="family" list="cs-fam" placeholder="Pick from the list or type a new one" autocomplete="off"></label>
+        <label><span>Category <span class="ap-req">*</span></span><input class="input" data-f="category" list="cs-cat" placeholder="Pick from the list or type a new one" autocomplete="off"></label>
+        <label><span>Sub-category</span><input class="input" data-f="subcat" list="cs-sub" placeholder="Pick from the list or type a new one" autocomplete="off"></label>
+        <datalist id="cs-fam">${csOpts(catalogValues("family"))}</datalist>
+        <datalist id="cs-cat">${csOpts(catalogValues("category"))}</datalist>
+        <datalist id="cs-sub">${csOpts(catalogValues("subcat"))}</datalist>
+        <div class="ap-wide hint" style="margin:-4px 0 0;">Where the new product goes in the catalog. Choose <b>Sub-Assemblies</b> to keep shared parts in their own group${me ? `, or use this product's: ${esc(me.family)} / ${esc(me.category)} / ${esc(me.subcat)}` : ""}.</div>
         <label class="ap-wide"><span>Description</span><input class="input" data-f="description" value="${esc(n.description || "")}"></label></div>
       <div class="ap-warn" data-warn></div>
       <div class="ap-actions"><div class="spacer"></div><button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok">Create and link</button></div></div>`;
     document.body.appendChild(ov);
     const g = (k) => ov.querySelector(`[data-f="${k}"]`).value.trim();
     const close = () => ov.remove();
+    // sub-category suggestions follow the chosen family
+    ov.querySelector('[data-f="family"]').addEventListener("input", () => {
+      const fam = normKey(g("family"));
+      const subs = fam ? catalogValues("subcat", r => normKey(r.family) === fam) : catalogValues("subcat");
+      ov.querySelector("#cs-sub").innerHTML = csOpts(subs.length > 1 ? subs : catalogValues("subcat"));
+    });
+    setTimeout(() => ov.querySelector('[data-f="family"]').focus(), 0);
+    ov.querySelectorAll("input").forEach(i => i.addEventListener("input", () => { const w = ov.querySelector("[data-warn]"); if(w) w.textContent = ""; }));
     ov.querySelector('[data-act="cancel"]').addEventListener("click", close);
     ov.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
     ov.querySelector('[data-act="ok"]').addEventListener("click", async (e) => {
       const warn = ov.querySelector("[data-warn]");
       const pn = g("pn");
       if(!pn){ warn.textContent = "Enter a part number for the new product."; return; }
+      if(!g("family")){ warn.textContent = "Choose a product family (or type a new one)."; ov.querySelector('[data-f="family"]').focus(); return; }
+      if(!g("category")){ warn.textContent = "Choose a category (or type a new one)."; ov.querySelector('[data-f="category"]').focus(); return; }
       if(catalogRowFor(pn)){ warn.textContent = `${pn} is already in the catalog. To use that product here, delete this sub-assembly and use + Add existing sub-assembly.`; return; }
       e.currentTarget.disabled = true;
+      let stepName = "";
+      const step = async (label, fn) => { stepName = label; return await fn(); };
       try{
-        await appendCatalogRow({ sl:"", category:g("category"), family:g("family"), subcat:g("subcat"), partNumber:pn, description:g("description") });
-        const folder = await createProductFolderWithSections(pn);
+        const folderExisted = !!(catalogState.folderByKey && catalogState.folderByKey.get(normKey(pn)));
+        const rowAdded = await step("Adding the row to the catalog file", () => appendCatalogRow({ sl:"", category:g("category"), family:g("family"), subcat:g("subcat"), partNumber:pn, description:g("description") }));
+        const folder = await step("Creating the product folder", () => createProductFolderWithSections(pn));
         const sub = deepClone(n);
         sub.itemNumber = pn; sub.qty = 1; sub.itemType = "Sub-Assembly";
         const bom = makeBOM(pn);
         bom.header.productDescription = g("description");
         bom.tree = [sub];
-        const wb = await bomToWorkbook(bom);
-        const bomDir = await folder.getDirectoryHandle("BOM Tree", { create:true });
-        const fh = await fsCreateFile(bomDir, safeFolderName(pn) + ".xlsx");
-        await fsWriteFile(fh, await wb.xlsx.writeBuffer());
+        await step("Saving the new product's BOM", async () => {
+          const wb = await bomToWorkbook(bom);
+          const bomDir = await folder.getDirectoryHandle("BOM Tree", { create:true });
+          const fh = await fsCreateFile(bomDir, safeFolderName(pn) + ".xlsx");
+          await fsWriteFile(fh, await wb.xlsx.writeBuffer());
+        });
+        convertedShared.push({ pn, rowAdded: rowAdded !== false, folderName: safeFolderName(pn), folderCreated: !folderExisted, bomFile: safeFolderName(pn) + ".xlsx", product: currentProductName });
         n.linkPN = pn; n.itemNumber = pn; n.itemType = "Sub-Assembly";
         linkCache.delete(normKey(pn));
-        await refreshCatalogAfterAdd();
-        await refreshLinkedNodes([n], [normKey(currentProductName)]);
+        await step("Re-reading the catalog", () => refreshCatalogAfterAdd());
+        await step("Linking the new product", () => refreshLinkedNodes([n], [normKey(currentProductName)]));
         close();
         renderTree(); renderDetail(); markDirty();
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
-      }catch(err){ warn.textContent = "Couldn't create it: " + err.message; e.currentTarget.disabled = false; }
+      }catch(err){
+        console.error("Convert to shared failed at: " + stepName, err);
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.12-4)`;
+        ov.querySelector('[data-act="ok"]').disabled = false;
+      }
     });
   }
 
