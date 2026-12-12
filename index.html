@@ -1153,17 +1153,72 @@
     const el = document.getElementById("vendor-status");
     if(el) el.textContent = vendorList.length ? vendorList.length + " vendors loaded" : "";
   }
+  /* File handles can go stale when the file changes on disk after the app looked it up
+     (Dropbox / OneDrive / Google Drive sync, Excel, another tab). Chrome then refuses with
+     "InvalidStateError ... state had changed since it was read from disk". So every file the
+     app finds remembers its folder and name, and reads and writes retry with a freshly
+     looked-up handle. */
+  const handleHome = new WeakMap();
+  function rememberHandle(h, dir, name){
+    try{ if(h && h.kind === "file" && dir && name) handleHome.set(h, { dir, name }); }catch(e){}
+    return h;
+  }
+  async function freshHandle(h){
+    const home = handleHome.get(h);
+    if(!home) return h;
+    const nh = await home.dir.getFileHandle(home.name);
+    handleHome.set(nh, home);
+    return nh;
+  }
+  const isStaleFileError = (e) => !!e && (e.name === "InvalidStateError" || e.name === "NotReadableError" || /state had changed|could not be read/i.test(e.message || ""));
+  const fsPause = (ms) => new Promise(r => setTimeout(r, ms));
+  // A File copied into memory, so a preview keeps working even if the file changes on disk afterwards.
+  async function fsSnapshotFile(fileHandle){
+    let h = fileHandle;
+    for(let attempt = 0; ; attempt++){
+      try{
+        if(attempt) h = await freshHandle(fileHandle);
+        const f = await h.getFile();
+        const buf = await f.arrayBuffer();
+        return new File([buf], f.name, { type:f.type, lastModified:f.lastModified });
+      }catch(e){
+        if(!isStaleFileError(e) || attempt >= 3) throw e;
+        await fsPause(250 * (attempt + 1));
+      }
+    }
+  }
   async function fsCreateFile(folderHandle, fileName){
-    return await folderHandle.getFileHandle(fileName, { create:true });
+    return rememberHandle(await folderHandle.getFileHandle(fileName, { create:true }), folderHandle, fileName);
   }
   async function fsReadFile(fileHandle){
-    const file = await fileHandle.getFile();
-    return await file.arrayBuffer();
+    let h = fileHandle;
+    for(let attempt = 0; ; attempt++){
+      try{
+        if(attempt) h = await freshHandle(fileHandle);
+        const file = await h.getFile();
+        return await file.arrayBuffer();
+      }catch(e){
+        if(!isStaleFileError(e) || attempt >= 3) throw e;
+        await fsPause(250 * (attempt + 1));
+      }
+    }
   }
   async function fsWriteFile(fileHandle, arrayBuffer){
-    const writable = await fileHandle.createWritable();
-    await writable.write(arrayBuffer);
-    await writable.close();
+    let h = fileHandle;
+    for(let attempt = 0; ; attempt++){
+      let writable = null;
+      try{
+        if(attempt) h = await freshHandle(fileHandle);
+        writable = await h.createWritable();
+        await writable.write(arrayBuffer);
+        await writable.close();
+        return h;
+      }catch(e){
+        if(writable){ try{ await writable.abort(); }catch(_){} }
+        if(!isStaleFileError(e) || attempt >= 3) throw e;
+        await fsPause(250 * (attempt + 1));
+      }
+    }
   }
 
   /* =========================================================
@@ -1199,7 +1254,7 @@
   // Map of section key -> FileSystemDirectoryHandle for the sub-folders that exist in a product folder
   async function findSectionFolders(productHandle){
     const map = {};
-    for await (const [name, handle] of productHandle.entries()){
+    for await (const [name, handle] of productHandle.entries()){ rememberHandle(handle, productHandle, name);
       if(handle.kind !== "directory") continue;
       const key = sectionKeyForFolderName(name);
       if(key && !map[key]) map[key] = handle;
@@ -1235,7 +1290,7 @@
         if(!map[s.key]) continue;
         present[s.key] = true;
         let n = 0;
-        for await (const [nm, h] of map[s.key].entries()){
+        for await (const [nm, h] of map[s.key].entries()){ rememberHandle(h, map[s.key], nm);
           if(h.kind === "file" && !nm.startsWith(".") && !nm.startsWith("~$")) n++;
           else if(h.kind === "directory" && !/^[_.]/.test(nm)) n++;
         }
@@ -1243,10 +1298,10 @@
       }
       // is this product a variant? (its BOM Tree holds a "Variant Definition" file)
       if(map.bom){
-        for await (const [nm, h] of map.bom.entries()){
+        for await (const [nm, h] of map.bom.entries()){ rememberHandle(h, map.bom, nm);
           if(h.kind !== "file" || !/^variant definition.*\.xlsx$/i.test(nm)) continue;
           try{
-            const wb = XLSX.read(new Uint8Array(await (await h.getFile()).arrayBuffer()), { type:"array", sheets:["Variant"] });
+            const wb = XLSX.read(new Uint8Array(await fsReadFile(h)), { type:"array", sheets:["Variant"] });
             const rows = XLSX.utils.sheet_to_json(wb.Sheets["Variant"], { header:1, defval:null });
             const r = rows.find(x => x && normKey(x[0]) === "basepartnumber");
             if(r && r[1]) variantOf = String(r[1]).trim();
@@ -1255,11 +1310,11 @@
         }
       }
       // older layout: BOM / process / media sitting loose in the product folder itself
-      for await (const [nm, h] of productHandle.entries()){
+      for await (const [nm, h] of productHandle.entries()){ rememberHandle(h, productHandle, nm);
         if(h.kind !== "file") continue;
         if(XL_FILE_RE.test(nm) && !nm.startsWith("~$")){
           let sig = null;
-          try{ sig = classifyXlsxSignature(new Uint8Array(await (await h.getFile()).arrayBuffer())); }catch(e){}
+          try{ sig = classifyXlsxSignature(new Uint8Array(await fsReadFile(h))); }catch(e){}
           if(sig === "process" || (!sig && ROUTING_NAME_RE.test(nm))) counts.process = (counts.process||0) + 1;
           else counts.bom = (counts.bom||0) + 1;
         }
@@ -1271,7 +1326,7 @@
 
   async function fsListProductFolders(){
     const folders = [];
-    for await (const [name, handle] of rootDirHandle.entries()){
+    for await (const [name, handle] of rootDirHandle.entries()){ rememberHandle(handle, rootDirHandle, name);
       // folders starting with "_" or "." (e.g. "_Catalog Backups") are not products
       if(handle.kind === "directory" && !/^[_.]/.test(name)) folders.push({ name, handle });
     }
@@ -1322,7 +1377,7 @@
       const sec = result.sections[key];
       if(!sec) continue;
       const xl = [];
-      for await (const [name, handle] of sec.entries()){
+      for await (const [name, handle] of sec.entries()){ rememberHandle(handle, sec, name);
         if(handle.kind === "file" && XL_FILE_RE.test(name) && !name.startsWith("~$")) xl.push({ name, handle });
       }
       xl.sort((a,b)=> a.name.localeCompare(b.name));
@@ -1339,7 +1394,7 @@
       if(key === "process" && !result.process && xl.length) result.process = xl[0];
     }
     if(result.sections.media) mediaFolderHandle = result.sections.media;
-    for await (const [name, handle] of folderHandle.entries()){
+    for await (const [name, handle] of folderHandle.entries()){ rememberHandle(handle, folderHandle, name);
       entries.push({ name, handle });
       if(!mediaFolderHandle && handle.kind === "directory" && MEDIA_FOLDER_NAME_RE.test(name)) mediaFolderHandle = handle;
     }
@@ -1361,7 +1416,7 @@
     }
     if(mediaFolderHandle){
       result.mediaFolderHandle = mediaFolderHandle;
-      for await (const [name, handle] of mediaFolderHandle.entries()){
+      for await (const [name, handle] of mediaFolderHandle.entries()){ rememberHandle(handle, mediaFolderHandle, name);
         if(handle.kind !== "file") continue;
         if(MEDIA_IMAGE_RE.test(name)) result.media.push({ name, handle, kind:"image" });
         else if(MEDIA_VIDEO_RE.test(name)) result.media.push({ name, handle, kind:"video" });
@@ -1683,7 +1738,7 @@
 
   async function findCatalogFile(){
     const xl = [];
-    for await (const [name, handle] of rootDirHandle.entries()){
+    for await (const [name, handle] of rootDirHandle.entries()){ rememberHandle(handle, rootDirHandle, name);
       if(handle.kind === "file" && /\.(xlsx|xlsm|xls)$/i.test(name) && !name.startsWith("~$")) xl.push({ name, handle });
     }
     // files with "catalog" in the name are tried first
@@ -2048,6 +2103,12 @@
     await wb.xlsx.load(buf);
     const ws = wb.getWorksheet(st.sheet) || wb.worksheets[0];
     const col = (k) => st.idx[k] >= 0 ? st.idx[k] + 1 : 0;   // ExcelJS columns are 1-based
+    // already there (e.g. a previous attempt wrote the row before something else failed)? don't add it twice
+    if(col("pn")){
+      const want = normKey(vals.partNumber); let dup = false;
+      ws.eachRow((row, r) => { if(r > st.headerRow + 1 && normKey(String(row.getCell(col("pn")).text || "")) === want) dup = true; });
+      if(dup) return;
+    }
     const hasData = (r) => { let any = false; ws.getRow(r).eachCell({ includeEmpty:false }, c => { if(c.value !== null && c.value !== "") any = true; }); return any; };
     let last = ws.rowCount;
     while(last > st.headerRow + 1 && !hasData(last)) last--;
@@ -4042,7 +4103,7 @@
       tile.appendChild(nameEl);
       grid.appendChild(tile);
       try{
-        const file = await m.handle.getFile();
+        const file = await fsSnapshotFile(m.handle);
         const url = URL.createObjectURL(file);
         if(m.kind === "image"){
           const img = document.createElement("img");
@@ -4112,7 +4173,7 @@
   let fsNoteDirty = false;
 
   async function listFilesDeep(dirHandle, prefix, depth, out){
-    for await (const [name, h] of dirHandle.entries()){
+    for await (const [name, h] of dirHandle.entries()){ rememberHandle(h, dirHandle, name);
       if(name.startsWith(".") || name.startsWith("~$")) continue;
       if(h.kind === "file") out.push({ name, path:prefix + name, handle:h });
       else if(depth < 3) await listFilesDeep(h, prefix + name + "/", depth + 1, out);
@@ -4215,7 +4276,7 @@
   }, true);
   async function previewFile(tab, f, previewEl){
     if(fsPreviewUrl){ URL.revokeObjectURL(fsPreviewUrl); fsPreviewUrl = null; }
-    const file = f.file || await f.handle.getFile();
+    const file = await fsSnapshotFile(f.handle);
     const url = fsPreviewUrl = URL.createObjectURL(file);
     previewEl.innerHTML = `<div class="fs-preview-head">
         <span class="title">${esc(f.path)}</span><div class="spacer"></div>
@@ -4570,7 +4631,7 @@
   async function loadBaseProduct(basePN){
     let folder = findCatalogFolder(basePN);
     if(!folder && rootDirHandle){
-      for await (const [name, handle] of rootDirHandle.entries()){
+      for await (const [name, handle] of rootDirHandle.entries()){ rememberHandle(handle, rootDirHandle, name);
         if(handle.kind === "directory" && normKey(name) === normKey(basePN)){ folder = { name, handle }; break; }
       }
     }
@@ -5210,7 +5271,7 @@
   async function folderForPN(pn){
     let f = findCatalogFolder(pn);
     if(!f && rootDirHandle){
-      for await (const [name, handle] of rootDirHandle.entries()){
+      for await (const [name, handle] of rootDirHandle.entries()){ rememberHandle(handle, rootDirHandle, name);
         if(handle.kind === "directory" && normKey(name) === normKey(pn)){ f = { name, handle }; break; }
       }
     }
@@ -5437,7 +5498,7 @@
   async function readItemMaster(){
     const h = await itemMasterHandle(false);
     if(!h) return null;
-    const wb = XLSX.read(new Uint8Array(await (await h.getFile()).arrayBuffer()), { type:"array" });
+    const wb = XLSX.read(new Uint8Array(await fsReadFile(h)), { type:"array" });
     const m = new Map();
     itemLibReadSheet(wb.Sheets["Items"] || wb.Sheets[wb.SheetNames[0]], null, m);
     return m;
@@ -5466,10 +5527,10 @@
       try{
         const secs = await findSectionFolders(f.handle);
         for(const d of [secs.bom, f.handle].filter(Boolean)){
-          for await (const [name, h] of d.entries()){
+          for await (const [name, h] of d.entries()){ rememberHandle(h, d, name);
             if(h.kind !== "file" || !/\.(xlsx|xlsm)$/i.test(name) || name.startsWith("~$")) continue;
             await new Promise(r => setTimeout(r, 0));   // let the page breathe between files
-            const wb = XLSX.read(new Uint8Array(await (await h.getFile()).arrayBuffer()), { type:"array" });
+            const wb = XLSX.read(new Uint8Array(await fsReadFile(h)), { type:"array" });
             if(name === VARIANT_FILE_NAME) itemLibReadSheet(wb.Sheets["BOM Changes"], pn, m);
             else itemLibReadSheet(wb.Sheets[wb.SheetNames[0]], pn, m);
           }
@@ -5668,9 +5729,9 @@
         const dirs = [secs.bom, f.handle].filter(Boolean);
         let hit = false;
         for(const d of dirs){
-          for await (const [name, h] of d.entries()){
+          for await (const [name, h] of d.entries()){ rememberHandle(h, d, name);
             if(hit || h.kind !== "file" || !/\.(xlsx|xlsm)$/i.test(name) || name.startsWith("~$")) continue;
-            const wb = XLSX.read(new Uint8Array(await (await h.getFile()).arrayBuffer()), { type:"array" });
+            const wb = XLSX.read(new Uint8Array(await fsReadFile(h)), { type:"array" });
             const check = (ws) => {
               if(!ws) return false;
               const rows = XLSX.utils.sheet_to_json(ws, { header:1, defval:null });
