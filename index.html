@@ -633,7 +633,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.13-1</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.13-2</span></div>
     </div>
     <div class="spacer"></div>
     <span id="vendor-status" class="hint" style="color:var(--text-faint);"></span>
@@ -697,7 +697,7 @@
           <label class="span-2" style="grid-column:1/-1;">Finished Product Image
             <div class="image-field">
               <div class="image-thumb" id="product-image-thumb"><span class="placeholder">no image</span></div>
-              <input type="file" accept="image/*" id="product-image-input">
+              <div class="img-actions"><input type="file" accept="image/*" id="product-image-input" style="display:none;"><button type="button" class="btn btn-sm" id="product-image-choose">Choose picture</button><button type="button" class="btn btn-sm btn-danger" id="product-image-remove" hidden>Remove picture</button></div>
             </div>
           </label>
         </div>
@@ -2595,6 +2595,7 @@
     updateProductInfoSummary();
     const thumb = document.getElementById("product-image-thumb");
     setThumb(thumb, currentBOM.header.productImage);
+    updateProductImageButtons();
     document.getElementById("notes-textarea").value = currentBOM.notes || "";
   }
   function updateProductInfoSummary(){
@@ -2616,7 +2617,28 @@
     const small = await downscaleDataURL(raw, 400);
     currentBOM.header.productImage = small;
     setThumb(document.getElementById("product-image-thumb"), small);
+    updateProductImageButtons();
+    e.target.value = "";
     markDirty();
+  });
+  function updateProductImageButtons(){
+    const has = !!(currentBOM && currentBOM.header.productImage);
+    document.getElementById("product-image-choose").textContent = has ? "Change picture" : "Choose picture";
+    document.getElementById("product-image-remove").hidden = !has;
+  }
+  document.getElementById("product-image-choose").addEventListener("click", (e) => { e.preventDefault(); document.getElementById("product-image-input").click(); });
+  document.getElementById("product-image-remove").addEventListener("click", async (e) => {
+    e.preventDefault();
+    if(!currentBOM || !currentBOM.header.productImage) return;
+    const ok = await choiceDialog("Remove the finished product picture?",
+      "The picture will be taken off this product's info. It is removed from the BOM file when you press Save BOM (until then, Undo last change brings it back).",
+      [{ v:true, label:"Remove picture", cls:"btn-danger" }, { v:null, label:"Cancel" }]);
+    if(!ok) return;
+    currentBOM.header.productImage = null;
+    setThumb(document.getElementById("product-image-thumb"), null);
+    updateProductImageButtons();
+    markDirty();
+    showToast("Picture removed. Press Save BOM to save.", "success");
   });
   document.getElementById("notes-textarea").addEventListener("input", (e)=>{
     currentBOM.notes = e.target.value;
@@ -5930,7 +5952,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.13-1)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.13-2)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
