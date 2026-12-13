@@ -516,7 +516,7 @@
   .sec-dot{width:19px;height:17px;border-radius:3px;border:1px solid var(--line);background:var(--bg-panel-2);font-family:var(--font-mono);font-size:8.5px;display:flex;align-items:center;justify-content:center;color:var(--text-faint);}
   .sec-dot.on{background:var(--green-dim);border-color:var(--green);color:var(--green);font-weight:600;}
   .sec-dot.folder{background:var(--bg-panel);border-style:dashed;}
-  .sec-links{display:grid;grid-template-columns:repeat(2,max-content);gap:3px 6px;}
+  .sec-links{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:3px 6px;}
   .sec-link{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 7px;border-radius:3px;border:1px solid var(--line);background:var(--bg-panel-2);color:var(--text-muted);text-decoration:none;white-space:nowrap;}
   .sec-link:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);text-decoration:underline;}
   .sec-link.on{background:var(--green-dim);border-color:var(--green);color:var(--green);font-weight:600;}
@@ -536,7 +536,7 @@
   .ws-crumb{font-family:var(--font-mono);font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;}
 
   /* =========================================================
-     FILE SECTION TABS (Founders Notes, Archived BOMs, Original Factory BOM)
+     FILE SECTION TABS (Founders Notes, Released Drawings, Latest Labels, Archived Product Info, Original Factory BOM)
   ========================================================= */
   .fs-panel{flex:1;min-height:0;display:flex;}
   .fs-list{width:340px;flex-shrink:0;border-right:1px solid var(--line);background:var(--bg-panel);display:flex;flex-direction:column;min-height:0;}
@@ -633,7 +633,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.12-4</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.13-1</span></div>
     </div>
     <div class="spacer"></div>
     <span id="vendor-status" class="hint" style="color:var(--text-faint);"></span>
@@ -670,7 +670,9 @@
     <button class="tab-btn" data-tab="process">Production Process</button>
     <button class="tab-btn" data-tab="media">Media</button>
     <button class="tab-btn" data-tab="founders">Founders Notes</button>
-    <button class="tab-btn" data-tab="archived">Archived BOMs</button>
+    <button class="tab-btn" data-tab="drawings">Released Drawings</button>
+    <button class="tab-btn" data-tab="labels">Latest Labels</button>
+    <button class="tab-btn" data-tab="archived">Archived Product Info</button>
     <button class="tab-btn" data-tab="factory">Original Factory BOM</button>
   </nav>
 
@@ -812,6 +814,8 @@
 
   <!-- ---- FILE SECTION TABS (filled by renderFileSection) ---- -->
   <section class="tab-panel" id="tab-founders" data-tabpanel="founders" hidden></section>
+  <section class="tab-panel" id="tab-drawings" data-tabpanel="drawings" hidden></section>
+  <section class="tab-panel" id="tab-labels" data-tabpanel="labels" hidden></section>
   <section class="tab-panel" id="tab-archived" data-tabpanel="archived" hidden></section>
   <section class="tab-panel" id="tab-factory" data-tabpanel="factory" hidden></section>
 </div>
@@ -1243,13 +1247,16 @@
   const MEDIA_VIDEO_RE = /\.(mp4|webm|mov|m4v)$/i;
   const MEDIA_FOLDER_NAME_RE = /^(media|photos|videos|images|assembly|assembly[\s_-]?media)$/i;
 
-  /* ---- The six standard sections every product folder holds ---- */
+  /* ---- The eight standard sections every product folder holds ---- */
   const SECTIONS = [
     { key:"bom",      label:"BOM Tree",             short:"BT", folder:"BOM Tree",             aliases:["bomtree","bom"] },
     { key:"process",  label:"Production Process",   short:"PP", folder:"Production Process",   aliases:["productionprocess","process","routing"] },
     { key:"media",    label:"Media",                short:"MD", folder:"Media",                aliases:["media","photos","videos","images"] },
     { key:"founders", label:"Founders Notes",       short:"FN", folder:"Founders Notes",       aliases:["foundersnotes","foundernotes","founders","notes"] },
-    { key:"archived", label:"Archived BOMs",        short:"AB", folder:"Archived BOMs",        aliases:["archivedboms","archivedbom","archive","archived"] },
+    { key:"drawings", label:"Released Drawings",    short:"RD", folder:"Released Drawings",    aliases:["releaseddrawings","releaseddrawing","drawings","drawing"] },
+    { key:"labels",   label:"Latest Labels",        short:"LL", folder:"Latest Labels",        aliases:["latestlabels","latestlabel","labels","label"] },
+    // older product folders named this section "Archived BOMs"; that folder is still used
+    { key:"archived", label:"Archived Product Info", short:"AP", folder:"Archived Product Info", aliases:["archivedproductinfo","archivedproductinformation","archivedboms","archivedbom","archive","archived"] },
     { key:"factory",  label:"Original Factory BOM", short:"OF", folder:"Original Factory BOM", aliases:["originalfactorybom","originalfactoryboms","factorybom","originalbom"] },
   ];
   const SECTION_BY_KEY = Object.fromEntries(SECTIONS.map(s => [s.key, s]));
@@ -1701,8 +1708,9 @@
      sub-folder per product. Each catalog row is matched to its product
      folder by PART NUMBER (case, spaces and punctuation ignored, so
      "PBB02/GN" matches a folder called "PBB02_GN"). Each product folder
-     holds six section folders: BOM Tree, Production Process, Media,
-     Founders Notes, Archived BOMs, Original Factory BOM.
+     holds eight section folders: BOM Tree, Production Process, Released Drawings,
+     Latest Labels, Media, Founders Notes, Archived Product Info (older folders:
+     "Archived BOMs"), Original Factory BOM.
   ========================================================= */
   let catalogState = null;
   const catUI = { q:"", category:"", family:"", subcat:"", status:"all", sort:"sl", dir:1, group:true, expanded:new Set(), openSubs:new Set() };
@@ -1785,7 +1793,7 @@
   async function renderLibrary(){
     if(!rootDirHandle){
       libraryContent.innerHTML = `<div class="library-empty"><h2>Choose your catalog folder</h2>
-        <p>Pick the folder that holds <b>Product Catalog.xlsx</b> and all the product folders. The catalog becomes this landing page, and each row opens its product folder (BOM Tree, Production Process, Media, Founders Notes, Archived BOMs, Original Factory BOM).</p>
+        <p>Pick the folder that holds <b>Product Catalog.xlsx</b> and all the product folders. The catalog becomes this landing page, and each row opens its product folder (BOM Tree, Production Process, Released Drawings, Latest Labels, Media, Founders Notes, Archived Product Info, Original Factory BOM).</p>
         <p class="hint">You only need to do this once. Chrome or Edge will ask you to allow access again on later visits.</p>
         <button class="btn btn-accent" id="btn-empty-pick">Choose Catalog Folder</button></div>`;
       document.getElementById("btn-empty-pick").addEventListener("click", () => document.getElementById("btn-pick-folder").click());
@@ -1837,7 +1845,7 @@
           <option value="folder">Has a folder</option>
           <option value="nofolder">Missing folder</option>
           <option value="nobom">BOM Tree still empty</option>
-          <option value="complete">All six sections filled</option>
+          <option value="complete">All eight sections filled</option>
         </select>
         <button class="btn btn-sm btn-ghost" id="cat-expand-all">Expand all</button>
         <button class="btn btn-sm btn-ghost" id="cat-collapse-all">Collapse all</button>
@@ -1950,7 +1958,7 @@
     // families and sub-categories both start collapsed
     const isOpen = (k) => forceOpen || (k.startsWith("S||") ? catUI.openSubs.has(k) : catUI.expanded.has(k));
     const th = (k, label) => `<th data-sort="${k}">${label}${catUI.sort===k ? `<span class="arrow">${catUI.dir>0?"&#9650;":"&#9660;"}</span>` : ""}</th>`;
-    let html = `<colgroup><col style="width:200px"><col style="width:170px"><col style="width:170px"><col><col style="width:300px"></colgroup>
+    let html = `<colgroup><col style="width:200px"><col style="width:170px"><col style="width:170px"><col><col style="width:330px"></colgroup>
       <thead><tr><th class="nosort">Sub-category</th>${th("category","Product Category")}${th("partNumber","Part Number")}${th("description","Product Description")}${th("sections","Sections")}</tr></thead><tbody>`;
     if(!rows.length) html += `<tr><td colspan="5" class="cat-empty">No products match these filters.</td></tr>`;
     const stats = new Map();
@@ -2038,7 +2046,7 @@
           ${f.list ? `<datalist id="ap-list-${f.k}"></datalist>` : ""}</label>`).join("")}
       </div>
       <div class="ap-warn" data-warn></div>
-      <label class="ap-check"><input type="checkbox" data-f="mkfolder" checked> Also create the product folder with its six section folders</label>
+      <label class="ap-check"><input type="checkbox" data-f="mkfolder" checked> Also create the product folder with its eight section folders</label>
       <div class="ap-actions">
         <span class="hint" style="margin:0;">A backup of the catalog is saved in "${CATALOG_BACKUP_FOLDER}" first. Close the file in Excel before saving.</span>
         <div class="spacer"></div>
@@ -2180,7 +2188,7 @@
   async function openCatalogRow(row, fromCreateButton, sectionKey){
     if(!row.folder){
       const name = safeFolderName(row.partNumber);
-      if(!fromCreateButton && !confirm(`"${row.partNumber}" doesn't have a product folder yet.\n\nCreate the folder "${name}" with its six section folders?`)) return;
+      if(!fromCreateButton && !confirm(`"${row.partNumber}" doesn't have a product folder yet.\n\nCreate the folder "${name}" with its eight section folders?`)) return;
       try{
         const handle = await createProductFolderWithSections(name);
         const f = { name, handle };
@@ -2360,7 +2368,7 @@
     processTabLoaded = false; mediaTabLoaded = false;
     fileTabLoaded = {};
     currentVariant = null;
-    ["founders","archived","factory"].forEach(k => { document.getElementById("tab-"+k).innerHTML = ""; });
+    ["founders","drawings","labels","archived","factory"].forEach(k => { document.getElementById("tab-"+k).innerHTML = ""; });
 
     libraryContent.scrollTop = 0;
     try{
@@ -2370,7 +2378,7 @@
       currentProductFiles = { bom:null, process:null, media:[], mediaFolderHandle:null };
     }
     currentMediaFolderHandle = currentProductFiles.mediaFolderHandle;
-    // a catalog product folder should always have its six section folders
+    // a catalog product folder should always have its eight section folders
     try{ for(const s of SECTIONS) await getSectionFolder(s.key, true); }catch(e){ /* read-only folder -- carry on */ }
     if(!currentMediaFolderHandle && currentProductFiles.sections && currentProductFiles.sections.media) currentMediaFolderHandle = currentProductFiles.sections.media;
 
@@ -4225,7 +4233,7 @@
 
   /* =========================================================
      FILE SECTION TABS
-     Founders Notes, Archived BOMs and Original Factory BOM are plain
+     Founders Notes, Released Drawings, Latest Labels, Archived Product Info and Original Factory BOM are plain
      folders: list what's inside, preview it in the browser (images,
      video, PDF, text, any Excel sheet), and let people add files.
      Founders Notes can also create and edit text notes in place.
@@ -4233,8 +4241,12 @@
   const FILE_SECTION_TABS = {
     founders: { canWrite:true, empty:"No founders notes yet",
       intro:"Notes, specs and decisions from the founders. Write a new note here, or add documents, photos or PDFs." },
-    archived: { canWrite:false, empty:"No archived BOMs yet",
-      intro:"Earlier versions of this product's BOM, kept for reference. Add old BOM files here when the BOM Tree is revised." },
+    drawings: { canWrite:false, empty:"No released drawings yet",
+      intro:"The current released drawings for this product (PDF, DWG, images). Move superseded drawings to Archived Product Info." },
+    labels:   { canWrite:false, empty:"No labels yet",
+      intro:"The latest product labels, carton labels and artwork in use. Move old versions to Archived Product Info." },
+    archived: { canWrite:false, empty:"No archived product info yet",
+      intro:"Earlier versions kept for reference: old BOMs, superseded drawings, previous labels and other retired product information." },
     factory:  { canWrite:false, empty:"No original factory BOM yet",
       intro:"The BOM exactly as the factory first supplied it (Excel, PDF or scans)." },
   };
@@ -5918,7 +5930,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.12-4)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.13-1)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
