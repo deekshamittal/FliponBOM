@@ -634,7 +634,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.13-3</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.14-1</span></div>
     </div>
     <div class="spacer"></div>
     <span id="vendor-status" class="hint" style="color:var(--text-faint);"></span>
@@ -5105,7 +5105,7 @@
     const s = variantStatus(n);
     if(!s) return "";
     const baseName = esc(currentVariant.basePN);
-    if(s === "base" && isBaseSubAssembly(n)) return `<div class="v-detail v-detail-base">Base sub-assembly from ${baseName}. Sub-assemblies can't be replaced in a variant: change, add or delete the items inside it, or delete the whole sub-assembly. Only its Item ID can be changed.${subtreeChanged(n) ? " Its items differ from the base, so you'll be asked for a new Item ID when you press Save BOM." : ""}</div>`;
+    if(s === "base" && isBaseSubAssembly(n)) return `<div class="v-detail v-detail-base">Base sub-assembly from ${baseName}. Change, add or delete the items inside it, or delete the whole sub-assembly. To edit its own details, give it a new Item ID first.${subtreeChanged(n) ? " Its items differ from the base, so you'll be asked for a new Item ID when you press Save BOM." : ""}</div>`;
     if(s === "base") return `<div class="v-detail v-detail-base">Base part from ${baseName}. Editing any field replaces it in this variant only.</div>`;
     if(s === "added") return `<div class="v-detail v-detail-added">Added in this variant (not in ${baseName}).</div>`;
     const b = currentVariant.baseMap.get(n._v.key).node;
@@ -5115,7 +5115,11 @@
     }
     const diffs = VARIANT_ITEM_FIELDS.filter(f => !sameVal(n[f], b[f]));
     const label = { itemNumber:"Item number", description:"Item description", partDescription:"Description", itemType:"Item type", qty:"Qty", uom:"UOM", spec:"Material spec", makeBuy:"Make/Buy", vendor:"Vendor", vendorId:"Vendor ID", vendorPN:"Vendor part #", processSteps:"Process steps", unitCost:"Unit cost", leadTime:"Lead time", comments:"Comments", image:"Picture" };
-    return `<div class="v-detail v-detail-replaced">${isBaseSubAssembly(n) ? "Item ID changed in this variant" : "Replaced in this variant"}. In ${baseName}: ${diffs.map(f => `${label[f]} <b>${esc(f === "unitCost" ? fmtCurrency(b[f]) : (b[f] == null || b[f] === "" ? "(blank)" : b[f]))}</b>`).join(", ")}.
+    return `<div class="v-detail v-detail-replaced">${isBaseSubAssembly(n) ? "Item ID changed in this variant" : "Replaced in this variant"}. ${(() => {
+      const pic = diffs.includes("image") ? (!n.image ? "Picture was deleted" : !b.image ? "Picture was added" : "Picture was changed") : "";
+      const rest = diffs.filter(f => f !== "image");
+      return (rest.length ? `In ${baseName}: ${rest.map(f => `${label[f]} <b>${esc(f === "unitCost" ? fmtCurrency(b[f]) : (b[f] == null || b[f] === "" ? "(blank)" : b[f]))}</b>`).join(", ")}.` : "") + (pic ? ` ${pic}.` : "");
+    })()}
       <button class="btn btn-sm" data-vact="restore">${isBaseSubAssembly(n) ? (subtreeChanged(n) ? "Restore base Item ID and base items" : "Restore base Item ID") : "Restore base part"}</button>${isBaseSubAssembly(n) && subtreeChanged(n) ? `<div class="hint" style="display:block;margin-top:4px;">Items inside this sub-assembly differ from ${baseName}, so it can't use the base Item ID unless those changes are reverted.</div>` : ""}</div>`;
   }
   function attachVariantDetailActions(n){
@@ -6009,7 +6013,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.13-3)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.14-1)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
