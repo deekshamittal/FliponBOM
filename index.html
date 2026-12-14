@@ -223,6 +223,7 @@
   .sp-row .b.yes{color:var(--green);font-weight:600;}
   .pnode.is-linked-step{border-style:dashed !important;}
   .v-locked{opacity:.55;cursor:not-allowed;}
+  .nid-changed{color:#1F4E78;border-color:#9DB9D6;background:#EAF2FB;}
   .hint{font-size:10.5px;color:var(--text-faint);margin-top:5px;}
   .breakdown{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
   .breakdown-title{font-size:10.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
@@ -633,7 +634,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.13-2</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.13-3</span></div>
     </div>
     <div class="spacer"></div>
     <span id="vendor-status" class="hint" style="color:var(--text-faint);"></span>
@@ -3059,7 +3060,7 @@
     html += '</div>';
 
     detailEl.innerHTML = html;
-    if(currentVariant && isBaseSubAssembly(n)) lockSubAssemblyFields();
+    if(currentVariant && isBaseSubAssembly(n)) lockSubAssemblyFields(n);
     if(n._linked || n.linkPN) lockLinkedFields(n);
     attachDetailListeners(n);
     attachItemSuggest(n);
@@ -3101,6 +3102,7 @@
           if(ecEl) ecEl.textContent = fmtCurrency(extCost(n));
         }
         if(TREE_AFFECTING.has(field) || currentVariant) renderTree();
+        if(currentVariant && field === "itemNumber" && isBaseSubAssembly(n)) lockSubAssemblyFields(n);
         if(currentVariant){ renderVariantBar(); const vb = detailEl.querySelector(".v-detail"); if(vb && !vb.contains(el)){ vb.outerHTML = variantDetailBannerHTML(n); attachVariantDetailActions(n); } }
         if(el.tagName === "SELECT") renderDetail();
         markDirty();
@@ -4518,7 +4520,7 @@
   ========================================================= */
   const VARIANT_FILE_NAME = "Variant Definition.xlsx";
   const VARIANT_ITEM_FIELDS = ["itemNumber","description","partDescription","itemType","qty","uom","spec","makeBuy",
-    "vendor","vendorId","vendorPN","processSteps","unitCost","leadTime","comments","linkPN"];
+    "vendor","vendorId","vendorPN","processSteps","unitCost","leadTime","comments","linkPN","image"];
   const BOM_CHANGE_COLS = [["Change","change"],["Target (base item)","target"],["Parent (for Add)","parent"],["Key","key"],
     ["Item Number","itemNumber"],["Item Description","description"],["Description","partDescription"],["Item Type","itemType"],
     ["Qty per Parent","qty"],["UOM","uom"],["Material Spec","spec"],["Make/Buy","makeBuy"],["Vendor","vendor"],["Vendor ID","vendorId"],
@@ -4571,12 +4573,23 @@
     const b = currentVariant.baseMap.get(n._v.key);
     return !!(b && b.node.children && b.node.children.length);
   }
-  function lockSubAssemblyFields(){
+  // A base sub-assembly keeps the base's details while it has the base Item ID.
+  // Once it gets its own Item ID in the variant, every field can be edited.
+  function subAssemblyHasOwnId(n){
+    const b = currentVariant && n && n._v ? currentVariant.baseMap.get(n._v.key) : null;
+    return !!(b && String(n.itemNumber||"").trim() && normKey(n.itemNumber) !== normKey(b.node.itemNumber));
+  }
+  function lockSubAssemblyFields(n){
+    const unlocked = subAssemblyHasOwnId(n);
     detailEl.querySelectorAll("[data-field], [data-vendor-select], .seg-btn, #node-image-input, #node-image-choose, #node-image-remove").forEach(el => {
       if(el.dataset && el.dataset.field === "itemNumber") return;
-      el.disabled = true; el.classList.add("v-locked");
-      el.title = "Sub-assemblies can't be replaced in a variant. Change, add or delete the items inside it instead.";
+      el.disabled = !unlocked; el.classList.toggle("v-locked", !unlocked);
+      el.title = unlocked ? "" : "This sub-assembly has the base Item ID, so its details match the base. Give it a new Item ID to change its description, quantity, vendor, picture or any other field. (Items inside it can be changed, added or deleted at any time.)";
     });
+    let hint = detailEl.querySelector(".v-sa-hint");
+    if(!hint){ hint = document.createElement("div"); hint.className = "hint v-sa-hint"; hint.style.cssText = "display:block;margin:4px 0 8px;"; const t = detailEl.querySelector(".detail-header"); if(t) t.after(hint); }
+    hint.textContent = unlocked ? "This sub-assembly has its own Item ID in this variant, so all its fields can be edited."
+      : "Change the Item ID to edit this sub-assembly's own details (description, quantity, vendor, picture and so on).";
   }
   // True when anything under n differs from the base: an added, deleted or replaced item at any depth
   function subtreeChanged(n){
@@ -4656,11 +4669,31 @@
     const hi = rows.findIndex(r => (r||[]).some(c => normKey(c) === "change"));
     if(hi < 0) return [];
     const hdr = rows[hi].map(c => normKey(c));
-    return rows.slice(hi + 1).filter(r => r && r.some(c => c !== null && c !== "")).map(r => {
-      const o = {}; hdr.forEach((h, i) => { o[h] = r[i]; }); return o;
+    return rows.map((r, ri) => ({ r, ri })).slice(hi + 1).filter(({ r }) => r && r.some(c => c !== null && c !== "")).map(({ r, ri }) => {
+      const o = { _row: ri }; hdr.forEach((h, i) => { if(h) o[h] = r[i]; }); return o;
     });
   }
-  function parseVariantWorkbook(buf){
+  // Pictures on the "BOM Changes" sheet, by the (0-based) row they are anchored on
+  async function variantImagesByRow(buf){
+    const out = {};
+    try{
+      const wb = new ExcelJS.Workbook();
+      await wb.xlsx.load(buf);
+      const ws = wb.getWorksheet("BOM Changes");
+      if(!ws) return out;
+      (ws.getImages() || []).forEach(img => {
+        const r = img.range && img.range.tl ? Math.floor(img.range.tl.nativeRow != null ? img.range.tl.nativeRow : img.range.tl.row) : null;
+        if(r == null) return;
+        const media = wb.model.media.find(m => m.index === img.imageId) || wb.model.media[img.imageId];
+        if(!media) return;
+        const b64 = media.buffer ? arrayBufferToBase64(media.buffer) : media.base64;
+        if(b64) out[r] = "data:image/" + (media.extension || "png") + ";base64," + b64;
+      });
+    }catch(e){ console.warn("Flipon: couldn't read variant pictures", e); }
+    return out;
+  }
+  async function readVariantDef(buf){ return parseVariantWorkbook(buf, await variantImagesByRow(buf)); }
+  function parseVariantWorkbook(buf, imagesByRow){
     const wb = XLSX.read(buf, { type:"array" });
     const ws = wb.Sheets["Variant"];
     if(!ws) throw new Error("this isn't a variant definition file (no \"Variant\" sheet)");
@@ -4673,6 +4706,8 @@
       const item = {};
       BOM_CHANGE_COLS.slice(4).forEach(([label, f]) => { const v = g(label); item[f] = (f === "unitCost" || f === "leadTime") ? v : str(v); });
       if(typeof g("Qty per Parent") === "number") item.qty = g("Qty per Parent");
+      // files saved before pictures were stored have no Image column: keep the base picture then
+      if(Object.prototype.hasOwnProperty.call(o, "image")) item.image = (imagesByRow && imagesByRow[o._row]) || null;
       return { change:str(g("Change")), target:str(g("Target (base item)")), parent:str(g("Parent (for Add)")), key:str(g("Key")), item };
     }).filter(c => /^(add|replace|delete)$/i.test(c.change));
     const proc = readSheetRows(wb, "Process Changes").map(o => {
@@ -4696,7 +4731,9 @@
     ws.mergeCells(13, 1, 13, 2); ws.getCell(13, 1).alignment = { wrapText:true }; ws.getRow(13).height = 32;
 
     const wsB = wb.addWorksheet("BOM Changes");
-    wsB.addRow(BOM_CHANGE_COLS.map(c => c[0])); styleHeader(wsB.getRow(1));
+    const IMG_COL = BOM_CHANGE_COLS.length + 1;
+    wsB.addRow(BOM_CHANGE_COLS.map(c => c[0]).concat(["Image"])); styleHeader(wsB.getRow(1));
+    wsB.getColumn(IMG_COL).width = 14;
     BOM_CHANGE_COLS.forEach((c, i) => wsB.getColumn(i + 1).width = [9,26,22,14,14,28,28,14,12,9,18,10,16,11,16,18,11,11,24][i] || 14);
     bomChanges.forEach(ch => {
       const it = ch.item || {};
@@ -4710,6 +4747,15 @@
         if(f === "leadTime") return it.leadTime == null ? "" : it.leadTime;
         return it[f] == null ? "" : it[f];
       }));
+      const rowNum = wsB.rowCount;
+      if(it.image && ch.change !== "Delete"){
+        try{
+          const { base64, extension } = dataURLtoBase64(it.image);
+          const imgId = wb.addImage({ base64, extension });
+          wsB.addImage(imgId, { tl:{ col:IMG_COL - 1 + 0.1, row:rowNum - 1 + 0.1 }, ext:{ width:64, height:64 } });
+          wsB.getRow(rowNum).height = 52;
+        }catch(e){ console.error("Flipon: variant picture not saved", e); }
+      }
     });
     wsB.views = [{ state:"frozen", ySplit:1 }];
 
@@ -4754,7 +4800,7 @@
   async function loadVariantForCurrentProduct(){
     const vf = currentProductFiles.variant;
     let def;
-    try{ def = parseVariantWorkbook(await fsReadFile(vf.handle)); }
+    try{ def = await readVariantDef(await fsReadFile(vf.handle)); }
     catch(e){ showToast("Couldn't read the variant definition: " + e.message, "error"); return false; }
     currentVariant = { basePN:def.head.base || "", fileHandle:vf.handle, procChanges:def.proc, savedBomChanges:def.bom, warnings:[], base:null, baseMap:new Map() };
     const header = Object.assign(makeBOM(currentProductName).header, {
@@ -4878,7 +4924,7 @@
         <div class="spacer"></div>
         <button class="btn btn-sm btn-ghost" data-act="v-export" title="Download this variant's complete BOM (base plus changes) as a normal BOM Excel file">Export full BOM</button>
         ${currentVariant.warnings.length ? `<div class="v-warn">${currentVariant.warnings.map(w => "&#9888; " + esc(w)).join("<br>")}</div>` : ""}
-        <div class="v-help">Edit any individual base part to <b>replace</b> it (sub-assemblies can't be replaced, only deleted), use <b>+ Add child</b> to <b>add</b> parts, and <b>Delete</b> to remove a base part from this variant (it stays listed, struck through, so you can restore it). Press <b>Save BOM</b> to save the changes.</div>`;
+        <div class="v-help">Edit any individual base part to <b>replace</b> it (a sub-assembly's own details can be edited once you give it a new Item ID), use <b>+ Add child</b> to <b>add</b> parts, and <b>Delete</b> to remove a base part from this variant (it stays listed, struck through, so you can restore it). Press <b>Save BOM</b> to save the changes.</div>`;
     }
     bar.querySelectorAll("[data-open]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); openOtherProduct(a.dataset.open); }));
     const ob = bar.querySelector("[data-open-base]");
@@ -4924,7 +4970,7 @@
     (function walk(list, path){
       list.forEach(n => {
         const p = path.concat(n.description || n.itemNumber || "(untitled)");
-        if(variantStatus(n) !== "added" && !isVariantDeleted(n) && (n.children||[]).length && subtreeChanged(n)){
+        if(variantStatus(n) !== "added" && !isVariantDeleted(n) && (n.children||[]).length && (subtreeChanged(n) || ownFieldsChanged(n).length)){
           const id = String(n.itemNumber||"").trim();
           const baseId = String(currentVariant.baseMap.get(n._v.key).node.itemNumber||"").trim();
           out.push({ node:n, path:p, baseId, ok: !!id && !baseIds.has(normKey(id)) });
@@ -4934,10 +4980,21 @@
     })(currentBOM.tree, []);
     return { list: out, baseIds };
   }
+  // Fields of the sub-assembly itself (other than its Item ID) that differ from the base
+  function ownFieldsChanged(n){
+    const b = currentVariant && n._v ? currentVariant.baseMap.get(n._v.key) : null;
+    if(!b || n._v.added) return [];
+    const rolledUp = (n.children || []).length > 0;   // a sub-assembly's cost comes from its items, not its own field
+    return VARIANT_ITEM_FIELDS.filter(f => f !== "itemNumber" && f !== "linkPN" && !(rolledUp && f === "unitCost") && !sameVal(n[f], b.node[f]));
+  }
   // The item changes inside a sub-assembly that make a new Item ID necessary
-  const VARIANT_FIELD_LABELS = { itemNumber:"Item ID", description:"Item description", partDescription:"Description", itemType:"Item type", qty:"Qty", uom:"UOM", spec:"Material spec", makeBuy:"Make/Buy", vendor:"Vendor", vendorId:"Vendor ID", vendorPN:"Vendor part #", processSteps:"Process steps", unitCost:"Unit cost", leadTime:"Lead time", comments:"Comments" };
+  const VARIANT_FIELD_LABELS = { itemNumber:"Item ID", description:"Item description", partDescription:"Description", itemType:"Item type", qty:"Qty", uom:"UOM", spec:"Material spec", makeBuy:"Make/Buy", vendor:"Vendor", vendorId:"Vendor ID", vendorPN:"Vendor part #", processSteps:"Process steps", unitCost:"Unit cost", leadTime:"Lead time", comments:"Comments", image:"Picture" };
   function subtreeChangeList(n){
     const out = [];
+    if(isBaseSubAssembly(n)){
+      const own = ownFieldsChanged(n).map(f => VARIANT_FIELD_LABELS[f] || f);
+      if(own.length) out.push({ kind:"Changed", text: own.join(", ") + " of the sub-assembly itself" });
+    }
     (function walk(list, path){
       list.forEach(c => {
         const st = variantStatus(c);
@@ -4993,7 +5050,7 @@
       const ov = document.createElement("div");
       ov.className = "ap-overlay";
       ov.innerHTML = `<div class="ap-modal" role="dialog" style="width:min(820px,100%);max-height:90vh;overflow:auto;"><h3>New Item IDs needed</h3>
-        <div class="ap-sub" style="font-size:13.5px;">Items have been deleted, replaced or added inside ${items.length === 1 ? "this sub-assembly" : "these sub-assemblies"}, so ${items.length === 1 ? "it has" : "they have"} different components from ${esc(currentVariant.basePN)}. A variant sub-assembly can't share an Item ID with the base, and every sub-assembly above a changed item needs a new ID too. Enter the new Item IDs to save the BOM.</div>
+        <div class="ap-sub" style="font-size:13.5px;">Items have been deleted, replaced or added inside ${items.length === 1 ? "this sub-assembly" : "these sub-assemblies"} (or ${items.length === 1 ? "its" : "their"} own details were changed), so ${items.length === 1 ? "it has" : "they have"} different components from ${esc(currentVariant.basePN)}. A variant sub-assembly can't share an Item ID with the base, and every sub-assembly above a changed item needs a new ID too. Enter the new Item IDs to save the BOM.</div>
         <table class="nid-table" style="width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;"><thead><tr><th style="text-align:left;">Sub-assembly and what changed in it</th><th style="text-align:left;">Item ID in ${esc(currentVariant.basePN)}</th><th style="text-align:left;width:30%;">New Item ID</th></tr></thead><tbody>${rows}</tbody></table>
         <div class="ap-actions"><button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok">Save BOM with new IDs</button></div></div>`;
       document.body.appendChild(ov);
@@ -5057,7 +5114,7 @@
       return `<div class="v-detail v-detail-deleted">Deleted from this variant${live ? `; its child items are kept and counted in the level above` : ""}. <button class="btn btn-sm" data-vact="restore">Restore${n.children && n.children.length ? " (with its child items)" : ""}</button></div>`;
     }
     const diffs = VARIANT_ITEM_FIELDS.filter(f => !sameVal(n[f], b[f]));
-    const label = { itemNumber:"Item number", description:"Item description", partDescription:"Description", itemType:"Item type", qty:"Qty", uom:"UOM", spec:"Material spec", makeBuy:"Make/Buy", vendor:"Vendor", vendorId:"Vendor ID", vendorPN:"Vendor part #", processSteps:"Process steps", unitCost:"Unit cost", leadTime:"Lead time", comments:"Comments" };
+    const label = { itemNumber:"Item number", description:"Item description", partDescription:"Description", itemType:"Item type", qty:"Qty", uom:"UOM", spec:"Material spec", makeBuy:"Make/Buy", vendor:"Vendor", vendorId:"Vendor ID", vendorPN:"Vendor part #", processSteps:"Process steps", unitCost:"Unit cost", leadTime:"Lead time", comments:"Comments", image:"Picture" };
     return `<div class="v-detail v-detail-replaced">${isBaseSubAssembly(n) ? "Item ID changed in this variant" : "Replaced in this variant"}. In ${baseName}: ${diffs.map(f => `${label[f]} <b>${esc(f === "unitCost" ? fmtCurrency(b[f]) : (b[f] == null || b[f] === "" ? "(blank)" : b[f]))}</b>`).join(", ")}.
       <button class="btn btn-sm" data-vact="restore">${isBaseSubAssembly(n) ? (subtreeChanged(n) ? "Restore base Item ID and base items" : "Restore base Item ID") : "Restore base part"}</button>${isBaseSubAssembly(n) && subtreeChanged(n) ? `<div class="hint" style="display:block;margin-top:4px;">Items inside this sub-assembly differ from ${baseName}, so it can't use the base Item ID unless those changes are reverted.</div>` : ""}</div>`;
   }
@@ -5394,7 +5451,7 @@
       if(files.bom){
         tree = (await workbookToBOM(await fsReadFile(files.bom.handle))).tree;
       } else if(files.variant){
-        const def = parseVariantWorkbook(await fsReadFile(files.variant.handle));
+        const def = await readVariantDef(await fsReadFile(files.variant.handle));
         const bf = await folderForPN(def.head.base || "");
         const bfiles = bf ? await classifyProductFolder(bf.handle) : null;
         if(bfiles && bfiles.bom){
@@ -5952,7 +6009,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.13-2)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.13-3)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
