@@ -365,6 +365,14 @@
     background:var(--bg-panel); pointer-events:none;
   }
   .lane-band.odd{ background:var(--bg-panel-2); }
+  .lane-label{ cursor:grab; user-select:none; touch-action:none; }
+  .lane-label:focus-visible{ outline:2px solid var(--accent, #2f81f7); outline-offset:-2px; }
+  .lane-label .lane-grip{ flex:none; margin-right:7px; opacity:.45; font-size:13px; letter-spacing:-2px; line-height:1; }
+  .lane-label:hover .lane-grip{ opacity:.9; }
+  .lane-label.dragging{ cursor:grabbing; opacity:.55; }
+  #proc-canvas.lane-dragging .lane-label{ cursor:grabbing; }
+  .lane-drop-ind{ position:absolute; left:0; height:4px; border-radius:2px; background:var(--accent, #2f81f7);
+    box-shadow:0 0 0 2px rgba(47,129,247,.25); z-index:6; pointer-events:none; }
   .lane-label{
     position:absolute; left:0; width:150px; box-sizing:border-box;
     padding:10px 14px; display:flex; align-items:center;
@@ -637,7 +645,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.15-2</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.15-4</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -768,6 +776,7 @@
         <span id="proc-issues-count">0 data notes</span>
       </div>
       <span id="proc-variant-bar"></span>
+      <button class="btn btn-sm btn-ghost" id="btn-proc-lane-reset" hidden>Reset lane order</button>
       <button class="btn btn-sm btn-ghost" id="btn-proc-replace">Replace file&hellip;</button>
       <div class="icon-btn" id="proc-zoom-out" title="Zoom out">&minus;</div>
       <span class="proc-zoom-readout" id="proc-zoom-readout">100%</span>
@@ -3153,7 +3162,175 @@
   // the chain stays a simple one-to-one hand-off. Each lane becomes one
   // horizontal band in the diagram (e.g. Switch Assembly, Steel Plate
   // Production, Back Box Production, Final QC & Packaging...).
+  /* Swimlane display order (drag lane names in the diagram). Purely visual:
+     steps, predecessors and the routing sheet are never changed. Saved per
+     product in "Production Process/_Process Layout/Swimlane Order.xlsx";
+     a variant without its own file uses its base product's order. Lanes the
+     file doesn't list (new sub-assemblies) keep their natural place, right
+     after the lane they follow in the routing sheet. */
+  let PROC_LANE_ORDER = null;      // saved lane labels, in display order (or null = natural order)
+  let PROC_LANE_ORDER_SRC = null;  // "own" | "base" | null
+  let PROC_LANE_GEOM = [], PROC_LANE_TOTALW = 0;
+  const LANE_LAYOUT_DIR = "_Process Layout", LANE_ORDER_FILE = "Swimlane Order.xlsx";
+  const procLaneKey = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
   function procBuildLanes(depth){
+    const natural = procBuildLanesNatural(depth);
+    if(!PROC_LANE_ORDER || !PROC_LANE_ORDER.length || natural.length < 2) return natural;
+    const rank = new Map();
+    PROC_LANE_ORDER.forEach((l, i) => { const k = procLaneKey(l); if(!rank.has(k)) rank.set(k, i); });
+    const out = natural.filter(l => rank.has(procLaneKey(l.label))).sort((a, b) => rank.get(procLaneKey(a.label)) - rank.get(procLaneKey(b.label)));
+    natural.forEach((l, i) => {
+      if(rank.has(procLaneKey(l.label))) return;
+      const at = i === 0 ? 0 : out.indexOf(natural[i - 1]) + 1;
+      out.splice(at, 0, l);
+    });
+    return out;
+  }
+  async function procReadLaneOrderFrom(folder){
+    if(!folder) return null;
+    try{
+      const dir = await folder.getDirectoryHandle(LANE_LAYOUT_DIR);
+      const fh = await dir.getFileHandle(LANE_ORDER_FILE);
+      const wb = XLSX.read(new Uint8Array(await fsReadFile(fh)), { type:"array" });
+      const ws = wb.Sheets["Swimlane Order"] || wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { header:1, defval:null });
+      let col = 1;
+      const hdr = rows[0] || [];
+      const hi = hdr.findIndex(c => /swimlane|sub-?assembly|lane/i.test(String(c || "")));
+      if(hi >= 0) col = hi;
+      const labels = rows.slice(1).map(r => String((r || [])[col] == null ? "" : r[col]).trim()).filter(Boolean);
+      return labels.length ? labels : null;
+    }catch(e){ return null; }  // no saved order yet
+  }
+  // Called when the Production Process tab opens: own saved order, else (variants) the base product's
+  async function procLoadLaneOrder(){
+    PROC_LANE_ORDER = null; PROC_LANE_ORDER_SRC = null;
+    const own = await procReadLaneOrderFrom((await getSectionFolder("process", false)) || currentProductHandle);
+    if(own){ PROC_LANE_ORDER = own; PROC_LANE_ORDER_SRC = "own"; }
+    else if(currentVariant && currentVariant.base){
+      const b = currentVariant.base;
+      const fromBase = await procReadLaneOrderFrom((b.files && b.files.sections && b.files.sections.process) || b.folder);
+      if(fromBase){ PROC_LANE_ORDER = fromBase; PROC_LANE_ORDER_SRC = "base"; }
+    }
+    procUpdateLaneResetBtn();
+  }
+  function procUpdateLaneResetBtn(){
+    const btn = document.getElementById("btn-proc-lane-reset");
+    if(!btn) return;
+    btn.hidden = PROC_LANE_ORDER_SRC !== "own";
+    btn.textContent = currentVariant ? "Use base lane order" : "Reset lane order";
+    btn.title = currentVariant ? `Remove this variant's own swimlane order and use ${currentVariant.basePN}'s again` : "Put the swimlanes back in routing-sheet order";
+  }
+  async function procSaveLaneOrder(labels){
+    const folder = (await getSectionFolder("process", true)) || currentProductHandle;
+    if(!folder) throw new Error("No product folder is open");
+    const dir = await folder.getDirectoryHandle(LANE_LAYOUT_DIR, { create:true });
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet([["Position", "Swimlane (Parent Sub-Assembly)"], ...labels.map((l, i) => [i + 1, l])]);
+    ws["!cols"] = [{ wch:10 }, { wch:60 }];
+    XLSX.utils.book_append_sheet(wb, ws, "Swimlane Order");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([
+      ["Display order of the swimlanes in the Production Process diagram of the Flipon Product Workspace app."],
+      ["Set by dragging lane names in the diagram. It only changes how the diagram is drawn: steps and the routing sheet are not changed."],
+      ["Lanes not listed here keep their place from the routing sheet. Delete this file to go back to the routing-sheet order" + (currentVariant ? " (or the base product's order)." : ".")]
+    ]), "About");
+    const out = XLSX.write(wb, { type:"array", bookType:"xlsx" });
+    const fh = await fsCreateFile(dir, LANE_ORDER_FILE);
+    await fsWriteFile(fh, out);
+  }
+  async function procResetLaneOrder(){
+    try{
+      const folder = (await getSectionFolder("process", false)) || currentProductHandle;
+      const dir = await folder.getDirectoryHandle(LANE_LAYOUT_DIR);
+      await dir.removeEntry(LANE_ORDER_FILE);
+    }catch(e){ if(e.name !== "NotFoundError"){ showToast("Couldn't remove the saved lane order: " + e.message, "error"); return; } }
+    await procLoadLaneOrder();
+    procRedrawKeepSelection();
+    showToast(currentVariant ? (PROC_LANE_ORDER ? `Using ${currentVariant.basePN}'s lane order` : "Lanes back in routing-sheet order") : "Lanes back in routing-sheet order", "success");
+  }
+  function procRedrawKeepSelection(){
+    const sel = PROC_SELECTED;
+    renderProcessDiagram();
+    if(sel && PROC_STEPS[sel]) selectProcessStep(sel);
+  }
+  async function procMoveLane(from, to){
+    const labels = PROC_LANE_GEOM.map(g => g.label);
+    if(from === to || from < 0 || to < 0 || from >= labels.length || to >= labels.length) return;
+    const [m] = labels.splice(from, 1);
+    labels.splice(to, 0, m);
+    // keep labels saved earlier that aren't drawn right now (e.g. a lane deleted in this variant)
+    const shown = new Set(labels.map(procLaneKey));
+    const kept = (PROC_LANE_ORDER || []).filter(l => !shown.has(procLaneKey(l)));
+    PROC_LANE_ORDER = labels.concat(kept);
+    PROC_LANE_ORDER_SRC = "own";
+    procRedrawKeepSelection();
+    procUpdateLaneResetBtn();
+    try{ await procSaveLaneOrder(PROC_LANE_ORDER); }
+    catch(e){ showToast("Lane moved, but the order couldn't be saved: " + e.message, "error"); }
+  }
+  function procAttachLaneDrag(label, idx){
+    label.tabIndex = 0;
+    label.title = "Drag up or down to rearrange the swimlanes (Alt + \u2191/\u2193 with the keyboard). Only the drawing changes; steps are not changed.";
+    label.addEventListener("keydown", (e) => {
+      if(!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+      e.preventDefault();
+      const to = idx + (e.key === "ArrowUp" ? -1 : 1);
+      procMoveLane(idx, to).then(() => { const el = document.querySelector(`#proc-canvas .lane-label[data-lane="${to}"]`); if(el) el.focus(); });
+    });
+    label.addEventListener("pointerdown", (e) => {
+      if(e.button !== 0 || PROC_LANE_GEOM.length < 2) return;
+      e.preventDefault();
+      const canvas = document.getElementById("proc-canvas"), wrap = document.getElementById("proc-canvas-wrap");
+      const n = PROC_LANE_GEOM.length, startY = e.clientY;
+      let moved = false, gap = idx, ind = null, scrollTimer = null, lastY = e.clientY;
+      try{ label.setPointerCapture(e.pointerId); }catch(_){}
+      const gapAt = (clientY) => {
+        const els = [...canvas.querySelectorAll(".lane-label")].sort((a, b) => a.dataset.lane - b.dataset.lane);
+        for(let i = 0; i < els.length; i++){ const r = els[i].getBoundingClientRect(); if(clientY < r.top + r.height / 2) return i; }
+        return n;
+      };
+      const place = () => {
+        gap = gapAt(lastY);
+        const y = gap < n ? PROC_LANE_GEOM[gap].top - PROC_LANE_GAP / 2 : PROC_LANE_GEOM[n - 1].top + PROC_LANE_GEOM[n - 1].height + PROC_LANE_GAP / 2;
+        ind.style.top = (y - 2) + "px";
+        ind.style.display = (gap === idx || gap === idx + 1) ? "none" : "";
+      };
+      const autoScroll = () => {
+        const r = wrap.getBoundingClientRect(), edge = 40;
+        const dy = lastY < r.top + edge ? -14 : lastY > r.bottom - edge ? 14 : 0;
+        if(dy){ wrap.scrollTop += dy; place(); }
+      };
+      const onMove = (ev) => {
+        lastY = ev.clientY;
+        if(!moved){
+          if(Math.abs(ev.clientY - startY) < 4) return;
+          moved = true;
+          label.classList.add("dragging"); canvas.classList.add("lane-dragging");
+          ind = pEl("div", "lane-drop-ind"); ind.style.width = PROC_LANE_TOTALW + "px"; canvas.appendChild(ind);
+          scrollTimer = setInterval(autoScroll, 30);
+        }
+        place();
+      };
+      const finish = (commit) => {
+        label.removeEventListener("pointermove", onMove);
+        label.removeEventListener("pointerup", onUp);
+        label.removeEventListener("pointercancel", onCancel);
+        document.removeEventListener("keydown", onKey, true);
+        clearInterval(scrollTimer);
+        label.classList.remove("dragging"); canvas.classList.remove("lane-dragging");
+        if(ind) ind.remove();
+        if(commit && moved){ const to = gap > idx ? gap - 1 : gap; if(to !== idx) procMoveLane(idx, to); }
+      };
+      const onUp = () => finish(true);
+      const onCancel = () => finish(false);
+      const onKey = (ev) => { if(ev.key === "Escape"){ ev.stopPropagation(); finish(false); } };
+      label.addEventListener("pointermove", onMove);
+      label.addEventListener("pointerup", onUp);
+      label.addEventListener("pointercancel", onCancel);
+      document.addEventListener("keydown", onKey, true);
+    });
+  }
+  function procBuildLanesNatural(depth){
     // Prefer an explicit "Parent Sub-Assembly" column when the sheet has
     // one — it's the authoritative, human-assigned lane for each step.
     const hasExplicitLanes = PROC_ORDER.some(id => PROC_STEPS[id].parentSubAssembly);
@@ -3435,6 +3612,7 @@
     PROC_FILE = null;
     PROC_RAW = null;
     procLinkCache.clear();
+    try{ await procLoadLaneOrder(); }catch(e){ PROC_LANE_ORDER = null; PROC_LANE_ORDER_SRC = null; }
     if(currentVariant){ await loadVariantProcessTab(); return; }
     if(currentProductFiles && currentProductFiles.process){
       currentProcessFileHandle = currentProductFiles.process.handle;
@@ -3525,6 +3703,7 @@
     }
   }
   document.getElementById("btn-proc-choose").addEventListener("click", pickAndAttachProcessFile);
+  document.getElementById("btn-proc-lane-reset").addEventListener("click", procResetLaneOrder);
   document.getElementById("btn-proc-replace").addEventListener("click", pickAndAttachProcessFile);
 
   function renderProcessDiagram(){
@@ -3735,11 +3914,15 @@
       band.style.borderLeft = `3px solid ${color}`;
       canvas.insertBefore(band, canvas.firstChild);
 
-      const label = pEl("div","lane-label", esc(lane.label));
+      const label = pEl("div","lane-label", (lanes.length > 1 ? `<span class="lane-grip" aria-hidden="true">⋮⋮</span>` : "") + `<span>${esc(lane.label)}</span>`);
       label.style.top = laneTop[i]+"px"; label.style.height = laneHeight[i]+"px";
       label.style.color = color; label.style.borderRightColor = color;
+      label.dataset.lane = i;
+      if(lanes.length > 1) procAttachLaneDrag(label, i);
       canvas.insertBefore(label, canvas.firstChild);
     });
+    PROC_LANE_GEOM = lanes.map((lane, i) => ({ label:lane.label, top:laneTop[i], height:laneHeight[i] }));
+    PROC_LANE_TOTALW = totalW;
 
     PROC_ORDER.forEach(id => {
       const L = layout[id];
@@ -5577,6 +5760,10 @@
     list = list || vendorLib.list;
     return list.find(v => vendorNameKey(v.name) === k) || list.find(v => v.id && vendorNameKey(v.id) === k) || null;
   }
+  // A Vendor ID is a short code (V-001, BP-01). Some BOMs hold notes in their Vendor ID column, so anything longer or with spaces is not used as an ID.
+  const vendorIdOk = (id) => /^\S{1,20}$/.test(String(id == null ? "" : id).trim());
+  // Values that sit in a vendor column by mistake (Make/Buy, placeholders, numbers) are not vendors.
+  const vendorNameOk = (n) => { const t = String(n == null ? "" : n).trim(); return !!t && !/^(make|buy|make\s*\/\s*buy|in[\s-]*house|n\/?a|nil|none|tbd|tba|-+|\?+|\d+(\.\d+)?)$/i.test(t); };
   function vendorNextId(list){
     let max = 0;
     list.forEach(v => { const m = String(v.id || "").match(/^V-?(\d+)$/i); if(m) max = Math.max(max, Number(m[1])); });
@@ -5596,7 +5783,8 @@
     const rows = ws ? XLSX.utils.sheet_to_json(ws, { header:1, defval:null, raw:false }) : [];
     const hi = rows.findIndex(r => (r || []).some(c => /^vendor\s*name$/i.test(String(c || "").trim())));
     const list = [], extraCols = [];
-    if(hi < 0) return { list, extraCols };
+    let dropped = 0;
+    if(hi < 0) return { list, extraCols, repaired:0 };
     const heads = rows[hi].map(c => String(c == null ? "" : c).trim());
     const cols = heads.map(hd => VENDOR_HEAD[hd.toLowerCase().replace(/\s+/g, " ")] || (hd ? "x:" + hd : null));
     cols.forEach(c => { if(c && c.startsWith("x:")) extraCols.push(c.slice(2)); });
@@ -5610,10 +5798,14 @@
         else if(!v[f]) v[f] = val;
       });
       if(!v.name) return;
+      if(!vendorNameOk(v.name)){ dropped++; return; }   // e.g. "Buy" from a BOM whose vendor columns were shifted
       if(vendorFind(v.name, list)) return;   // duplicate row: keep the first
+      if(v.id && (!vendorIdOk(v.id) || list.some(x => vendorNameKey(x.id) === vendorNameKey(v.id)))){ v.id = ""; }
       list.push(v);
     });
-    return { list, extraCols };
+    let repaired = 0;
+    list.forEach(v => { if(!v.id){ v.id = vendorNextId(list); repaired++; } });
+    return { list, extraCols, repaired: repaired + dropped };
   }
   async function writeVendorMaster(list, extraCols){
     const wb = new ExcelJS.Workbook();
@@ -5634,9 +5826,9 @@
   // Add vendors from item-like records ({vendor, vendorId}) to list; product(s) go to Used In. Returns the list.
   function vendorMergeItems(list, items, products){
     items.forEach(it => {
-      const name = String(it.vendor || "").trim(); if(!name) return;
+      const name = String(it.vendor || "").trim(); if(!vendorNameOk(name)) return;
       let v = vendorFind(name, list);
-      const bid = String(it.vendorId || "").trim();
+      let bid = String(it.vendorId || "").trim(); if(!vendorIdOk(bid) || vendorFind(bid, list)) bid = "";
       if(!v){
         const idTaken = bid && list.some(x => vendorNameKey(x.id) === vendorNameKey(bid));
         v = vendorNew(name, idTaken ? "" : bid); list.push(v);
@@ -5655,7 +5847,13 @@
       let f = null;
       try{ f = await readVendorMaster(); }catch(e){ console.warn("Vendor Master unreadable:", e); showToast("Couldn't read " + VENDOR_MASTER_FILE + ": " + e.message, "error"); return; }
       if(gen !== vendorLib.gen) return;
-      if(f){ vendorLib.list = f.list; vendorLib.extraCols = f.extraCols; vendorLib.ready = true; }
+      if(f){
+        vendorLib.list = f.list; vendorLib.extraCols = f.extraCols; vendorLib.ready = true;
+        if(f.repaired){   // rows without a usable Vendor ID (blank, a note, or a duplicate) get the next V-number, saved back to the file
+          try{ await writeVendorMaster(f.list, f.extraCols); showToast(`${VENDOR_MASTER_FILE}: gave ${f.repaired} vendor${f.repaired === 1 ? "" : "s"} a new Vendor ID`, "success"); }
+          catch(e){ console.warn("Vendor Master ID repair not saved:", e); }
+        }
+      }
       else {
         if(!itemLib.ready) await buildItemLibrary();
         if(gen !== vendorLib.gen || !itemLib.ready) return;
@@ -6282,7 +6480,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.15-2)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.15-4)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
