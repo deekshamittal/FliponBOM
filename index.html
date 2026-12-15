@@ -533,6 +533,7 @@
   .sec-link:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);text-decoration:underline;}
   .sec-link.on{background:var(--green-dim);border-color:var(--green);color:var(--green);font-weight:600;}
   .sec-link .n{font-family:var(--font-mono);font-size:10px;background:var(--green);color:#fff;border-radius:8px;padding:0 5px;}
+  .sec-link.on.inh{border-style:dashed;}
   .sec-links.nofolder .sec-link{border-style:dashed;color:var(--text-faint);background:transparent;}
   .sec-note{margin-bottom:5px;display:flex;align-items:center;gap:6px;}
   .cat-nofolder{font-size:11px;color:var(--amber);white-space:nowrap;}
@@ -645,7 +646,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.15-4</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.15-6</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -1254,7 +1255,7 @@
   async function sectionFileCounts(productHandle){
     const counts = {};
     const present = {};
-    let variantOf = "";
+    let variantOf = "", variantProcChanges = 0;
     try{
       const map = await findSectionFolders(productHandle);
       for(const s of SECTIONS){
@@ -1272,10 +1273,13 @@
         for await (const [nm, h] of map.bom.entries()){ rememberHandle(h, map.bom, nm);
           if(h.kind !== "file" || !/^variant definition.*\.xlsx$/i.test(nm)) continue;
           try{
-            const wb = XLSX.read(new Uint8Array(await fsReadFile(h)), { type:"array", sheets:["Variant"] });
+            const wb = XLSX.read(new Uint8Array(await fsReadFile(h)), { type:"array", sheets:["Variant", "Process Changes"] });
             const rows = XLSX.utils.sheet_to_json(wb.Sheets["Variant"], { header:1, defval:null });
             const r = rows.find(x => x && normKey(x[0]) === "basepartnumber");
             if(r && r[1]) variantOf = String(r[1]).trim();
+            // how many step changes the variant makes to the base routing (Replace / Add / Delete rows)
+            variantProcChanges = readSheetRows(wb, "Process Changes")
+              .filter(o => /^(add|replace|delete)$/i.test(String(o.change || "").trim()) && String(o.stepid || o.id || "").trim()).length;
           }catch(e){ /* unreadable -- ignore */ }
           break;
         }
@@ -1292,7 +1296,7 @@
         else if(MEDIA_IMAGE_RE.test(nm) || MEDIA_VIDEO_RE.test(nm)){ counts.media = (counts.media||0) + 1; }
       }
     }catch(e){ /* unreadable -- leave empty */ }
-    return { counts, present, variantOf };
+    return { counts, present, variantOf, variantProcChanges };
   }
 
   async function fsListProductFolders(){
@@ -1805,6 +1809,7 @@
       </div>
       <div class="cat-table-wrap"><table class="cat-table" id="cat-table"></table></div>
       <div class="cat-legend"><span><span class="sec-link on">Section</span> has files (number = how many)</span>
+        <span><span class="sec-link on inh">Production Process<span class="n">base</span></span> variant uses its base product's process (+ N = its own step changes)</span>
         <span><span class="sec-link">Section</span> nothing added yet</span><span>Click a section name to open it.</span></div>
       <div class="cat-orphans" id="cat-orphans"></div>
     </div>`;
@@ -1840,6 +1845,16 @@
   }
 
   function rowStatus(r){ return r.folder ? catalogState.status.get(r.folder.name) : null; }
+  // A variant with no routing file of its own uses its base product's production process (with its own
+  // step changes from the Variant Definition's "Process Changes" sheet). Returns null when that doesn't apply
+  // or the base has no process yet.
+  function variantProcessInfo(s){
+    if(!s || !s.variantOf || (s.counts.process || 0) > 0) return null;
+    const base = catalogState.rows.find(x => normKey(x.partNumber) === normKey(s.variantOf));
+    const bs = base && rowStatus(base);
+    if(!bs || !((bs.counts.process || 0) > 0)) return null;
+    return { basePN: base.partNumber, changes: s.variantProcChanges || 0 };
+  }
   function filledCount(s){ return s ? SECTIONS.filter(x => (s.counts[x.key]||0) > 0).length : 0; }
 
   // Groups are by Product Family only (not category); spelling differences in case and spacing are ignored
@@ -1885,8 +1900,14 @@
 
   function sectionDotsHTML(r){
     const s = r.folder ? rowStatus(r) : null;
+    const vp = x => x.key === "process" ? variantProcessInfo(s) : null;
     const links = SECTIONS.map(x => {
       const n = s ? (s.counts[x.key] || 0) : 0;
+      const inh = vp(x);
+      if(inh){
+        const tip = `${x.label}: uses ${inh.basePN}'s production process` + (inh.changes ? ` with ${inh.changes} step change${inh.changes>1?"s":""} for this variant` : " unchanged");
+        return `<a href="#" class="sec-link on inh" data-section="${x.key}" title="${esc(tip)}">${esc(x.label)}<span class="n">${inh.changes ? "base + " + inh.changes : "base"}</span></a>`;
+      }
       const cls = n ? "on" : "";
       const tip = !r.folder ? x.label + ": no product folder yet (click to create it)"
         : !s ? x.label : x.label + ": " + (n ? n + " item" + (n>1?"s":"") : "nothing yet");
@@ -2169,13 +2190,7 @@
   function isDocumented(r){
     const s = rowStatus(r);
     if(!s || !(s.counts.bom > 0)) return false;
-    if(s.counts.process > 0) return true;
-    if(s.variantOf){
-      const base = catalogState.rows.find(x => normKey(x.partNumber) === normKey(s.variantOf));
-      const bs = base && rowStatus(base);
-      return !!(bs && bs.counts.process > 0);
-    }
-    return false;
+    return s.counts.process > 0 || !!variantProcessInfo(s);
   }
   function renderCatalogStats(){
     const el = document.getElementById("cat-stats");
@@ -2203,8 +2218,12 @@
   }
 
   function updateCatalogDots(folderName){
+    // the folder's own rows, plus any variants of those products (their Production Process link follows the base)
+    const pns = new Set(catalogState.rows.filter(r => r.folder && r.folder.name === folderName).map(r => normKey(r.partNumber)));
     catalogState.rows.forEach(r => {
-      if(!r.folder || r.folder.name !== folderName) return;
+      if(!r.folder) return;
+      const s = rowStatus(r);
+      if(r.folder.name !== folderName && !(s && s.variantOf && pns.has(normKey(s.variantOf)))) return;
       const cell = libraryContent.querySelector(`[data-dots="${r.id}"]`);
       if(cell) cell.innerHTML = sectionDotsHTML(r);
     });
@@ -2390,6 +2409,7 @@
     btn.addEventListener("click", async () => {
       const tab = btn.dataset.tab;
       setActiveTab(tab);
+      if(tab === "process" && currentVariant) currentVariant.processUnreviewed = false;
       if(tab === "process" && !processTabLoaded){ processTabLoaded = true; await loadProcessTab(); }
       else if(tab === "process") refreshProcLinkHint();
       if(tab === "media" && !mediaTabLoaded){ mediaTabLoaded = true; await loadMediaTab(); }
@@ -2406,8 +2426,30 @@
     updateSaveStatus();
     resetUndo();
   }
-  function backToLibrary(){
-    if(dirty && !confirm("You have unsaved changes. Leave without saving?")) return;
+  // Checks before leaving the open product: unsaved changes, then (for a variant just created) whether its
+  // production process has been looked at. Returns true when it's OK to leave.
+  async function okToLeaveProduct(){
+    if(dirty){
+      if(!confirm("You have unsaved changes. Leave without saving?")) return false;
+      if(currentVariant && !currentVariant.fileHandle) return true;   // the new variant was never saved, so nothing to remind about
+    }
+    // (no reminder when the base has no production process at all: there is nothing to review yet)
+    if(currentVariant && currentVariant.processUnreviewed && !(currentVariant.base && currentVariant.base.files && !currentVariant.base.files.process)){
+      const choice = await choiceDialog("Leave without updating the production process?",
+        `This variant uses ${currentVariant.basePN}'s production process. You haven't opened its Production Process tab yet, so it has no process changes of its own (replaced, added or deleted steps). Do you want to leave without reviewing or updating the production process?`,
+        [{ label:"Review production process", v:"review", cls:"btn-accent" }, { label:"Leave without updating", v:"leave" }]);
+      if(choice === "review"){
+        const btn = document.querySelector('.tab-btn[data-tab="process"]');
+        if(btn) btn.click();
+        return false;
+      }
+      if(choice !== "leave") return false;
+      currentVariant.processUnreviewed = false;
+    }
+    return true;
+  }
+  async function backToLibrary(){
+    if(!(await okToLeaveProduct())) return;
     viewWorkspace.hidden = true;
     viewLibrary.hidden = false;
     if(catalogState && catalogState.rows) refreshCatalogFolderStatus(currentProductName);
@@ -4998,7 +5040,8 @@
       try{
         const base = await loadBaseProduct(basePN);
         const baseRow = catalogState && catalogState.byFolderKey ? catalogState.byFolderKey.get(normKey(base.folder.name)) : null;
-        currentVariant = { basePN: baseRow ? baseRow.partNumber : basePN, fileHandle:null, procChanges:[], savedBomChanges:[], warnings:[], base, baseMap:base.baseMap };
+        currentVariant = { basePN: baseRow ? baseRow.partNumber : basePN, fileHandle:null, procChanges:[], savedBomChanges:[], warnings:[], base, baseMap:base.baseMap,
+          processUnreviewed:true };   // new variant: remind on leaving until its Production Process tab has been opened
         const header = Object.assign({}, currentBOM.header, { partNumber:pn,
           productDescription: currentBOM.header.productDescription || (catRow ? catRow.description : ""),
           productImage: currentBOM.header.productImage || base.bom.header.productImage || null });
@@ -5063,7 +5106,7 @@
     if(ex) ex.addEventListener("click", exportVariantFullBOM);
   }
   async function openOtherProduct(folderName, handle){
-    if(dirty && !confirm("You have unsaved changes. Leave without saving?")) return;
+    if(!(await okToLeaveProduct())) return;
     const f = handle ? { name:folderName, handle } : (catalogState && catalogState.folders.find(x => x.name === folderName));
     if(!f){ showToast("Couldn't find that product's folder", "error"); return; }
     dirty = false;
@@ -6480,7 +6523,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.15-4)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.15-6)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
