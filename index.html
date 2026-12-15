@@ -211,6 +211,9 @@
   .item-suggest .is-desc i{font-style:normal;color:var(--muted, #6B7A89);font-size:11px;margin-left:4px;}
   .item-suggest .is-cost{text-align:right;font-family:var(--mono, monospace);}
   .item-suggest .is-used{color:var(--muted, #6B7A89);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .vendor-suggest .is-row{grid-template-columns:64px 1fr 130px;}
+  .vendor-suggest .vs-add .is-id{color:var(--cyan);}
+  .vendor-suggest .vs-add{background:#F6FAFC;}
   .item-suggest .is-status{padding:8px 10px;color:var(--muted, #6B7A89);}
   .app-version{margin-left:8px;font-size:10.5px;color:var(--text-faint);font-family:var(--mono, monospace);}
   .sp-row{display:grid;grid-template-columns:150px 1fr 140px 90px;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px;align-items:center;}
@@ -634,14 +637,13 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.15-1</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.15-2</span></div>
     </div>
     <div class="spacer"></div>
-    <span id="vendor-status" class="hint" style="color:var(--text-faint);"></span>
-    <button class="btn btn-ghost" id="btn-pick-vendors">Choose Vendor List</button>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
     <span id="itemlib-status" class="hint" style="color:var(--text-faint);"></span>
-    <button class="btn btn-ghost" id="btn-rebuild-items" hidden title="Read every product's BOM again and update Item Master.xlsx (values you typed in the file are kept)">Rebuild Item Master</button>
+    <span id="vendor-status" class="hint" style="color:var(--text-faint);" title="Vendor Master.xlsx in the catalog folder: the list vendor names are picked from"></span>
+    <button class="btn btn-ghost" id="btn-rebuild-items" hidden title="Read every product's BOM again and update Item Master.xlsx and Vendor Master.xlsx (values you typed in the files are kept)">Rebuild Item &amp; Vendor Masters</button>
     <button class="btn btn-ghost" id="btn-refresh-catalog" title="Re-read the catalog Excel file and product folders">&#8635; Refresh</button>
     <button class="btn" id="btn-pick-folder">Choose Catalog Folder</button>
   </header>
@@ -1099,66 +1101,6 @@
     return false;
   }
 
-  let vendorFileHandle = null;
-  let vendorList = []; // [{id, name}, ...]
-
-  async function fsPickVendorFile(){
-    if(!window.showOpenFilePicker){
-      showToast("This browser doesn't support the File System Access API. Use Chrome or Edge.", "error");
-      return false;
-    }
-    try{
-      const [handle] = await window.showOpenFilePicker({
-        types:[{ description:"Excel files", accept:{ "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":[".xlsx"] } }],
-      });
-      vendorFileHandle = handle;
-      await idbSet("vendorFile", handle);
-      return true;
-    }catch(e){
-      if(e.name !== "AbortError") showToast("Couldn't open vendor file: " + e.message, "error");
-      return false;
-    }
-  }
-  async function fsTryRestoreVendorFile(){
-    const saved = await idbGet("vendorFile");
-    if(!saved) return false;
-    try{
-      const perm = await saved.queryPermission({ mode:"read" });
-      if(perm === "granted"){ vendorFileHandle = saved; return true; }
-      const req = await saved.requestPermission({ mode:"read" });
-      if(req === "granted"){ vendorFileHandle = saved; return true; }
-    }catch(e){ /* handle may be stale -- fall through */ }
-    return false;
-  }
-  async function loadVendorList(){
-    if(!vendorFileHandle) return;
-    try{
-      const buf = await fsReadFile(vendorFileHandle);
-      const wb = new ExcelJS.Workbook();
-      await wb.xlsx.load(buf);
-      const ws = wb.worksheets[0];
-      const list = [];
-      let r = 2; // row 1 = headers: Vendor ID | Vendor Name
-      while(true){
-        const id = ws.getCell(r,1).value;
-        const name = ws.getCell(r,2).value;
-        if((id===null||id===undefined||id==="") && (name===null||name===undefined||name==="")) break;
-        if(id!==null && id!==undefined && id!=="") list.push({ id:String(id), name:String(name||"") });
-        r++;
-        if(r > 5000) break; // sane upper bound
-      }
-      vendorList = list;
-      updateVendorStatus();
-      showToast("Loaded " + vendorList.length + " vendor(s)", "success");
-    }catch(e){
-      console.error("Flipon BOM: vendor list load failed:", e);
-      showToast("Couldn't read vendor list: " + e.message, "error");
-    }
-  }
-  function updateVendorStatus(){
-    const el = document.getElementById("vendor-status");
-    if(el) el.textContent = vendorList.length ? vendorList.length + " vendors loaded" : "";
-  }
   /* File handles can go stale when the file changes on disk after the app looked it up
      (Dropbox / OneDrive / Google Drive sync, Excel, another tab). Chrome then refuses with
      "InvalidStateError ... state had changed since it was read from disk". So every file the
@@ -2419,9 +2361,6 @@
   });
   document.getElementById("btn-rebuild-items").addEventListener("click", () => rebuildItemMaster());
   document.getElementById("btn-refresh-catalog").addEventListener("click", () => { catalogState = null; renderLibrary(); });
-  document.getElementById("btn-pick-vendors").addEventListener("click", async () => {
-    if(await fsPickVendorFile()) await loadVendorList();
-  });
 
   /* =========================================================
      WORKSPACE VIEW — tab switching + BOM tab (tree editor)
@@ -3047,12 +2986,7 @@
     html += '</div>';
 
     html += '<div class="detail-grid">';
-    html += vendorList.length
-      ? `<label>Vendor Name<select class="input" data-vendor-select>
-           <option value="">\u2014 select vendor \u2014</option>
-           ${vendorList.map(v => `<option value="${esc(v.id)}"${v.id===n.vendorId?" selected":""}>${esc(v.name)}</option>`).join("")}
-         </select>${n.vendorId ? `<span class="hint">Vendor ID: ${esc(n.vendorId)}</span>` : ""}</label>`
-      : `<label>Vendor Name<input class="input" data-field="vendor" value="${esc(n.vendor)}"></label>`;
+    html += vendorFieldHTML(n);
     html += `<label>Vendor Part # / Tool #<input class="input input-mono" data-field="vendorPN" value="${esc(n.vendorPN)}"></label>`;
     html += `<label>Lead Time (Days)<input class="input" type="number" min="0" step="1" data-field="leadTime" value="${n.leadTime==null?'':n.leadTime}"></label>`;
     html += `<label class="span-2">Process Steps<textarea class="input" data-field="processSteps" rows="2">${esc(n.processSteps)}</textarea></label>`;
@@ -3108,16 +3042,7 @@
         markDirty();
       });
     });
-    const vendorSelect = detailEl.querySelector("[data-vendor-select]");
-    if(vendorSelect){
-      vendorSelect.addEventListener("change", ()=>{
-        const chosen = vendorList.find(v => v.id === vendorSelect.value);
-        n.vendorId = chosen ? chosen.id : "";
-        n.vendor = chosen ? chosen.name : "";
-        renderDetail();
-        markDirty();
-      });
-    }
+    attachVendorField(n);
     detailEl.querySelectorAll(".seg-btn").forEach(btn=>{
       btn.addEventListener("click", ()=>{
         btn.parentElement.querySelectorAll(".seg-btn").forEach(b=>b.classList.toggle("active", b===btn));
@@ -5415,9 +5340,14 @@
     const ex = ov.querySelector('[data-f="execution"]');
     const exv = String(v.execution||"").toLowerCase();
     ex.value = exv.includes("outsourc") ? "Outsourced" : exv.includes("house") ? "In-house" : exv === "qc" ? "QC" : (isNew ? "In-house" : "");
-    const close = () => ov.remove();
+    const close = () => { closeVendorSuggest(); ov.remove(); };
     ov.querySelector('[data-act="cancel"]').addEventListener("click", close);
     ov.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
+    if(rootDirHandle){
+      const vin = ov.querySelector('[data-f="vendor"]');
+      attachVendorPicker(vin, { strict:false, current: () => vin.value, onPick: (vd) => { vin.value = vd.name; }, onClear: () => {} });
+      vin.placeholder = "Work center, or pick a vendor";
+    }
     (isNew ? ov.querySelector('[data-f="id"]') : ov.querySelector('[data-f="name"]')).focus();
     ov.querySelector('[data-act="ok"]').addEventListener("click", async () => {
       const g = (k) => { const el = ov.querySelector(`[data-f="${k}"]`); return el ? el.value.trim() : ""; };
@@ -5628,6 +5558,318 @@
   const usedInCache = new Map();
 
   /* =========================================================
+     VENDOR MASTER: root "Vendor Master.xlsx" (sheet Vendors) is the defined list of vendor
+     names. Built once from the vendors already in the BOMs (via the Item Master), re-read
+     before every change so edits made in Excel win, and updated on every Save BOM (Used In).
+     Vendor fields in the BOM pick from this list; "+ Add vendor" adds a new one to the file.
+     Columns the user adds in Excel are kept.
+  ========================================================= */
+  const VENDOR_MASTER_FILE = "Vendor Master.xlsx";
+  const VENDOR_COLS = [["Vendor ID","id",12],["Vendor Name","name",34],["Contact Person","contact",20],["Phone","phone",16],
+    ["Email","email",26],["City","city",16],["Notes","notes",30],["Used In","_usedIn",40]];
+  const VENDOR_HEAD = { "vendor id":"id", "vendor code":"id", "id":"id", "vendor name":"name", "vendor":"name", "name":"name",
+    "contact person":"contact", "contact":"contact", "phone":"phone", "mobile":"phone", "email":"email", "e-mail":"email",
+    "city":"city", "notes":"notes", "used in":"_usedIn" };
+  const vendorLib = { list:[], extraCols:[], ready:false, building:null, gen:0 };
+  const vendorNameKey = (s) => String(s == null ? "" : s).trim().toLowerCase().replace(/\s+/g, " ").replace(/[.,]+$/, "");
+  function vendorFind(text, list){
+    const k = vendorNameKey(text); if(!k) return null;
+    list = list || vendorLib.list;
+    return list.find(v => vendorNameKey(v.name) === k) || list.find(v => v.id && vendorNameKey(v.id) === k) || null;
+  }
+  function vendorNextId(list){
+    let max = 0;
+    list.forEach(v => { const m = String(v.id || "").match(/^V-?(\d+)$/i); if(m) max = Math.max(max, Number(m[1])); });
+    return "V-" + String(max + 1).padStart(3, "0");
+  }
+  function vendorNew(name, id){ const v = { id:id || "", name:String(name).trim(), contact:"", phone:"", email:"", city:"", notes:"", extra:{}, products:new Set() }; return v; }
+  async function vendorMasterHandle(create){
+    if(!rootDirHandle) return null;
+    try{ return await rootDirHandle.getFileHandle(VENDOR_MASTER_FILE, create ? { create:true } : undefined); }catch(e){ return null; }
+  }
+  // Returns { list, extraCols } or null when the file doesn't exist.
+  async function readVendorMaster(){
+    const h = await vendorMasterHandle(false);
+    if(!h) return null;
+    const wb = XLSX.read(new Uint8Array(await fsReadFile(h)), { type:"array" });
+    const ws = wb.Sheets["Vendors"] || wb.Sheets[wb.SheetNames[0]];
+    const rows = ws ? XLSX.utils.sheet_to_json(ws, { header:1, defval:null, raw:false }) : [];
+    const hi = rows.findIndex(r => (r || []).some(c => /^vendor\s*name$/i.test(String(c || "").trim())));
+    const list = [], extraCols = [];
+    if(hi < 0) return { list, extraCols };
+    const heads = rows[hi].map(c => String(c == null ? "" : c).trim());
+    const cols = heads.map(hd => VENDOR_HEAD[hd.toLowerCase().replace(/\s+/g, " ")] || (hd ? "x:" + hd : null));
+    cols.forEach(c => { if(c && c.startsWith("x:")) extraCols.push(c.slice(2)); });
+    rows.slice(hi + 1).forEach(r => {
+      if(!r) return;
+      const v = vendorNew("");
+      cols.forEach((f, i) => {
+        const val = r[i] == null ? "" : String(r[i]).trim(); if(!f || val === "") return;
+        if(f.startsWith("x:")) v.extra[f.slice(2)] = val;
+        else if(f === "_usedIn") val.split(/\s*,\s*/).filter(Boolean).forEach(p => v.products.add(p));
+        else if(!v[f]) v[f] = val;
+      });
+      if(!v.name) return;
+      if(vendorFind(v.name, list)) return;   // duplicate row: keep the first
+      list.push(v);
+    });
+    return { list, extraCols };
+  }
+  async function writeVendorMaster(list, extraCols){
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet("Vendors", { views:[{ state:"frozen", ySplit:1 }] });
+    const extras = extraCols || [];
+    ws.columns = VENDOR_COLS.map(([h, , w]) => ({ header:h, width:w })).concat(extras.map(h => ({ header:h, width:18 })));
+    const head = ws.getRow(1);
+    head.font = { bold:true, color:{ argb:"FFFFFFFF" } };
+    head.eachCell(c => { c.fill = { type:"pattern", pattern:"solid", fgColor:{ argb:"FF0E7A9E" } }; c.alignment = { vertical:"middle" }; });
+    const sorted = list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), undefined, { sensitivity:"base" }));
+    sorted.forEach(v => ws.addRow(VENDOR_COLS.map(([, f]) => f === "_usedIn" ? ([...v.products].sort().join(", ") || null) : (v[f] || null))
+      .concat(extras.map(h => (v.extra && v.extra[h]) || null))));
+    ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:1, column:VENDOR_COLS.length + extras.length } };
+    const h = await vendorMasterHandle(true);
+    await fsWriteFile(h, await wb.xlsx.writeBuffer());
+  }
+  const vendorSig = (list) => JSON.stringify(list.map(v => [v.id, v.name, [...v.products].sort()]));
+  // Add vendors from item-like records ({vendor, vendorId}) to list; product(s) go to Used In. Returns the list.
+  function vendorMergeItems(list, items, products){
+    items.forEach(it => {
+      const name = String(it.vendor || "").trim(); if(!name) return;
+      let v = vendorFind(name, list);
+      const bid = String(it.vendorId || "").trim();
+      if(!v){
+        const idTaken = bid && list.some(x => vendorNameKey(x.id) === vendorNameKey(bid));
+        v = vendorNew(name, idTaken ? "" : bid); list.push(v);
+      } else if(!v.id && bid && !list.some(x => vendorNameKey(x.id) === vendorNameKey(bid))) v.id = bid;
+      (it.products ? [...it.products] : products || []).forEach(p => p && v.products.add(p));
+    });
+    list.forEach(v => { if(!v.id) v.id = vendorNextId(list); });
+    return list;
+  }
+  // Opening the folder: read Vendor Master.xlsx. Only if it doesn't exist yet, create it from the vendors in the BOMs (Item Master).
+  function buildVendorMaster(){
+    if(vendorLib.building) return vendorLib.building;
+    if(!rootDirHandle) return Promise.resolve();
+    const gen = ++vendorLib.gen;
+    vendorLib.building = (async () => {
+      let f = null;
+      try{ f = await readVendorMaster(); }catch(e){ console.warn("Vendor Master unreadable:", e); showToast("Couldn't read " + VENDOR_MASTER_FILE + ": " + e.message, "error"); return; }
+      if(gen !== vendorLib.gen) return;
+      if(f){ vendorLib.list = f.list; vendorLib.extraCols = f.extraCols; vendorLib.ready = true; }
+      else {
+        if(!itemLib.ready) await buildItemLibrary();
+        if(gen !== vendorLib.gen || !itemLib.ready) return;
+        const list = vendorMergeItems([], [...itemLib.map.values()]);
+        vendorLib.list = list; vendorLib.extraCols = []; vendorLib.ready = true;
+        try{ await writeVendorMaster(list, []); showToast(`Created ${VENDOR_MASTER_FILE} with ${list.length} vendors from your BOMs`, "success"); }
+        catch(e){ showToast("Couldn't create " + VENDOR_MASTER_FILE + ": " + e.message, "error"); }
+      }
+      renderVendorStatus(); updateVendorSuggest();
+    })().finally(() => { if(gen === vendorLib.gen) vendorLib.building = null; });
+    return vendorLib.building;
+  }
+  function scheduleVendorMaster(){
+    vendorLib.gen++; vendorLib.building = null; vendorLib.ready = false; vendorLib.list = []; vendorLib.extraCols = [];
+    renderVendorStatus();
+    setTimeout(() => buildVendorMaster(), 1200);
+  }
+  // Save BOM: re-read the file (Excel edits win), refresh this product's Used In, add any vendor not yet listed.
+  async function vendorMasterSaveTree(tree, pn){
+    if(!rootDirHandle) return;
+    try{
+      if(vendorLib.building) await vendorLib.building;
+      let f = null; try{ f = await readVendorMaster(); }catch(e){ f = null; }
+      const list = f ? f.list : vendorLib.list.slice(), extraCols = f ? f.extraCols : vendorLib.extraCols;
+      const before = vendorSig(list);
+      const items = [];
+      (function walk(ns){ (ns || []).forEach(n => { if(n._linked) return; items.push(n); if(!n.linkPN) walk(n.children); }); })(tree);
+      if(pn) list.forEach(v => v.products.delete(pn));
+      vendorMergeItems(list, items, pn ? [pn] : []);
+      vendorLib.list = list; vendorLib.extraCols = extraCols; vendorLib.ready = true;
+      if(!f || vendorSig(list) !== before) await writeVendorMaster(list, extraCols);
+      renderVendorStatus();
+    }catch(e){ showToast(`BOM saved, but ${VENDOR_MASTER_FILE} couldn't be updated (is it open in Excel?): ${e.message}`, "error"); }
+  }
+  // Rebuild (after the Item Master rebuild): Used In comes from the BOMs again; vendors and details typed in the file are kept.
+  async function rebuildVendorMaster(){
+    if(!rootDirHandle || !itemLib.ready) return;
+    let f = null; try{ f = await readVendorMaster(); }catch(e){}
+    const list = f ? f.list : [];
+    const found = new Set();
+    const scanned = vendorMergeItems([], [...itemLib.map.values()]);
+    scanned.forEach(s => { const v = vendorFind(s.name, list); if(v){ v.products = s.products; found.add(v); } });
+    vendorMergeItems(list, scanned.filter(s => !vendorFind(s.name, list)).map(s => ({ vendor:s.name, vendorId:s.id, products:s.products })));
+    list.forEach(v => { if(!found.has(v) && !scanned.some(s => vendorNameKey(s.name) === vendorNameKey(v.name))) v.products = new Set(); });
+    vendorLib.list = list; vendorLib.extraCols = f ? f.extraCols : []; vendorLib.ready = true;
+    try{ await writeVendorMaster(list, vendorLib.extraCols); showToast(`${ITEM_MASTER_FILE} and ${VENDOR_MASTER_FILE} rebuilt: ${itemLib.map.size} items, ${list.length} vendors`, "success"); }
+    catch(e){ showToast("Couldn't write " + VENDOR_MASTER_FILE + " (is it open in Excel?): " + e.message, "error"); }
+    renderVendorStatus();
+  }
+  function renderVendorStatus(){
+    const el = document.getElementById("vendor-status"); if(!el) return;
+    el.textContent = vendorLib.ready ? `Vendor Master: ${vendorLib.list.length} vendors` : "";
+  }
+  // "+ Add vendor" dialog. Re-reads the file, appends the vendor, writes it back. Resolves to the vendor or null.
+  function openAddVendorDialog(prefill){
+    return new Promise(resolve => {
+      const ov = document.createElement("div");
+      ov.className = "ap-overlay";
+      const F = [["name","Vendor Name",true],["id","Vendor ID"],["contact","Contact Person"],["phone","Phone"],["email","Email"],["city","City"],["notes","Notes",false,true]];
+      ov.innerHTML = `<div class="ap-modal" role="dialog" style="width:min(560px,100%);"><h3>Add a vendor to the Vendor Master</h3>
+        <div class="ap-sub">Saved to ${esc(VENDOR_MASTER_FILE)} in the catalog folder, so everyone picks the same name. You can also edit that file in Excel.</div>
+        <div class="ap-grid">${F.map(([k, label, req, wide]) => `<label class="${wide ? "ap-wide" : ""}"><span>${esc(label)}${req ? ' <span class="ap-req">*</span>' : ""}</span>
+          <input class="input" data-f="${k}" autocomplete="off"></label>`).join("")}</div>
+        <div class="ap-warn" data-warn></div>
+        <div class="ap-actions"><div class="spacer"></div><button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok">Add vendor</button></div></div>`;
+      document.body.appendChild(ov);
+      const q = (k) => ov.querySelector(`[data-f="${k}"]`);
+      q("name").value = prefill || "";
+      q("id").value = vendorNextId(vendorLib.list);
+      const warn = ov.querySelector("[data-warn]");
+      const live = () => { const m = vendorFind(q("name").value); warn.textContent = m ? `"${m.name}" is already in the Vendor Master (${m.id}).` : ""; };
+      q("name").addEventListener("input", live); live();
+      const done = (v) => { ov.remove(); resolve(v); };
+      ov.querySelector('[data-act="cancel"]').addEventListener("click", () => done(null));
+      ov.addEventListener("keydown", (e) => { if(e.key === "Escape") done(null); else if(e.key === "Enter" && e.target.tagName === "INPUT") ov.querySelector('[data-act="ok"]').click(); });
+      ov.querySelector('[data-act="ok"]').addEventListener("click", async () => {
+        const g = (k) => q(k).value.trim();
+        const name = g("name");
+        if(!name){ warn.textContent = "Vendor Name is required."; return; }
+        const okBtn = ov.querySelector('[data-act="ok"]'); okBtn.disabled = true;
+        try{
+          if(vendorLib.building) await vendorLib.building;
+          let f = null; try{ f = await readVendorMaster(); }catch(e){ f = null; }
+          const list = f ? f.list : vendorLib.list.slice(), extraCols = f ? f.extraCols : vendorLib.extraCols;
+          const dup = vendorFind(name, list);
+          if(dup){ vendorLib.list = list; vendorLib.extraCols = extraCols; renderVendorStatus(); done(dup); showToast(`"${dup.name}" is already in the Vendor Master`, "success"); return; }
+          let id = g("id") || vendorNextId(list);
+          if(list.some(v => vendorNameKey(v.id) === vendorNameKey(id))){ warn.textContent = `Vendor ID ${id} is already used. Pick another ID.`; okBtn.disabled = false; return; }
+          const v = vendorNew(name, id);
+          ["contact","phone","email","city","notes"].forEach(k => v[k] = g(k));
+          list.push(v);
+          await writeVendorMaster(list, extraCols);
+          vendorLib.list = list; vendorLib.extraCols = extraCols; vendorLib.ready = true; renderVendorStatus();
+          showToast(`Added ${name} (${id}) to ${VENDOR_MASTER_FILE}`, "success");
+          done(v);
+        }catch(e){ okBtn.disabled = false; warn.textContent = `Couldn't save ${VENDOR_MASTER_FILE} (is it open in Excel?): ${e.message}`; }
+      });
+      setTimeout(() => q(prefill ? "contact" : "name").focus(), 0);
+    });
+  }
+  /* Vendor picker: a searchable list under a vendor input.
+     strict (BOM vendor fields): only names from the Vendor Master are accepted; anything else is put back on leaving the field.
+     not strict (process step Work Center / Vendor): vendors are suggested, in-house work centers can still be typed. */
+  let vendorSuggest = null;   // { el, input, opts, list, active }
+  function closeVendorSuggest(){ if(vendorSuggest){ vendorSuggest.el.remove(); vendorSuggest = null; } }
+  function vendorSearch(q){
+    const words = String(q || "").toLowerCase().split(/\s+/).filter(Boolean);
+    return vendorLib.list.filter(v => { const hay = (v.name + " " + v.id + " " + v.city).toLowerCase(); return words.every(w => hay.includes(w)); })
+      .sort((a, b) => {
+        const s = (v) => !words.length ? 1 : v.name.toLowerCase().startsWith(words[0]) ? 0 : 1;
+        return s(a) - s(b) || a.name.localeCompare(b.name, undefined, { sensitivity:"base" });
+      });
+  }
+  function updateVendorSuggest(){
+    if(!vendorSuggest) return;
+    const { el, input } = vendorSuggest;
+    const q = input.value.trim();
+    const typedNew = !!q && !vendorFind(q);
+    const list = vendorLib.ready ? vendorSearch(typedNew || vendorSuggest.filtered ? q : "").slice(0, 60) : [];
+    const rows = list.map(v => ({ kind:"v", v }));
+    if(vendorLib.ready && rootDirHandle) rows.push({ kind:"add", name: typedNew ? q : "" });
+    vendorSuggest.list = rows;
+    if(vendorSuggest.active >= rows.length || vendorSuggest.active < 0) vendorSuggest.active = rows.length ? 0 : -1;
+    let html = !vendorLib.ready ? `<div class="is-status">Loading the Vendor Master&hellip;</div>`
+      : (!list.length ? `<div class="is-status">${q ? `No vendor in the Vendor Master matches &ldquo;${esc(q)}&rdquo;.` : "The Vendor Master is empty."}</div>` : "");
+    html += rows.map((r, i) => r.kind === "v"
+      ? `<div class="is-row vs-row${i === vendorSuggest.active ? " active" : ""}" data-i="${i}"><span class="is-id">${esc(r.v.id)}</span><span class="is-desc">${esc(r.v.name)}${r.v.city ? ` <i>${esc(r.v.city)}</i>` : ""}</span>
+          <span class="is-used" title="${esc([...r.v.products].sort().join(", "))}">${r.v.products.size ? `Used in ${r.v.products.size} product${r.v.products.size === 1 ? "" : "s"}` : ""}</span></div>`
+      : `<div class="is-row vs-row vs-add${i === vendorSuggest.active ? " active" : ""}" data-i="${i}"><span class="is-id">+ Add</span><span class="is-desc">${r.name ? `Add &ldquo;${esc(r.name)}&rdquo; as a new vendor` : "Add a new vendor to the Vendor Master"}</span><span></span></div>`).join("");
+    el.innerHTML = html; el.hidden = !html;
+    el.querySelectorAll(".vs-row").forEach(row => row.addEventListener("mousedown", (ev) => { ev.preventDefault(); pickVendorRow(vendorSuggest.list[+row.dataset.i]); }));
+    const act = el.querySelector(".vs-row.active"); if(act && act.scrollIntoView) act.scrollIntoView({ block:"nearest" });
+    positionVendorSuggest();
+  }
+  function positionVendorSuggest(){
+    if(!vendorSuggest) return;
+    const r = vendorSuggest.input.getBoundingClientRect(), el = vendorSuggest.el;
+    el.style.left = Math.max(8, r.left) + "px"; el.style.width = Math.max(r.width, 380) + "px";
+    const below = window.innerHeight - r.bottom;
+    if(below < 260 && r.top > below){ el.style.top = ""; el.style.bottom = (window.innerHeight - r.top + 4) + "px"; }
+    else { el.style.bottom = ""; el.style.top = (r.bottom + 4) + "px"; }
+  }
+  async function pickVendorRow(row){
+    if(!vendorSuggest || !row) return;
+    const { input, opts } = vendorSuggest;
+    closeVendorSuggest();
+    if(row.kind === "v"){ opts.onPick(row.v); return; }
+    opts.adding = true;
+    const v = await openAddVendorDialog(row.name);
+    opts.adding = false;
+    if(v) opts.onPick(v); else { if(opts.strict) input.value = opts.current(); input.focus(); }
+  }
+  // opts: { strict, current():string, onPick(vendor), onClear() }
+  function attachVendorPicker(input, opts){
+    if(!input || input.disabled || input.readOnly) return;
+    input.setAttribute("autocomplete", "off");
+    const open = (filtered) => {
+      if(vendorSuggest && vendorSuggest.input === input){ vendorSuggest.filtered = filtered; updateVendorSuggest(); return; }
+      closeVendorSuggest();
+      const el = document.createElement("div"); el.className = "item-suggest vendor-suggest"; el.hidden = true; document.body.appendChild(el);
+      vendorSuggest = { el, input, opts, list:[], active:0, filtered };
+      if(!vendorLib.ready && !vendorLib.building) buildVendorMaster();
+      updateVendorSuggest();
+    };
+    input.addEventListener("focus", () => { if(!opts.adding) open(false); });
+    input.addEventListener("click", () => { if(!vendorSuggest) open(false); });
+    input.addEventListener("input", () => { if(vendorSuggest && vendorSuggest.input === input){ vendorSuggest.active = 0; vendorSuggest.filtered = true; updateVendorSuggest(); } else open(true); });
+    input.addEventListener("keydown", (ev) => {
+      const s = vendorSuggest && vendorSuggest.input === input ? vendorSuggest : null;
+      if(ev.key === "Escape"){ if(s){ ev.preventDefault(); ev.stopPropagation(); closeVendorSuggest(); } return; }
+      if(!s || !s.list.length){ if(ev.key === "ArrowDown"){ ev.preventDefault(); open(false); } return; }
+      if(ev.key === "ArrowDown"){ ev.preventDefault(); s.active = (s.active + 1) % s.list.length; updateVendorSuggest(); }
+      else if(ev.key === "ArrowUp"){ ev.preventDefault(); s.active = (s.active - 1 + s.list.length) % s.list.length; updateVendorSuggest(); }
+      else if(ev.key === "Enter" && s.active >= 0){ ev.preventDefault(); ev.stopPropagation(); pickVendorRow(s.list[s.active]); }
+    });
+    input.addEventListener("blur", () => setTimeout(() => {
+      if(opts.adding) return;
+      if(vendorSuggest && vendorSuggest.input === input) closeVendorSuggest();
+      if(!opts.strict || !document.body.contains(input)) return;
+      const t = input.value.trim();
+      if(t === String(opts.current() || "").trim()) return;
+      if(!t){ opts.onClear(); return; }
+      const m = vendorLib.ready ? vendorFind(t) : null;
+      if(m){ opts.onPick(m); return; }
+      input.value = opts.current() || "";
+      showToast(`"${t}" isn't in the Vendor Master. Pick a vendor from the list, or choose + Add to add a new one.`, "error");
+    }, 150));
+  }
+  function vendorFieldHTML(n){
+    const m = n.vendor ? vendorFind(n.vendor) : null;
+    let hint = "";
+    if(n.vendor && vendorLib.ready && !m) hint = `<span class="hint" style="color:var(--amber);">Not in the Vendor Master. <a href="#" data-vendor-add>Add it</a> or pick another vendor.</span>`;
+    else if(m || n.vendorId) hint = `<span class="hint">Vendor ID: ${esc((m && m.id) || n.vendorId)}</span>`;
+    return `<label>Vendor Name<input class="input" data-vendor-select value="${esc(n.vendor)}" placeholder="${vendorLib.ready ? "Pick from the Vendor Master" : ""}">${hint}</label>`;
+  }
+  function attachVendorField(n){
+    const input = detailEl.querySelector("input[data-vendor-select]");
+    if(!input) return;
+    const changed = () => { renderTree(); if(currentVariant) renderVariantBar(); renderDetail(); markDirty(); };
+    if(!rootDirHandle){   // no catalog folder: plain text, as before
+      input.addEventListener("input", () => { n.vendor = input.value; markDirty(); });
+      return;
+    }
+    attachVendorPicker(input, { strict:true, current: () => n.vendor || "",
+      onPick: (v) => { if(n.vendor === v.name && n.vendorId === v.id){ input.value = v.name; return; } n.vendor = v.name; n.vendorId = v.id; changed(); },
+      onClear: () => { n.vendor = ""; n.vendorId = ""; changed(); } });
+    const add = detailEl.querySelector("[data-vendor-add]");
+    if(add) add.addEventListener("click", async (ev) => {
+      ev.preventDefault();
+      const v = await openAddVendorDialog(n.vendor);
+      if(v){ n.vendor = v.name; n.vendorId = v.id; changed(); }
+    });
+  }
+  /* =========================================================
      ITEM LIBRARY: Item IDs and descriptions from every product's BOM, offered as a
      searchable list on the Item ID and Item description fields. Built once in the
      background after the folder opens (one file at a time, so the page stays responsive),
@@ -5770,6 +6012,7 @@
       await writeItemMaster(m);
       renderItemLibStatus();
     }catch(e){ showToast(`BOM saved, but ${ITEM_MASTER_FILE} couldn't be updated (is it open in Excel?): ${e.message}`, "error"); }
+    await vendorMasterSaveTree(tree, pn);
   }
   // Rebuild: scan every BOM again. Values typed into the Excel file win; items only in the file are kept; Used In is refreshed.
   async function rebuildItemMaster(){
@@ -5790,6 +6033,7 @@
     try{ await writeItemMaster(m); showToast(`${ITEM_MASTER_FILE} rebuilt: ${m.size} items`, "success"); }
     catch(e){ showToast("Couldn't write " + ITEM_MASTER_FILE + " (is it open in Excel?): " + e.message, "error"); }
     renderItemLibStatus();
+    await rebuildVendorMaster();
   }
   function renderItemLibStatus(){
     const el = document.getElementById("itemlib-status"); if(!el) return;
@@ -5802,6 +6046,7 @@
     renderItemLibStatus();
     const go = () => buildItemLibrary();
     if(window.requestIdleCallback) requestIdleCallback(go, { timeout:3000 }); else setTimeout(go, 800);
+    scheduleVendorMaster();
   }
   function itemLibSearch(q){
     const words = String(q || "").toLowerCase().split(/\s+/).filter(Boolean);
@@ -5904,6 +6149,8 @@
   }
   window.addEventListener("resize", positionItemSuggest);
   document.addEventListener("scroll", positionItemSuggest, true);
+  window.addEventListener("resize", positionVendorSuggest);
+  document.addEventListener("scroll", positionVendorSuggest, true);
 
   async function findUsedIn(pn){
     const key = normKey(pn);
@@ -6035,7 +6282,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.15-1)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.15-2)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
@@ -6400,7 +6647,6 @@
   ========================================================= */
   (async function init(){
     await fsTryRestoreFolder();
-    if(await fsTryRestoreVendorFile()) await loadVendorList();
     await renderLibrary();
   })();
 
