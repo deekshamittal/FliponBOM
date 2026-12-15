@@ -634,7 +634,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.14-1</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.15-1</span></div>
     </div>
     <div class="spacer"></div>
     <span id="vendor-status" class="hint" style="color:var(--text-faint);"></span>
@@ -3774,8 +3774,11 @@
     flowEdges.forEach(e => router.addRoute(e.points, e.key));
     longDescriptors.sort((a,b) => (Math.abs(a.tgtX-a.srcX)+Math.abs(a.tgtY-a.srcY)) - (Math.abs(b.tgtX-b.srcX)+Math.abs(b.tgtY-b.srcY)));
     let longLane = 0;
+    // a hard cap on routing time, so a large or tangled routing sheet still opens quickly:
+    // once it is spent, the remaining long connectors use the corridor under the diagram
+    const routeDeadline = performance.now() + 1500;
     longDescriptors.forEach(e => {
-      const pts = router.route([e.srcX,e.srcY],[e.tgtX,e.tgtY], e.key);
+      const pts = performance.now() < routeDeadline ? router.route([e.srcX,e.srcY],[e.tgtX,e.tgtY], e.key) : null;
       if(pts){
         e.points = pts;
       } else {
@@ -3889,37 +3892,44 @@
       }
       return false;
     }
-    function related(k1,k2){
-      if(!k1 || !k2) return false;
-      const [t1,s1] = k1.split("|"), [t2,s2] = k2.split("|");
-      return t1===t2 || s1===s2;
-    }
+    // keys are "target|source"; split once when a connector is stored, not on every comparison
+    const keyParts = (k) => { if(!k) return [null, null]; const i = k.indexOf("|"); return i < 0 ? [k, null] : [k.slice(0, i), k.slice(i+1)]; };
+    const isRelated = (d, kt, ks) => !!d.key && ((kt !== null && d.kt === kt) || (ks !== null && d.ks === ks));
     function addRoute(points, key){
+      const [kt, ks] = keyParts(key);
       for(let i=0;i<points.length-1;i++){
         const [x1,y1]=points[i],[x2,y2]=points[i+1];
-        if(Math.abs(y1-y2)<0.5 && Math.abs(x1-x2)>0.5) drawn.push({h:true, c:y1, a:Math.min(x1,x2), b:Math.max(x1,x2), key});
-        else if(Math.abs(x1-x2)<0.5 && Math.abs(y1-y2)>0.5) drawn.push({h:false, c:x1, a:Math.min(y1,y2), b:Math.max(y1,y2), key});
+        if(Math.abs(y1-y2)<0.5 && Math.abs(x1-x2)>0.5) drawn.push({h:true, c:y1, a:Math.min(x1,x2), b:Math.max(x1,x2), key, kt, ks});
+        else if(Math.abs(x1-x2)<0.5 && Math.abs(y1-y2)>0.5) drawn.push({h:false, c:x1, a:Math.min(y1,y2), b:Math.max(y1,y2), key, kt, ks});
       }
     }
-    function segPenalty(h, c, a, b, key){
-      let p = 0;
+    // connectors already drawn, sorted for one route: related ones (same source/target) by direction, and the rest by direction
+    function splitDrawn(key){
+      const [kt, ks] = keyParts(key);
+      const g = { relH:[], relV:[], unH:[], unV:[] };
       for(const d of drawn){
-        if(related(d.key, key)){
-          // joining a connector that shares this one's source/target is
-          // encouraged: they read as one branch instead of parallel wires
-          if(d.h === h && Math.abs(d.c - c) < 0.5){
-            const ov = Math.min(b, d.b) - Math.max(a, d.a);
-            if(ov > 0.5) p -= ov*MERGE_BONUS;
-          }
-          continue;
-        }
-        if(d.h === h){
-          if(Math.abs(d.c - c) > NEAR) continue;
+        if(key && isRelated(d, kt, ks)) (d.h ? g.relH : g.relV).push(d);
+        else (d.h ? g.unH : g.unV).push(d);
+      }
+      return g;
+    }
+    function segPenalty(h, c, a, b, g){
+      let p = 0;
+      // joining a connector that shares this one's source/target is
+      // encouraged: they read as one branch instead of parallel wires
+      for(const d of (h ? g.relH : g.relV)){
+        if(Math.abs(d.c - c) < 0.5){
           const ov = Math.min(b, d.b) - Math.max(a, d.a);
-          if(ov > 0.5) p += OVERLAP_FIXED + ov*OVERLAP_MULT;
-        } else if(d.c > a+0.5 && d.c < b-0.5 && c > d.a+0.5 && c < d.b-0.5){
-          p += CROSS;
+          if(ov > 0.5) p -= ov*MERGE_BONUS;
         }
+      }
+      for(const d of (h ? g.unH : g.unV)){
+        if(Math.abs(d.c - c) > NEAR) continue;
+        const ov = Math.min(b, d.b) - Math.max(a, d.a);
+        if(ov > 0.5) p += OVERLAP_FIXED + ov*OVERLAP_MULT;
+      }
+      for(const d of (h ? g.unV : g.unH)){
+        if(d.c > a+0.5 && d.c < b-0.5 && c > d.a+0.5 && c < d.b-0.5) p += CROSS;
       }
       return p;
     }
@@ -3930,7 +3940,8 @@
       const xsSet = new Set([S[0], T[0]]), ysSet = new Set([S[1], T[1]]);
       rects.forEach(r => { xsSet.add(r.x); xsSet.add(r.x2); ysSet.add(r.y); ysSet.add(r.y2); });
       // lines of related connectors, so this one can join them
-      drawn.forEach(d => { if(related(d.key, key)) (d.h ? ysSet : xsSet).add(d.c); });
+      const dg = splitDrawn(key);
+      dg.relH.forEach(d => ysSet.add(d.c)); dg.relV.forEach(d => xsSet.add(d.c));
       const clampSort = (set, lo, hi) => [...set].filter(v => v >= lo && v <= hi).sort((a,b)=>a-b);
       let xs = clampSort(xsSet, bounds.minX, bounds.maxX), ys = clampSort(ysSet, bounds.minY, bounds.maxY);
       // channel midlines, so routes run through the middle of free gaps
@@ -3950,6 +3961,9 @@
       const g = new Float64Array(N).fill(Infinity);
       const prev = new Int32Array(N).fill(-1);
       const closed = new Uint8Array(N);
+      // a grid hop's cost (blocked or not, plus its overlap penalty) depends only on the hop,
+      // so it is worked out once and reused when the search reaches the same cell another way
+      const hopCost = new Float64Array(N).fill(NaN);
       const heap = []; // binary heap of [f, state]
       const push = (f, st) => { heap.push([f,st]); let i=heap.length-1; while(i>0){ const p=(i-1)>>1; if(heap[p][0]<=heap[i][0]) break; [heap[p],heap[i]]=[heap[i],heap[p]]; i=p; } };
       const pop = () => { const top=heap[0], last=heap.pop(); if(heap.length){ heap[0]=last; let i=0; for(;;){ const l=2*i+1, r=l+1; let m=i; if(l<heap.length && heap[l][0]<heap[m][0]) m=l; if(r<heap.length && heap[r][0]<heap[m][0]) m=r; if(m===i) break; [heap[m],heap[i]]=[heap[i],heap[m]]; i=m; } } return top; };
@@ -3970,11 +3984,19 @@
           if((d===0&&nd===1)||(d===1&&nd===0)||(d===2&&nd===3)||(d===3&&nd===2)) continue;
           const ni = i + DIRS[nd][0], nj = j + DIRS[nd][1];
           if(ni<0||nj<0||ni>=W||nj>=H) continue;
-          const x1=xs[i], y1=ys[j], x2=xs[ni], y2=ys[nj];
-          if(insideAny(x2,y2) || segBlocked(x1,y1,x2,y2)) continue;
-          const len = Math.abs(x2-x1)+Math.abs(y2-y1);
-          const h = nj===j;
-          let cost = len + (nd!==d ? BEND : 0) + segPenalty(h, h?y1:x1, h?Math.min(x1,x2):Math.min(y1,y2), h?Math.max(x1,x2):Math.max(y1,y2), key);
+          const hk = cell*4 + nd;
+          let hop = hopCost[hk];
+          if(hop !== hop){
+            const x1=xs[i], y1=ys[j], x2=xs[ni], y2=ys[nj];
+            if(insideAny(x2,y2) || segBlocked(x1,y1,x2,y2)) hop = Infinity;
+            else {
+              const h = nj===j;
+              hop = Math.abs(x2-x1)+Math.abs(y2-y1) + segPenalty(h, h?y1:x1, h?Math.min(x1,x2):Math.min(y1,y2), h?Math.max(x1,x2):Math.max(y1,y2), dg);
+            }
+            hopCost[hk] = hop;
+          }
+          if(hop === Infinity) continue;
+          let cost = hop + (nd!==d ? BEND : 0);
           if(ni===ti && nj===tj && nd!==0) cost += BEND; // the final hop into the target turns right
           const nst = stOf(ni,nj,nd);
           if(g[st] + cost < g[nst]){ g[nst] = g[st]+cost; prev[nst] = st; push(g[nst] + hCost(ni,nj), nst); }
@@ -6013,7 +6035,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.14-1)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.15-1)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
