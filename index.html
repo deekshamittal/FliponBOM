@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   :root{
     --bg-base:#F7F9FC; --bg-panel:#FFFFFF; --bg-panel-2:#F1F4F8; --bg-panel-3:#E8EDF3;
@@ -646,7 +647,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.15-6</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.16-1</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -1551,7 +1552,7 @@
 
   async function workbookToBOM(arrayBuffer){
     const wb = new ExcelJS.Workbook();
-    await wb.xlsx.load(arrayBuffer);
+    await loadXlsx(wb, arrayBuffer);
     const ws = wb.worksheets[0];
     const bom = makeBOM("");
 
@@ -2093,7 +2094,7 @@
     await fsWriteFile(await fsCreateFile(bdir, bname), buf);
     // 2) append the row with ExcelJS, keeping the sheet's formatting
     const wb = new ExcelJS.Workbook();
-    await wb.xlsx.load(buf);
+    await loadXlsx(wb, buf);
     const ws = wb.getWorksheet(st.sheet) || wb.worksheets[0];
     const col = (k) => st.idx[k] >= 0 ? st.idx[k] + 1 : 0;   // ExcelJS columns are 1-based
     // already there (e.g. a previous attempt wrote the row before something else failed)? don't add it twice
@@ -2135,7 +2136,7 @@
     const bdir = await rootDirHandle.getDirectoryHandle(CATALOG_BACKUP_FOLDER, { create:true });
     await fsWriteFile(await fsCreateFile(bdir, st.file.name.replace(/(\.[^.]+)$/, ` ${stamp}$1`)), buf);
     const wb = new ExcelJS.Workbook();
-    await wb.xlsx.load(buf);
+    await loadXlsx(wb, buf);
     const ws = wb.getWorksheet(st.sheet) || wb.worksheets[0];
     const pc = st.idx.pn >= 0 ? st.idx.pn + 1 : 0;
     if(!pc) return false;
@@ -4621,7 +4622,7 @@
         if(/\.(xlsx|xlsm)$/i.test(name) && typeof ExcelJS !== "undefined"){
           try{
             const xwb = new ExcelJS.Workbook();
-            await xwb.xlsx.load(await file.arrayBuffer());
+            await loadXlsx(xwb, await file.arrayBuffer());
             sheetImages = {};
             xwb.eachSheet(ws => {
               sheetImages[ws.name] = ws.getImages().map(im => {
@@ -4850,7 +4851,7 @@
     const out = {};
     try{
       const wb = new ExcelJS.Workbook();
-      await wb.xlsx.load(buf);
+      await loadXlsx(wb, buf);
       const ws = wb.getWorksheet("BOM Changes");
       if(!ws) return out;
       (ws.getImages() || []).forEach(img => {
@@ -6523,7 +6524,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.15-6)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.16-1)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
@@ -6742,12 +6743,51 @@
     await fsWriteFile(h, buf);
     PROC_FILE.backedUp = true;
   }
+  // Some tools (not Excel) save .xlsx files whose XML uses prefixed tags such as <x:workbook>.
+  // ExcelJS can't read those ("Cannot read properties of undefined (reading 'sheets')"),
+  // so if the normal load fails, rewrite those tags without the prefix and load again.
+  const XLSX_DEFAULT_NS = [
+    "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+    "http://purl.oclc.org/ooxml/spreadsheetml/main",
+    "http://schemas.openxmlformats.org/package/2006/relationships",
+    "http://schemas.openxmlformats.org/package/2006/content-types",
+  ];
+  async function xlsxStripPrefixes(buf){
+    if(typeof JSZip === "undefined") return null;
+    const zip = await JSZip.loadAsync(buf);
+    let changed = false;
+    for(const entry of Object.values(zip.files)){
+      if(entry.dir || !/\.(xml|rels)$/i.test(entry.name)) continue;
+      const xml = await entry.async("string");
+      const root = xml.match(/^\uFEFF?\s*(?:<\?xml[^>]*\?>\s*)?<([A-Za-z_][\w.-]*):[A-Za-z_]/);
+      if(!root) continue; // root element has no prefix: leave the part alone
+      const p = root[1];
+      const ns = (xml.match(new RegExp("xmlns:" + p + "=[\"']([^\"']*)")) || [])[1];
+      if(!XLSX_DEFAULT_NS.includes(ns)) continue; // e.g. docProps (cp:), drawings (xdr:) are meant to be prefixed
+      let out = xml.replace(new RegExp("<(/?)" + p + ":", "g"), "<$1");
+      const rootTag = out.match(/<[A-Za-z_][^>]*>/)[0];
+      if(!/\sxmlns=/.test(rootTag)) out = out.replace(rootTag, rootTag.replace("xmlns:" + p + "=", "xmlns="));
+      zip.file(entry.name, out);
+      changed = true;
+    }
+    return changed ? await zip.generateAsync({ type:"arraybuffer" }) : null;
+  }
+  async function loadXlsx(wb, buf){
+    try{
+      return await wb.xlsx.load(buf);
+    }catch(err){
+      let fixed = null;
+      try{ fixed = await xlsxStripPrefixes(buf); }catch(e){ /* not a zip we can fix */ }
+      if(!fixed) throw err;
+      return await wb.xlsx.load(fixed);
+    }
+  }
   // Opens the routing workbook, finds the header row and each step's block of rows, runs fn, then saves
   async function editRoutingFile(fn){
     if(!/\.(xlsx|xlsm)$/i.test(PROC_FILE.name)) throw new Error("Only .xlsx routing sheets can be edited in the app. Save the file as .xlsx in Excel first.");
     const buf = await fsReadFile(PROC_FILE.handle);
     const wb = new ExcelJS.Workbook();
-    await wb.xlsx.load(buf);
+    await loadXlsx(wb, buf);
     const ws = wb.getWorksheet(PROC_FILE.sheetName) || wb.worksheets[0];
     let hdr = -1;
     for(let r = 1; r <= Math.min(ws.rowCount, 40) && hdr < 0; r++){
