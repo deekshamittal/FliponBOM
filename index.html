@@ -647,7 +647,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.16-1</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.17-1</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -3685,7 +3685,7 @@
         const keepBackup = PROC_FILE && PROC_FILE.handle === fileHandle && PROC_FILE.backedUp;
         PROC_FILE = { handle:fileHandle, name:fileName, sheetName:parsed.sheetName, backedUp:!!keepBackup };
         const bar = document.getElementById("proc-variant-bar");
-        bar.innerHTML = procLinkHintHTML() + `<button class="btn btn-sm" data-act="add-link">+ Add shared sub-assembly</button><button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
+        bar.innerHTML = procRemovedLinkHTML() + procLinkHintHTML() + `<button class="btn btn-sm" data-act="add-link">+ Add shared sub-assembly</button><button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
         bar.querySelector('[data-act="add-step"]').addEventListener("click", () => openStepForm(null));
         attachProcLinkBar(bar);
       }
@@ -5486,7 +5486,7 @@
     bar.innerHTML = `<span class="v-pill">Variant</span> of ${esc(currentVariant.basePN)}
       <span class="vb vb-replaced">${counts.replaced} replaced</span><span class="vb vb-added">${counts.added} added</span><span class="vb vb-deleted">${counts.deleted} deleted</span>
       ${res.deleted.map(s => `<span class="v-del-step" title="${esc(s.name)}">${esc(s.id)} deleted <a href="#" data-restore="${esc(s.id)}">Restore</a></span>`).join("")}
-      ${procLinkHintHTML()}<button class="btn btn-sm" data-act="add-link">+ Add shared sub-assembly</button><button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
+      ${procRemovedLinkHTML()}${procLinkHintHTML()}<button class="btn btn-sm" data-act="add-link">+ Add shared sub-assembly</button><button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
     bar.querySelector('[data-act="add-step"]').addEventListener("click", () => openStepForm(null));
     attachProcLinkBar(bar);
     bar.querySelectorAll("[data-restore]").forEach(a => a.addEventListener("click", async (e) => {
@@ -5500,8 +5500,10 @@
     if(step._linked || step._linkStep){
       const pn = step._linked || step.id;
       const canRemove = currentVariant ? !!currentVariant.baseProc : !!PROC_FILE;
-      return `<div class="pdrawer-section v-step-actions"><div class="pdrawer-section-title">Shared sub-assembly</div><div class="pdrawer-body-text">${step._linkStep && step._linkNote ? esc(step._linkNote) + ". " : ""}These steps come from <b>${esc(pn)}</b>'s own Production Process. Change them there, and the change shows up in every product that uses it.</div>
-        <div class="v-step-btns"><button class="btn btn-sm" data-lact="open">Open ${esc(pn)}</button>${canRemove ? `<button class="btn btn-sm" data-lact="edit">Edit link</button><button class="btn btn-sm btn-danger" data-lact="remove">${currentVariant ? "Remove in this variant" : "Remove from this process"}</button>` : ""}</div></div>`;
+      const removedIds = linkRemovedSteps((PROC_RAW || {})[pn]);
+      const removedHTML = removedIds.length ? `<div class="pdrawer-body-text" style="margin-top:6px;">Removed for this product only: ${removedIds.map(sid => `<span class="v-del-step" style="margin-left:0;margin-right:8px;">${esc(sid)} <a href="#" data-lact="unskip" data-sid="${esc(sid)}">Restore</a></span>`).join("")}</div>` : "";
+      return `<div class="pdrawer-section v-step-actions"><div class="pdrawer-section-title">Shared sub-assembly</div><div class="pdrawer-body-text">${step._linkStep && step._linkNote ? esc(step._linkNote) + ". " : ""}These steps come from <b>${esc(pn)}</b>'s own Production Process. Change them there, and the change shows up in every product that uses it.${canRemove && step._linked ? ` To leave out just this step for ${esc(currentProductName)}, use <i>Remove this step here</i>.` : ""}</div>${removedHTML}
+        <div class="v-step-btns"><button class="btn btn-sm" data-lact="open">Open ${esc(pn)}</button>${canRemove && step._linked ? `<button class="btn btn-sm btn-danger" data-lact="skip" title="Leaves this step out for this product only. ${esc(pn)} and other products are not changed.">Remove this step here</button>` : ""}${canRemove ? `<button class="btn btn-sm" data-lact="edit">Edit link</button><button class="btn btn-sm btn-danger" data-lact="remove">${currentVariant ? "Remove in this variant" : "Remove from this process"}</button>` : ""}</div></div>`;
     }
     if(!currentVariant && PROC_FILE) return `<div class="pdrawer-section v-step-actions"><div class="v-step-btns"><button class="btn btn-sm" data-sact="edit">Edit step</button><button class="btn btn-sm btn-danger" data-sact="delete">Delete step</button></div></div>`;
     if(!currentVariant || !currentVariant.baseProc) return "";
@@ -6524,7 +6526,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.16-1)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.17-1)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
@@ -6538,6 +6540,19 @@
   // marked in Flow Type and/or Execution (not every routing sheet has a Flow Type column)
   const isLinkStep = (st) => /linked\s*sub/i.test(String(st.flowType || "") + " " + String(st.execution || ""));
   const procKnownId = (x) => !!(PROC_STEPS[x] || (PROC_RAW && PROC_RAW[x]));
+  /* Steps of a shared sub-assembly removed for ONE linking product only. Stored on that product's
+     link row, in its Notes cell, as a line "Removed steps (this product only): 30, 40".
+     The source product's own process is never changed. */
+  const LINK_REMOVED_RE = /^\s*Removed steps[^:\n]*:\s*(.*)$/im;
+  function linkRemovedSteps(st){
+    const m = LINK_REMOVED_RE.exec(String((st && st.notes) || ""));
+    return m ? [...new Set(m[1].split(",").map(x => x.trim()).filter(Boolean))] : [];
+  }
+  function linkNotesWithRemoved(notes, ids){
+    const rest = String(notes || "").split(/\r?\n/).filter(l => !LINK_REMOVED_RE.test(l)).join("\n").trim();
+    const line = ids.length ? "Removed steps (this product only): " + ids.join(", ") : "";
+    return [rest, line].filter(Boolean).join("\n");
+  }
   async function loadProcLinkSource(pn, chain){
     const folder = await folderForPN(pn);
     if(!folder) return null;
@@ -6596,12 +6611,23 @@
         return;
       }
       const prefix = id + ":";
-      const srcIds = src.order;
-      const isPred = new Set(); srcIds.forEach(sid => src.steps[sid].predecessors.forEach(p => isPred.add(p)));
+      // steps removed for this product only: drop them, and let what followed them follow their predecessors
+      const removed = new Set(linkRemovedSteps(st).filter(sid => src.steps[sid]));
+      const bridge = (p, seen) => { if(!removed.has(p)) return [p]; if(seen.has(p)) return []; seen.add(p); return src.steps[p].predecessors.flatMap(q => bridge(q, seen)); };
+      const srcIds = src.order.filter(sid => !removed.has(sid));
+      if(!srcIds.length){
+        out[id] = Object.assign({}, st, { predecessors:[...st.predecessors], _linkStep:true,
+          _linkNote: `All of ${id}'s steps are removed for this product`,
+          parentSubAssembly: st.parentSubAssembly || id + " (shared)", execClass: st.execClass || "unspecified" });
+        outOrder.push(id);
+        return;
+      }
+      const srcPreds = {}; srcIds.forEach(sid => { srcPreds[sid] = [...new Set(src.steps[sid].predecessors.flatMap(p => bridge(p, new Set())))]; });
+      const isPred = new Set(); srcIds.forEach(sid => srcPreds[sid].forEach(p => isPred.add(p)));
       const ends = srcIds.filter(sid => !isPred.has(sid)).map(sid => prefix + sid);
       srcIds.forEach(sid => {
         const s0 = src.steps[sid];
-        const preds = s0.predecessors.map(p => prefix + p);
+        const preds = srcPreds[sid].map(p => prefix + p);
         out[prefix + sid] = Object.assign({}, s0, { id:prefix + sid, _srcId:sid, _linked:id, _vstatus:undefined,
           predecessors: preds.length ? preds : [...st.predecessors],
           parentSubAssembly: id + " (shared)" + (s0.parentSubAssembly ? " \u00b7 " + s0.parentSubAssembly : "") });
@@ -6620,17 +6646,70 @@
     (function walk(list){ list.forEach(n => { if(n._linked) return; if(n.linkPN && !inProc.has(normKey(n.linkPN)) && !missing.includes(n.linkPN) && !(currentVariant && isVariantDeleted(n))) missing.push(n.linkPN); walk(n.children || []); }); })(currentBOM.tree);
     return missing.length ? `<span class="v-del-step" title="These are shared sub-assemblies in the BOM">In the BOM but not in this process: ${missing.map(pn => `<a href="#" data-addlink="${esc(pn)}">${esc(pn)}</a>`).join(", ")}</span>` : "";
   }
+  // Shared sub-assembly steps removed for this product, shown above the diagram with Restore links
+  function procRemovedLinkHTML(){
+    const out = [];
+    Object.values(PROC_RAW || {}).filter(isLinkStep).forEach(st => {
+      if(currentVariant && st._vstatus === "deleted") return;
+      const src = procLinkCache.get(normKey(st.id));
+      linkRemovedSteps(st).forEach(sid => {
+        const s0 = src && !(src instanceof Promise) && src.steps ? src.steps[sid] : null;
+        out.push(`<span class="v-del-step" data-linkrm="1" title="${esc(s0 ? s0.name : "No longer in " + st.id + "'s process")}">${esc(st.id)} step ${esc(sid)} removed here <a href="#" data-restore-link="${esc(st.id)}" data-restore-sid="${esc(sid)}">Restore</a></span>`);
+      });
+    });
+    return out.join("");
+  }
+  function attachRemovedLinkRestore(bar){
+    bar.querySelectorAll("[data-restore-link]").forEach(a => a.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const pn = a.dataset.restoreLink, sid = a.dataset.restoreSid;
+      const raw = (PROC_RAW || {})[pn]; if(!raw) return;
+      await setLinkRemoved(pn, linkRemovedSteps(raw).filter(x => x !== sid), `Step ${sid} of ${pn} restored`);
+    }));
+  }
+  async function setLinkRemoved(pn, ids, okMsg){
+    const raw = (PROC_RAW || {})[pn];
+    if(!raw){ showToast("Couldn't find the link row for " + pn, "error"); return; }
+    const notes = linkNotesWithRemoved(raw.notes, ids);
+    try{
+      if(currentVariant){
+        const next = Object.assign({}, raw, { notes });
+        const baseRow = currentVariant.baseProc && currentVariant.baseProc.steps[pn];
+        const isAdded = raw._vstatus === "added";
+        const same = (a, b) => JSON.stringify(changeFromStep(a, "x")) === JSON.stringify(changeFromStep(b, "x"));
+        setProcChange(pn, !isAdded && baseRow && same(next, baseRow) ? null : changeFromStep(next, isAdded ? "Add" : "Replace"));
+        renderVariantProcess(false); renderVariantBar(); await persistProcChanges();
+      } else {
+        await editRoutingFile((ctx) => {
+          const b = ctx.block(pn);
+          if(!b) throw new Error(`The link row ${pn} wasn't found in the file.`);
+          if(ctx.cols.notes === undefined){   // older sheet with no Notes column: add one at the end
+            const col = ctx.width + 1;
+            const hc = ctx.ws.getRow(ctx.hdr).getCell(col), prev = ctx.ws.getRow(ctx.hdr).getCell(col - 1);
+            hc.value = "Notes"; if(prev.style) hc.style = JSON.parse(JSON.stringify(prev.style));
+            ctx.cols.notes = col - 1;
+          }
+          ctx.ws.getRow(b.start).getCell(ctx.cols.notes + 1).value = notes || null;
+        });
+        showToast(`${okMsg} (saved in ${PROC_FILE.name})`, "success");
+        await renderProcessFromHandle(PROC_FILE.handle, PROC_FILE.name, { keepView:true });
+      }
+    }catch(err){ showToast("Couldn't save the change: " + err.message, "error"); }
+  }
   function refreshProcLinkHint(){
     const btn = document.querySelector('[data-tabpanel="process"] [data-act="add-link"]');
     if(!btn) return;
     const bar = btn.parentElement;
-    bar.querySelectorAll('span[title="These are shared sub-assemblies in the BOM"]').forEach(x => x.remove());
+    bar.querySelectorAll('span[title="These are shared sub-assemblies in the BOM"], span[data-linkrm]').forEach(x => x.remove());
+    const rm = procRemovedLinkHTML();
+    if(rm){ btn.insertAdjacentHTML("beforebegin", rm); attachRemovedLinkRestore(bar); }
     const html = procLinkHintHTML();
     if(!html) return;
     btn.insertAdjacentHTML("beforebegin", html);
     bar.querySelectorAll("[data-addlink]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); openProcLinkForm(a.dataset.addlink, null); }));
   }
   function attachProcLinkBar(bar){
+    attachRemovedLinkRestore(bar);
     const b = bar.querySelector('[data-act="add-link"]');
     if(b) b.addEventListener("click", () => openProcLinkForm(null, null));
     bar.querySelectorAll("[data-addlink]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); openProcLinkForm(a.dataset.addlink, null); }));
@@ -6643,6 +6722,16 @@
       const raw = (PROC_RAW || {})[pn];
       if(!raw){ showToast("Couldn't find the link row for " + pn, "error"); return; }
       if(a === "edit"){ openProcLinkForm(pn, raw); return; }
+      if(a === "unskip"){ await setLinkRemoved(pn, linkRemovedSteps(raw).filter(x => x !== b.dataset.sid), `Step ${b.dataset.sid} of ${pn} restored`); return; }
+      if(a === "skip"){
+        const sid = step._srcId;
+        const ok = await choiceDialog(`Remove step ${sid}${step.name ? " (" + step.name + ")" : ""} for ${currentProductName} only?`,
+          `It will no longer be drawn in ${currentProductName}'s process, and the steps after it will follow the step(s) before it. ${pn}'s own production process and every other product that uses ${pn} are not changed. You can restore it from the bar above the diagram.`,
+          [{ v:true, label:"Remove for this product", cls:"btn-danger" }, { v:null, label:"Cancel" }]);
+        if(!ok) return;
+        await setLinkRemoved(pn, [...new Set(linkRemovedSteps(raw).concat(sid))], `Step ${sid} of ${pn} removed for ${currentProductName}`);
+        return;
+      }
       if(a === "remove"){
         if(currentVariant){
           const isAdded = raw._vstatus === "added";
@@ -6687,7 +6776,7 @@
       if(bad.length){ warn.textContent = "Unknown step(s): " + bad.join(", "); return; }
       const feed = ov.querySelector('[data-f="feeds"]').value;
       const linkStep = { id:pn, name:row.description || pn, parentSubAssembly:pn + " (shared)", predecessorRaw:pred, execution:"Linked sub-assembly", vendor:"",
-        flowType:"Linked sub-assembly", description:"", inputs:[], outputCode:pn, outputName:row.description || "", qc:"", notes:"" };
+        flowType:"Linked sub-assembly", description:existing ? existing.description || "" : "", inputs:[], outputCode:pn, outputName:row.description || "", qc:"", notes:existing ? existing.notes || "" : "" };
       const withPred = (st, add) => { const list = String(st.predecessorRaw || "").split(/[,\n]/).map(x => x.trim()).filter(Boolean);
         const next = add ? [...new Set(list.concat(pn))] : list.filter(x => x !== pn); return Object.assign({}, st, { predecessorRaw: next.join(", ") }); };
       const feedChanges = normalIds.filter(id => (id === feed) !== feeds.includes(id)).map(id => withPred(raw[id], id === feed));
