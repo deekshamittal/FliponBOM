@@ -647,7 +647,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.17-1</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.17-3</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -1789,6 +1789,9 @@
         <div><h1>Product Catalog</h1>
           <div class="cat-src">${esc(st.file.name)} &middot; sheet "${esc(st.sheet)}" &middot; ${st.rows.length} products</div></div>
         <div class="spacer"></div>
+        <button class="btn" id="cat-export" title="Download the whole product catalog as an Excel file, read fresh from the catalog file, with columns showing which sections each product has">Export Catalog</button>
+        <button class="btn" id="cat-export-items" title="Download a dated copy of Item Master.xlsx from the catalog folder">Export Item Master</button>
+        <button class="btn" id="cat-export-vendors" title="Download a dated copy of Vendor Master.xlsx from the catalog folder">Export Vendor Master</button>
         <button class="btn btn-accent" id="cat-add-product">+ Add New Product</button>
         <div class="cat-stats" id="cat-stats"></div>
       </div>
@@ -1831,6 +1834,9 @@
     });
     document.getElementById("cat-collapse-all").addEventListener("click", () => { catUI.expanded.clear(); catUI.openSubs.clear(); renderCatalogRows(); });
     document.getElementById("cat-add-product").addEventListener("click", openAddProductForm);
+    document.getElementById("cat-export").addEventListener("click", exportCatalog);
+    document.getElementById("cat-export-items").addEventListener("click", (e) => exportMasterFile(e.currentTarget, itemMasterHandle, ITEM_MASTER_FILE));
+    document.getElementById("cat-export-vendors").addEventListener("click", (e) => exportMasterFile(e.currentTarget, vendorMasterHandle, VENDOR_MASTER_FILE));
     renderCatalogOrphans();
     renderCatalogStats();
   }
@@ -2205,6 +2211,138 @@
       [core.length, "core products", "Excludes loose parts, accessories, packaging, cartons, misc &amp; archived"],
       [documented, "with BOM &amp; production process", `${coreDocumented} of the ${core.length} core products`],
     ].map(([n,l,sub]) => `<div class="cat-stat"><b>${n}</b><span>${l}</span>${sub ? `<em>${sub}</em>` : ""}</div>`).join("");
+  }
+
+  // "Export Catalog" on the landing page: the whole catalog (read fresh from the Excel file, so products added
+  // with "+ Add New Product" or typed into Excel are included) plus what each product folder holds.
+  async function exportCatalog(){
+    const btn = document.getElementById("cat-export");
+    const st = catalogState;
+    if(!st || !st.file){ showToast("No product catalog file found to export.", "error"); return; }
+    const label = btn ? btn.textContent : "";
+    if(btn){ btn.disabled = true; btn.textContent = "Preparing…"; }
+    try{
+      let parsed = null;
+      try{ parsed = parseCatalogWorkbook(await fsReadFile(st.file.handle)); }catch(e){ parsed = null; }
+      const rows = (parsed && parsed.rows.length) ? parsed.rows : st.rows;
+      // folders may have been created since the landing page loaded
+      const byKey = new Map();
+      (await fsListProductFolders()).forEach(f => { const k = normKey(f.name); if(k && !byKey.has(k)) byKey.set(k, f); });
+      const statusOf = new Map();
+      for(const r of rows){
+        const f = byKey.get(r.key);
+        if(!f || statusOf.has(f.name)) continue;
+        let s = st.status.get(f.name);
+        if(!s){ s = await sectionFileCounts(f.handle); st.status.set(f.name, s); }
+        statusOf.set(f.name, s);
+      }
+      const info = rows.map(r => {
+        const f = byKey.get(r.key) || null;
+        return { r, f, s: f ? statusOf.get(f.name) : null };
+      });
+      const infoByKey = new Map();
+      info.forEach(x => { if(!infoByKey.has(x.r.key)) infoByKey.set(x.r.key, x); });
+      const hasOwn = (s, k) => !!(s && (s.counts[k] || 0) > 0);
+      const processText = (x) => {
+        if(hasOwn(x.s, "process")) return "Yes";
+        if(x.s && x.s.variantOf){
+          const b = infoByKey.get(normKey(x.s.variantOf));
+          if(b && hasOwn(b.s, "process")) return `Uses base ${b.r.partNumber}` + (x.s.variantProcChanges ? ` + ${x.s.variantProcChanges} change${x.s.variantProcChanges > 1 ? "s" : ""}` : "");
+        }
+        return "No";
+      };
+
+      const wb = new ExcelJS.Workbook();
+      wb.creator = "Flipon Product Workspace";
+      const ws = wb.addWorksheet("Product Catalog", { views:[{ state:"frozen", ySplit:1 }] });
+      const cols = [
+        ["SL. NO.", 8], ["CATEGORY", 22], ["PRODUCT FAMILY", 24], ["SUB-CATEGORY", 24], ["PART NUMBER", 20], ["DESCRIPTION", 48],
+        ["Core Product", 12], ["Product Folder", 14], ["Variant Of", 16], ["Has BOM", 10], ["Has Production Process", 24], ["Sections Filled (of 8)", 14],
+        ...SECTIONS.map(x => [x.label + " (files)", 13]),
+      ];
+      ws.columns = cols.map(([header, width]) => ({ header, width }));
+      let withBom = 0, withProc = 0, documented = 0, withFolder = 0;
+      info.forEach(x => {
+        const { r, f, s } = x;
+        const bom = hasOwn(s, "bom"), proc = processText(x);
+        if(f) withFolder++;
+        if(bom) withBom++;
+        if(proc !== "No") withProc++;
+        if(bom && proc !== "No") documented++;
+        const slNum = Number(r.sl);
+        ws.addRow([
+          r.sl !== "" && !isNaN(slNum) ? slNum : r.sl, r.category, r.family, r.subcat, r.partNumber, r.description,
+          isNonCoreRow(r) ? "No" : "Yes", f ? "Yes" : "No", (s && s.variantOf) || "", bom ? "Yes" : "No", proc,
+          s ? filledCount(s) : 0,
+          ...SECTIONS.map(sec => s ? (s.counts[sec.key] || 0) : 0),
+        ]);
+      });
+      const head = ws.getRow(1);
+      head.font = { bold:true, color:{ argb:"FFFFFFFF" } };
+      head.alignment = { vertical:"middle", wrapText:true };
+      head.height = 32;
+      head.eachCell(c => { c.fill = { type:"pattern", pattern:"solid", fgColor:{ argb:"FF1F3A5F" } }; });
+      ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:1, column:cols.length } };
+      ws.getColumn(6).alignment = { wrapText:true, vertical:"top" };
+
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const day = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+      const about = wb.addWorksheet("About");
+      about.columns = [{ width:34 }, { width:60 }];
+      [
+        ["Exported", `${day} ${pad(now.getHours())}:${pad(now.getMinutes())}`],
+        ["Source file", `${st.file.name} (sheet "${(parsed && parsed.sheet) || st.sheet}")`],
+        ["App version", (document.querySelector(".app-version") || {}).textContent || ""],
+        ["Products in catalog", rows.length],
+        ["Core products", rows.filter(r => !isNonCoreRow(r)).length],
+        ["With a product folder", withFolder],
+        ["With a BOM", withBom],
+        ["With a production process", withProc],
+        ["With BOM and production process", documented],
+        ["", ""],
+        ["Notes", "Section columns count the files in each product sub-folder. \"Uses base ...\" means a variant follows its base product's production process (+ its own step changes)."],
+      ].forEach(v => about.addRow(v));
+      about.getColumn(1).font = { bold:true };
+      about.getColumn(2).alignment = { wrapText:true, vertical:"top" };
+
+      const blob = new Blob([await wb.xlsx.writeBuffer()], { type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Product Catalog - ${day}.xlsx`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      showToast(`Exported ${rows.length} products to "${a.download}".`);
+      renderCatalogStats();
+    }catch(e){
+      showToast("Couldn't export the catalog: " + e.message, "error");
+    }finally{
+      if(btn){ btn.disabled = false; btn.textContent = label; }
+    }
+  }
+
+  // "Export Item Master" / "Export Vendor Master": download a dated copy of the file exactly as it is in the
+  // catalog folder (the app updates both files on every Save BOM, and edits made in Excel are kept).
+  async function exportMasterFile(btn, getHandle, fileName){
+    const label = btn ? btn.textContent : "";
+    if(btn){ btn.disabled = true; btn.textContent = "Preparing…"; }
+    try{
+      const h = await getHandle(false);
+      if(!h){ showToast(`${fileName} isn't in the catalog folder yet. Press "Rebuild Item & Vendor Masters" to create it.`, "error"); return; }
+      const buf = await fsReadFile(h);
+      const now = new Date(), pad = (n) => String(n).padStart(2, "0");
+      const day = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([buf], { type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+      a.download = fileName.replace(/\.xlsx$/i, "") + ` - ${day}.xlsx`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      showToast(`Exported "${a.download}".`);
+    }catch(e){
+      showToast(`Couldn't export ${fileName} (is it open in Excel?): ${e.message}`, "error");
+    }finally{
+      if(btn){ btn.disabled = false; btn.textContent = label; }
+    }
   }
 
   function renderCatalogOrphans(){
@@ -6526,7 +6664,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.17-1)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.17-3)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
