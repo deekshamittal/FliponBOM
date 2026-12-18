@@ -200,6 +200,16 @@
   .nid-deleted{color:#C53030;border-color:#F5A3A3;background:#FFF1F1;}
   .nid-added{color:#2F855A;border-color:#9AE6B4;background:#F0FFF4;}
   .vb-linked{color:#5B3FA0;border-color:#C9B8EE;background:#F4EFFD;}
+  .vb-nosku{color:#5B6675;border-color:#CBD3DD;background:#F1F4F7;}
+  .seg-btn.active[data-sku="N"]{background:var(--bg-panel-2);color:var(--text);font-weight:600;box-shadow:inset 0 0 0 1px var(--line);}
+  .sku-req{color:var(--red);font-weight:700;}
+  .sku-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;}
+  .sku-table th,.sku-table td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;}
+  .sku-table th{position:sticky;top:0;background:var(--bg-panel);z-index:1;}
+  .sku-table .segmented{width:96px;}
+  .sku-table tr.sku-y td{background:#F3FBF5;}
+  .sku-new{display:inline-block;margin-left:6px;font-size:11px;color:var(--amber);border:1px solid var(--amber);border-radius:8px;padding:0 6px;}
+
   .tree-row.is-linked{box-shadow:inset 3px 0 0 #8B6FD1;}
   .tree-row.is-linked-part{opacity:.72;}
   .tree-row.is-linked-part .row-desc{font-style:italic;}
@@ -647,7 +657,7 @@
         <rect x="2" y="2" width="14" height="14" rx="3" style="fill:var(--cyan)" opacity="0.9"/>
         <rect x="8" y="8" width="14" height="14" rx="3" style="fill:var(--amber)" opacity="0.9"/>
       </svg>
-      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.17-4</span></div>
+      <div><span class="brand-word">Flipon</span><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.18-3</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -882,6 +892,11 @@
     "Consumable":    { code:"CN", color:"#1B8F80" },
   };
   const TYPE_NAMES = Object.keys(TYPE_META);
+  /* Stock keeping unit (Y/N): mandatory on every BOM item, "Y" unless set. Saved in its own column of the BOM file
+     (column U, after "Linked To", so older files and their column positions are unchanged). */
+  const SKU_HEADER = "Stock Keeping Unit (Y/N)";
+  const skuVal = (v) => /^\s*(n|no|false|0)\s*$/i.test(String(v == null ? "" : v)) ? "N" : "Y";   // default Y
+  const skuGiven = (v) => /^\s*(y|yes|true|1|n|no|false|0)\s*$/i.test(String(v == null ? "" : v));
   const COLS = ["Level","Item Number","Parent Item Number","Item Description","Description","Item Type","Qty",
     "UOM","Image","Material Spec","Make/Buy","Vendor","Vendor ID","Vendor Part # / Tool #","Process Steps",
     "Unit Cost","Extended Cost","Lead Time (Days)","Comments"];
@@ -1006,7 +1021,8 @@
     return Object.assign({
       id:newId(), itemNumber:"", description:"New item", partDescription:"", itemType:"Component",
       qty:1, uom:"Each", image:null, spec:"", makeBuy:"Buy", vendor:"", vendorId:"", vendorPN:"",
-      processSteps:"", unitCost:0, leadTime:null, comments:"", children:[], expanded:true,
+      processSteps:"", unitCost:0, leadTime:null, comments:"", sku:"Y", children:[], expanded:true,
+      _skuDefault: !(overrides && skuGiven(overrides.sku)),
     }, overrides || {});
   }
   function makeBOM(partNumber){
@@ -1453,7 +1469,7 @@
     const ws = wb.addWorksheet("BOM");
     const navy = "FF1F4E78";
     ws.getColumn(1).width = 7;
-    const widths = [7,14,16,30,30,13,8,10,10,22,10,16,12,18,24,11,13,12,26];
+    const widths = [7,14,16,30,30,13,8,10,10,22,10,16,12,18,24,11,13,12,26,16,14];
     widths.forEach((w,i)=> ws.getColumn(i+1).width = w);
     const LAST_COL = COLS.length; // 19
     const imageErrors = [];
@@ -1500,6 +1516,12 @@
 
     let r = HEADER_ROW + 1;
     const LINK_COL = COLS.length + 1;
+    const SKU_COL = COLS.length + 2;
+    { const hc = ws.getCell(HEADER_ROW, SKU_COL);
+      hc.value = SKU_HEADER;
+      hc.font = {name:"Arial", size:10, bold:true, color:{argb:"FFFFFFFF"}};
+      hc.fill = {type:"pattern", pattern:"solid", fgColor:{argb:navy}};
+      hc.alignment = {horizontal:"center", vertical:"middle", wrapText:true}; }
     let hasLinks = false;
     function writeNode(n, level, parentNum, snapOf){
       const row = r++;
@@ -1508,10 +1530,12 @@
         n.itemType, isFractionQty(n.qty) ? qtyText(n.qty) : qtyNum(n.qty), n.uom, "", n.spec, n.makeBuy, n.vendor, n.vendorId||"", n.vendorPN, n.processSteps,
         Number(unitCost(n).toFixed(4)), Number(extCost(n).toFixed(4)), n.leadTime==null?"":n.leadTime, n.comments];
       vals.forEach((v,i)=>{ ws.getCell(row, i+1).value = v; });
+      ws.getCell(row, SKU_COL).value = skuVal(n.sku);
+      ws.getCell(row, SKU_COL).alignment = {horizontal:"center"};
       ws.getRow(row).height = 20;
       if(snapOf){
         ws.getCell(row, LINK_COL).value = "\u21b3 " + snapOf;
-        for(let c = 1; c <= LINK_COL; c++) ws.getCell(row, c).font = {name:"Arial", size:10, italic:true, color:{argb:"FF8A97A8"}};
+        for(let c = 1; c <= SKU_COL; c++) ws.getCell(row, c).font = {name:"Arial", size:10, italic:true, color:{argb:"FF8A97A8"}};
       } else if(n.linkPN){
         hasLinks = true;
         ws.getCell(row, LINK_COL).value = n.linkPN;
@@ -1587,6 +1611,8 @@
     const HEADER_ROW = 22;
     const LINK_COL = COLS.length + 1;
     const hasLinkCol = /^linked\s*to$/i.test(String(ws.getCell(HEADER_ROW, LINK_COL).value || "").trim());
+    let skuCol = 0;
+    ws.getRow(HEADER_ROW).eachCell((c, ci) => { if(!skuCol && /stock\s*keeping/i.test(String(c.value || ""))) skuCol = ci; });
     const rows = [];
     let rIdx = HEADER_ROW + 1;
     while(true){
@@ -1607,6 +1633,7 @@
         leadTime: row.getCell(18).value===""||row.getCell(18).value==null ? null : Number(row.getCell(18).value),
         comments:String(row.getCell(19).value||""),
         link: hasLinkCol ? String(row.getCell(LINK_COL).value || "").trim() : "",
+        sku: skuCol ? row.getCell(skuCol).value : null,
       });
       rIdx++;
     }
@@ -1617,9 +1644,10 @@
         itemNumber: rw.itemNumber, description: rw.description, partDescription: rw.partDescription, itemType: rw.itemType,
         qty: rw.qty, uom: rw.uom, spec: rw.spec, makeBuy: rw.makeBuy, vendor: rw.vendor,
         vendorId: rw.vendorId, vendorPN: rw.vendorPN, processSteps: rw.processSteps, unitCost: rw.unitCost,
-        leadTime: rw.leadTime, comments: rw.comments,
+        leadTime: rw.leadTime, comments: rw.comments, sku: skuVal(rw.sku),
         image: imagesByRow[rw.rowIdx-1] || null, children: [],
       });
+      if(skuGiven(rw.sku)) delete n._skuDefault; else n._skuDefault = true;   // blank or missing in the file: "Y" until someone confirms it
       const snap = /^\u21b3/.test(rw.link);
       if(snap){ n._linked = rw.link.replace(/^\u21b3\s*/, ""); n.expanded = false; }
       else if(rw.link) n.linkPN = rw.link;
@@ -1670,7 +1698,7 @@
      "Archived BOMs"), Original Factory BOM.
   ========================================================= */
   let catalogState = null;
-  const catUI = { q:"", category:"", family:"", subcat:"", status:"all", sort:"sl", dir:1, group:true, expanded:new Set(), openSubs:new Set() };
+  const catUI = { q:"", category:"", family:"", subcat:"", status:"all", sort:"excel", dir:1, group:true, expanded:new Set(), openSubs:new Set() };
   let catScanGen = 0;
 
   function parseCatalogWorkbook(buf){
@@ -1892,16 +1920,20 @@
       return true;
     });
     const k = catUI.sort, d = catUI.dir;
-    const val = (r) => k === "sl" ? (Number(r.sl) || 1e9) : k === "sections" ? filledCount(rowStatus(r)) + (r.folder?0.5:0) : String(r[k]||"").toLowerCase();
+    // Default ("excel") keeps the catalog Excel's row order; clicking a column header sorts by that column.
+    const val = (r) => k === "excel" ? r.id : k === "sl" ? (Number(r.sl) || 1e9) : k === "sections" ? filledCount(rowStatus(r)) + (r.folder?0.5:0) : String(r[k]||"").toLowerCase();
     rows.sort((a,b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : a.id - b.id) * d; });
-    // Families A-Z, then sub-categories A-Z within each family (stable, so the chosen column sort applies
-    // within a sub-category). Accessories, Misc, Packaging Material / Cartons and Archived always go last, in that order.
-    const cmp = (x, y) => String(x||"").localeCompare(String(y||""), undefined, { sensitivity:"base", numeric:true });
+    // Families, and sub-categories within each family, appear in the order they first show up in the catalog Excel
+    // (stable, so the chosen column sort applies within a sub-category). Accessories, Misc, Packaging Material / Cartons
+    // and Archived always go last, in that order.
+    const firstSeen = new Map();   // first Excel row of each family / family+sub-category (whole catalog, so filters don't reshuffle groups)
+    catalogState.rows.forEach(r => { [famKey(r), subKey(r)].forEach(g => { if(!firstSeen.has(g) || r.id < firstSeen.get(g)) firstSeen.set(g, r.id); }); });
+    const seen = (g) => firstSeen.has(g) ? firstSeen.get(g) : 1e9;
     const famRank = (r) => Math.max(lastRank(r.family), normKey(r.category).startsWith("packaging") ? 3 : 0);
     const famRankOf = new Map();   // a family goes last if any of its rows does (keeps each family in one group)
     rows.forEach(r => { const k = normKey(r.family); famRankOf.set(k, Math.max(famRankOf.get(k) || 0, famRank(r))); });
-    rows.sort((a,b) => (famRankOf.get(normKey(a.family)) - famRankOf.get(normKey(b.family))) || cmp(normKey(a.family), normKey(b.family))
-      || (lastRank(a.subcat) - lastRank(b.subcat)) || cmp(normKey(a.subcat), normKey(b.subcat)));
+    rows.sort((a,b) => (famRankOf.get(normKey(a.family)) - famRankOf.get(normKey(b.family))) || (seen(famKey(a)) - seen(famKey(b)))
+      || (lastRank(a.subcat) - lastRank(b.subcat)) || (seen(subKey(a)) - seen(subKey(b))));
     return rows;
   }
 
@@ -2799,7 +2831,7 @@
     html += `<span class="chip" style="color:${meta.color};border-color:${meta.color};" title="${esc(n.itemType)}">${meta.code}</span>`;
     if(thumb) html += thumb;
     html += '<div class="row-main">';
-    html += `<div class="row-line1"><span class="row-desc">${esc(n.description||"(untitled)")}</span>${n.linkPN ? `<span class="vb vb-linked" title="Shared sub-assembly: parts come from ${esc(n.linkPN)}">${n._linkMissing ? "Linked (not found)" : n._linkCycle ? "Linked (loop)" : "Linked"}</span>` : ""}${variantBadgeHTML(n)}<span class="row-cost">${fmtCurrency(ext)}</span></div>`;
+    html += `<div class="row-line1"><span class="row-desc">${esc(n.description||"(untitled)")}</span>${n.linkPN ? `<span class="vb vb-linked" title="Shared sub-assembly: parts come from ${esc(n.linkPN)}">${n._linkMissing ? "Linked (not found)" : n._linkCycle ? "Linked (loop)" : "Linked"}</span>` : ""}${skuVal(n.sku)==='N' ? '<span class="vb vb-nosku" title="Stock keeping unit: N">Not SKU</span>' : ''}${variantBadgeHTML(n)}<span class="row-cost">${fmtCurrency(ext)}</span></div>`;
     html += `<div class="row-line2"><span class="row-itemnum">${esc(n.itemNumber||"\u2014")}</span>`;
     if(qtyNum(n.qty)!==1 || isFractionQty(n.qty)) html += `<span>&times; ${esc(qtyText(n.qty))}${n.uom?' '+esc(n.uom):''}</span>`;
     html += `<span class="row-dot" style="background:${n.makeBuy==='Buy'?'var(--amber)':'var(--green)'};" title="${esc(n.makeBuy)}"></span>`;
@@ -3154,6 +3186,10 @@
       <button type="button" class="seg-btn ${n.makeBuy!=='Buy'?'active':''}" data-value="Make">Make</button>
       <button type="button" class="seg-btn ${n.makeBuy==='Buy'?'active':''}" data-value="Buy">Buy</button>
       </div></label>`;
+    html += `<label title="Is this item kept in stock as its own stock keeping unit (SKU)? Required for every item."><span>Stock keeping unit <span class="sku-req">*</span></span><div class="segmented" data-sku-group>
+      <button type="button" class="seg-btn ${skuVal(n.sku)==='Y'?'active':''}" data-sku="Y">Y</button>
+      <button type="button" class="seg-btn ${skuVal(n.sku)==='N'?'active':''}" data-sku="N">N</button>
+      </div></label>`;
     html += `<label>${qtyLabel}<input class="input" inputmode="decimal" data-field="qty" value="${esc(qtyText(n.qty))}" placeholder="e.g. 2, 0.5 or 1/100" title="A number (2, 0.5) or a fraction. 1/100 means one unit of this item makes 100 of the parent.">
       <span class="hint" id="qty-hint">${qtyHintText(n.qty, !!loc.parent)}</span></label>`;
     html += `<label>UOM<input class="input" list="uom-options" data-field="uom" value="${esc(n.uom)}"></label>`;
@@ -3236,8 +3272,11 @@
     detailEl.querySelectorAll(".seg-btn").forEach(btn=>{
       btn.addEventListener("click", ()=>{
         btn.parentElement.querySelectorAll(".seg-btn").forEach(b=>b.classList.toggle("active", b===btn));
-        n.makeBuy = btn.dataset.value;
-        renderTree(); markDirty();
+        if(btn.dataset.sku){ n.sku = btn.dataset.sku; delete n._skuDefault; }
+        else n.makeBuy = btn.dataset.value;
+        renderTree();
+        if(currentVariant){ renderVariantBar(); const vb = detailEl.querySelector(".v-detail"); if(vb){ vb.outerHTML = variantDetailBannerHTML(n); attachVariantDetailActions(n); } }
+        markDirty();
       });
     });
     detailEl.querySelectorAll("[data-action]").forEach(btn=>{
@@ -3284,6 +3323,66 @@
   }
 
   /* ---- save ---- */
+  /* ---- Save BOM: confirm the Stock keeping unit (Y/N) of every item ----
+     Every item must be Y or N ("Y" unless set). Before each save the user checks the list and can switch any item here. */
+  function skuConfirmDialog(){
+    return new Promise(resolve => {
+      const items = [];
+      (function walk(list, depth){
+        (list || []).forEach(n => {
+          if(n._linked) return;   // parts of a shared sub-assembly are set in that product's own BOM
+          if(currentVariant && typeof isVariantDeleted === "function" && isVariantDeleted(n)) return;
+          items.push({ n, depth, v: skuVal(n.sku) });
+          if(!n.linkPN) walk(n.children, depth + 1);
+        });
+      })(currentBOM.tree, 0);
+      if(!items.length){ resolve(true); return; }
+      const locked = (n) => !!(n.linkPN || (currentVariant && isBaseSubAssembly(n) && !subAssemblyHasOwnId(n)));
+      const unconfirmed = items.filter(it => it.n._skuDefault).length;
+      const rows = items.map((it, i) => {
+        const n = it.n, lk = locked(n);
+        return `<tr data-row="${i}" class="${it.v === "Y" ? "sku-y" : ""}"><td style="padding-left:${8 + it.depth * 16}px;"><div style="font-weight:${it.depth ? 500 : 600};">${esc(n.description || "(untitled)")}${n._skuDefault ? '<span class="sku-new" title="Not set before: defaulted to Y">default Y</span>' : ""}</div></td>
+          <td class="input-mono">${esc(n.itemNumber || "\u2014")}</td><td>${esc(n.itemType || "")}</td>
+          <td><div class="segmented"${lk ? ' title="' + esc(n.linkPN ? "Set in " + n.linkPN + "'s own BOM" : "Give this sub-assembly its own Item ID to change it") + '"' : ""}>
+            <button type="button" class="seg-btn ${it.v === "Y" ? "active" : ""}" data-i="${i}" data-sku="Y"${lk ? " disabled" : ""}>Y</button>
+            <button type="button" class="seg-btn ${it.v === "N" ? "active" : ""}" data-i="${i}" data-sku="N"${lk ? " disabled" : ""}>N</button></div></td></tr>`;
+      }).join("");
+      const ov = document.createElement("div");
+      ov.className = "ap-overlay";
+      ov.innerHTML = `<div class="ap-modal" role="dialog" style="width:min(860px,100%);max-height:90vh;display:flex;flex-direction:column;"><h3>Confirm stock keeping units</h3>
+        <div class="ap-sub" style="font-size:13.5px;">Every item needs <b>Stock keeping unit</b> set to Y or N (Y unless you change it). Check the list, switch any item that is wrong, then save.${unconfirmed ? ` <b>${unconfirmed}</b> item${unconfirmed === 1 ? " was" : "s were"} never set and ${unconfirmed === 1 ? "is" : "are"} marked <span class="sku-new" style="margin:0;">default Y</span>.` : ""}</div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:8px;font-size:13px;"><span id="sku-count"></span><span style="flex:1;"></span><label style="display:flex;gap:6px;align-items:center;font-weight:500;"><input type="checkbox" id="sku-only-y"> Show only Y</label></div>
+        <div style="overflow:auto;flex:1;min-height:120px;"><table class="sku-table"><thead><tr><th>Item</th><th>Item ID</th><th>Type</th><th style="width:110px;">Stock keeping unit</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="ap-actions"><button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok">Confirm and save BOM</button></div></div>`;
+      document.body.appendChild(ov);
+      const onlyY = ov.querySelector("#sku-only-y");
+      const refresh = () => {
+        const y = items.filter(it => it.v === "Y").length;
+        ov.querySelector("#sku-count").innerHTML = `<b>${y}</b> of ${items.length} item${items.length === 1 ? "" : "s"} marked Y, <b>${items.length - y}</b> marked N`;
+        ov.querySelectorAll("tr[data-row]").forEach(tr => { const it = items[+tr.dataset.row]; tr.classList.toggle("sku-y", it.v === "Y"); tr.style.display = onlyY.checked && it.v !== "Y" ? "none" : ""; });
+      };
+      ov.querySelectorAll("button[data-sku]").forEach(b => b.addEventListener("click", () => {
+        const it = items[+b.dataset.i]; it.v = b.dataset.sku;
+        b.parentElement.querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x === b));
+        refresh();
+      }));
+      onlyY.addEventListener("change", refresh);
+      refresh();
+      const done = (ok) => {
+        ov.remove();
+        if(ok){
+          let changed = false;
+          items.forEach(it => { if(skuVal(it.n.sku) !== it.v){ it.n.sku = it.v; changed = true; } delete it.n._skuDefault; });
+          if(changed){ renderTree(); renderDetail(); if(currentVariant) renderVariantBar(); }
+        }
+        resolve(ok);
+      };
+      ov.querySelector('[data-act=cancel]').addEventListener("click", () => done(false));
+      ov.addEventListener("keydown", (e) => { if(e.key === "Escape") done(false); });
+      ov.querySelector('[data-act=ok]').addEventListener("click", () => done(true));
+      ov.querySelector('[data-act=ok]').focus();
+    });
+  }
   document.getElementById("btn-save").addEventListener("click", async ()=>{
     if(!currentProductHandle){ showToast("No product folder open", "error"); return; }
     usedInCache.clear();
@@ -3291,6 +3390,7 @@
       try{ await saveVariant(); }catch(e){ showToast("Save failed: " + e.message, "error"); }
       return;
     }
+    if(!(await skuConfirmDialog())){ showToast("Not saved. Confirm the stock keeping units to save the BOM.", "error"); return; }
     try{
       if(!currentFileHandle){
         // first save for this product -- create the BOM file inside its folder
@@ -4842,11 +4942,11 @@
   ========================================================= */
   const VARIANT_FILE_NAME = "Variant Definition.xlsx";
   const VARIANT_ITEM_FIELDS = ["itemNumber","description","partDescription","itemType","qty","uom","spec","makeBuy",
-    "vendor","vendorId","vendorPN","processSteps","unitCost","leadTime","comments","linkPN","image"];
+    "vendor","vendorId","vendorPN","processSteps","unitCost","leadTime","comments","linkPN","image","sku"];
   const BOM_CHANGE_COLS = [["Change","change"],["Target (base item)","target"],["Parent (for Add)","parent"],["Key","key"],
     ["Item Number","itemNumber"],["Item Description","description"],["Description","partDescription"],["Item Type","itemType"],
     ["Qty per Parent","qty"],["UOM","uom"],["Material Spec","spec"],["Make/Buy","makeBuy"],["Vendor","vendor"],["Vendor ID","vendorId"],
-    ["Vendor Part # / Tool #","vendorPN"],["Process Steps","processSteps"],["Unit Cost","unitCost"],["Lead Time (Days)","leadTime"],["Comments","comments"],["Linked To","linkPN"]];
+    ["Vendor Part # / Tool #","vendorPN"],["Process Steps","processSteps"],["Unit Cost","unitCost"],["Lead Time (Days)","leadTime"],["Comments","comments"],["Linked To","linkPN"],[SKU_HEADER,"sku"]];
   const PROC_CHANGE_COLS = [["Change","change"],["Step ID","id"],["Step Name","name"],["Parent Sub-Assembly","parentSubAssembly"],
     ["Predecessor(s)","predecessorRaw"],["Execution","execution"],["Work Center / Vendor","vendor"],["Flow Type","flowType"],
     ["Step Description","description"],["Inputs","inputs"],["Output Item Code","outputCode"],["Output Item Name","outputName"],["QC","qc"],["Notes","notes"]];
@@ -4950,6 +5050,7 @@
     if(o.unitCost !== undefined) o.unitCost = Number(o.unitCost) || 0;
     if(o.leadTime !== undefined) o.leadTime = (o.leadTime === "" || o.leadTime == null) ? null : Number(o.leadTime);
     if(o.qty !== undefined) o.qty = (typeof o.qty === "string" && o.qty.includes("/")) ? o.qty.trim() : qtyNum(o.qty);
+    if(o.sku !== undefined){ if(skuGiven(o.sku)) o.sku = skuVal(o.sku); else delete o.sku; }   // older files have no column: keep the base value
     return o;
   }
 
@@ -5056,7 +5157,7 @@
     const IMG_COL = BOM_CHANGE_COLS.length + 1;
     wsB.addRow(BOM_CHANGE_COLS.map(c => c[0]).concat(["Image"])); styleHeader(wsB.getRow(1));
     wsB.getColumn(IMG_COL).width = 14;
-    BOM_CHANGE_COLS.forEach((c, i) => wsB.getColumn(i + 1).width = [9,26,22,14,14,28,28,14,12,9,18,10,16,11,16,18,11,11,24][i] || 14);
+    BOM_CHANGE_COLS.forEach((c, i) => wsB.getColumn(i + 1).width = [9,26,22,14,14,28,28,14,12,9,18,10,16,11,16,18,11,11,24,16,14][i] || 14);
     bomChanges.forEach(ch => {
       const it = ch.item || {};
       wsB.addRow(BOM_CHANGE_COLS.map(([label, f]) => {
@@ -5067,6 +5168,7 @@
         if(f === "qty") return isFractionQty(it.qty) ? qtyText(it.qty) : qtyNum(it.qty);
         if(f === "unitCost") return Number(it.unitCost) || 0;
         if(f === "leadTime") return it.leadTime == null ? "" : it.leadTime;
+        if(f === "sku") return skuVal(it.sku);
         return it[f] == null ? "" : it[f];
       }));
       const rowNum = wsB.rowCount;
@@ -5311,7 +5413,7 @@
     return VARIANT_ITEM_FIELDS.filter(f => f !== "itemNumber" && f !== "linkPN" && !(rolledUp && f === "unitCost") && !sameVal(n[f], b.node[f]));
   }
   // The item changes inside a sub-assembly that make a new Item ID necessary
-  const VARIANT_FIELD_LABELS = { itemNumber:"Item ID", description:"Item description", partDescription:"Description", itemType:"Item type", qty:"Qty", uom:"UOM", spec:"Material spec", makeBuy:"Make/Buy", vendor:"Vendor", vendorId:"Vendor ID", vendorPN:"Vendor part #", processSteps:"Process steps", unitCost:"Unit cost", leadTime:"Lead time", comments:"Comments", image:"Picture" };
+  const VARIANT_FIELD_LABELS = { sku:"Stock keeping unit", itemNumber:"Item ID", description:"Item description", partDescription:"Description", itemType:"Item type", qty:"Qty", uom:"UOM", spec:"Material spec", makeBuy:"Make/Buy", vendor:"Vendor", vendorId:"Vendor ID", vendorPN:"Vendor part #", processSteps:"Process steps", unitCost:"Unit cost", leadTime:"Lead time", comments:"Comments", image:"Picture" };
   function subtreeChangeList(n){
     const out = [];
     if(isBaseSubAssembly(n)){
@@ -5408,6 +5510,7 @@
       need.list.forEach((it, i) => { it.node.itemNumber = vals[i]; });
       renderTree(); renderDetail();
     }
+    if(!(await skuConfirmDialog())){ showToast("Not saved. Confirm the stock keeping units to save the BOM.", "error"); return; }
     const bomChanges = computeVariantChanges(currentBOM.tree);
     await writeVariantFile(bomChanges, currentVariant.procChanges);
     currentVariant.savedBomChanges = bomChanges;
@@ -5437,7 +5540,7 @@
       return `<div class="v-detail v-detail-deleted">Deleted from this variant${live ? `; its child items are kept and counted in the level above` : ""}. <button class="btn btn-sm" data-vact="restore">Restore${n.children && n.children.length ? " (with its child items)" : ""}</button></div>`;
     }
     const diffs = VARIANT_ITEM_FIELDS.filter(f => !sameVal(n[f], b[f]));
-    const label = { itemNumber:"Item number", description:"Item description", partDescription:"Description", itemType:"Item type", qty:"Qty", uom:"UOM", spec:"Material spec", makeBuy:"Make/Buy", vendor:"Vendor", vendorId:"Vendor ID", vendorPN:"Vendor part #", processSteps:"Process steps", unitCost:"Unit cost", leadTime:"Lead time", comments:"Comments", image:"Picture" };
+    const label = { sku:"Stock keeping unit", itemNumber:"Item number", description:"Item description", partDescription:"Description", itemType:"Item type", qty:"Qty", uom:"UOM", spec:"Material spec", makeBuy:"Make/Buy", vendor:"Vendor", vendorId:"Vendor ID", vendorPN:"Vendor part #", processSteps:"Process steps", unitCost:"Unit cost", leadTime:"Lead time", comments:"Comments", image:"Picture" };
     return `<div class="v-detail v-detail-replaced">${isBaseSubAssembly(n) ? "Item ID changed in this variant" : "Replaced in this variant"}. ${(() => {
       const pic = diffs.includes("image") ? (!n.image ? "Picture was deleted" : !b.image ? "Picture was added" : "Picture was changed") : "";
       const rest = diffs.filter(f => f !== "image");
@@ -5840,6 +5943,7 @@
           n.description = src.root.description || (row && row.description) || n.description;
           n.partDescription = src.root.partDescription || n.partDescription;
           n.makeBuy = src.root.makeBuy || n.makeBuy;
+          n.sku = skuVal(src.root.sku); delete n._skuDefault;
           if(!src.root.children.length) n.unitCost = src.root.unitCost;
           if(src.root.image) n.image = src.root.image;
         }
@@ -6276,10 +6380,10 @@
      background after the folder opens (one file at a time, so the page stays responsive),
      kept in memory, and updated from the open BOM whenever it is saved.
   ========================================================= */
-  const ITEM_LIB_FIELDS = ["itemNumber","description","partDescription","itemType","uom","spec","makeBuy","vendor","vendorId","vendorPN","processSteps","unitCost","leadTime"];
+  const ITEM_LIB_FIELDS = ["itemNumber","description","partDescription","itemType","uom","spec","makeBuy","vendor","vendorId","vendorPN","processSteps","unitCost","leadTime","sku"];
   const ITEM_LIB_HEAD = { "item number":"itemNumber", "item description":"description", "description":"partDescription", "item type":"itemType",
     "uom":"uom", "material spec":"spec", "make/buy":"makeBuy", "vendor":"vendor", "vendor id":"vendorId", "vendor part # / tool #":"vendorPN",
-    "process steps":"processSteps", "unit cost":"unitCost", "lead time (days)":"leadTime", "linked to":"_link", "change":"_change", "used in":"_usedIn" };
+    "process steps":"processSteps", "unit cost":"unitCost", "lead time (days)":"leadTime", "stock keeping unit (y/n)":"sku", "stock keeping unit":"sku", "linked to":"_link", "change":"_change", "used in":"_usedIn" };
   const itemLib = { map:new Map(), ready:false, building:null, done:0, total:0, gen:0 };
   function itemLibKey(it){
     const id = String(it.itemNumber || "").trim();
@@ -6321,7 +6425,7 @@
   const ITEM_MASTER_FILE = "Item Master.xlsx";
   const ITEM_MASTER_COLS = [["Item Number","itemNumber",18],["Item Description","description",34],["Description","partDescription",34],["Item Type","itemType",15],
     ["UOM","uom",8],["Material Spec","spec",20],["Make/Buy","makeBuy",9],["Vendor","vendor",20],["Vendor ID","vendorId",11],["Vendor Part # / Tool #","vendorPN",18],
-    ["Process Steps","processSteps",20],["Unit Cost","unitCost",11],["Lead Time (Days)","leadTime",10],["Used In","_usedIn",40]];
+    ["Process Steps","processSteps",20],["Unit Cost","unitCost",11],["Lead Time (Days)","leadTime",10],[SKU_HEADER,"sku",12],["Used In","_usedIn",40]];
   async function itemMasterHandle(create){
     if(!rootDirHandle) return null;
     try{ return await rootDirHandle.getFileHandle(ITEM_MASTER_FILE, create ? { create:true } : undefined); }catch(e){ return null; }
@@ -6540,6 +6644,7 @@
       if(f === "leadTime"){ if(e.leadTime !== "" && e.leadTime != null) n.leadTime = Number(e.leadTime); return; }
       if(f === "itemNumber" || f === "description"){ n[f] = e[f] == null ? "" : String(e[f]); return; }
       if(f === "itemType"){ if(e.itemType && TYPE_META[e.itemType]) n.itemType = e.itemType; return; }
+      if(f === "sku"){ if(skuGiven(e.sku)){ n.sku = skuVal(e.sku); delete n._skuDefault; } return; }
       if(e[f] !== "" && e[f] != null) n[f] = String(e[f]);
     });
     renderTree(); renderDetail();
@@ -6683,7 +6788,7 @@
         showToast(`${pn} created and linked. Press Save BOM to save this BOM.`, "success");
       }catch(err){
         console.error("Convert to shared failed at: " + stepName, err);
-        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.17-4)`;
+        warn.textContent = `Couldn't create it. Step: ${stepName}. ${err.message} (app v2026.12.18-3)`;
         ov.querySelector('[data-act="ok"]').disabled = false;
       }
     });
