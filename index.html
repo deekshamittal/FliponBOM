@@ -954,6 +954,30 @@
   .s-filters #s-clear{flex:0 0 auto;white-space:nowrap;}
   .s-filters #s-count{flex:0 0 auto;white-space:nowrap;font-size:11.5px;}
   body.flat .stores-table thead th,body.flat .stores-table thead th:first-child{background:#0F2A44;color:#FFFFFF;border-bottom:none;}
+  /* Deeksha, Dec 21: Master Item List editable cells + collapsible columns */
+  .stores-table td.im-ed{cursor:text;}
+  .stores-table td.im-ed:hover{box-shadow:inset 0 0 0 1px #B9D3F5;}
+  .stores-table td.im-editing{padding:0 !important;box-shadow:inset 0 0 0 2px #1E6FD9;background:#FFFFFF;}
+  .im-input{width:100%;min-width:90px;height:32px;border:0;outline:0;padding:0 10px;font:inherit;background:transparent;}
+  .stores-table td.im-queued,.stores-table td.im-saving{background:#FFF6E0 !important;}
+  .stores-table td.im-saved{background:#E6F8EE !important;transition:background 1.5s;}
+  .stores-table td.im-error{background:#FDECEC !important;box-shadow:inset 0 0 0 1px #D64545;cursor:pointer;}
+  .stores-table th .im-colbtn{margin-left:6px;background:transparent;border:1px solid rgba(255,255,255,.35);color:#FFFFFF;border-radius:3px;font-size:11px;line-height:1;padding:1px 5px;cursor:pointer;opacity:.75;}
+  .stores-table th .im-colbtn:hover{opacity:1;background:rgba(255,255,255,.15);}
+  .stores-table th.im-col-c,.stores-table td.im-col-c{width:26px;min-width:26px;max-width:26px;padding:0 !important;text-align:center;}
+  .stores-table th.im-col-c{cursor:pointer;}
+  .stores-table th.im-col-c .im-colbtn{margin:0;}
+  .stores-table td.im-col-c{background:#F3F8FE;}
+  .s-sync{font-size:12px;padding:5px 10px;border-radius:12px;white-space:nowrap;align-self:center;}
+  .s-sync.ok{background:#E6F8EE;color:#008A40;} .s-sync.busy{background:#FFF6E0;color:#8A5A00;} .s-sync.err{background:#FDECEC;color:#B42318;}
+  #im-confirms{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:8px;width:min(430px,calc(100vw - 36px));}
+  .im-confirm{background:#FFFFFF;border:1px solid #D9DEE2;border-left:4px solid #00B956;border-radius:4px;padding:10px 12px;box-shadow:0 6px 20px rgba(15,42,68,.15);font-size:12.5px;position:relative;}
+  .im-confirm.err{border-left-color:#D64545;}
+  .im-confirm .im-title{font-weight:600;color:#0F2A44;padding-right:18px;}
+  .im-confirm .im-sum,.im-confirm .im-extra{color:#6B7580;margin-top:3px;}
+  .im-confirm table{width:100%;border-collapse:collapse;margin-top:6px;font-size:11.5px;}
+  .im-confirm td{padding:2px 4px;border-top:1px solid #EEF0F2;} .im-confirm td.n{text-align:right;white-space:nowrap;}
+  .im-confirm .im-x{position:absolute;top:4px;right:6px;border:0;background:transparent;font-size:16px;color:#6B7580;cursor:pointer;}
 </style>
 </head>
 <body class="flat">
@@ -963,7 +987,7 @@
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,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" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.21-24</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.21-26</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -7971,6 +7995,7 @@
       try{ m = await readItemMaster(); }catch(e){ m = null; }
       if(!m) m = itemLib.map;
       itemLibAddTree(tree, pn, m);
+      if(typeof imState !== "undefined") imState.stale = true;
       itemLib.map = m; itemLib.ready = true;
       await writeItemMaster(m);
       renderItemLibStatus();
@@ -9139,17 +9164,581 @@
   }
 
   /* ---------- Stores & Inventory ---------- */
+  /* =========================================================
+     ITEM MASTER EDITING (Deeksha, Dec 21): a change typed in the Master Item List is written into every
+     BOM (and variant BOM Changes) that uses the item, then into Item Master.xlsx.
+     Engine ported from the stand-alone "Item Master Editor" (same BOM layout: header row 22, items until Level is blank).
+     Backups of every file touched go to "_Item Master Backups/<date time>/" in the Stores folder, with a change log.
+  ========================================================= */
+  const IM_BACKUP_FOLDER = "_Item Master Backups";
+  const IM_HEAD = Object.assign({}, ITEM_LIB_HEAD, { "target (base item)":"_target", "parent (for add)":"_parent", "key":"_key" });
+  const imHeadKey = (h) => String(h == null ? "" : h).trim().toLowerCase().replace(/\s+/g, " ");
+  const IM_BOM_HEADER_ROW = 22;
+  const IM_BOM_COL = { level:1, itemNumber:2, parent:3, description:4, partDescription:5, itemType:6, qty:7, uom:8,
+    spec:10, makeBuy:11, vendor:12, vendorId:13, vendorPN:14, processSteps:15, unitCost:16, extCost:17, leadTime:18, link:20 };
+  const IM_SKU_COL = 21, IM_CAT_COL = 22, IM_SUBCAT_COL = 23;
+  const IM_FIELDS = ITEM_LIB_FIELDS.slice();
+  const imDescKey = (s) => String(s == null ? "" : s).trim().toLowerCase().replace(/\s+/g, " ");
+  function imCellVal(v){
+    if(v == null) return "";
+    if(typeof v === "object"){
+      if(v instanceof Date) return v.toISOString().slice(0, 10);
+      if(Array.isArray(v.richText)) return v.richText.map(r => r.text).join("");
+      if("result" in v) return imCellVal(v.result);
+      if("text" in v) return imCellVal(v.text);
+      return "";
+    }
+    return v;
+  }
+  const imCellStr = (v) => String(imCellVal(v)).trim();
+  const imState = { files:null, scanning:null, done:0, total:0, at:0, stale:false, problems:[], stamp:"", backupDir:null, backedUp:new Set(), log:[], queue:[], running:false, status:new Map() };
+
+  // Which rows of a BOM / variant workbook hold items (fast read with SheetJS)
+  function imIndexWorkbook(buf, folderName){
+    const wb = XLSX.read(new Uint8Array(buf), { type:"array" });
+    const vs = wb.Sheets["Variant"];
+    if(vs && wb.Sheets["BOM Changes"]){
+      const vrows = XLSX.utils.sheet_to_json(vs, { header:1, defval:null });
+      const pnRow = vrows.find(r => r && normKey(r[0]) === "variantpartnumber");
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets["BOM Changes"], { header:1, defval:null, raw:true });
+      const head = (rows[0] || []).map(c => IM_HEAD[imHeadKey(c)] || null);
+      const col = (f) => head.indexOf(f);
+      const items = [], refs = [];
+      for(let i = 1; i < rows.length; i++){
+        const r = rows[i] || [];
+        const get = (f) => col(f) >= 0 ? imCellStr(r[col(f)]) : "";
+        if(!get("_change") && !get("itemNumber") && !get("description")) continue;
+        items.push({ row:i + 1, id:get("itemNumber"), desc:get("description"), snapshot:/^delete$/i.test(get("_change")) });
+        ["_target","_parent","_key"].forEach(f => { const v = get(f); if(v) refs.push(v); });
+      }
+      return { kind:"variant", product:(pnRow && imCellStr(pnRow[1])) || folderName, items, refs };
+    }
+    const first = wb.Sheets[wb.SheetNames[0]];
+    if(!first) return null;
+    const rows = XLSX.utils.sheet_to_json(first, { header:1, defval:null, raw:true, blankrows:true });
+    const hr = rows[IM_BOM_HEADER_ROW - 1];
+    if(!hr || imCellStr(hr[0]) !== "Level" || imCellStr(hr[1]) !== "Item Number") return null;
+    const items = [], refs = [];
+    for(let i = IM_BOM_HEADER_ROW; i < rows.length; i++){
+      const r = rows[i] || [];
+      if(r[0] == null || imCellStr(r[0]) === "") break;
+      const link = imCellStr(r[IM_BOM_COL.link - 1]);
+      items.push({ row:i + 1, id:imCellStr(r[1]), desc:imCellStr(r[3]), snapshot:/^\u21b3/.test(link) });
+      const p = imCellStr(r[2]); if(p) refs.push(p);
+    }
+    return { kind:"bom", product:imCellStr((rows[3] || [])[1]) || folderName, items, refs };
+  }
+  async function imIndexFile(rec, buf){
+    const info = imIndexWorkbook(buf || await fsReadFile(rec.handle), rec.pn || rec.folder);
+    if(info && info.kind === "bom" && rec.pn) info.product = rec.pn;   // the catalog part number, so Used In matches the rest of the app
+    if(!info){ rec.kind = null; rec.items = []; rec.refs = []; return rec; }
+    Object.assign(rec, info);
+    return rec;
+  }
+  // Read every product's BOM Tree once (in the background), then keep the list; re-read after 5 minutes or after a Save BOM
+  function imEnsureScan(force){
+    if(imState.scanning) return imState.scanning;
+    if(imState.files && !force && !imState.stale && Date.now() - imState.at < 5 * 60 * 1000) return Promise.resolve(imState.files);
+    imState.scanning = (async () => {
+      const folders = catalogState && catalogState.folders ? catalogState.folders.slice() : [];
+      const files = [], problems = [];
+      imState.total = folders.length; imState.done = 0; imSyncStatus();
+      for(const f of folders){
+        try{
+          const secs = await findSectionFolders(f.handle);
+          for(const d of [secs.bom, f.handle].filter(Boolean)){
+            for await (const [name, h] of d.entries()){
+              if(h.kind !== "file" || !/\.(xlsx|xlsm)$/i.test(name) || name.startsWith("~$") || name.startsWith(".")) continue;
+              const crow = catalogState && catalogState.byFolderKey ? catalogState.byFolderKey.get(normKey(f.name)) : null;
+              const rec = { folder:f.name, pn:crow ? crow.partNumber : f.name, dirHandle:d, dirName:d === f.handle ? "" : d.name, name, handle:h };
+              try{ await imIndexFile(rec); if(rec.kind) files.push(rec); }catch(e){ problems.push(`${f.name}/${name}: ${e.message}`); }
+              await new Promise(r => setTimeout(r, 0));
+            }
+          }
+        }catch(e){ problems.push(`${f.name}: ${e.message}`); }
+        imState.done++; if(imState.done % 10 === 0) imSyncStatus();
+      }
+      imState.files = files; imState.problems = problems; imState.at = Date.now(); imState.stale = false;
+      return files;
+    })().finally(() => { imState.scanning = null; imSyncStatus(); });
+    return imState.scanning;
+  }
+  // Matching an item to BOM rows: by Item Number ignoring case/spaces/punctuation; items without a number by Item Description
+  function imMatcher(id, desc){
+    id = String(id == null ? "" : id).trim();
+    const dk = imDescKey(desc);
+    if(id){
+      const k = normKey(id);
+      const idOnly = (cid) => { cid = String(cid == null ? "" : cid).trim(); return !!cid && normKey(cid) === k; };
+      return { item:(cid) => idOnly(cid), idMatch:(cid) => idOnly(cid) };
+    }
+    return { item:(cid, cdesc) => !String(cid == null ? "" : cid).trim() && !!dk && imDescKey(cdesc) === dk, idMatch:null };
+  }
+  const imPathSegs = (r) => r.replace(/^path:/, "").split(" > ");
+  const imPathHas = (r, d) => imPathSegs(r).some(s => s.replace(/ #\d+$/, "").trim() === d);
+  const imRenamePath = (r, from, to) => "path:" + imPathSegs(r).map(s => { const m = s.match(/^(.*?)( #\d+)?$/); return m[1].trim() === from ? to + (m[2] || "") : s; }).join(" > ");
+  function imFilesForJob(files, job){
+    return files.filter(f => {
+      if((f.items || []).some(it => job.matcher.item(it.id, it.desc))) return true;
+      if(job.newId != null && job.matcher.idMatch && (f.refs || []).some(r => job.matcher.idMatch(r))) return true;
+      if(job.descRename && f.kind === "variant" && (f.refs || []).some(r => /^path:/.test(r) && imPathHas(r, job.descRename.from))) return true;
+      return false;
+    });
+  }
+  function imSetText(cell, v){ cell.value = (v === "" || v == null) ? null : v; }
+  function imEnsureHeader(ws, col, label){
+    const hc = ws.getCell(IM_BOM_HEADER_ROW, col);
+    if(imCellStr(hc.value)) return;
+    hc.value = label;
+    const src = ws.getCell(IM_BOM_HEADER_ROW, 2);
+    if(src.style) hc.style = JSON.parse(JSON.stringify(src.style));
+  }
+  function imWriteBomField(ws, r, f, v, cols, isLeaf){
+    const cell = (c) => ws.getCell(r, c);
+    switch(f){
+      case "itemNumber": imSetText(cell(IM_BOM_COL.itemNumber), v); return true;
+      case "description": {
+        const c = cell(IM_BOM_COL.description);
+        const indent = (String(imCellVal(c.value)).match(/^\s*/) || [""])[0];
+        c.value = indent + (v || ""); return true;
+      }
+      case "unitCost":
+        if(!isLeaf) return false;   // a parent's cost is the sum of its parts
+        cell(IM_BOM_COL.unitCost).value = Number(v) || 0; return true;
+      case "leadTime": cell(IM_BOM_COL.leadTime).value = (v == null || v === "") ? null : Number(v); return true;
+      case "sku":
+        if(!cols.sku){ cols.sku = IM_SKU_COL; imEnsureHeader(ws, cols.sku, SKU_HEADER); }
+        cell(cols.sku).value = v === "N" ? "N" : "Y"; return true;
+      case "category":
+        if(!cols.cat){ if(!v) return false; cols.cat = IM_CAT_COL; imEnsureHeader(ws, cols.cat, CAT_HEADER); }
+        imSetText(cell(cols.cat), v); return true;
+      case "subcategory":
+        if(!cols.sub){ if(!v) return false; cols.sub = IM_SUBCAT_COL; imEnsureHeader(ws, cols.sub, SUBCAT_HEADER); }
+        imSetText(cell(cols.sub), v); return true;
+      default:
+        if(IM_BOM_COL[f]){ imSetText(cell(IM_BOM_COL[f]), v); return true; }
+        return false;
+    }
+  }
+  const imRound4 = (n) => Number((Number(n) || 0).toFixed(4));
+  // Roll costs up again: a parent's unit cost = sum of child qty x unit cost; extended cost = qty x unit cost
+  function imRecomputeCosts(ws, rows){
+    const nodes = rows.map(r => ({ r, level:Number(imCellVal(ws.getCell(r, 1).value)) || 1, qty:qtyNum(imCellVal(ws.getCell(r, IM_BOM_COL.qty).value)),
+      unit:Number(imCellVal(ws.getCell(r, IM_BOM_COL.unitCost).value)) || 0, kids:0 }));
+    let i = 0;
+    function node(){
+      const n = nodes[i++];
+      const kids = [];
+      while(i < nodes.length && nodes[i].level > n.level) kids.push(node());
+      if(kids.length){ n.unit = kids.reduce((s, k) => s + k.qty * k.unit, 0); n.kids = kids.length; }
+      return n;
+    }
+    while(i < nodes.length) node();
+    nodes.forEach(n => {
+      if(n.kids) ws.getCell(n.r, IM_BOM_COL.unitCost).value = imRound4(n.unit);
+      ws.getCell(n.r, IM_BOM_COL.extCost).value = imRound4(n.qty * n.unit);
+    });
+  }
+  function imApplyBomSheet(ws, job){
+    const cols = { sku:0, cat:0, sub:0 };
+    ws.getRow(IM_BOM_HEADER_ROW).eachCell((c, ci) => {
+      const t = imCellStr(c.value);
+      if(!cols.sku && /stock\s*keeping/i.test(t)) cols.sku = ci;
+      if(!cols.cat && /^(item\s*)?category$/i.test(t)) cols.cat = ci;
+      if(!cols.sub && /^(item\s*)?sub-?\s*category$/i.test(t)) cols.sub = ci;
+    });
+    const rows = [];
+    for(let r = IM_BOM_HEADER_ROW + 1; ; r++){ if(!imCellStr(ws.getCell(r, 1).value)) break; rows.push(r); }
+    const levelOf = (r) => Number(imCellVal(ws.getCell(r, 1).value)) || 1;
+    let itemRows = 0, parentRefs = 0, costTouched = false;
+    const stack = [];
+    rows.forEach((r, i) => {
+      const id = imCellStr(ws.getCell(r, IM_BOM_COL.itemNumber).value);
+      const desc = imCellStr(ws.getCell(r, IM_BOM_COL.description).value);
+      const lvl = levelOf(r);
+      const isLeaf = !(i + 1 < rows.length && levelOf(rows[i + 1]) > lvl);
+      const link = imCellStr(ws.getCell(r, IM_BOM_COL.link).value);
+      const hit = !/^\u21b3/.test(link) && job.matcher.item(id, desc);
+      if(hit){
+        let any = false;
+        for(const [f, v] of Object.entries(job.set)){
+          if(imWriteBomField(ws, r, f, v, cols, isLeaf)){ any = true; if(f === "unitCost") costTouched = true; }
+        }
+        if(any) itemRows++;
+      }
+      if(job.newId != null && lvl > 1 && stack[lvl - 2]){
+        const pc = ws.getCell(r, IM_BOM_COL.parent);
+        if(imCellStr(pc.value) !== job.newId){ pc.value = job.newId; parentRefs++; }
+      }
+      stack[lvl - 1] = hit; stack.length = lvl;
+    });
+    if(costTouched) imRecomputeCosts(ws, rows);
+    return { itemRows, parentRefs };
+  }
+  function imApplyVariantWb(wb, job){
+    const ws = wb.getWorksheet("BOM Changes");
+    if(!ws) return { itemRows:0, parentRefs:0 };
+    const col = {};
+    ws.getRow(1).eachCell((c, ci) => { const f = IM_HEAD[imHeadKey(imCellVal(c.value))]; if(f && !col[f]) col[f] = ci; });
+    let itemRows = 0, parentRefs = 0;
+    for(let r = 2; r <= ws.rowCount; r++){
+      const g = (f) => col[f] ? imCellStr(ws.getCell(r, col[f]).value) : "";
+      if(!/^delete$/i.test(g("_change")) && job.matcher.item(g("itemNumber"), g("description"))){
+        let any = false;
+        for(const [f, v] of Object.entries(job.set)){
+          let c = col[f];
+          if(!c){
+            if(!["category","subcategory","sku"].includes(f)) continue;
+            c = col[f] = Math.max(ws.getRow(1).cellCount, ws.columnCount) + 1;
+            ws.getCell(1, c).value = f === "sku" ? SKU_HEADER : f === "category" ? CAT_HEADER : SUBCAT_HEADER;
+          }
+          const cell = ws.getCell(r, c);
+          if(f === "unitCost") cell.value = Number(v) || 0;
+          else if(f === "leadTime") cell.value = (v == null || v === "") ? "" : Number(v);
+          else if(f === "sku") cell.value = v === "N" ? "N" : "Y";
+          else cell.value = v == null ? "" : v;
+          any = true;
+        }
+        if(any) itemRows++;
+      }
+      ["_target","_parent","_key"].forEach(f => {
+        if(!col[f]) return;
+        const cell = ws.getCell(r, col[f]); const v = imCellStr(cell.value);
+        if(!v) return;
+        if(job.newId != null && job.matcher.idMatch && job.matcher.idMatch(v) && v !== job.newId){ cell.value = job.newId; parentRefs++; }
+        else if(job.descRename && /^path:/.test(v) && imPathHas(v, job.descRename.from)){ cell.value = imRenamePath(v, job.descRename.from, job.descRename.to); parentRefs++; }
+      });
+    }
+    return { itemRows, parentRefs };
+  }
+  const imP2 = (x) => String(x).padStart(2, "0");
+  function imStampNow(){ const d = new Date(); return `${d.getFullYear()}-${imP2(d.getMonth()+1)}-${imP2(d.getDate())} ${imP2(d.getHours())}${imP2(d.getMinutes())}`; }
+  async function imBackupDir(){
+    if(imState.backupDir) return imState.backupDir;
+    const base = (appLayout === "modules" && moduleDirs.stores) || rootDirHandle;
+    const top = await base.getDirectoryHandle(IM_BACKUP_FOLDER, { create:true });
+    imState.stamp = imState.stamp || imStampNow();
+    imState.backupDir = await top.getDirectoryHandle(imState.stamp, { create:true });
+    return imState.backupDir;
+  }
+  async function imBackupCopy(key, name, buf){
+    if(imState.backedUp.has(key)) return;
+    const dir = await imBackupDir();
+    const h = await dir.getFileHandle(name.replace(/[\\/:*?"<>|]/g, "_"), { create:true });
+    await fsWriteFile(h, buf);
+    imState.backedUp.add(key);
+  }
+  async function imWriteLog(){
+    try{
+      const dir = await imBackupDir();
+      const h = await dir.getFileHandle("Change log.txt", { create:true });
+      await fsWriteFile(h, new TextEncoder().encode(imState.log.map(l => `${l.time}  ${l.msg}`).join("\r\n") + "\r\n"));
+    }catch(e){ /* the toast already told the user */ }
+  }
+  // Open one BOM / variant file, apply the change, back it up, save it. On Google Drive the BOM Tree lock is taken for the save and released after.
+  async function imApplyToFile(rec, job){
+    const buf = await fsReadFile(rec.handle);
+    await imIndexFile(rec, buf);
+    const wb = new ExcelJS.Workbook();
+    await loadXlsx(wb, buf);
+    const res = rec.kind === "variant" ? imApplyVariantWb(wb, job) : imApplyBomSheet(wb.worksheets[0], job);
+    if(res.itemRows || res.parentRefs){
+      await imBackupCopy("f:" + rec.folder + "/" + rec.dirName + "/" + rec.name, `${rec.folder} - ${rec.dirName ? rec.dirName + " - " : ""}${rec.name}`, buf);
+      const d = rec.dirHandle, wasHeld = !!(d && d.id && held.has(d.id));
+      const out = await wb.xlsx.writeBuffer();
+      try{ await fsWriteFile(rec.handle, out); }
+      finally{ if(d && d._drive && !wasHeld && held.has(d.id)) lockRelease(d); }
+      await imIndexFile(rec, out);
+    }
+    return res;
+  }
+
   const storesUI = { q:"", sku:"all", type:"", cat:"", sub:"", id:"", used:"", vendor:"" };
-  /* Deeksha, Dec 21: Master Item List = full-height table with every Item Master column (horizontal scroll),
-     filters for item type, category, sub-category, item ID, used in and vendor; files list removed from this page. */
+  const IM_LABEL = Object.fromEntries(ITEM_MASTER_COLS.map(([h, f]) => [f, h]));
+  IM_LABEL.sku = "SKU (Y/N)";
+  const IM_NUM = new Set(["unitCost", "leadTime"]);
+  const IM_MAKE_BUY = ["Make", "Buy"];
+  // Collapsed columns are remembered in this browser
+  const IM_COLS_KEY = "flipon-item-cols-collapsed";
+  let imCollapsed = new Set(); try{ imCollapsed = new Set(JSON.parse(localStorage.getItem(IM_COLS_KEY) || "[]")); }catch(e){}
+  const imSaveCollapsed = () => { try{ localStorage.setItem(IM_COLS_KEY, JSON.stringify([...imCollapsed])); }catch(e){} };
+  const imCanEdit = () => !(drive && drive.on && drive.readOnly);
+  function imSyncStatus(){
+    const el = document.getElementById("s-sync"); if(!el) return;
+    const st = [...imState.status.values()];
+    const saving = st.filter(s => s.state === "saving" || s.state === "queued").length, errs = st.filter(s => s.state === "error").length;
+    let t = "", cls = "ok";
+    if(saving){ t = `Saving to BOMs… ${saving} item${saving > 1 ? "s" : ""}`; cls = "busy"; }
+    else if(errs){ t = `${errs} change${errs > 1 ? "s" : ""} not saved: click the red cell`; cls = "err"; }
+    else if(imState.scanning){ t = `Reading BOMs… ${imState.done} of ${imState.total}`; cls = "busy"; }
+    else if(!imCanEdit()) { t = "View only"; cls = "busy"; }
+    else if(imState.files){ t = `Click any cell to edit · ${imState.files.length} BOM files linked`; }
+    el.textContent = t; el.className = "s-sync " + cls; el.hidden = !t;
+  }
+  function imToastCard(title, detail, extra, isErr){
+    let box = document.getElementById("im-confirms");
+    if(!box){ box = document.createElement("div"); box.id = "im-confirms"; document.body.appendChild(box); }
+    const total = detail.reduce((a, d) => a + d.rows, 0);
+    const card = document.createElement("div");
+    card.className = "im-confirm" + (isErr ? " err" : "");
+    card.innerHTML = `<button class="im-x" title="Close">×</button><div class="im-title">${isErr ? "" : "✓ "}${esc(title)}</div>
+      <div class="im-sum">${detail.length ? `${detail.length} BOM file${detail.length > 1 ? "s" : ""} updated, ${total} item row${total === 1 ? "" : "s"} in all` : "Not used in any BOM, so no BOM files changed"}</div>
+      ${detail.length ? `<table><tbody>${detail.slice(0, 8).map(d => `<tr><td>${esc(d.folder)}</td><td>${esc(d.name)}${d.kind === "variant" ? " (variant)" : ""}</td><td class="n">${d.rows}${d.refs ? ` + ${d.refs} link${d.refs > 1 ? "s" : ""}` : ""}</td></tr>`).join("")}${detail.length > 8 ? `<tr><td colspan="3">… and ${detail.length - 8} more (see the change log)</td></tr>` : ""}</tbody></table>` : ""}
+      ${extra ? `<div class="im-extra">${esc(extra)}</div>` : ""}`;
+    card.querySelector(".im-x").addEventListener("click", () => card.remove());
+    box.prepend(card);
+    while(box.children.length > 3) box.lastElementChild.remove();
+    if(!isErr) setTimeout(() => card.remove(), 15000);
+  }
+  // One edit: write it into every BOM that uses the item, then into Item Master.xlsx
+  async function imSaveEdit(key, f, v){
+    const e0 = itemLib.map.get(key);
+    if(!e0) return;
+    const before = Object.assign({}, e0);
+    const label = before.itemNumber || before.description;
+    const st = { state:"saving", f }; imState.status.set(key, st); imSyncStatus(); imPaintRow(key);
+    const set = { [f]:v };
+    if(f === "vendor" && vendorLib.ready){ const ven = vendorFind(v); if(ven && ven.id) set.vendorId = ven.id; else if(!v) set.vendorId = ""; }
+    const renaming = f === "itemNumber" && v !== before.itemNumber;
+    let descCount = 0; if(f === "description") itemLib.map.forEach(x => { if(imDescKey(x.description) === imDescKey(before.description)) descCount++; });
+    const job = { matcher:imMatcher(before.itemNumber, before.description), set, newId:renaming ? v : null,
+      descRename:(f === "description" && before.description && v !== before.description && descCount <= 1) ? { from:before.description, to:v } : null };
+    const detail = [], errors = [];
+    try{
+      const files = await imEnsureScan();
+      for(const rec of imFilesForJob(files, job)){
+        try{
+          const res = await imApplyToFile(rec, job);
+          if(res.itemRows || res.parentRefs) detail.push({ folder:rec.folder, name:(rec.dirName ? rec.dirName + " / " : "") + rec.name, kind:rec.kind, rows:res.itemRows, refs:res.parentRefs });
+        }catch(err){ errors.push(`${rec.folder}/${rec.name}: ${err.message}`); }
+      }
+      // Item Master.xlsx: re-read (Excel edits win), change this item, write back (backup first)
+      const h = await itemMasterHandle(false);
+      if(h) await imBackupCopy("master", ITEM_MASTER_FILE, await fsReadFile(h));
+      let m = null; try{ m = await readItemMaster(); }catch(err){ m = null; }
+      if(!m) m = itemLib.map;
+      let e = m.get(key) || m.get(itemLibKey(before));
+      if(!e){ e = Object.assign({}, before, { products:new Set(before.products) }); }
+      m.delete(key); m.delete(itemLibKey(before));
+      Object.assign(e, set);
+      const used = new Set(); (imState.files || []).forEach(rec => (rec.items || []).forEach(it => { if(!it.snapshot && imMatcher(e.itemNumber, e.description).item(it.id, it.desc)) used.add(rec.product); }));
+      if(used.size) e.products = used;
+      m.set(itemLibKey(e), e);
+      await writeItemMaster(m);
+      itemLib.map = m;
+      const newKey = itemLibKey(e);
+      imState.status.delete(key);
+      const what = f === "itemNumber" ? `Item Number ${before.itemNumber} → ${v}` : `${IM_LABEL[f]} → "${v === "" || v == null ? "(blank)" : v}"`;
+      imState.log.push({ time:new Date().toLocaleString(), msg:`${label}: ${what}. ${detail.length ? detail.map(d => `${d.folder}/${d.name} (${d.rows} row${d.rows === 1 ? "" : "s"}${d.refs ? `, ${d.refs} link${d.refs > 1 ? "s" : ""}` : ""})`).join("; ") : "Not in any BOM."}${errors.length ? " NOT SAVED: " + errors.join("; ") : ""}` });
+      imWriteLog();
+      if(errors.length){
+        imState.status.set(newKey, { state:"error", f, error:errors.join("\n") });
+        imToastCard(`${label}: ${errors.length} BOM file${errors.length > 1 ? "s" : ""} couldn't be saved`, detail, errors[0], true);
+      } else {
+        imState.status.set(newKey, { state:"saved", f });
+        setTimeout(() => { const s = imState.status.get(newKey); if(s && s.state === "saved"){ imState.status.delete(newKey); imPaintRow(newKey); } }, 2500);
+        imToastCard(`${label}${renaming ? ` → ${v}` : ""}: ${IM_LABEL[f]} saved`, detail, `${ITEM_MASTER_FILE}: 1 row updated`);
+      }
+      if(key !== newKey){ const tr = document.querySelector(`#s-body tr[data-k="${CSS.escape(key)}"]`); if(tr) tr.dataset.k = newKey; }
+      imPaintRow(newKey);
+      updateItemSuggest(); renderItemLibStatus();
+    }catch(err){
+      console.error(err);
+      imState.status.set(key, { state:"error", f, error:err.message });
+      imToastCard(`${label}: not saved`, detail, err.message, true);
+      imPaintRow(key);
+    }
+    imSyncStatus();
+  }
+  // Merge one item into another: its BOM rows take the target's Item Number and details; it leaves the Item Master
+  async function imMergeItems(key, tKey){
+    const src = itemLib.map.get(key), tgt = itemLib.map.get(tKey);
+    if(!src || !tgt) return;
+    const before = Object.assign({}, src), label = before.itemNumber || before.description;
+    imState.status.set(key, { state:"saving", f:"itemNumber" }); imSyncStatus(); imPaintRow(key);
+    const set = {};
+    IM_FIELDS.forEach(f => { const v = tgt[f]; if(f === "itemNumber" || v == null || v === "" || (f === "unitCost" && !(Number(v) > 0))) return; set[f] = f === "sku" ? skuVal(v) : v; });
+    set.itemNumber = tgt.itemNumber;
+    const job = { matcher:imMatcher(before.itemNumber, before.description), set, newId:tgt.itemNumber, descRename:null };
+    const detail = [], errors = [];
+    try{
+      const files = await imEnsureScan();
+      for(const rec of imFilesForJob(files, job)){
+        try{
+          const res = await imApplyToFile(rec, job);
+          if(res.itemRows || res.parentRefs) detail.push({ folder:rec.folder, name:(rec.dirName ? rec.dirName + " / " : "") + rec.name, kind:rec.kind, rows:res.itemRows, refs:res.parentRefs });
+        }catch(err){ errors.push(`${rec.folder}/${rec.name}: ${err.message}`); }
+      }
+      if(errors.length){
+        imState.status.set(key, { state:"error", f:"itemNumber", error:errors.join("\n") });
+        imState.log.push({ time:new Date().toLocaleString(), msg:`Merge ${label} into ${tgt.itemNumber}: STOPPED, ${errors.length} file(s) not saved: ${errors.join("; ")}. ${detail.length} file(s) already changed.` });
+        imWriteLog();
+        imToastCard(`Merge of ${label} into ${tgt.itemNumber} not finished`, detail, `${errors[0]} ${label} stays in the Item Master; fix the file and type ${tgt.itemNumber} again to finish.`, true);
+        imPaintRow(key); imSyncStatus(); return;
+      }
+      const h = await itemMasterHandle(false);
+      if(h) await imBackupCopy("master", ITEM_MASTER_FILE, await fsReadFile(h));
+      let m = null; try{ m = await readItemMaster(); }catch(err){ m = null; }
+      if(!m) m = itemLib.map;
+      m.delete(key); m.delete(itemLibKey(before));
+      let t = m.get(tKey); if(!t){ t = tgt; m.set(tKey, t); }
+      const used = new Set(t.products || []); (before.products || []).forEach(p => used.add(p));
+      (imState.files || []).forEach(rec => (rec.items || []).forEach(it => { if(!it.snapshot && imMatcher(t.itemNumber, t.description).item(it.id, it.desc)) used.add(rec.product); }));
+      t.products = used;
+      await writeItemMaster(m);
+      itemLib.map = m;
+      imState.status.delete(key);
+      imState.log.push({ time:new Date().toLocaleString(), msg:`Merged ${label} into ${tgt.itemNumber}. ${detail.map(d => `${d.folder}/${d.name} (${d.rows} row${d.rows === 1 ? "" : "s"}${d.refs ? `, ${d.refs} link${d.refs > 1 ? "s" : ""}` : ""})`).join("; ") || "Not in any BOM."} ${label} removed from ${ITEM_MASTER_FILE}.` });
+      imWriteLog();
+      const tr = document.querySelector(`#s-body tr[data-k="${CSS.escape(key)}"]`); if(tr) tr.remove();
+      imState.status.set(tKey, { state:"saved", f:"itemNumber" }); imPaintRow(tKey);
+      setTimeout(() => { const s2 = imState.status.get(tKey); if(s2 && s2.state === "saved"){ imState.status.delete(tKey); imPaintRow(tKey); } }, 2500);
+      imToastCard(`Merged ${label} into ${tgt.itemNumber}`, detail, `${ITEM_MASTER_FILE}: ${label} removed, ${tgt.itemNumber} kept`);
+      const cnt = document.getElementById("s-count"); if(cnt) cnt.textContent = cnt.textContent.replace(/^(\d+) of (\d+)/, (a, n1, n2) => `${Number(n1) - 1} of ${itemLib.map.size}`);
+      updateItemSuggest(); renderItemLibStatus();
+    }catch(err){
+      console.error(err);
+      imState.status.set(key, { state:"error", f:"itemNumber", error:err.message });
+      imToastCard(`Merge of ${label} not finished`, detail, err.message, true);
+      imPaintRow(key);
+    }
+    imSyncStatus();
+  }
+  function imEnqueue(key, f, v, merge){
+    imState.status.set(key, { state:"queued", f }); imPaintRow(key); imSyncStatus();
+    imState.queue.push({ key, f, v, merge });
+    if(imState.running) return;
+    imState.running = true;
+    (async () => {
+      while(imState.queue.length){ const j = imState.queue.shift(); await (j.merge ? imMergeItems(j.key, j.merge) : imSaveEdit(j.key, j.f, j.v)); }
+      imState.running = false; imSyncStatus();
+    })();
+  }
+  // Check and tidy a typed value. Returns { ok, v } or { ok:false } after telling the user why.
+  async function imCheckValue(e, key, f, raw){
+    let v = String(raw == null ? "" : raw).trim();
+    if(IM_NUM.has(f)){
+      if(v === "") v = ""; else { const n = Number(v.replace(/[$,\s]/g, "")); if(!isFinite(n)){ showToast(`${IM_LABEL[f]} must be a number.`, "error"); return { ok:false }; } v = n; }
+    }
+    if(f === "sku"){ if(!/^(y|yes|n|no)?$/i.test(v)){ showToast("SKU must be Y or N.", "error"); return { ok:false }; } v = /^n/i.test(v) ? "N" : "Y"; }
+    if(f === "makeBuy" && v){ const m = IM_MAKE_BUY.find(x => x.toLowerCase() === v.toLowerCase()); if(!m){ showToast("Make/Buy must be Make or Buy.", "error"); return { ok:false }; } v = m; }
+    if(f === "itemType" && v){ const m = TYPE_NAMES.find(x => x.toLowerCase() === v.toLowerCase()); if(!m){ showToast(`Item Type must be one of: ${TYPE_NAMES.join(", ")}.`, "error"); return { ok:false }; } v = m; }
+    if((f === "category" || f === "subcategory") && v){
+      const known = new Map(); itemLib.map.forEach(x => { const t = catText(x[f]); if(t) known.set(t.toLowerCase(), t); });
+      v = known.get(catText(v).toLowerCase()) || catText(v);
+    }
+    if(f === "vendor" && v && vendorLib.ready && vendorLib.list.length){
+      const parts = v.split(/\s*[,\/;]\s*/).filter(Boolean);
+      const found = parts.map(p => vendorFind(p));
+      if(found.some(x => !x)){ showToast(`"${parts[found.indexOf(null)]}" isn't in the Vendor Master. Add it under Vendor Management first.`, "error"); return { ok:false }; }
+      v = found.map(x => x.name).join(", ");
+    }
+    if(f === "itemNumber"){
+      if(!v && e.itemNumber){ showToast("Item Number can't be blank: the BOMs use it to find this item.", "error"); return { ok:false }; }
+      const tKey = "id:" + normKey(v);
+      if(normKey(v) !== normKey(e.itemNumber) && itemLib.map.has(tKey)){
+        const t = itemLib.map.get(tKey);
+        const ts = imState.status.get(tKey);
+        if(ts && (ts.state === "saving" || ts.state === "queued")){ showToast(`Wait for "${t.itemNumber}" to finish saving, then merge.`, "error"); return { ok:false }; }
+        const go = await choiceDialog(`"${t.itemNumber}" already exists`,
+          `Another item already uses ${t.itemNumber} (${t.description || "no description"}).\n\nMerge makes them one item: every BOM row using ${e.itemNumber || e.description} changes to ${t.itemNumber} and takes its details (description, type, category, vendor, cost and so on; blank details in ${t.itemNumber} keep what the BOM has). ${e.itemNumber || e.description} is then removed from the Item Master.\n\nBackups of every file are kept.`,
+          [{ label:"Cancel", v:false }, { label:`Merge into ${t.itemNumber}`, v:true, cls:"btn-accent" }]);
+        if(!go) return { ok:false };
+        return { ok:true, v:t.itemNumber, merge:tKey };
+      }
+      const isProduct = catalogState && catalogState.rows && catalogState.rows.some(r => normKey(r.partNumber) === normKey(e.itemNumber));
+      if(isProduct && normKey(v) !== normKey(e.itemNumber)){
+        const go = await choiceDialog("This is a product part number", `${e.itemNumber} is also a product in the Product Catalog.\n\nRenaming it here changes the item rows in the BOMs, but not the product's folder, its catalog row or any "Linked To" link.`,
+          [{ label:"Cancel", v:false }, { label:"Rename the item rows", v:true, cls:"btn-accent" }]);
+        if(!go) return { ok:false };
+      }
+    }
+    return { ok:true, v };
+  }
+  function imCellHTML(e, f, key){
+    if(imCollapsed.has(f)) return `<td class="im-col-c"></td>`;
+    if(f === "_usedIn"){ const used = [...e.products].sort(); return `<td class="used">${used.length ? `<b>${used.length}</b>: ${esc(used.join(", "))}` : ""}</td>`; }
+    const v = f === "sku" ? skuVal(e.sku) : e[f];
+    const mono = ["itemNumber", "unitCost", "vendorId", "leadTime"].includes(f);
+    const st = imState.status.get(key);
+    const stc = st && st.f === f ? " im-" + st.state : "";
+    return `<td class="c-${f}${mono ? " mono" : ""}${imCanEdit() ? " im-ed" : ""}${stc}" data-f="${f}"${st && st.f === f && st.error ? ` title="${esc(st.error)}"` : ""}>${v === "" || v == null ? "" : esc(v)}</td>`;
+  }
+  function imRowHTML(e, key){ return `<tr data-k="${esc(key)}">${ITEM_MASTER_COLS.map(([, f]) => imCellHTML(e, f, key)).join("")}</tr>`; }
+  function imPaintRow(key){
+    const tr = document.querySelector(`#s-body tr[data-k="${CSS.escape(key)}"]`);
+    const e = itemLib.map.get(key);
+    if(!tr || !e || tr.querySelector(".im-editing")) return;
+    tr.innerHTML = ITEM_MASTER_COLS.map(([, f]) => imCellHTML(e, f, key)).join("");
+  }
+  function imOpenEditor(td){
+    if(!imCanEdit() || td.querySelector("input")) return;
+    const tr = td.closest("tr"), key = tr.dataset.k, f = td.dataset.f, e = itemLib.map.get(key);
+    if(!e || !f) return;
+    const st = imState.status.get(key);
+    if(st && (st.state === "saving" || st.state === "queued")){ showToast("This item is still being saved to the BOMs. Edit it again in a moment."); return; }
+    if(st && st.state === "error") imState.status.delete(key);
+    const inp = document.createElement("input");
+    inp.className = "im-input" + (td.classList.contains("mono") ? " mono" : "");
+    const cur = f === "sku" ? skuVal(e.sku) : e[f];
+    inp.value = cur == null ? "" : String(cur);
+    const dl = { itemType:"im-dl-type", makeBuy:"im-dl-mb", sku:"im-dl-sku", uom:"im-dl-uom", vendor:"im-dl-vendor", category:"im-dl-cat", subcategory:"im-dl-sub" }[f];
+    if(dl){ imFillList(f, e); inp.setAttribute("list", dl); }
+    td.classList.add("im-editing"); td.textContent = ""; td.appendChild(inp);
+    inp.focus(); inp.select();
+    let closed = false;
+    const close = async (commit, move) => {
+      if(closed) return; closed = true;
+      td.classList.remove("im-editing");
+      let res = { ok:false };
+      if(commit && String(inp.value).trim() !== String(cur == null ? "" : cur).trim()) res = await imCheckValue(e, key, f, inp.value);
+      const rejected = commit && !res.ok && String(inp.value).trim() !== String(cur == null ? "" : cur).trim();
+      if(res.ok && (res.merge || String(res.v) !== String(cur == null ? "" : cur))){ imEnqueue(key, f, res.v, res.merge); }
+      else imPaintRow(key);
+      if(move && !rejected){ const nxt = move(); if(nxt) imOpenEditor(nxt); }
+    };
+    inp.addEventListener("keydown", (ev) => {
+      if(ev.key === "Enter" || ev.key === "Tab"){
+        ev.preventDefault();
+        const dir = ev.key === "Enter" ? (ev.shiftKey ? "up" : "down") : (ev.shiftKey ? "left" : "right");
+        close(true, () => {
+          const row = document.querySelector(`#s-body tr[data-k="${CSS.escape(key)}"]`) || tr;
+          if(dir === "up" || dir === "down"){ const r2 = dir === "down" ? row.nextElementSibling : row.previousElementSibling; return r2 && r2.querySelector(`td[data-f="${f}"].im-ed`); }
+          const cells = [...row.querySelectorAll("td.im-ed")]; const i = cells.findIndex(c => c.dataset.f === f) + (dir === "right" ? 1 : -1);
+          return cells[i] || null;
+        });
+      } else if(ev.key === "Escape"){ ev.preventDefault(); close(false); }
+    });
+    inp.addEventListener("blur", () => setTimeout(() => close(true), 0));
+  }
+  function imFillList(f, e){
+    const uniqVals = (fn) => { const m = new Map(); itemLib.map.forEach(x => { const t = String(fn(x) == null ? "" : fn(x)).trim(); if(t && !m.has(t.toLowerCase())) m.set(t.toLowerCase(), t); }); return [...m.values()].sort((a, b) => a.localeCompare(b, undefined, { sensitivity:"base" })); };
+    const lists = {
+      itemType:["im-dl-type", () => TYPE_NAMES], makeBuy:["im-dl-mb", () => IM_MAKE_BUY], sku:["im-dl-sku", () => ["Y", "N"]],
+      uom:["im-dl-uom", () => uniqVals(x => x.uom)], vendor:["im-dl-vendor", () => vendorLib.ready && vendorLib.list.length ? vendorLib.list.map(v => v.name) : uniqVals(x => x.vendor)],
+      category:["im-dl-cat", () => uniqVals(x => x.category).concat(CAT_STARTERS.filter(s => ![...itemLib.map.values()].some(x => catText(x.category).toLowerCase() === s.toLowerCase())))],
+      subcategory:["im-dl-sub", () => uniqVals(x => !e.category || catText(x.category).toLowerCase() === catText(e.category).toLowerCase() ? x.subcategory : "")],
+    };
+    const [id, fn] = lists[f];
+    let dl = document.getElementById(id);
+    if(!dl){ dl = document.createElement("datalist"); dl.id = id; document.body.appendChild(dl); }
+    dl.innerHTML = fn().map(v => `<option value="${esc(v)}">`).join("");
+  }
+
+  /* Deeksha, Dec 21: Master Item List = full-height table with every Item Master column (horizontal scroll), one row of filters,
+     every cell editable (saved into the BOMs that use the item, then Item Master.xlsx), columns can be collapsed / expanded. */
   async function renderStoresPage(){
     if(currentSub("stores").key !== "items") return renderPlannedSub("stores");
     const m = moduleByKey("stores");
     if(currentModule !== "stores" || currentSub("stores").key !== "items") return;
     const ready = itemLib.ready && !itemLib.scanning;
     const cols = ITEM_MASTER_COLS;
+    const headHTML = () => cols.map(([h, f], i) => {
+      if(imCollapsed.has(f)) return `<th class="im-col-c" title="${esc(h)}: click to expand"><button class="im-colbtn" data-expand="${f}" aria-label="Expand ${esc(h)}">›</button></th>`;
+      return `<th>${esc(h)}${i > 0 ? `<button class="im-colbtn" data-collapse="${f}" title="Collapse this column" aria-label="Collapse ${esc(h)}">‹</button>` : ""}</th>`;
+    }).join("");
     libraryContent.innerHTML = `<div class="mod-wrap stores-full">
-      ${heroHTML(m, `<button class="btn" id="s-rebuild" title="Read every product's BOM again and update Item Master.xlsx and Vendor Master.xlsx (values typed in the files are kept)">Rebuild Item &amp; Vendor Masters</button><button class="btn" id="s-export">Export Item Master</button>`)}${subbarHTML("stores")}
+      ${heroHTML(m, `<span class="s-sync" id="s-sync" hidden></span><button class="btn" id="s-cols-all" hidden>Show all columns</button><button class="btn" id="s-rebuild" title="Read every product's BOM again and update Item Master.xlsx and Vendor Master.xlsx (values typed in the files are kept)">Rebuild Item &amp; Vendor Masters</button><button class="btn" id="s-export">Export Item Master</button>`)}${subbarHTML("stores")}
       ${ready ? `<div class="mod-tools s-filters">
           <input class="input" type="search" id="s-search" placeholder="Search anything&hellip;" value="${esc(storesUI.q)}">
           <input class="input" type="search" id="s-id" placeholder="Item ID" value="${esc(storesUI.id)}" style="width:140px;">
@@ -9158,39 +9747,37 @@
           <select class="input" id="s-sku"><option value="all">All SKU</option><option value="Y">SKU only (Y)</option><option value="N">Not SKU (N)</option></select>
           <button class="btn btn-ghost btn-sm" id="s-clear">Clear filters</button>
           <span class="hint" id="s-count" style="margin:0;"></span></div>
-        <div class="mod-table-wrap stores-table-wrap" id="s-wrap"><table class="mod-table stores-table"><thead><tr>${cols.map(c => `<th>${esc(c[0])}</th>`).join("")}</tr></thead><tbody id="s-body"></tbody></table></div>`
+        <div class="mod-table-wrap stores-table-wrap" id="s-wrap"><table class="mod-table stores-table"><thead><tr id="s-head">${headHTML()}</tr></thead><tbody id="s-body"></tbody></table></div>`
         : `<div class="library-empty"><p>${itemLib.scanning ? `Building ${esc(ITEM_MASTER_FILE)}&hellip; ${itemLib.done} of ${itemLib.total} products` : `Loading ${esc(ITEM_MASTER_FILE)}&hellip;`}</p></div>`}
       </div>`;
     wireSubbar("stores");
     document.getElementById("s-export").addEventListener("click", (e) => exportMasterFile(e.currentTarget, itemMasterHandle, ITEM_MASTER_FILE));
-    document.getElementById("s-rebuild").addEventListener("click", async () => { await rebuildItemMaster(); if(currentModule === "stores") renderStoresPage(); });
+    document.getElementById("s-rebuild").addEventListener("click", async () => { await rebuildItemMaster(); imState.stale = true; if(currentModule === "stores") renderStoresPage(); });
     if(!ready){ pollModule("stores", () => itemLib.ready && !itemLib.scanning); return; }
+    if(imCanEdit()) imEnsureScan().catch(err => console.warn("BOM scan failed", err));
+    imSyncStatus();
     const body = document.getElementById("s-body");
-    const all = [...itemLib.map.values()].sort((a, b) => String(a.itemNumber || "~").localeCompare(String(b.itemNumber || "~"), undefined, { numeric:true }) || String(a.description).localeCompare(String(b.description)));
+    const allKeys = () => [...itemLib.map.entries()].sort(([, a], [, b]) => String(a.itemNumber || "~").localeCompare(String(b.itemNumber || "~"), undefined, { numeric:true }) || String(a.description).localeCompare(String(b.description)));
     const norm = v => String(v == null ? "" : v).trim();
     const key = v => norm(v).toLowerCase();
-    const uniq = (list) => { const m = new Map(); list.forEach(v => { const t = norm(v); if(t && !m.has(t.toLowerCase())) m.set(t.toLowerCase(), t); }); return [...m.values()].sort((a, b) => a.localeCompare(b, undefined, { numeric:true, sensitivity:"base" })); };
+    const uniq = (list) => { const mm = new Map(); list.forEach(v => { const t = norm(v); if(t && !mm.has(t.toLowerCase())) mm.set(t.toLowerCase(), t); }); return [...mm.values()].sort((a, b) => a.localeCompare(b, undefined, { numeric:true, sensitivity:"base" })); };
     const vendorsOf = e => norm(e.vendor).split(/\s*[,\/;]\s*|\s+&\s+|\s+and\s+/i).map(norm).filter(Boolean);
     const fill = (id, label, values, cur) => { const el = document.getElementById(id);
       el.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
-      el.value = values.some(v => v.toLowerCase() === cur.toLowerCase()) ? values.find(v => v.toLowerCase() === cur.toLowerCase()) : ""; return el.value; };
+      const hit = values.find(v => v.toLowerCase() === cur.toLowerCase()); el.value = hit || ""; return el.value; };
     const fillAll = () => {
+      const all = [...itemLib.map.values()];
       storesUI.type = fill("s-type", "All item types", uniq(all.map(e => e.itemType)), storesUI.type);
       storesUI.cat = fill("s-cat", "All item categories", uniq(all.map(e => e.category)), storesUI.cat);
       storesUI.sub = fill("s-sub", "All item sub-categories", uniq(all.filter(e => !storesUI.cat || key(e.category) === key(storesUI.cat)).map(e => e.subcategory)), storesUI.sub);
       storesUI.used = fill("s-used", "Used in: all products", uniq(all.flatMap(e => [...e.products])), storesUI.used);
       storesUI.vendor = fill("s-vendor", "All vendors", uniq(all.flatMap(vendorsOf)), storesUI.vendor);
     };
-    const cell = (e, f) => {
-      if(f === "_usedIn"){ const used = [...e.products].sort(); return `<td class="used">${used.length ? `<b>${used.length}</b>: ${esc(used.join(", "))}` : ""}</td>`; }
-      const v = f === "sku" ? skuVal(e.sku) : e[f];
-      const mono = ["itemNumber", "unitCost", "vendorId", "leadTime"].includes(f);
-      return `<td class="c-${f}${mono ? " mono" : ""}">${v === "" || v == null ? "" : esc(v)}</td>`;
-    };
     const draw = () => {
       const words = storesUI.q.toLowerCase().split(/\s+/).filter(Boolean);
       const idq = key(storesUI.id);
-      const rows = all.filter(e => {
+      const all = allKeys();
+      const rows = all.filter(([, e]) => {
         if(storesUI.sku !== "all" && skuVal(e.sku) !== storesUI.sku) return false;
         if(storesUI.type && key(e.itemType) !== key(storesUI.type)) return false;
         if(storesUI.cat && key(e.category) !== key(storesUI.cat)) return false;
@@ -9203,14 +9790,18 @@
         return words.every(w => hay.includes(w));
       });
       const LIMIT = 1000;
-      body.innerHTML = rows.slice(0, LIMIT).map(e => `<tr>${cols.map(([, f]) => cell(e, f)).join("")}</tr>`).join("")
+      body.innerHTML = rows.slice(0, LIMIT).map(([k, e]) => imRowHTML(e, k)).join("")
         || `<tr><td colspan="${cols.length}" class="hint" style="padding:16px;">No item matches.</td></tr>`;
       document.getElementById("s-count").textContent = `${rows.length} of ${all.length} items` + (rows.length > LIMIT ? ` (first ${LIMIT})` : "");
+    };
+    const drawHead = () => {
+      document.getElementById("s-head").innerHTML = headHTML();
+      const b = document.getElementById("s-cols-all"); b.hidden = !imCollapsed.size; b.textContent = `Show all columns (${imCollapsed.size} hidden)`;
     };
     const fit = () => { const w = document.getElementById("s-wrap"); if(!w) return window.removeEventListener("resize", fit);
       w.style.height = Math.max(240, window.innerHeight - w.getBoundingClientRect().top - 14) + "px"; };
     const on = (id, ev, fn) => document.getElementById(id).addEventListener(ev, fn);
-    fillAll();
+    fillAll(); drawHead();
     document.getElementById("s-sku").value = storesUI.sku;
     on("s-search", "input", e => { storesUI.q = e.target.value; draw(); });
     on("s-id", "input", e => { storesUI.id = e.target.value; draw(); });
@@ -9222,6 +9813,21 @@
     on("s-vendor", "change", e => { storesUI.vendor = e.target.value; draw(); });
     on("s-clear", "click", () => { Object.assign(storesUI, { q:"", sku:"all", type:"", cat:"", sub:"", id:"", used:"", vendor:"" });
       document.getElementById("s-search").value = ""; document.getElementById("s-id").value = ""; document.getElementById("s-sku").value = "all"; fillAll(); draw(); });
+    on("s-cols-all", "click", () => { imCollapsed.clear(); imSaveCollapsed(); drawHead(); draw(); });
+    on("s-head", "click", ev => {
+      const c = ev.target.closest("[data-collapse]"), x = ev.target.closest("th.im-col-c");
+      if(c){ imCollapsed.add(c.dataset.collapse); }
+      else if(x){ imCollapsed.delete(x.querySelector("[data-expand]").dataset.expand); }
+      else return;
+      imSaveCollapsed(); drawHead(); draw();
+    });
+    body.addEventListener("click", ev => {
+      const td = ev.target.closest("td.im-ed");
+      if(!td) return;
+      const st = imState.status.get(td.closest("tr").dataset.k);
+      if(st && st.state === "error" && st.f === td.dataset.f && !td.querySelector("input")) showToast(st.error, "error");
+      imOpenEditor(td);
+    });
     draw(); fit(); window.addEventListener("resize", fit);
   }
 
