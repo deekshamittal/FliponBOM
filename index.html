@@ -1030,6 +1030,36 @@
   /* Dec 23 (tested on the real Item Master, 33 categories): boxes flow in columns so short boxes don't leave gaps */
   .ic-grid{display:block;columns:4 290px;column-gap:14px;}
   .ic-card{break-inside:avoid;margin-bottom:14px;display:block;}
+  /* Dec 23: rename / merge category */
+  .ic-headrow{display:flex;align-items:stretch;border-bottom:1px solid #EEF0F2;}
+  .ic-headrow .ic-head{border-bottom:0;flex:1;min-width:0;}
+  .ic-edit{border:0;background:transparent;color:#6B7580;cursor:pointer;padding:0 12px;font-size:14px;}
+  .ic-edit:hover{color:#1E6FD9;background:#F3F8FE;}
+  .ic-edit.sm{padding:0 2px 0 6px;font-size:12px;visibility:hidden;}
+  .ic-sub:hover .ic-edit.sm{visibility:visible;}
+  .rc-l{display:block;margin:12px 0 0;font-size:12px;font-weight:600;color:#2B3138;}
+  .rc-l > .input{display:block;margin-top:4px;width:100%;}
+  .rc-r{display:flex;align-items:center;gap:6px;font-weight:400;margin-top:6px;font-size:13px;}
+  .rc-preview{margin:14px 0 4px;padding:8px 10px;background:#F3F8FE;border-radius:4px;font-size:12.5px;}
+  .rc-merge{color:#008A40;font-weight:600;margin-left:6px;} .rc-warn{color:#B42318;}
+  .pg-bar{height:8px;background:#E8F1FC;border-radius:4px;overflow:hidden;margin:12px 0 4px;} #pg-fill{height:100%;width:0;background:#1E6FD9;transition:width .2s;}
+  /* Deeksha, Dec 23: landing boxes smaller, flatter, no coloured lines; SKU filter */
+  .ic-bar{display:flex;align-items:center;gap:12px;margin:-2px 0 12px;}
+  .ic-bar .input{width:auto;font-size:12.5px;padding:6px 8px;}
+  .ic-bar .ic-summary{margin:0;}
+  .ic-grid{columns:5 230px;column-gap:12px;}
+  .ic-card,.ic-card.none{border:1px solid #E3E7EA;border-top:1px solid #E3E7EA;border-radius:4px;margin-bottom:12px;box-shadow:none;}
+  .ic-headrow{border-bottom:1px solid #EEF0F2;background:#FFFFFF;}
+  .ic-head{padding:7px 10px;}
+  .ic-name{font-size:12.5px;font-weight:600;color:#0F2A44;}
+  .ic-nums{font-size:11px;} .ic-nums b{color:#2B3138;font-weight:600;}
+  .ic-edit{padding:0 8px;font-size:12px;}
+  .ic-subs{padding:3px 4px 5px;}
+  .ic-sub{padding:3px 6px;font-size:12px;gap:5px;}
+  .ic-pill{font-size:10.5px;padding:0 6px;font-weight:500;border-radius:8px;}
+  .ic-pill.items{background:transparent;color:#2B3138;}
+  .ic-pill.boms{background:transparent;color:#6B7580;min-width:50px;text-align:right;}
+  .ic-pill.items{min-width:26px;text-align:right;}
 </style>
 </head>
 <body class="flat">
@@ -1039,7 +1069,7 @@
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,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" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.23-2</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.23-5</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -8858,6 +8888,7 @@
   let modulePoll = null;
   function setModule(key){
     currentModule = key;
+    try{ storesUI.view = "home"; }catch(e){}   // Deeksha, Dec 23: the Master Item List link always opens the category boxes
     try{ localStorage.setItem("flipon-module", key); }catch(e){}
     libraryContent.scrollTop = 0;
     renderLibrary();
@@ -9032,6 +9063,7 @@
   }
   function setSub(mod, key){
     subUI[mod] = key;
+    try{ storesUI.view = "home"; }catch(e){}
     try{ localStorage.setItem("flipon-sub", JSON.stringify(subUI)); }catch(e){}
     libraryContent.scrollTop = 0;
     renderLibrary();
@@ -9043,7 +9075,7 @@
       `<button data-sub="${x.key}" class="${x === cur ? "on" : ""}">${esc(x.label)}${x.ready ? "" : '<span class="sn">soon</span>'}</button>`).join("")}</div>`;
   }
   function wireSubbar(mod){
-    libraryContent.querySelectorAll("[data-sub]").forEach(b => b.addEventListener("click", () => setSub(mod, b.dataset.sub)));
+    libraryContent.querySelectorAll(".subbar [data-sub]").forEach(b => b.addEventListener("click", () => setSub(mod, b.dataset.sub)));
   }
   // A sub-module whose screen comes next: what it holds, its Excel file and its columns.
   async function renderPlannedSub(mod){
@@ -9088,13 +9120,13 @@
     const draw = () => {
       const words = productUI.q.toLowerCase().split(/\s+/).filter(Boolean), qk = normKey(productUI.q);
       const hits = rows.filter(r => { const hay = [r.partNumber, r.description, r.family, r.subcat, r.category].join(" ").toLowerCase(); return words.every(w => hay.includes(w)) || (qk && r.key.includes(qk)); });
-      body.innerHTML = hits.slice(0, 300).map(r => { const st = r.folder ? rowStatus(r) : null;
+      body.innerHTML = hits.map(r => { const st = r.folder ? rowStatus(r) : null;
         const chips = r.folder ? cfg.keys.map(k => { const n = st && st.counts ? (st.counts[k] || 0) : 0;
           return `<a href="#" class="sec-link ${n ? "on" : ""}" data-section="${k}">${esc(cfg.labels[k] || SECTION_BY_KEY[k].label)}${n ? `<span class="n">${n}</span>` : ""}</a>`; }).join(" ")
           : '<span class="cat-nofolder">No folder yet</span>';
         return `<tr class="click" data-id="${r.id}"><td class="mono"><b>${esc(r.partNumber)}</b></td><td>${esc(r.description)}</td><td>${esc(r.family)}</td><td>${chips}</td></tr>`; }).join("")
         || `<tr><td colspan="4" class="empty">No product matches.</td></tr>`;
-      document.getElementById("p-count").textContent = `${Math.min(hits.length, 300)} of ${hits.length} products${hits.length > 300 ? " (search to narrow)" : ""}`;
+      document.getElementById("p-count").textContent = `${hits.length} of ${rows.length} products`;
       body.querySelectorAll("tr[data-id]").forEach(tr => tr.addEventListener("click", (e) => {
         const link = e.target.closest("[data-section]"); if(link) e.preventDefault();
         const row = rows.find(x => String(x.id) === tr.dataset.id);
@@ -9505,7 +9537,7 @@
     return res;
   }
 
-  const storesUI = { q:"", sku:"all", type:"", cat:"", sub:"", id:"", used:"", vendor:"", view:"home" };
+  const storesUI = { q:"", sku:"all", type:"", cat:"", sub:"", id:"", used:"", vendor:"", view:"home", homeSku:"Y" };   // homeSku: landing shows SKU items only by default (Deeksha, Dec 23)
   const IM_LABEL = Object.fromEntries(ITEM_MASTER_COLS.map(([h, f]) => [f, h]));
   IM_LABEL.sku = "SKU (Y/N)";
   const IM_NUM = new Set(["unitCost", "leadTime"]);
@@ -9519,16 +9551,24 @@
   IM_DEF_W.itemNumber = 170; IM_DEF_W.description = 240; IM_DEF_W.partDescription = 240; IM_DEF_W._usedIn = 300; IM_DEF_W.sku = 90;
   const imColW = (f) => imWidths[f] || IM_DEF_W[f] || 120;
   // Column order: drag a column header onto another to move it; remembered in this browser
-  const IM_ORDER_KEY = "flipon-item-col-order";
+  const IM_ORDER_KEY = "flipon-item-col-order-v2";   // v2: new default order (Dec 23), so an order dragged before doesn't hide it
+  // Deeksha, Dec 23: default column order for every item list
+  const IM_DEFAULT_ORDER = ["itemNumber","description","partDescription","itemType","category","subcategory","spec","_usedIn","vendor"];
+  function imDefaultCols(){
+    const byF = new Map(ITEM_MASTER_COLS.map(c => [c[1], c]));
+    const out = IM_DEFAULT_ORDER.filter(f => byF.has(f)).map(f => byF.get(f));
+    ITEM_MASTER_COLS.forEach(c => { if(!out.includes(c)) out.push(c); });
+    return out;
+  }
   let imOrder = []; try{ imOrder = JSON.parse(localStorage.getItem(IM_ORDER_KEY) || "[]") || []; }catch(e){}
   const imSaveOrder = () => { try{ localStorage.setItem(IM_ORDER_KEY, JSON.stringify(imOrder)); }catch(e){} };
   function imCols(){
     const byF = new Map(ITEM_MASTER_COLS.map(c => [c[1], c]));
     const out = imOrder.filter(f => byF.has(f)).map(f => byF.get(f));
-    ITEM_MASTER_COLS.forEach(c => { if(!out.includes(c)) out.push(c); });
+    imDefaultCols().forEach(c => { if(!out.includes(c)) out.push(c); });
     return out;
   }
-  const imColsCustom = () => Object.keys(imWidths).length > 0 || imCols().some((c, i) => c !== ITEM_MASTER_COLS[i]);
+  const imColsCustom = () => { const d = imDefaultCols(); return Object.keys(imWidths).length > 0 || imCols().some((c, i) => c !== d[i]); };
   const imCanEdit = () => !(drive && drive.on && drive.readOnly);
   function imSyncStatus(){
     const el = document.getElementById("s-sync"); if(!el) return;
@@ -9813,16 +9853,17 @@
   const IM_NONE_CAT = "(No category)", IM_NONE_SUB = "(No sub-category)", IM_NONE_KEY = "__none__";
   function imGroups(){
     const cats = new Map();
-    itemLib.map.forEach(e => {
+    itemLib.map.forEach((e, k) => {
+      if(storesUI.homeSku !== "all" && skuVal(e.sku) !== storesUI.homeSku) return;
       const c = catText(e.category), sc = catText(e.subcategory);
       const ck = c.toLowerCase() || "\u0000none";
       let g = cats.get(ck);
-      if(!g){ g = { name:c || IM_NONE_CAT, none:!c, items:0, prods:new Set(), subs:new Map() }; cats.set(ck, g); }
-      g.items++; (e.products || []).forEach(p => g.prods.add(p));
+      if(!g){ g = { name:c || IM_NONE_CAT, none:!c, items:0, prods:new Set(), subs:new Map(), keys:[] }; cats.set(ck, g); }
+      g.items++; g.keys.push(k); (e.products || []).forEach(p => g.prods.add(p));
       const sk = sc.toLowerCase() || "\u0000none";
       let sg = g.subs.get(sk);
-      if(!sg){ sg = { name:sc || IM_NONE_SUB, none:!sc, items:0, prods:new Set() }; g.subs.set(sk, sg); }
-      sg.items++; (e.products || []).forEach(p => sg.prods.add(p));
+      if(!sg){ sg = { name:sc || IM_NONE_SUB, none:!sc, items:0, prods:new Set(), keys:[] }; g.subs.set(sk, sg); }
+      sg.items++; sg.keys.push(k); (e.products || []).forEach(p => sg.prods.add(p));
     });
     const byName = (a, b) => (a.none - b.none) || a.name.localeCompare(b.name, undefined, { sensitivity:"base", numeric:true });
     return [...cats.values()].sort(byName).map(g => Object.assign(g, { subs:[...g.subs.values()].sort(byName) }));
@@ -9834,29 +9875,153 @@
     exportMasterFile(btn, itemMasterHandle, ITEM_MASTER_FILE);   // local folder: a browser can't start Excel, so it downloads a copy to open
   }
   function imOpenList(cat, sub){
-    Object.assign(storesUI, { q:"", sku:"all", type:"", id:"", used:"", vendor:"", cat:cat || "", sub:sub || "", view:"list" });
+    Object.assign(storesUI, { q:"", sku:storesUI.homeSku || "all", type:"", id:"", used:"", vendor:"", cat:cat || "", sub:sub || "", view:"list" });
     if(cat === IM_NONE_CAT) storesUI.cat = IM_NONE_KEY;
     if(sub === IM_NONE_SUB) storesUI.sub = IM_NONE_KEY;
     renderStoresPage();
   }
+  /* Deeksha, Dec 23: rename / merge a whole category or sub-category at once. Every item in it gets the new Item Category
+     (and Item Sub-category if asked) in every BOM and variant that uses it (each file opened and saved once), then Item Master.xlsx. */
+  function imRecatDialog(g, sg){
+    if(imState.running || imState.queue.length){ showToast("Wait until the changes being saved now are finished.", "error"); return; }
+    const keys = (sg || g).keys.slice();
+    const prods = new Set(); keys.forEach(k => { const e = itemLib.map.get(k); if(e) (e.products || []).forEach(p => prods.add(p)); });
+    const cats = new Map(), subsOf = new Map();
+    itemLib.map.forEach(e => { const c = catText(e.category), sc = catText(e.subcategory); if(!c) return;
+      cats.set(c.toLowerCase(), c); if(sc){ if(!subsOf.has(c.toLowerCase())) subsOf.set(c.toLowerCase(), new Map()); subsOf.get(c.toLowerCase()).set(sc.toLowerCase(), sc); } });
+    const what = sg ? `sub-category "${sg.name}" (in ${g.name})` : `category "${g.name}"`;
+    const ov = document.createElement("div");
+    ov.className = "ap-overlay";
+    ov.innerHTML = `<div class="ap-modal" role="dialog" style="width:min(560px,100%);"><h3>${sg ? "Rename or move sub-category" : "Rename or merge category"}</h3>
+      <div class="ap-sub">Changes the ${what} for <b>${keys.length}</b> item${keys.length === 1 ? "" : "s"}, in Item Master.xlsx and in every BOM that uses ${keys.length === 1 ? "it" : "them"} (${prods.size} product BOM${prods.size === 1 ? "" : "s"}). Type an existing name to merge into it.</div>
+      <label class="rc-l">Item Category<input class="input" id="rc-cat" list="rc-cats" value="${esc(g.none ? "" : g.name)}" autocomplete="off"></label>
+      <datalist id="rc-cats">${[...cats.values()].sort().map(c => `<option value="${esc(c)}">`).join("")}</datalist>
+      ${sg ? `<label class="rc-l">Item Sub-category<input class="input" id="rc-sub" list="rc-subs" value="${esc(sg.none ? "" : sg.name)}" autocomplete="off"></label>`
+        : `<div class="rc-l">Item Sub-category
+          <label class="rc-r"><input type="radio" name="rc-mode" value="keep" checked> Keep each item's own sub-category</label>
+          <label class="rc-r"><input type="radio" name="rc-mode" value="set"> Give them all the sub-category <input class="input" id="rc-sub" list="rc-subs" placeholder="e.g. Washer" autocomplete="off" style="width:200px;display:inline-block;"></label></div>`}
+      <datalist id="rc-subs"></datalist>
+      <div class="rc-preview" id="rc-preview"></div>
+      <div class="ap-actions"><button class="btn" data-x>Cancel</button><button class="btn btn-accent" data-go>Apply to ${keys.length} item${keys.length === 1 ? "" : "s"}</button></div></div>`;
+    document.body.appendChild(ov);
+    const $c = ov.querySelector("#rc-cat"), $s = ov.querySelector("#rc-sub"), $pv = ov.querySelector("#rc-preview");
+    const snapCat = (v) => cats.get(catText(v).toLowerCase()) || catText(v);
+    const snapSub = (c, v) => { const m = subsOf.get(catText(c).toLowerCase()); return (m && m.get(catText(v).toLowerCase())) || catText(v); };
+    const mode = () => sg ? "set" : (ov.querySelector('input[name="rc-mode"]:checked') || {}).value;
+    const preview = () => {
+      const c = snapCat($c.value), sub = mode() === "set" ? snapSub(c, $s.value) : null;
+      const m = subsOf.get(c.toLowerCase());
+      ov.querySelector("#rc-subs").innerHTML = m ? [...m.values()].sort().map(x => `<option value="${esc(x)}">`).join("") : "";
+      const exists = cats.has(c.toLowerCase()) && c.toLowerCase() !== (g.none ? "" : g.name.toLowerCase());
+      $pv.innerHTML = !c ? `<span class="rc-warn">Type a category.</span>`
+        : `Result: <b>${esc(c)}</b>${sub != null ? ` › <b>${esc(sub || IM_NONE_SUB)}</b>` : " › (each item keeps its sub-category)"}${exists ? ` <span class="rc-merge">merges into the existing category</span>` : ""}`;
+    };
+    ov.addEventListener("input", preview); ov.addEventListener("change", preview);
+    if($s && !sg) $s.addEventListener("focus", () => { ov.querySelector('input[name="rc-mode"][value="set"]').checked = true; preview(); });
+    preview();
+    const done = () => ov.remove();
+    ov.querySelector("[data-x]").addEventListener("click", done);
+    ov.addEventListener("keydown", (e) => { if(e.key === "Escape") done(); });
+    ov.querySelector("[data-go]").addEventListener("click", () => {
+      const c = snapCat($c.value); if(!c){ $c.focus(); return; }
+      const sub = mode() === "set" ? snapSub(c, $s.value) : null;
+      done();
+      imBulkRecat(keys, c, sub, `${sg ? `${g.name} › ${sg.name}` : g.name} → ${c}${sub != null ? " › " + (sub || IM_NONE_SUB) : ""}`);
+    });
+    $c.focus(); $c.select();
+  }
+  function imProgress(title){
+    const ov = document.createElement("div");
+    ov.className = "ap-overlay";
+    ov.innerHTML = `<div class="ap-modal" style="width:min(460px,100%);"><h3>${esc(title)}</h3><div class="ap-sub" id="pg-text">Starting…</div><div class="pg-bar"><div id="pg-fill"></div></div></div>`;
+    document.body.appendChild(ov);
+    return { set(t, frac){ ov.querySelector("#pg-text").textContent = t; ov.querySelector("#pg-fill").style.width = Math.round((frac || 0) * 100) + "%"; }, close(){ ov.remove(); } };
+  }
+  async function imBulkRecat(keys, cat, sub, label){
+    const items = keys.map(k => [k, itemLib.map.get(k)]).filter(([, e]) => e && (catText(e.category) !== cat || (sub != null && catText(e.subcategory) !== sub)));
+    if(!items.length){ showToast("Nothing to change: the items already have that category."); return; }
+    const pg = imProgress("Updating categories");
+    imState.running = true;
+    const detail = [], errors = [];
+    try{
+      pg.set("Reading the BOMs…", 0);
+      const files = await imEnsureScan();
+      const jobs = items.map(([k, e]) => ({ key:k, matcher:imMatcher(e.itemNumber, e.description), set:Object.assign({ category:cat }, sub != null ? { subcategory:sub } : {}), newId:null, descRename:null }));
+      const targets = files.filter(f => jobs.some(j => imFilesForJob([f], j).length));
+      for(let i = 0; i < targets.length; i++){
+        const rec = targets[i];
+        pg.set(`Updating BOM files: ${i + 1} of ${targets.length} (${rec.folder})`, i / (targets.length + 1));
+        try{
+          const res = await imApplyJobsToFile(rec, jobs.filter(j => imFilesForJob([rec], j).length));
+          if(res.itemRows) detail.push({ folder:rec.folder, name:(rec.dirName ? rec.dirName + " / " : "") + rec.name, kind:rec.kind, rows:res.itemRows, refs:0 });
+        }catch(err){ errors.push(`${rec.folder}/${rec.name}: ${err.message}`); }
+      }
+      pg.set(`Saving ${ITEM_MASTER_FILE}…`, targets.length / (targets.length + 1));
+      const h = await itemMasterHandle(false);
+      if(h) await imBackupCopy("master", ITEM_MASTER_FILE, await fsReadFile(h));
+      let m = null; try{ m = await readItemMaster(); }catch(err){ m = null; }
+      if(!m) m = itemLib.map;
+      let n = 0;
+      items.forEach(([k, e0]) => { const e = m.get(k) || m.get(itemLibKey(e0)); if(!e) return; e.category = cat; if(sub != null) e.subcategory = sub; n++; });
+      await writeItemMaster(m);
+      itemLib.map = m;
+      imState.log.push({ time:new Date().toLocaleString(), msg:`Category change ${label}: ${n} item${n === 1 ? "" : "s"}. ${detail.map(d => `${d.folder}/${d.name} (${d.rows} row${d.rows === 1 ? "" : "s"})`).join("; ") || "Not in any BOM."}${errors.length ? " NOT SAVED: " + errors.join("; ") : ""}` });
+      imWriteLog();
+      pg.close();
+      if(errors.length) imToastCard(`${label}: ${errors.length} BOM file${errors.length > 1 ? "s" : ""} couldn't be saved`, detail, `${errors[0]} The Item Master was updated; edit the items in those BOMs again later.`, true);
+      else imToastCard(`${label}: ${n} item${n === 1 ? "" : "s"} updated`, detail, `${ITEM_MASTER_FILE}: ${n} row${n === 1 ? "" : "s"} updated`);
+      updateItemSuggest(); renderItemLibStatus();
+    }catch(err){
+      console.error(err); pg.close();
+      imToastCard(`${label}: not finished`, detail, err.message, true);
+    }finally{ imState.running = false; }
+    if(currentModule === "stores") renderStoresPage();
+  }
+  // Several item changes into one BOM / variant file: opened, backed up and saved once
+  async function imApplyJobsToFile(rec, jobs){
+    const buf = await fsReadFile(rec.handle);
+    await imIndexFile(rec, buf);
+    const wb = new ExcelJS.Workbook();
+    await loadXlsx(wb, buf);
+    let itemRows = 0;
+    jobs.forEach(job => { const r = rec.kind === "variant" ? imApplyVariantWb(wb, job) : imApplyBomSheet(wb.worksheets[0], job); itemRows += r.itemRows; });
+    if(itemRows){
+      await imBackupCopy("f:" + rec.folder + "/" + rec.dirName + "/" + rec.name, `${rec.folder} - ${rec.dirName ? rec.dirName + " - " : ""}${rec.name}`, buf);
+      const d = rec.dirHandle, wasHeld = !!(d && d.id && held.has(d.id));
+      const out = await wb.xlsx.writeBuffer();
+      try{ await fsWriteFile(rec.handle, out); }
+      finally{ if(d && d._drive && !wasHeld && held.has(d.id)) lockRelease(d); }
+      await imIndexFile(rec, out);
+    }
+    return { itemRows };
+  }
+
   function renderItemsHome(m){
     const groups = imGroups();
-    const total = itemLib.map.size, prods = new Set(); itemLib.map.forEach(e => (e.products || []).forEach(p => prods.add(p)));
+    const total = itemLib.map.size, prods = new Set(); let shown = 0;
+    groups.forEach(g => { shown += g.items; g.prods.forEach(p => prods.add(p)); });
     const n = (x, one, many) => `${x} ${x === 1 ? one : many}`;
     libraryContent.innerHTML = `<div class="mod-wrap stores-full">
-      ${heroHTML(m, `<button class="btn btn-accent" id="s-all" title="The full Item Master: every item, with filters and editing">View all items &middot; Item Master (${total})</button><button class="btn" id="s-rebuild" title="Read every product's BOM again and update Item Master.xlsx and Vendor Master.xlsx (values typed in the files are kept)">Rebuild Item &amp; Vendor Masters</button>`)}${subbarHTML("stores")}
-      <div class="ic-summary">${n(total, "item", "items")} in ${n(groups.filter(g => !g.none).length, "category", "categories")}, used in ${n(prods.size, "product BOM", "product BOMs")}. Click a sub-category to see its items.</div>
+      ${heroHTML(m, `<button class="btn btn-accent" id="s-all" title="The full Item Master: every item, with filters and editing">View all items &middot; Item Master (${shown})</button><button class="btn" id="s-rebuild" title="Read every product's BOM again and update Item Master.xlsx and Vendor Master.xlsx (values typed in the files are kept)">Rebuild Item &amp; Vendor Masters</button>`)}${subbarHTML("stores")}
+      <div class="ic-bar"><select class="input" id="s-home-sku" title="Which items to count and list">
+          <option value="Y"${storesUI.homeSku === "Y" ? " selected" : ""}>Stock keeping units only (SKU = Y)</option>
+          <option value="N"${storesUI.homeSku === "N" ? " selected" : ""}>Non-SKU items only (SKU = N)</option>
+          <option value="all"${storesUI.homeSku === "all" ? " selected" : ""}>All items (SKU and non-SKU)</option></select>
+      <div class="ic-summary">${n(shown, "item", "items")}${storesUI.homeSku !== "all" ? ` of ${total}` : ""} in ${n(groups.filter(g => !g.none).length, "category", "categories")}, used in ${n(prods.size, "product BOM", "product BOMs")}. Click a sub-category to see its items.</div></div>
       <div class="ic-grid">${groups.map((g, gi) => `<div class="ic-card${g.none ? " none" : ""}">
-          <button class="ic-head" data-cat="${gi}" title="Show all ${esc(g.name)} items"><span class="ic-name">${esc(g.name)}</span>
-            <span class="ic-nums"><b>${g.items}</b> item${g.items === 1 ? "" : "s"} · <b>${g.prods.size}</b> BOM${g.prods.size === 1 ? "" : "s"}</span></button>
+          <div class="ic-headrow"><button class="ic-head" data-cat="${gi}" title="Show all ${esc(g.name)} items"><span class="ic-name">${esc(g.name)}</span>
+            <span class="ic-nums"><b>${g.items}</b> item${g.items === 1 ? "" : "s"} · <b>${g.prods.size}</b> BOM${g.prods.size === 1 ? "" : "s"}</span></button>${imCanEdit() ? `<button class="ic-edit" data-edit-cat="${gi}" title="Rename this category, merge it into another, or make it a sub-category of another">✎</button>` : ""}</div>
           <div class="ic-subs">${g.subs.map((sg, si) => `<button class="ic-sub${sg.none ? " none" : ""}" data-cat="${gi}" data-sub="${si}" title="${esc(sg.name)}: ${n(sg.items, "item", "items")}, used in ${n(sg.prods.size, "product BOM", "product BOMs")}">
-            <span class="ic-sname">${esc(sg.name)}</span><span class="ic-pill items" title="Items">${sg.items}</span><span class="ic-pill boms" title="Product BOMs that use these items">${sg.prods.size} BOM${sg.prods.size === 1 ? "" : "s"}</span></button>`).join("")}</div>
+            <span class="ic-sname">${esc(sg.name)}</span><span class="ic-pill items" title="Items">${sg.items}</span><span class="ic-pill boms" title="Product BOMs that use these items">${sg.prods.size} BOM${sg.prods.size === 1 ? "" : "s"}</span>${imCanEdit() ? `<span class="ic-edit sm" data-edit-cat="${gi}" data-edit-sub="${si}" title="Rename or move this sub-category">✎</span>` : ""}</button>`).join("")}</div>
         </div>`).join("") || `<div class="library-empty"><p>No items yet.</p></div>`}</div>
       </div>`;
     wireSubbar("stores");
     document.getElementById("s-all").addEventListener("click", () => imOpenList("", ""));
+    document.getElementById("s-home-sku").addEventListener("change", (e) => { storesUI.homeSku = e.target.value; renderItemsHome(m); });
     document.getElementById("s-rebuild").addEventListener("click", async () => { await rebuildItemMaster(); imState.stale = true; if(currentModule === "stores") renderStoresPage(); });
     libraryContent.querySelector(".ic-grid").addEventListener("click", ev => {
+      const ed = ev.target.closest("[data-edit-cat]");
+      if(ed){ ev.stopPropagation(); const g = groups[Number(ed.dataset.editCat)]; imRecatDialog(g, ed.dataset.editSub != null ? g.subs[Number(ed.dataset.editSub)] : null); return; }
       const b = ev.target.closest("[data-cat]"); if(!b) return;
       const g = groups[Number(b.dataset.cat)];
       if(b.dataset.sub != null) imOpenList(g.name, g.subs[Number(b.dataset.sub)].name);
@@ -9929,10 +10094,10 @@
         const hay = cols.map(([, f]) => f === "_usedIn" ? [...e.products].join(" ") : norm(e[f])).join(" ").toLowerCase();
         return words.every(w => hay.includes(w));
       });
-      const LIMIT = 3000;   // the real Item Master has ~1,700 items: show them all
-      body.innerHTML = rows.slice(0, LIMIT).map(([k, e]) => imRowHTML(e, k)).join("")
+      // Deeksha, Dec 23: every list shows all its rows (no cap)
+      body.innerHTML = rows.map(([k, e]) => imRowHTML(e, k)).join("")
         || `<tr><td colspan="${cols.length}" class="hint" style="padding:16px;">No item matches.</td></tr>`;
-      document.getElementById("s-count").textContent = `${rows.length} of ${all.length} items` + (rows.length > LIMIT ? ` (first ${LIMIT})` : "");
+      document.getElementById("s-count").textContent = `${rows.length} of ${all.length} items`;
     };
     const drawHead = () => {
       document.getElementById("s-colgroup").innerHTML = colsHTML();
