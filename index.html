@@ -1071,6 +1071,77 @@
   .flt-badge{display:inline-flex;align-items:center;gap:4px;background:#FFF4C2;border:1px solid #E9CF6A;color:#5C4A00;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:10px;white-space:nowrap;}
   #s-sku.flt-on{min-width:150px;flex:0 0 auto;}
   .ic-head .ic-name{flex:1;min-width:0;} .ic-head .ic-nums{flex:0 0 auto;white-space:nowrap;}
+  /* Deeksha, Dec 23 (preview): stocked parents / children shown with the item */
+  .lk-chip{float:right;margin:-1px 0 0 6px;border:1px solid #BFD3EE;background:#EAF2FC;color:#1D5FB4;font:600 10.5px/1.5 inherit;padding:0 6px;border-radius:9px;cursor:pointer;font-family:inherit;}
+  .lk-chip:hover{background:#D6E6FA;}
+  tr.lk-open > td{background:#F4F8FD;border-bottom-color:transparent;}
+  tr.lk-open .lk-chip{background:#1D5FB4;color:#fff;border-color:#1D5FB4;}
+  tr.lk-row > td{padding:0 !important;background:#F4F8FD;border-bottom:2px solid #BFD3EE;}
+  .lk-panel{position:sticky;left:0;display:flex;align-items:flex-start;gap:0;padding:10px 14px 14px;box-sizing:border-box;}
+  .lk-col{flex:1 1 0;min-width:0;}
+  .lk-h{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#0F2A44;margin:0 0 6px;display:flex;align-items:center;gap:6px;}
+  .lk-h span{background:#0F2A44;color:#fff;border-radius:8px;padding:0 6px;font-size:10.5px;}
+  .lk-find{margin-left:auto;font:12px inherit;font-family:inherit;padding:2px 6px;border:1px solid #CBD5E1;border-radius:4px;width:120px;text-transform:none;}
+  .lk-list{display:flex;flex-direction:column;gap:5px;max-height:330px;overflow:auto;}
+  .lk-item{position:relative;background:#fff;border:1px solid #D6E4F5;border-radius:5px;padding:5px 9px;cursor:pointer;}
+  .lk-item:hover{border-color:#1D5FB4;box-shadow:0 1px 3px rgba(29,95,180,.15);}
+  .lk-col.up .lk-item{border-right:3px solid #1D5FB4;}
+  .lk-col.down .lk-item{border-left:3px solid #278C4A;}
+  .lk-item.me{cursor:default;border:2px solid #0F2A44;background:#FFFFFF;min-width:220px;max-width:300px;}
+  .lk-item.lk-more,.lk-item.lk-hide{display:none;}
+  .lk-cat{font-size:10.5px;color:#7C4FC2;font-weight:600;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .lk-nocat{color:#9AA3AD;font-weight:500;text-transform:none;}
+  .lk-line{display:flex;gap:8px;font-size:12.5px;align-items:baseline;min-width:0;}
+  .lk-line b{white-space:nowrap;color:#0F2A44;} .lk-line span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2B3138;}
+  .lk-via{font-size:10.5px;color:#8A6D00;margin-top:1px;}
+  .lk-item.me .lk-via{color:#6B7580;}
+  .lk-me{display:flex;align-items:center;gap:6px;padding:22px 10px 0;flex:0 0 auto;}
+  .lk-arrow{color:#1D5FB4;font-size:20px;font-weight:700;}
+  .lk-showall{margin-top:6px;background:none;border:0;color:#1D5FB4;font:600 12px inherit;font-family:inherit;cursor:pointer;padding:0;}
+  .lk-empty{font-size:12px;color:#8A939C;font-style:italic;padding:6px 2px;}
+  /* linked rows (v2): stocked parents + all children as editable rows */
+  tr.lk-hd > td{padding:0 !important;background:#F4F8FD;border-bottom:0;}
+  tr.lk-hd .lk-sticky{position:sticky;left:0;display:flex;align-items:center;gap:8px;padding:7px 12px 4px 22px;box-sizing:border-box;}
+  tr.lk-hd.top .lk-sticky{padding-top:9px;border-top:2px solid #1D5FB4;}
+  tr.lk-hd.top .lk-ht{font-size:12px;color:#0F2A44;text-transform:none;letter-spacing:0;font-weight:600;}
+  .lk-ht{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#0F2A44;}
+  tr.lk-hd.up .lk-ht{color:#1D5FB4;} tr.lk-hd.down .lk-ht{color:#1E7A41;}
+  .lk-sub{font-weight:500;text-transform:none;color:#6B7580;}
+  .lk-n:not(:empty){background:#0F2A44;color:#fff;border-radius:8px;padding:0 6px;font-size:10.5px;font-weight:600;}
+  .lk-boms{margin-left:14px;display:flex;gap:6px;align-items:center;font-size:12px;color:#2B3138;font-weight:600;}
+  .lk-bomgo{border:1px solid #1D5FB4;background:#1D5FB4;color:#fff;font:600 12px inherit;font-family:inherit;padding:3px 11px;border-radius:12px;cursor:pointer;}
+  .lk-bomgo:hover{background:#174C90 !important;}
+  .lk-bomgo:hover{background:#1D5FB4;color:#fff;}
+  tr.lk-r > td{background:#F8FBFE;}
+  tr.lk-r.up > td:first-child{box-shadow:inset 4px 0 0 #1D5FB4;padding-left:22px;}
+  tr.lk-r.down > td:first-child{box-shadow:inset 4px 0 0 #278C4A;padding-left:22px;}
+  tr.lk-r.deep > td:first-child{padding-left:38px;}
+  tr.lk-r.lk-ns > td{background:#FBFBFB;color:#6B7580;}
+  tr.lk-r.lk-more,tr.lk-r.lk-hide{display:none;}
+  tr.lk-r .lk-sticky,tr.lk-none .lk-sticky{position:sticky;left:0;padding:4px 12px 4px 22px;box-sizing:border-box;font-size:12px;}
+  tr.lk-none > td{color:#8A939C;font-style:italic;padding:0 !important;}
+  tr.lk-miss > td{padding:0 !important;}
+  tr.lk-end > td{padding:0 !important;height:8px;background:#F4F8FD;border-bottom:2px solid #1D5FB4;}
+  tr.lk-sa .lk-sticky{padding-top:2px;padding-bottom:6px;}
+  .lk-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;align-items:center;}
+  .lk-tag{font-size:10px;font-weight:600;padding:0 6px;border-radius:8px;white-space:nowrap;}
+  .lk-tag.ns{background:#F1F3F5;color:#6B7580;border:1px solid #DDE1E5;}
+  .lk-tag.via{background:#FFF4C2;color:#5C4A00;border:1px solid #E9CF6A;max-width:140px;overflow:hidden;text-overflow:ellipsis;}
+  .lk-bom{border:1px solid #BFD3EE;background:#fff;color:#1D5FB4;font:600 10px/1.5 inherit;font-family:inherit;padding:0 6px;border-radius:8px;cursor:pointer;}
+  .lk-bom:hover{background:#1D5FB4;color:#fff;}
+  .lk-menu{position:fixed;z-index:3000;background:#fff;border:1px solid #CBD5E1;border-radius:6px;box-shadow:0 8px 24px rgba(15,30,45,.18);padding:4px;display:flex;flex-direction:column;min-width:160px;}
+  .lk-menu-h{font-size:11px;color:#6B7580;padding:4px 8px;}
+  .lk-menu button{text-align:left;border:0;background:none;padding:6px 8px;font:12.5px inherit;font-family:inherit;cursor:pointer;border-radius:4px;}
+  .lk-menu button:hover{background:#EAF2FC;}
+  tr.lk-open .lk-chip{background:#1D5FB4;color:#fff;border-color:#1D5FB4;}
+  .lk-inbom{font-size:10px;color:#6B7580;font-weight:600;text-transform:uppercase;letter-spacing:.03em;}
+  .lk-bmore{display:none !important;}
+  .lk-bplus{border:0;background:none;color:#1D5FB4;font:600 10.5px inherit;font-family:inherit;cursor:pointer;padding:0 2px;}
+  /* Dec 23: stocked-link label under the item number */
+  .lk-chip{float:none;display:block;margin:3px 0 0;max-width:100%;text-align:left;white-space:normal;line-height:1.3;padding:1px 7px;border-radius:4px;font-size:10.5px;font-family:inherit;letter-spacing:0;background:#FFF4C2;border-color:#E9CF6A;color:#5C4A00;font-family:var(--font-ui) !important;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .lk-tag,.lk-inbom,.lk-bom,.lk-bplus{font-family:var(--font-ui) !important;}
+  .lk-chip:hover{background:#FCE9A0;}
+  tr.lk-open .lk-chip{background:#5C4A00;color:#fff;border-color:#5C4A00;}
 </style>
 </head>
 <body class="flat">
@@ -1080,7 +1151,7 @@
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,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" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.23-6</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.23-7</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -3878,6 +3949,15 @@
     if(drive.on) lockLeaveProduct();
     viewWorkspace.hidden = true;
     viewLibrary.hidden = false;
+    const bb = document.getElementById("btn-back"); bb.innerHTML = "&larr; Product Info"; bb.title = "Back to the product list in Product Info";
+    if(imReturn){   // opened from the Master Item List: go back there, with the same filters and the item's links open
+      const k = imReturn.key; imReturn = null;
+      currentModule = "stores"; storesUI.view = "list"; renderModuleBar(); await renderLibrary();
+      const tryOpen = (n) => { const b = document.getElementById("s-body"); if(b && b.querySelector(`tr[data-k="${CSS.escape(k)}"]`) && window.__imOpenLinks){ window.__imOpenLinks(k);
+          const r = b.querySelector(`tr[data-k="${CSS.escape(k)}"]`); if(r) r.scrollIntoView({ block:"center" }); } else if(n > 0) setTimeout(() => tryOpen(n - 1), 200); };
+      if(k) tryOpen(25);
+      return;
+    }
     if(currentModule !== "product"){ currentModule = "product"; renderModuleBar(); renderLibrary(); }
     else if(currentSub("product").key !== "catalog") renderModulePage();
     else if(catalogState && catalogState.rows) refreshCatalogFolderStatus(currentProductName);
@@ -9303,22 +9383,32 @@
         const r = rows[i] || [];
         const get = (f) => col(f) >= 0 ? imCellStr(r[col(f)]) : "";
         if(!get("_change") && !get("itemNumber") && !get("description")) continue;
-        items.push({ row:i + 1, id:get("itemNumber"), desc:get("description"), snapshot:/^delete$/i.test(get("_change")) });
+        items.push({ row:i + 1, id:get("itemNumber"), desc:get("description"), snapshot:/^delete$/i.test(get("_change")),
+          change:get("_change").toLowerCase(), target:get("_target"), parent:get("_parent"), sku:get("sku") });
         ["_target","_parent","_key"].forEach(f => { const v = get(f); if(v) refs.push(v); });
       }
-      return { kind:"variant", product:(pnRow && imCellStr(pnRow[1])) || folderName, items, refs };
+      const baseRow = vrows.find(r => r && normKey(r[0]) === "basepartnumber");
+      return { kind:"variant", product:(pnRow && imCellStr(pnRow[1])) || folderName, base:baseRow ? imCellStr(baseRow[1]) : "", items, refs };
     }
     const first = wb.Sheets[wb.SheetNames[0]];
     if(!first) return null;
     const rows = XLSX.utils.sheet_to_json(first, { header:1, defval:null, raw:true, blankrows:true });
     const hr = rows[IM_BOM_HEADER_ROW - 1];
     if(!hr || imCellStr(hr[0]) !== "Level" || imCellStr(hr[1]) !== "Item Number") return null;
-    const items = [], refs = [];
+    const items = [], refs = [], stack = [];
+    const skuCol = hr.findIndex(h => /stock\s*keeping\s*unit/i.test(imCellStr(h)));
     for(let i = IM_BOM_HEADER_ROW; i < rows.length; i++){
       const r = rows[i] || [];
       if(r[0] == null || imCellStr(r[0]) === "") break;
       const link = imCellStr(r[IM_BOM_COL.link - 1]);
-      items.push({ row:i + 1, id:imCellStr(r[1]), desc:imCellStr(r[3]), snapshot:/^\u21b3/.test(link) });
+      const it = { row:i + 1, id:imCellStr(r[1]), desc:imCellStr(r[3]), snapshot:/^\u21b3/.test(link), sku:skuCol >= 0 ? imCellStr(r[skuCol]) : "", par:null };
+      const lvl = Number(imCellStr(r[0]));
+      if(!it.snapshot && isFinite(lvl)){   // parent = the nearest row above with a smaller level
+        while(stack.length && stack[stack.length - 1].lvl >= lvl) stack.pop();
+        if(stack.length) it.par = stack[stack.length - 1].idx;
+        stack.push({ lvl, idx:items.length });
+      }
+      items.push(it);
       const p = imCellStr(r[2]); if(p) refs.push(p);
     }
     return { kind:"bom", product:imCellStr((rows[3] || [])[1]) || folderName, items, refs };
@@ -9358,6 +9448,152 @@
     })().finally(() => { imState.scanning = null; imSyncStatus(); });
     return imState.scanning;
   }
+  /* Deeksha, Dec 23 (preview): an item's STOCKED parents and children from the BOMs.
+     Edges come from each BOM's levels; variants = base BOM with their Replace / Delete / Add changes. A parent or child
+     that is not stocked (SKU = N) is passed through, so the nearest stocked item above / below is shown ("via ..."). */
+  const imKeyOf = (id, desc) => itemLibKey({ itemNumber:String(id || "").trim(), description:String(desc || "").trim() });
+  function imLinkGraph(){
+    if(!imState.files) return null;
+    if(imState.graph && imState.graph.at === imState.at && imState.graph.n === imState.files.length) return imState.graph;
+    const par = new Map(), kid = new Map(), info = new Map();
+    const add = (m, a, b) => { let x = m.get(a); if(!x) m.set(a, x = new Set()); x.add(b); };
+    const src = new Map();   // "parent|child" -> product folders whose BOM has that link
+    const inBom = new Map();   // item -> product folders whose BOM (base or variant) holds it
+    const edge = (p, c, folder) => { if(p && c && p !== c){ add(kid, p, c); add(par, c, p); if(folder){ add(src, p + "|" + c, folder); add(inBom, p, folder); add(inBom, c, folder); } } };
+    const note = (k, id, desc, sku) => { if(k && !info.has(k)) info.set(k, { id:String(id || "").trim(), desc:String(desc || "").trim(), sku }); };
+    const ref = (v) => { v = String(v || "").trim(); if(!v) return ""; const k = imKeyOf(v, ""); return info.has(k) || itemLib.map.has(k) ? k : (imKeyOf("", v) || k); };
+    const bases = new Map();
+    imState.files.filter(f => f.kind === "bom").forEach(f => {
+      const keys = f.items.map(it => it.snapshot ? "" : imKeyOf(it.id, it.desc)), list = [];
+      f.items.forEach((it, i) => { if(!keys[i]) return; note(keys[i], it.id, it.desc, it.sku);
+        if(it.par != null && keys[it.par]) list.push([keys[it.par], keys[i]]); });
+      list.forEach(([a, b]) => edge(a, b, f.folder));
+      bases.set(normKey(f.product), list);
+    });
+    imState.files.filter(f => f.kind === "variant").forEach(f => {
+      const repl = new Map(), del = new Set();
+      f.items.forEach(it => { const t = ref(it.target);
+        if(it.change === "replace" && t){ const k = imKeyOf(it.id, it.desc); note(k, it.id, it.desc, it.sku); if(k) repl.set(t, k); }
+        else if(it.change === "delete" && t) del.add(t); });
+      const map = k => repl.get(k) || k;
+      (bases.get(normKey(f.base)) || []).forEach(([a, b]) => { if(del.has(a) || del.has(b)) return; edge(map(a), map(b), f.folder); });
+      f.items.forEach(it => { if(it.change !== "add") return; const k = imKeyOf(it.id, it.desc); note(k, it.id, it.desc, it.sku); edge(map(ref(it.parent)), k, f.folder); });
+    });
+    const pnOf = new Map(); imState.files.forEach(f => { if(!pnOf.has(f.folder)) pnOf.set(f.folder, f.product || f.folder); });
+    imState.graph = { at:imState.at, n:imState.files.length, par, kid, info, src, pnOf, inBom, cache:new Map() };
+    return imState.graph;
+  }
+  function imStocked(g, k){ const e = itemLib.map.get(k); return skuVal(e ? e.sku : (g.info.get(k) || {}).sku) === "Y"; }
+  // nearest stocked items above (dir "up") or below ("down"); value = the non-stocked items passed on the way
+  function imNearest(g, k, dir){
+    const ck = dir + "|" + k; if(g.cache.has(ck)) return g.cache.get(ck);
+    const m = dir === "up" ? g.par : g.kid, out = new Map(), seen = new Set([k]);
+    let q = [[k, []]];
+    while(q.length && seen.size < 20000){
+      const nq = [];
+      for(const [x, via] of q) for(const y of (m.get(x) || [])){
+        if(seen.has(y)) continue; seen.add(y);
+        if(imStocked(g, y)) out.set(y, via); else nq.push([y, via.concat(y)]);
+      }
+      q = nq;
+    }
+    g.cache.set(ck, out); return out;
+  }
+  function imLinkInfo(g, k){
+    const e = itemLib.map.get(k), i = g.info.get(k) || {};
+    return { id:e ? e.itemNumber : i.id, desc:e ? e.description : i.desc, cat:e ? e.category : "", sub:e ? e.subcategory : "", inMaster:!!e };
+  }
+  function imLinkChip(key){
+    const g = imLinkGraph(); if(!g) return "";
+    const up = imNearest(g, key, "up").size, down = imNearest(g, key, "down").size;
+    if(!up && !down) return "";
+    // Deeksha, Dec 23: a clear label instead of arrows; full sentence on hover; click shows the linked items
+    const label = up && down ? "Parent &amp; child stocked" : up ? "Parent also stocked" : "Child also stocked";
+    const tip = `Associated ${up && down ? "parent and child items are" : up ? "parent item is" : "child item is"} also stocked (${up ? up + " parent" + (up > 1 ? "s" : "") : ""}${up && down ? ", " : ""}${down ? down + " child item" + (down > 1 ? "s" : "") : ""}). Make sure you track your inventory accordingly. Click to see them.`;
+    return `<button class="lk-chip" data-lk="${esc(key)}" title="${esc(tip)}">${label}</button>`;
+  }
+
+  // which product folders' BOM trees hold this item (base BOMs + variants)
+  function imBomsFor(key){
+    const out = new Map(), files = imState.files || [];
+    const e = itemLib.map.get(key);
+    files.forEach(f => { if(!f.items.some(it => !it.snapshot && imKeyOf(it.id, it.desc) === key)) return; out.set(f.folder, f.product || f.folder); });
+    const g = imLinkGraph();   // variants hold their base's items too, even when they don't list them as changes
+    if(g) (g.inBom.get(key) || []).forEach(folder => { if(!out.has(folder)) out.set(folder, g.pnOf.get(folder) || folder); });
+    if(!out.size && e) [...(e.products || [])].forEach(pn => { const f = files.find(x => normKey(x.product) === normKey(pn)); if(f) out.set(f.folder, pn); });
+    return [...out.entries()].map(([folder, pn]) => ({ folder, pn })).sort((x, y) => String(x.pn).localeCompare(String(y.pn), undefined, { numeric:true }));
+  }
+  // the BOMs in which a link holds: every step of the chain (item -> via ... -> linked item) is in that product's BOM
+  function imPathBoms(g, chain){
+    let set = null;
+    for(let i = 0; i + 1 < chain.length; i++){
+      const s = g.src.get(chain[i] + "|" + chain[i + 1]) || new Set();
+      set = set ? new Set([...set].filter(x => s.has(x))) : new Set(s);
+      if(!set.size) break;
+    }
+    return [...(set || [])].map(folder => ({ folder, pn:g.pnOf.get(folder) || folder })).sort((a, b) => String(a.pn).localeCompare(String(b.pn), undefined, { numeric:true }));
+  }
+  function imBomBtns(boms, cls){
+    const SHOW = 3;
+    return boms.map((b, i) => `<button class="${cls}${i >= SHOW ? " lk-bmore" : ""}" data-folder="${esc(b.folder)}" title="Open the ${esc(b.pn)} BOM tree">${esc(b.pn)}</button>`).join("")
+      + (boms.length > SHOW ? `<button class="lk-bplus" data-bplus title="Show all ${boms.length} BOMs">+${boms.length - SHOW} more</button>` : "");
+  }
+  function imLinkedTags(key, opt){
+    const g = imLinkGraph(), via = (opt.via || []).filter(Boolean);
+    return `<span class="lk-tags">${opt.ns ? '<span class="lk-tag ns" title="This child is not a stocked item (SKU = N)">Not stocked</span>' : ""}${via.length && g ? `<span class="lk-tag via" title="Linked through items that are not stocked">via ${via.map(v => esc(imLinkInfo(g, v).id || imLinkInfo(g, v).desc)).join(" \u2192 ")}</span>` : ""}${opt.boms && opt.boms.length ? `<span class="lk-inbom">in BOM</span>${imBomBtns(opt.boms, "lk-bom")}` : ""}</span>`;
+  }
+  // rows shown under an item: its stocked parents, then everything it is made from (children; non-stocked ones marked,
+  // with the stocked items below them). Same columns and same editing as the main list.
+  function imLinkRowsHTML(key, width, ncols){
+    const g = imLinkGraph(), e = itemLib.map.get(key); if(!g || !e) return "";
+    const SHOW = 6, sortId = (a, b) => String(imLinkInfo(g, a).id || "~").localeCompare(String(imLinkInfo(g, b).id || "~"), undefined, { numeric:true });
+    const ups = [...imNearest(g, key, "up").entries()].sort((a, b) => sortId(a[0], b[0]));
+    const downs = [];
+    [...(g.kid.get(key) || [])].sort(sortId).forEach(c => {
+      const ns = !imStocked(g, c);
+      downs.push({ k:c, via:[], ns });
+      if(ns) [...imNearest(g, c, "down").entries()].sort((a, b) => sortId(a[0], b[0])).forEach(([d, via]) => downs.push({ k:d, via:[c].concat(via), ns:false, deep:true }));
+    });
+    const stockedDown = downs.filter(d => !d.ns).length;
+    const row = (k, opt) => { const x = itemLib.map.get(k);
+      if(x) return imRowHTML(x, k, opt);
+      const i = imLinkInfo(g, k);
+      return `<tr class="lk-r ${opt.side} lk-miss${opt.ns ? " lk-ns" : ""}${opt.more ? " lk-more" : ""}"><td colspan="${ncols}"><div class="lk-sticky" style="width:${width}px"><b class="mono">${esc(i.id || "")}</b> ${esc(i.desc || "")} <span class="hint">is in a BOM but not in Item Master.xlsx yet: Rebuild Item &amp; Vendor Masters to add it.</span></div></td></tr>`; };
+    const head = (side, title, n, extra) => `<tr class="lk-hd ${side}"><td colspan="${ncols}"><div class="lk-sticky" style="width:${width}px"><span class="lk-ht">${title}</span><span class="lk-n">${n}</span>${extra || ""}</div></td></tr>`;
+    const more = (side, n) => n > SHOW ? `<tr class="lk-hd lk-sa ${side}"><td colspan="${ncols}"><div class="lk-sticky" style="width:${width}px"><button class="lk-showall" data-lkall="${side}">Show all ${n}</button></div></td></tr>` : "";
+    const find = n => n > 8 ? `<input class="lk-find" placeholder="Find\u2026" data-lkfind>` : "";
+    const boms = imBomsFor(key);
+    const bomBtns = boms.length ? `<span class="lk-boms">Open BOM tree:${imBomBtns(boms, "lk-bomgo")}</span>` : `<span class="lk-boms hint">Not in any BOM file</span>`;
+    return head("top", `Links for <b class="mono">${esc(e.itemNumber || e.description || "")}</b>`, "", bomBtns)
+      + head("up", "\u2191 Goes into: stocked parents", ups.length, find(ups.length))
+      + (ups.length ? ups.map(([k, via], i) => row(k, { linked:true, side:"up", via, more:i >= SHOW, boms:imPathBoms(g, [k].concat(via.slice().reverse(), [key])) })).join("") + more("up", ups.length)
+          : `<tr class="lk-r up lk-none"><td colspan="${ncols}"><div class="lk-sticky" style="width:${width}px">Not used inside another stocked item.</div></td></tr>`)
+      + head("down", `\u2193 Made from: all children${downs.length !== stockedDown ? ` <span class="lk-sub">(${stockedDown} stocked)</span>` : ""}`, downs.length, find(downs.length))
+      + (downs.length ? downs.map((d, i) => row(d.k, { linked:true, side:"down" + (d.deep ? " deep" : ""), via:d.via, ns:d.ns, more:i >= SHOW, boms:imPathBoms(g, [key].concat(d.via, [d.k])) })).join("") + more("down", downs.length)
+          : `<tr class="lk-r down lk-none"><td colspan="${ncols}"><div class="lk-sticky" style="width:${width}px">Nothing below it in the BOMs.</div></td></tr>`)
+      + `<tr class="lk-end"><td colspan="${ncols}"></td></tr>`;
+  }
+  // open a product's BOM tree from the item list; Back returns to the list with the links still open
+  let imReturn = null;
+  async function imOpenBom(folder, key){
+    imReturn = { key };
+    await openOtherProduct(folder);
+    const b = document.getElementById("btn-back"); if(b){ b.innerHTML = "&larr; Master Item List"; b.title = "Back to the Master Item List"; }
+  }
+  function imBomMenu(btn, key){
+    const boms = imBomsFor(key);
+    if(!boms.length){ showToast("This item isn't in any BOM file."); return; }
+    if(boms.length === 1){ imOpenBom(boms[0].folder, key); return; }
+    document.querySelectorAll(".lk-menu").forEach(m => m.remove());
+    const m = document.createElement("div"); m.className = "lk-menu";
+    m.innerHTML = `<div class="lk-menu-h">Open which BOM tree?</div>` + boms.map(b => `<button data-folder="${esc(b.folder)}">${esc(b.pn)}</button>`).join("");
+    const r = btn.getBoundingClientRect(); m.style.left = r.left + "px"; m.style.top = (r.bottom + 4) + "px";
+    document.body.appendChild(m);
+    const close = (ev) => { if(ev && m.contains(ev.target)) return; m.remove(); document.removeEventListener("mousedown", close, true); };
+    setTimeout(() => document.addEventListener("mousedown", close, true), 0);
+    m.addEventListener("click", ev => { const b = ev.target.closest("[data-folder]"); if(!b) return; m.remove(); imOpenBom(b.dataset.folder, key); });
+  }
+
   // Matching an item to BOM rows: by Item Number ignoring case/spaces/punctuation; items without a number by Item Description
   function imMatcher(id, desc){
     id = String(id == null ? "" : id).trim();
@@ -9786,7 +10022,7 @@
     }
     return { ok:true, v };
   }
-  function imCellHTML(e, f, key){
+  function imCellHTML(e, f, key, opt){
     if(f === "_usedIn"){ const used = [...e.products].sort(); return `<td class="used">${used.length ? `<b>${used.length}</b>: ${esc(used.join(", "))}` : ""}</td>`; }
     const v = f === "sku" ? skuVal(e.sku) : e[f];
     const mono = ["itemNumber", "unitCost", "vendorId", "leadTime"].includes(f);
@@ -9796,14 +10032,20 @@
       : st.state === "queued" ? `<span class="im-st im-wait" title="Waiting to update BOMs">•</span>`
       : st.state === "saved" ? `<span class="im-st im-ok" title="Item Master and BOMs updated">✓</span>`
       : st.state === "error" ? `<span class="im-st im-err" title="Not saved: click for details">!</span>` : "";
-    return `<td class="c-${f}${mono ? " mono" : ""}${imCanEdit() ? " im-ed" : ""}${stc}" data-f="${f}"${st && st.f === f && st.error ? ` title="${esc(st.error)}"` : ""}>${icon}${v === "" || v == null ? "" : esc(v)}</td>`;
+    return `<td class="c-${f}${mono ? " mono" : ""}${imCanEdit() ? " im-ed" : ""}${stc}" data-f="${f}"${st && st.f === f && st.error ? ` title="${esc(st.error)}"` : ""}>${icon}${v === "" || v == null ? "" : esc(v)}${f === "itemNumber" ? (opt && opt.linked ? imLinkedTags(key, opt) : imLinkChip(key)) : ""}</td>`;
   }
-  function imRowHTML(e, key){ return `<tr data-k="${esc(key)}">${imCols().map(([, f]) => imCellHTML(e, f, key)).join("")}</tr>`; }
+  function imRowHTML(e, key, opt){
+    const a = opt && opt.linked ? ` class="lk-r ${opt.side}${opt.ns ? " lk-ns" : ""}${opt.more ? " lk-more" : ""}" data-via="${esc((opt.via || []).join("\u0001"))}" data-side="${opt.side}"${opt.ns ? ' data-ns="1"' : ""} data-boms="${esc(JSON.stringify(opt.boms || []))}"` : "";
+    return `<tr data-k="${esc(key)}"${a}>${imCols().map(([, f]) => imCellHTML(e, f, key, opt)).join("")}</tr>`; }
+  function imRowOpt(tr){ if(!tr.dataset.side) return null; let boms = []; try{ boms = JSON.parse(tr.dataset.boms || "[]"); }catch(e){}
+    return { linked:true, side:tr.dataset.side, ns:!!tr.dataset.ns, via:tr.dataset.via ? tr.dataset.via.split("\u0001") : [], boms }; }
   function imPaintRow(key){
-    const tr = document.querySelector(`#s-body tr[data-k="${CSS.escape(key)}"]`);
-    const e = itemLib.map.get(key);
-    if(!tr || !e || tr.querySelector(".im-editing")) return;
-    tr.innerHTML = imCols().map(([, f]) => imCellHTML(e, f, key)).join("");
+    const e = itemLib.map.get(key); if(!e) return;
+    document.querySelectorAll(`#s-body tr[data-k="${CSS.escape(key)}"]`).forEach(tr => {   // the item's own row and any linked-item rows
+      if(tr.querySelector(".im-editing")) return;
+      const opt = imRowOpt(tr);
+      tr.innerHTML = imCols().map(([, f]) => imCellHTML(e, f, key, opt)).join("");
+    });
   }
   function imOpenEditor(td){
     if(!imCanEdit() || td.querySelector("input")) return;
@@ -9836,7 +10078,7 @@
         ev.preventDefault();
         const dir = ev.key === "Enter" ? (ev.shiftKey ? "up" : "down") : (ev.shiftKey ? "left" : "right");
         close(true, () => {
-          const row = document.querySelector(`#s-body tr[data-k="${CSS.escape(key)}"]`) || tr;
+          const row = (tr.isConnected ? tr : null) || document.querySelector(`#s-body tr[data-k="${CSS.escape(key)}"]`) || tr;
           if(dir === "up" || dir === "down"){ const r2 = dir === "down" ? row.nextElementSibling : row.previousElementSibling; return r2 && r2.querySelector(`td[data-f="${f}"].im-ed`); }
           const cells = [...row.querySelectorAll("td.im-ed")]; const i = cells.findIndex(c => c.dataset.f === f) + (dir === "right" ? 1 : -1);
           return cells[i] || null;
@@ -10088,7 +10330,8 @@
     document.getElementById("s-rebuild").addEventListener("click", async () => { await rebuildItemMaster(); imState.stale = true; if(currentModule === "stores") renderStoresPage(); });
     if(!ready){ pollModule("stores", () => itemLib.ready && !itemLib.scanning); return; }
     if(storesUI.view !== "list"){ renderItemsHome(m); if(imCanEdit()) imEnsureScan().catch(() => {}); return; }
-    if(imCanEdit()) imEnsureScan().catch(err => console.warn("BOM scan failed", err));
+    imEnsureScan().then(() => { const b = document.getElementById("s-body"); if(b && !b.querySelector(".im-editing") && !b.querySelector(".lk-chip") && typeof window.__imRedraw === "function") window.__imRedraw(); })
+      .catch(err => console.warn("BOM scan failed", err));
     imSyncStatus();
     const body = document.getElementById("s-body");
     const allKeys = () => [...itemLib.map.entries()].sort(([, a], [, b]) => String(a.itemNumber || "~").localeCompare(String(b.itemNumber || "~"), undefined, { numeric:true }) || String(a.description).localeCompare(String(b.description)));
@@ -10109,6 +10352,7 @@
       storesUI.vendor = fill("s-vendor", "All vendors", uniq(all.flatMap(vendorsOf)), storesUI.vendor);
     };
     const draw = () => {
+      const g0 = imLinkGraph(); if(g0) g0.cache.clear();   // SKU edits change which items count as stocked
       const words = storesUI.q.toLowerCase().split(/\s+/).filter(Boolean);
       const idq = key(storesUI.id);
       const all = allKeys();
@@ -10201,13 +10445,43 @@
         document.getElementById("s-cols-all").hidden = !imColsCustom(); };
       window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
     });
+    function toggleLinks(k, open){
+      const tr = [...body.querySelectorAll(`tr[data-k="${CSS.escape(k)}"]`)].find(r => !r.classList.contains("lk-r")); if(!tr) return;
+      const isOpen = tr.classList.contains("lk-open");
+      const drop = () => { let n = tr.nextElementSibling; while(n && (n.classList.contains("lk-r") || n.classList.contains("lk-hd") || n.classList.contains("lk-end"))){ const x = n.nextElementSibling; n.remove(); if(n.classList.contains("lk-end")) break; n = x; } tr.classList.remove("lk-open"); };
+      if(isOpen && open !== true){ drop(); return; }
+      if(isOpen) return;
+      const w = document.getElementById("s-wrap").clientWidth - 2;
+      tr.insertAdjacentHTML("afterend", imLinkRowsHTML(k, w, cols.length));
+      tr.classList.add("lk-open");
+    }
+    const groupRows = (hd) => { const out = []; let n = hd.nextElementSibling; while(n && n.classList.contains("lk-r")){ out.push(n); n = n.nextElementSibling; } return out; };
+    body.addEventListener("input", ev => { const f = ev.target.closest("[data-lkfind]"); if(!f) return;
+      const t = f.value.trim().toLowerCase(), hd = f.closest("tr"), rows = groupRows(hd);
+      const sa = rows.length && rows[rows.length - 1].nextElementSibling; const showAll = sa && sa.classList.contains("lk-sa") ? sa : null;
+      rows.forEach((r, i) => { r.classList.toggle("lk-hide", !!t && !r.textContent.toLowerCase().includes(t)); r.classList.toggle("lk-more", !t && i >= 6 && !hd.classList.contains("all")); });
+      if(showAll) showAll.hidden = !!t || hd.classList.contains("all"); });
     body.addEventListener("click", ev => {
+      const chip = ev.target.closest(".lk-chip");
+      if(chip){ ev.stopPropagation(); toggleLinks(chip.dataset.lk); return; }
+      const all = ev.target.closest("[data-lkall]");
+      if(all){ const sa = all.closest("tr"); let hd = sa.previousElementSibling; while(hd && !hd.classList.contains("lk-hd")) hd = hd.previousElementSibling;
+        if(hd){ hd.classList.add("all"); groupRows(hd).forEach(r => r.classList.remove("lk-more")); } sa.remove(); return; }
+      const bg = ev.target.closest(".lk-bomgo");
+      if(bg){ let hd = bg.closest("tr"), n = hd; while(n && !n.classList.contains("lk-open")) n = n.previousElementSibling; imOpenBom(bg.dataset.folder, n ? n.dataset.k : ""); return; }
+      const bm = ev.target.closest(".lk-bom");
+      if(bm){ ev.stopPropagation(); let n = bm.closest("tr"); while(n && !n.classList.contains("lk-open")) n = n.previousElementSibling; imOpenBom(bm.dataset.folder, n ? n.dataset.k : ""); return; }
+      const bp = ev.target.closest("[data-bplus]");
+      if(bp){ ev.stopPropagation(); bp.parentElement.querySelectorAll(".lk-bmore").forEach(x => x.classList.remove("lk-bmore")); bp.remove(); return; }
+      if(ev.target.closest(".lk-hd") || ev.target.closest(".lk-miss") || ev.target.closest(".lk-none")) return;
       const td = ev.target.closest("td.im-ed");
       if(!td) return;
       const st = imState.status.get(td.closest("tr").dataset.k);
       if(st && st.state === "error" && st.f === td.dataset.f && !td.querySelector("input")) showToast(st.error, "error");
       imOpenEditor(td);
     });
+    window.__imRedraw = () => { const open = [...body.querySelectorAll("tr.lk-open")].map(r => r.dataset.k); draw(); open.forEach(k => toggleLinks(k, true)); };
+    window.__imOpenLinks = (k) => toggleLinks(k, true);
     draw(); fit(); window.addEventListener("resize", fit);
   }
 
