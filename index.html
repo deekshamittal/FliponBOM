@@ -933,6 +933,39 @@
   body.flat #product-info-body{border-left:4px solid #E3F5E9;background:#FAFDFB;}
   /* Deeksha, Dec 21: Master Item List full screen, all columns, horizontal scroll */
   body.flat .mod-wrap.stores-full{max-width:none;}
+  /* ---------- Vendor Master List: type, items / services, used in (Deeksha, Dec 30) ---------- */
+  .vl-t td{line-height:1.45;}
+  .vl-pill{display:inline-block;white-space:nowrap;font-size:11px;font-weight:600;padding:1px 8px;border-radius:4px;border:1px solid;margin:0 4px 3px 0;}
+  .vl-pill.item{background:#E8F1FC;border-color:#BFD3EE;color:#1D5FB4;}
+  .vl-pill.svc{background:#E6F8EE;border-color:#A9DFC0;color:#008A40;}
+  .vl-none{color:#6B7580;font-size:12px;}
+  .vl-prov{min-width:300px;max-width:460px;}
+  .vl-prov>div{margin-bottom:3px;} .vl-prov .vl-k{color:#6B7580;font-size:11.5px;font-weight:600;margin-right:4px;}
+  .mod-table .vl-used{min-width:280px;max-width:440px;color:var(--text);}
+  .vl-chip{border:1px solid #BFD3EE;background:#FFFFFF;color:#1D5FB4;font:600 11.5px/1.35 var(--font-ui);padding:1px 8px;border-radius:4px;cursor:pointer;margin:0 4px 4px 0;text-align:left;}
+  .vl-chip:hover,.vl-chip:focus-visible{background:#1D5FB4;color:#FFFFFF;}
+  .vl-chip.svc{border-color:#A9DFC0;color:#008A40;} .vl-chip.svc:hover,.vl-chip.svc:focus-visible{background:#008A40;color:#FFFFFF;}
+  .vl-more{border:0;background:transparent;color:#1E6FD9;font:600 12px/1.4 var(--font-ui);padding:0 2px;cursor:pointer;text-decoration:underline;}
+  .vl-sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#6B7580;}
+  .mod-tools select.vl-ftype{width:auto;} .mod-tools select.vl-ftype.flt-on{background-color:#FFF9DB;}
+  .vl-seg{display:inline-flex;border:1px solid #D9DEE2;border-radius:4px;overflow:hidden;}
+  .vl-seg button{border:0;background:#FFFFFF;color:#2B3138;font:600 12.5px var(--font-ui);padding:7px 14px;cursor:pointer;border-right:1px solid #D9DEE2;} .vl-seg button:last-child{border-right:0;}
+  .vl-seg button.on{background:#1E6FD9;color:#FFFFFF;}
+  .vl-modal{width:min(1080px,100%) !important;display:flex;flex-direction:column;overflow:hidden !important;height:86vh;}
+  .vl-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0;} .vl-bar .input{flex:1;min-width:200px;}
+  .vl-body{flex:1;min-height:0;overflow:auto;border:1px solid #D9DEE2;border-radius:4px;}
+  .vl-body table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .vl-body th{position:sticky;top:0;background:#FFFFFF;border-bottom:2px solid #D9DEE2;text-align:left;font-size:11.5px;color:#6B7580;font-weight:600;padding:7px 10px;z-index:1;}
+  .vl-body td{padding:6px 10px;border-bottom:1px solid #EEF0F2;vertical-align:top;}
+  .vl-files{max-height:34vh;overflow:auto;border:1px solid #D9DEE2;border-radius:4px;margin:10px 0;}
+  .vl-files table{width:100%;border-collapse:collapse;font-size:12.5px;} .vl-files th{position:sticky;top:0;background:#FFFFFF;text-align:left;color:#6B7580;font-size:11.5px;padding:6px 10px;border-bottom:2px solid #D9DEE2;} .vl-files td{padding:5px 10px;border-bottom:1px solid #EEF0F2;} .vl-files .n{text-align:right;}
+  .vl-note{font-size:12.5px;line-height:1.5;margin:8px 0;} .vl-note.warn{background:#FFF9DB;border:1px solid #E9CF6A;border-radius:4px;padding:7px 10px;}
+  .vl-merge{font-size:12.5px;color:#5C4A00;background:#FFF9DB;border:1px solid #E9CF6A;border-radius:4px;padding:6px 10px;margin-top:6px;}
+  #vf-bar{display:flex;align-items:center;gap:8px;margin:0 12px 6px;padding:6px 10px;background:#FFF9DB;border:1px solid #E9CF6A;border-radius:4px;font-size:12px;color:#5C4A00;} #vf-bar[hidden]{display:none;} #vf-bar span{flex:1;min-width:0;}
+  .tree-row.vf-hit{background:#FFF4C2;border-color:#E9CF6A;} .tree-row.vf-hit.selected{background:#FFE98A;border-color:#B99A1F;}
+  .vl-body td:first-child .vl-chip{white-space:nowrap;}
+  /* Deeksha, Dec 30: Vendor Master List full screen too (JS fits the height to the window) */
+  .vendors-table-wrap{max-height:none;}
   .s-filters .input{width:auto;max-width:210px;}
   .s-filters input#s-search{flex:1 1 220px;max-width:none;}
   .stores-table-wrap{max-height:none;overflow:scroll;}
@@ -994,6 +1027,7 @@
   .im-log-line{padding:5px 0;border-bottom:1px dashed #E3E7EA;}
   .im-log-line span{font-family:var(--font-mono);color:#6B7580;margin-right:10px;font-size:11.5px;}
   .im-log-line.err{color:#B42318;}
+  .im-log-line summary{cursor:pointer;color:#1E6FD9;font-size:11.5px;} .im-log-f{padding:2px 0 2px 14px;font-size:11.5px;overflow-wrap:anywhere;}
   /* Deeksha, Dec 21: progress wheel while a change is written to the BOMs, then a green check (like the Item Master Editor) */
   .im-st{float:right;margin-left:6px;font-weight:700;line-height:18px;}
   .im-spin{width:14px;height:14px;margin-top:2px;border:2px solid #B9D3F5;border-top-color:#1E6FD9;border-radius:50%;animation:im-spin .8s linear infinite;box-sizing:border-box;}
@@ -1217,7 +1251,7 @@
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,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" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.30-13</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.30-16</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -3925,7 +3959,7 @@
   async function openProduct(folder){
     if(wsLocks.product && wsLocks.product !== folder.handle) await lockLeaveProduct();
     currentProductHandle = folder.handle;
-    currentProductName = folder.name;
+    currentProductName = folder.name; vlProductOpened(folder.name);
     const catRow = folder.catalogRow || (catalogState && catalogState.byFolderKey ? catalogState.byFolderKey.get(normKey(folder.name)) : null);
     document.getElementById("workspace-title").textContent = catRow ? catRow.partNumber : folder.name;
     document.getElementById("workspace-sub").textContent = catRow ? catRow.description : "";
@@ -4065,6 +4099,12 @@
     viewWorkspace.hidden = true;
     viewLibrary.hidden = false;
     const bb = document.getElementById("btn-back"); bb.innerHTML = "&larr; Product Info"; bb.title = "Back to the product list in Product Info";
+    if(imReturn && imReturn.vendor){   // opened from the Vendor Master List: back to the same place in it, with its window open again
+      const back = imReturn.vendor; imReturn = null;
+      currentModule = "vendors"; subUI.vendors = "master"; renderModuleBar(); await renderLibrary();
+      if(back.panel) vlDialog(back.vid, back.panel);
+      return;
+    }
     if(imReturn){   // opened from the Master Item List: go back there, with the same filters and the item's links open
       const k = imReturn.key, panel = imReturn.panel; imReturn = null;
       currentModule = "stores"; storesUI.view = "list"; renderModuleBar(); await renderLibrary();
@@ -4485,7 +4525,7 @@
     const thumb = n.image ? `<img class="row-thumb thumb-clickable" src="${n.image}">` : '';
     let html = '<li class="tree-li"><div class="tree-row-wrap">';
     const vst = variantStatus(n);
-    html += `<div class="tree-row${selected?' selected':''}${n.id===dndSourceId?' dnd-source':''}${vst ? ' v-'+vst : ''}${n._linked ? ' is-linked-part' : ''}${n.linkPN ? ' is-linked' : ''}" data-id="${n.id}" tabindex="0" draggable="${n._linked ? "false" : "true"}" title="${n._linked ? "Part of the shared sub-assembly " + esc(n._linked) + ". Edit it in " + esc(n._linked) + "." : "Drag onto another item to move it (with its sub-items) under that item"}">`;
+    html += `<div class="tree-row${selected?' selected':''}${n.id===dndSourceId?' dnd-source':''}${vst ? ' v-'+vst : ''}${n._linked ? ' is-linked-part' : ''}${n.linkPN ? ' is-linked' : ''}${vfHit(n) ? ' vf-hit' : ''}" data-id="${n.id}" tabindex="0" draggable="${n._linked ? "false" : "true"}" title="${n._linked ? "Part of the shared sub-assembly " + esc(n._linked) + ". Edit it in " + esc(n._linked) + "." : "Drag onto another item to move it (with its sub-items) under that item"}">`;
     html += chevron;
     html += `<span class="chip" style="color:${meta.color};border-color:${meta.color};" title="${esc(n.itemType)}">${meta.code}</span>`;
     if(thumb) html += thumb;
@@ -5702,8 +5742,7 @@
       PROC_ORDER = ex.order;
       PROC_ISSUES = fileIssues;
       if(!currentVariant){
-        const keepBackup = PROC_FILE && PROC_FILE.handle === fileHandle && PROC_FILE.backedUp;
-        PROC_FILE = { handle:fileHandle, name:fileName, sheetName:parsed.sheetName, backedUp:!!keepBackup };
+        PROC_FILE = { handle:fileHandle, name:fileName, sheetName:parsed.sheetName };
         const bar = document.getElementById("proc-variant-bar");
         bar.innerHTML = procRemovedLinkHTML() + procLinkHintHTML() + `<button class="btn btn-sm" data-act="add-link">+ Add shared sub-assembly</button><button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
         bar.querySelector('[data-act="add-step"]').addEventListener("click", () => openStepForm(null));
@@ -5756,7 +5795,7 @@
       // copy it into this product's folder so the folder stays self-contained
       const targetName = currentProcessFileName || handle.name;
       const targetHandle = await fsCreateFile((await getSectionFolder("process", true)) || currentProductHandle, targetName);
-      await fsWriteFile(targetHandle, buf);
+      await procSave(`routing sheet replaced with ${handle.name}`, { name:targetName, handle:targetHandle, write:() => fsWriteFile(targetHandle, buf) });
       currentProcessFileHandle = targetHandle;
       currentProcessFileName = targetName;
       if(currentProductFiles) currentProductFiles.process = { name:targetName, handle:targetHandle };
@@ -7558,13 +7597,16 @@
   }
   async function persistProcChanges(){
     try{
-      await writeVariantFile(currentVariant.savedBomChanges || [], currentVariant.procChanges);
+      const cv = currentVariant;
+      await procSave(`variant change: ${(cv.procLog || []).join("; ") || "saved"}`, { name:VARIANT_FILE_NAME, handle:cv.fileHandle, write:() => writeVariantFile(cv.savedBomChanges || [], cv.procChanges) });
+      cv.procLog = [];
       showToast("Process change saved", "success");
     }catch(e){ showToast("Couldn't save the process change: " + e.message, "error"); }
   }
   function setProcChange(id, change){
     currentVariant.procChanges = currentVariant.procChanges.filter(c => c.id !== id);
     if(change) currentVariant.procChanges.push(change);
+    (currentVariant.procLog = currentVariant.procLog || []).push(change ? `${change.change} step ${id}${change.name ? ` (${change.name})` : ""}` : `step ${id}: variant's own change removed`);
   }
   function attachVariantStepActions(wrap, step){
     wrap.querySelectorAll("[data-sact]").forEach(b => b.addEventListener("click", async () => {
@@ -7902,7 +7944,7 @@
     list.forEach(v => { if(!v.id){ v.id = vendorNextId(list); repaired++; } });
     return { list, extraCols, repaired: repaired + dropped };
   }
-  async function writeVendorMaster(list, extraCols){
+  async function writeVendorMaster(list, extraCols, op, why){
     const wb = new ExcelJS.Workbook();
     const ws = wb.addWorksheet("Vendors", { views:[{ state:"frozen", ySplit:1 }] });
     const extras = extraCols || [];
@@ -7914,8 +7956,7 @@
     sorted.forEach(v => ws.addRow(VENDOR_COLS.map(([, f]) => f === "_usedIn" ? ([...v.products].sort().join(", ") || null) : (v[f] || null))
       .concat(extras.map(h => (v.extra && v.extra[h]) || null))));
     ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:1, column:VENDOR_COLS.length + extras.length } };
-    const h = await vendorMasterHandle(true);
-    await fsWriteFile(h, await wb.xlsx.writeBuffer());
+    await bkSaveMaster(op, why, VENDOR_MASTER_FILE, vendorMasterHandle, await wb.xlsx.writeBuffer());
   }
   const vendorSig = (list) => JSON.stringify(list.map(v => [v.id, v.name, [...v.products].sort()]));
   // Add vendors from item-like records ({vendor, vendorId}) to list; product(s) go to Used In. Returns the list.
@@ -7945,7 +7986,7 @@
       if(f){
         vendorLib.list = f.list; vendorLib.extraCols = f.extraCols; vendorLib.ready = true;
         if(f.repaired){   // rows without a usable Vendor ID (blank, a note, or a duplicate) get the next V-number, saved back to the file
-          try{ await writeVendorMaster(f.list, f.extraCols); showToast(`${VENDOR_MASTER_FILE}: gave ${f.repaired} vendor${f.repaired === 1 ? "" : "s"} a new Vendor ID`, "success"); }
+          try{ await writeVendorMaster(f.list, f.extraCols, null, `Opening the app: ${f.repaired} vendor${f.repaired === 1 ? "" : "s"} without a usable Vendor ID repaired`); showToast(`${VENDOR_MASTER_FILE}: gave ${f.repaired} vendor${f.repaired === 1 ? "" : "s"} a new Vendor ID`, "success"); }
           catch(e){ console.warn("Vendor Master ID repair not saved:", e); }
         }
       }
@@ -7954,7 +7995,7 @@
         if(gen !== vendorLib.gen || !itemLib.ready) return;
         const list = vendorMergeItems([], [...itemLib.map.values()]);
         vendorLib.list = list; vendorLib.extraCols = []; vendorLib.ready = true;
-        try{ await writeVendorMaster(list, []); showToast(`Created ${VENDOR_MASTER_FILE} with ${list.length} vendors from your BOMs`, "success"); }
+        try{ await writeVendorMaster(list, [], null, `${VENDOR_MASTER_FILE} created from the BOMs`); showToast(`Created ${VENDOR_MASTER_FILE} with ${list.length} vendors from your BOMs`, "success"); }
         catch(e){ showToast("Couldn't create " + VENDOR_MASTER_FILE + ": " + e.message, "error"); }
       }
       renderVendorStatus(); updateVendorSuggest();
@@ -7967,7 +8008,7 @@
     setTimeout(() => buildVendorMaster(), 1200);
   }
   // Save BOM: re-read the file (Excel edits win), refresh this product's Used In, add any vendor not yet listed.
-  async function vendorMasterSaveTree(tree, pn){
+  async function vendorMasterSaveTree(tree, pn, op){
     if(!rootDirHandle) return;
     try{
       if(vendorLib.building) await vendorLib.building;
@@ -7979,12 +8020,12 @@
       if(pn) list.forEach(v => v.products.delete(pn));
       vendorMergeItems(list, items, pn ? [pn] : []);
       vendorLib.list = list; vendorLib.extraCols = extraCols; vendorLib.ready = true;
-      if(!f || vendorSig(list) !== before) await writeVendorMaster(list, extraCols);
+      if(!f || vendorSig(list) !== before) await writeVendorMaster(list, extraCols, op);
       renderVendorStatus();
     }catch(e){ showToast(`BOM saved, but ${VENDOR_MASTER_FILE} couldn't be updated (is it open in Excel?): ${e.message}`, "error"); }
   }
   // Rebuild (after the Item Master rebuild): Used In comes from the BOMs again; vendors and details typed in the file are kept.
-  async function rebuildVendorMaster(){
+  async function rebuildVendorMaster(op){
     if(!rootDirHandle || !itemLib.ready) return;
     let f = null; try{ f = await readVendorMaster(); }catch(e){}
     const list = f ? f.list : [];
@@ -7994,7 +8035,7 @@
     vendorMergeItems(list, scanned.filter(s => !vendorFind(s.name, list)).map(s => ({ vendor:s.name, vendorId:s.id, products:s.products })));
     list.forEach(v => { if(!found.has(v) && !scanned.some(s => vendorNameKey(s.name) === vendorNameKey(v.name))) v.products = new Set(); });
     vendorLib.list = list; vendorLib.extraCols = f ? f.extraCols : []; vendorLib.ready = true;
-    try{ await writeVendorMaster(list, vendorLib.extraCols); showToast(`${ITEM_MASTER_FILE} and ${VENDOR_MASTER_FILE} rebuilt: ${itemLib.map.size} items, ${list.length} vendors`, "success"); }
+    try{ await writeVendorMaster(list, vendorLib.extraCols, op); showToast(`${ITEM_MASTER_FILE} and ${VENDOR_MASTER_FILE} rebuilt: ${itemLib.map.size} items, ${list.length} vendors`, "success"); }
     catch(e){ showToast("Couldn't write " + VENDOR_MASTER_FILE + " (is it open in Excel?): " + e.message, "error"); }
     renderVendorStatus();
   }
@@ -8040,7 +8081,7 @@
           const v = vendorNew(name, id);
           ["contact","phone","email","city","notes"].forEach(k => v[k] = g(k));
           list.push(v);
-          await writeVendorMaster(list, extraCols);
+          await writeVendorMaster(list, extraCols, null, `Vendor added: ${name} (${id})`);
           vendorLib.list = list; vendorLib.extraCols = extraCols; vendorLib.ready = true; renderVendorStatus();
           showToast(`Added ${name} (${id}) to ${VENDOR_MASTER_FILE}`, "success");
           done(v);
@@ -8223,7 +8264,7 @@
     itemLibReadSheet(wb.Sheets["Items"] || wb.Sheets[wb.SheetNames[0]], null, m);
     return m;
   }
-  async function writeItemMaster(map){
+  async function writeItemMaster(map, op, why){
     const wb = new ExcelJS.Workbook();
     const ws = wb.addWorksheet("Items", { views:[{ state:"frozen", ySplit:1 }] });
     ws.columns = ITEM_MASTER_COLS.map(([h, , w]) => ({ header:h, width:w }));
@@ -8234,8 +8275,7 @@
     list.forEach(e => ws.addRow(ITEM_MASTER_COLS.map(([, f]) => f === "_usedIn" ? [...e.products].sort().join(", ") : (e[f] === "" || e[f] == null ? null : e[f]))));
     ws.getColumn(ITEM_MASTER_COLS.findIndex(c => c[1] === "unitCost") + 1).numFmt = "$#,##0.00##";
     ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:1, column:ITEM_MASTER_COLS.length } };
-    const h = await itemMasterHandle(true);
-    await fsWriteFile(h, await wb.xlsx.writeBuffer());
+    await bkSaveMaster(op, why, ITEM_MASTER_FILE, itemMasterHandle, await wb.xlsx.writeBuffer());
   }
   async function scanAllBOMs(m, gen){
     const folders = catalogState && catalogState.folders ? catalogState.folders.slice() : [];
@@ -8295,7 +8335,7 @@
         itemLib.scanning = false;
         if(!ok || gen !== itemLib.gen) return;
         itemLib.map = m; itemLib.ready = true;
-        try{ await writeItemMaster(m); itemLib.source = "file"; showToast(`Created ${ITEM_MASTER_FILE} with ${m.size} items from your BOMs`, "success"); }
+        try{ await writeItemMaster(m, null, `${ITEM_MASTER_FILE} created from the BOMs`); itemLib.source = "file"; showToast(`Created ${ITEM_MASTER_FILE} with ${m.size} items from your BOMs`, "success"); }
         catch(e){ itemLib.source = "memory"; showToast("Couldn't create " + ITEM_MASTER_FILE + ": " + e.message, "error"); }
       }
       updateItemSuggest(); renderItemLibStatus();
@@ -8308,6 +8348,7 @@
     return row ? row.partNumber : ((currentBOM && currentBOM.header.partNumber) || currentProductName);
   }
   async function itemMasterSaveTree(tree, pn){
+    const op = bkStart(`BOM of ${pn} saved: its items and vendors updated in the masters`);
     try{
       if(itemLib.building) await itemLib.building;
       let m = null;
@@ -8316,10 +8357,11 @@
       itemLibAddTree(tree, pn, m);
       if(typeof imState !== "undefined") imState.stale = true;
       itemLib.map = m; itemLib.ready = true;
-      await writeItemMaster(m);
+      await writeItemMaster(m, op);
       renderItemLibStatus();
     }catch(e){ showToast(`BOM saved, but ${ITEM_MASTER_FILE} couldn't be updated (is it open in Excel?): ${e.message}`, "error"); }
-    await vendorMasterSaveTree(tree, pn);
+    await vendorMasterSaveTree(tree, pn, op);
+    bkFinish(op);
   }
   // Rebuild: scan every BOM again. Values typed into the Excel file win; items only in the file are kept; Used In is refreshed.
   async function rebuildItemMaster(){
@@ -8337,10 +8379,12 @@
       ITEM_LIB_FIELDS.forEach(f => { if(fe[f] !== "" && fe[f] != null) e[f] = fe[f]; });
     }
     itemLib.map = m; itemLib.ready = true;
-    try{ await writeItemMaster(m); showToast(`${ITEM_MASTER_FILE} rebuilt: ${m.size} items`, "success"); }
+    const op = bkStart("Rebuild Item & Vendor Masters from all BOMs");
+    try{ await writeItemMaster(m, op); showToast(`${ITEM_MASTER_FILE} rebuilt: ${m.size} items`, "success"); }
     catch(e){ showToast("Couldn't write " + ITEM_MASTER_FILE + " (is it open in Excel?): " + e.message, "error"); }
     renderItemLibStatus();
-    await rebuildVendorMaster();
+    await rebuildVendorMaster(op);
+    bkFinish(op);
   }
   function renderItemLibStatus(){
     const el = document.getElementById("itemlib-status"); if(!el) return;
@@ -8785,7 +8829,7 @@
         setProcChange(pn, !isAdded && baseRow && same(next, baseRow) ? null : changeFromStep(next, isAdded ? "Add" : "Replace"));
         renderVariantProcess(false); renderVariantBar(); await persistProcChanges();
       } else {
-        await editRoutingFile((ctx) => {
+        await editRoutingFile(`shared sub-assembly ${pn}: steps removed here ${ids && ids.length ? ids.join(", ") : "none"}`, (ctx) => {
           const b = ctx.block(pn);
           if(!b) throw new Error(`The link row ${pn} wasn't found in the file.`);
           if(ctx.cols.notes === undefined){   // older sheet with no Notes column: add one at the end
@@ -8895,7 +8939,7 @@
           close();
           renderVariantProcess(false); renderVariantBar(); await persistProcChanges();
         } else {
-          await editRoutingFile((ctx) => {
+          await editRoutingFile(`shared sub-assembly ${pn} ${existing ? "link changed" : "added"}`, (ctx) => {
             // predecessor edits first: they don't move rows, while writing the link row can
             feedChanges.forEach(st => { const b = ctx.block(st.id); if(b && ctx.cols.predecessor !== undefined){ ctx.ws.getRow(b.start).getCell(ctx.cols.predecessor + 1).value = st.predecessorRaw || null; } });
             if(existing){ const b = ctx.block(pn); if(b) routingWriteStep(ctx, b.start, b.end - b.start + 1, linkStep); }
@@ -8917,7 +8961,7 @@
      EDITING THE PRODUCTION PROCESS OF A PRODUCT (not a variant)
      Steps are added, edited and deleted directly in the routing
      sheet (Excel). The rest of the workbook is left as it is, and a
-     backup of the original file is kept the first time it is edited.
+     copy of the file is saved in _Process Backups before every save.
   ========================================================= */
   const cellText = (v) => v == null ? "" : typeof v === "object"
     ? (v.richText ? v.richText.map(t => t.text).join("") : v.result != null ? String(v.result) : v.text != null ? String(v.text) : v instanceof Date ? v.toISOString().slice(0,10) : "")
@@ -8927,16 +8971,6 @@
       if(b.dataset.sact === "edit"){ openStepForm(step); return; }
       if(b.dataset.sact === "delete") await deleteBaseStep(step);
     }));
-  }
-  async function backupRoutingOnce(buf){
-    if(PROC_FILE.backedUp) return;
-    const folder = (await getSectionFolder("process", false)) || currentProductHandle;
-    const bdir = await folder.getDirectoryHandle("_Process Backups", { create:true });
-    const d = new Date(), pad = (n) => String(n).padStart(2, "0");
-    const stamp = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}${pad(d.getMinutes())}`;
-    const h = await fsCreateFile(bdir, PROC_FILE.name.replace(/\.(xlsx|xlsm|xls)$/i, "") + " - before edits " + stamp + ".xlsx");
-    await fsWriteFile(h, buf);
-    PROC_FILE.backedUp = true;
   }
   // Some tools (not Excel) save .xlsx files whose XML uses prefixed tags such as <x:workbook>.
   // ExcelJS can't read those ("Cannot read properties of undefined (reading 'sheets')"),
@@ -8978,7 +9012,13 @@
     }
   }
   // Opens the routing workbook, finds the header row and each step's block of rows, runs fn, then saves
-  async function editRoutingFile(fn){
+  // Backup, change log, then the save, for every production process change (routing sheet, or the variant's own file)
+  async function procSave(what, o){
+    const op = bkStart(`Production process of ${currentProductName}: ${what}`);
+    try{ await bkSave(op, Object.assign({ copy:procBackupCopy, where:`${currentProductName} / Production Process / _Process Backups` }, o)); }catch(e){ bkFinish(op, "", true); throw e; }
+    bkFinish(op);
+  }
+  async function editRoutingFile(what, fn){
     if(!/\.(xlsx|xlsm)$/i.test(PROC_FILE.name)) throw new Error("Only .xlsx routing sheets can be edited in the app. Save the file as .xlsx in Excel first.");
     const buf = await fsReadFile(PROC_FILE.handle);
     const wb = new ExcelJS.Workbook();
@@ -9005,10 +9045,9 @@
       if(cur && has) cur.end = r; else if(!has) cur = null;
     }
     const ctx = { ws, cols, hdr, width, blocks, block:(id) => blocks.find(b => b.id === id) };
-    await backupRoutingOnce(buf);
     fn(ctx);
-    const out = await wb.xlsx.writeBuffer();
-    await fsWriteFile(PROC_FILE.handle, out);
+    const out = await wb.xlsx.writeBuffer(), pf = PROC_FILE;
+    await procSave(what, { name:pf.name, handle:pf.handle, buf, write:() => fsWriteFile(pf.handle, out) });
   }
   function routingSet(ctx, row, key, val){
     if(ctx.cols[key] === undefined) return;
@@ -9046,7 +9085,11 @@
     }
   }
   async function saveBaseStep(step, isNew){
-    await editRoutingFile((ctx) => {
+    const o = (PROC_RAW || {})[step.id] || {}, inp = (x) => (x.inputs || []).map(i => i.type && i.type !== "\u2014" ? `${i.item} (${i.type})` : i.item).join("; ");
+    const diff = [["name", "name"], ["parentSubAssembly", "lane"], ["predecessorRaw", "predecessor"], ["execution", "execution"], ["vendor", "vendor / work center"], ["flowType", "flow type"], ["description", "description"], ["outputCode", "output code"], ["outputName", "output name"], ["qc", "QC"], ["notes", "notes"]]
+      .filter(([k]) => String(o[k] || "").trim() !== String(step[k] || "").trim()).map(([k, l]) => `${l} "${o[k] || ""}" \u2192 "${step[k] || ""}"`);
+    if(inp(o) !== inp(step)) diff.push(`inputs "${inp(o)}" \u2192 "${inp(step)}"`);
+    await editRoutingFile(isNew ? `step ${step.id} added${step.name ? ` (${step.name})` : ""}` : `step ${step.id} changed: ${diff.join(", ") || "saved with no change"}`, (ctx) => {
       if(isNew){
         const preds = step.predecessorRaw.split(",").map(x => x.trim()).map(id => ctx.block(id)).filter(Boolean);
         const after = preds.length ? Math.max(...preds.map(b => b.end)) : (ctx.blocks.length ? ctx.blocks[ctx.blocks.length - 1].end : ctx.hdr);
@@ -9073,11 +9116,11 @@
         `Its steps will no longer be drawn here${followers.length ? `, and ${followers.map(f => f.id).join(", ")} will no longer wait for it` : ""}. ${step.id}'s own production process is not changed. The link row is removed from ${PROC_FILE.name}.`,
         [{ v:true, label:"Remove from process", cls:"btn-danger" }, { v:null, label:"Cancel" }])
       : await choiceDialog(`Delete step ${step.id}${step.name ? " (" + step.name + ")" : ""}?`,
-      `The step and its inputs will be removed from ${PROC_FILE.name}.${relink} A copy of the file as it was before your first edit is kept in the _Process Backups folder.`,
+      `The step and its inputs will be removed from ${PROC_FILE.name}.${relink} A copy of the file as it is now is saved first in the _Process Backups folder.`,
       [{ v:true, label:"Delete step", cls:"btn-danger" }, { v:null, label:"Cancel" }]);
     if(!ok) return;
     try{
-      await editRoutingFile((ctx) => {
+      await editRoutingFile(isLink ? `shared sub-assembly ${step.id} removed` : `step ${step.id}${step.name ? ` (${step.name})` : ""} deleted`, (ctx) => {
         followers.forEach(f => {
           const b = ctx.block(f.id); if(!b || ctx.cols.predecessor === undefined) return;
           const cell = ctx.ws.getRow(b.start).getCell(ctx.cols.predecessor + 1);
@@ -9108,10 +9151,11 @@
       const folder = (await getSectionFolder("process", true)) || currentProductHandle;
       const h = await fsCreateFile(folder, name);
       if((await h.getFile()).size > 0){ showToast(`${name} already exists in this folder`, "error"); return; }
-      await fsWriteFile(h, await wb.xlsx.writeBuffer());
+      const out = await wb.xlsx.writeBuffer();
+      await procSave("new routing sheet created", { name, handle:null, write:() => fsWriteFile(h, out) });
       currentProcessFileHandle = h; currentProcessFileName = name;
       if(currentProductFiles) currentProductFiles.process = { name, handle:h };
-      PROC_FILE = { handle:h, name, sheetName:"Routing", backedUp:true };
+      PROC_FILE = { handle:h, name, sheetName:"Routing" };
       await renderProcessFromHandle(h, name);
       openStepForm(null);
     }catch(e){ showToast("Couldn't start a new process: " + e.message, "error"); }
@@ -9125,6 +9169,7 @@
   let modulePoll = null;
   function setModule(key){
     currentModule = key;
+    vendorUI.top = 0;
     try{ storesUI.view = "home"; }catch(e){}   // Deeksha, Dec 23: the Master Item List link always opens the category boxes
     try{ localStorage.setItem("flipon-module", key); }catch(e){}
     libraryContent.scrollTop = 0;
@@ -9416,72 +9461,543 @@
   }
 
   /* ---------- Vendor Management ---------- */
-  const vendorUI = { q:"" };
+  const vendorUI = { q:"", type:"", top:0 };
   async function renderVendorsPage(){
     if(currentSub("vendors").key !== "master") return renderPlannedSub("vendors");
     const m = moduleByKey("vendors");
-    const files = await moduleFiles("vendors");
-    if(currentModule !== "vendors" || currentSub("vendors").key !== "master") return;
     const list = vendorLib.list;
-    libraryContent.innerHTML = `<div class="mod-wrap">
-      ${heroHTML(m, `<button class="btn" id="v-export">Export Vendor Master</button><button class="btn btn-accent" id="v-add">+ Add Vendor</button>`)}${subbarHTML("vendors")}
-      ${vendorLib.ready ? `<div class="mod-tools"><input class="input" type="search" id="v-search" placeholder="Search vendor name, ID, city, contact, product&hellip;" value="${esc(vendorUI.q)}">
-        <span class="hint" id="v-count" style="margin:0;"></span></div>
-        <div class="mod-table-wrap"><table class="mod-table"><thead><tr><th>Vendor ID</th><th>Vendor Name</th><th>Contact Person</th><th>Phone</th><th>Email</th><th>City</th><th>Notes</th><th>Used In</th></tr></thead><tbody id="v-body"></tbody></table></div>
-        <div class="hint" style="font-size:11.5px;">Click a vendor to edit contact details. Vendor names are picked from this list in every BOM; you can also edit ${esc(VENDOR_MASTER_FILE)} in Excel.</div>`
-        : `<div class="library-empty"><p>Loading ${esc(VENDOR_MASTER_FILE)}&hellip;</p></div>`}
-      <div style="height:14px"></div>${filesCardHTML(files, "vendors")}</div>`;
-    wireFiles(files || []); wireSubbar("vendors");
-    document.getElementById("v-export").addEventListener("click", (e) => exportMasterFile(e.currentTarget, vendorMasterHandle, VENDOR_MASTER_FILE));
+    vlState.res = null;
+    libraryContent.innerHTML = `<div class="mod-wrap stores-full">
+      ${heroHTML(m, `<button class="btn" id="v-log">Change log (${imState.log.length})</button><button class="btn" id="v-export">Export Vendor Master</button><button class="btn btn-accent" id="v-add">+ Add Vendor</button>`)}${subbarHTML("vendors")}
+      ${vendorLib.ready ? `<div class="mod-tools"><input class="input" type="search" id="v-search" placeholder="Search vendor name, ID, city, contact, item, service, product&hellip;" value="${esc(vendorUI.q)}">
+        <select class="input vl-ftype" id="v-type" title="Show one vendor type"><option value="">All vendor types</option><option value="item">Item vendors</option><option value="svc">Service providers</option><option value="itemsvc">Both</option><option value="none">Not used</option></select>
+        <span class="hint" id="v-count" style="margin:0;"></span><span class="hint" style="margin:0;">Click a vendor to edit, rename or merge it.</span><span class="vl-sync" id="v-sync"></span></div>
+        <div class="mod-table-wrap vendors-table-wrap" id="v-wrap"><table class="mod-table vl-t"><thead><tr><th>Vendor ID</th><th>Vendor Name</th><th>Vendor Type</th><th>Items / Services Provided</th><th>Contact Person</th><th>Phone</th><th>Email</th><th>City</th><th>Notes</th><th>Used In</th></tr></thead><tbody id="v-body"></tbody></table></div>`
+        : `<div class="library-empty"><p>Loading ${esc(VENDOR_MASTER_FILE)}&hellip;</p></div>`}</div>`;
+    wireSubbar("vendors");
+    document.getElementById("v-log").addEventListener("click", imShowLog);
+    document.getElementById("v-export").addEventListener("click", (e) => vlExport(e.currentTarget));
     document.getElementById("v-add").addEventListener("click", async () => { const v = await openAddVendorDialog(""); if(v && currentModule === "vendors") renderVendorsPage(); });
     if(!vendorLib.ready){ pollModule("vendors", () => vendorLib.ready); return; }
-    const body = document.getElementById("v-body");
+    const body = document.getElementById("v-body"), wrap = document.getElementById("v-wrap");
     const draw = () => {
+      if(vendorLib.list !== list) return;
+      const r = vlState.ready && vlState.cat === catalogState ? vlCompute() : null;   // null until the files have been read once
       const words = vendorUI.q.toLowerCase().split(/\s+/).filter(Boolean);
       const rows = list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), undefined, { sensitivity:"base" }))
-        .filter(v => { const hay = [v.id, v.name, v.contact, v.phone, v.email, v.city, v.notes, [...v.products].join(" ")].join(" ").toLowerCase(); return words.every(w => hay.includes(w)); });
-      body.innerHTML = rows.map(v => { const used = [...v.products].sort();
-        return `<tr class="click" data-vid="${esc(v.id)}"><td class="mono">${esc(v.id)}</td><td><b>${esc(v.name)}</b></td><td>${esc(v.contact)}</td><td class="mono">${esc(v.phone)}</td><td>${esc(v.email)}</td><td>${esc(v.city)}</td><td>${esc(v.notes)}</td>
-          <td class="used" title="${esc(used.join(", "))}">${used.length ? `<b>${used.length}</b> product${used.length === 1 ? "" : "s"}: ${esc(used.slice(0, 4).join(", "))}${used.length > 4 ? "&hellip;" : ""}` : '<span class="hint">not in any BOM</span>'}</td></tr>`; }).join("")
-        || `<tr><td colspan="8" class="hint" style="padding:16px;">No vendor matches.</td></tr>`;
+        .filter(v => { const u = r && r.use.get(v), hay = [v.id, v.name, v.contact, v.phone, v.email, v.city, v.notes, u ? "" : [...v.products].join(" ")].join(" ").toLowerCase() + (u ? " " + u.hay : "");
+          if(u && vendorUI.type && !(vendorUI.type === "none" ? !u.type : vendorUI.type === "itemsvc" ? u.type === "itemsvc" : u.type.includes(vendorUI.type))) return false;
+          return words.every(w => hay.includes(w)); });
+      const wait = `<span class="vl-none">Reading\u2026</span>`;
+      body.innerHTML = rows.map(v => { const u = r && r.use.get(v), used = u ? null : [...v.products].sort();
+        return `<tr class="click" data-vid="${esc(v.id)}"><td class="mono">${esc(v.id)}</td><td><b>${esc(v.name)}</b></td><td>${u ? vlTypeHTML(u) : wait}</td><td class="vl-prov">${u ? vlProvHTML(u) : wait}</td><td>${esc(v.contact)}</td><td class="mono">${esc(v.phone)}</td><td>${esc(v.email)}</td><td>${esc(v.city)}</td><td>${esc(v.notes)}</td>
+          <td class="vl-used">${u ? vlUsedHTML(u) : used.length ? `<b>${used.length}</b> product${used.length === 1 ? "" : "s"}: ${esc(used.slice(0, 4).join(", "))}${used.length > 4 ? "&hellip;" : ""}` : '<span class="hint">not in any BOM</span>'}</td></tr>`; }).join("")
+        || `<tr><td colspan="10" class="hint" style="padding:16px;">No vendor matches.</td></tr>`;
       document.getElementById("v-count").textContent = `${rows.length} of ${list.length} vendors`;
-      body.querySelectorAll("[data-vid]").forEach(tr => tr.addEventListener("click", () => openEditVendorDialog(tr.dataset.vid)));
+      vlSync();
     };
-    const s = document.getElementById("v-search");
-    s.addEventListener("input", () => { vendorUI.q = s.value; draw(); });
+    body.addEventListener("click", (e) => {
+      const tr = e.target.closest("[data-vid]"); if(!tr) return;
+      const o = e.target.closest("[data-vopen]"); if(o) return vlOpen(tr.dataset.vid, o.dataset.vopen);
+      const t = e.target.closest("[data-vtab]"); if(t) return vlDialog(tr.dataset.vid, { tab:t.dataset.vtab });
+      openEditVendorDialog(tr.dataset.vid);
+    });
+    const s = document.getElementById("v-search"), ty = document.getElementById("v-type");
+    ty.value = vendorUI.type; ty.classList.toggle("flt-on", !!vendorUI.type);
+    let t; s.addEventListener("input", () => { vendorUI.q = s.value; clearTimeout(t); t = setTimeout(() => { draw(); wrap.scrollTop = 0; }, 120); });
+    ty.addEventListener("change", () => { vendorUI.type = ty.value; ty.classList.toggle("flt-on", !!ty.value); draw(); wrap.scrollTop = 0; });
     draw();
+    const fit = () => { const w = document.getElementById("v-wrap"); if(!w) return window.removeEventListener("resize", fit);
+      w.style.height = Math.max(240, window.innerHeight - w.getBoundingClientRect().top - 18) + "px"; };
+    window.addEventListener("resize", fit); fit();
+    wrap.scrollTop = vendorUI.top; wrap.addEventListener("scroll", () => { vendorUI.top = wrap.scrollTop; });
+    if(!vlFresh()) (async () => {   // the list can be used while the files are read
+      try{ for(let i = 0; i < 3 && !vlFresh(); i++) await vlEnsureScan(); }catch(e){ console.error(e); const el = document.getElementById("v-sync"); if(el) el.textContent = "Couldn't read the BOMs: " + e.message; return; }
+      if(wrap.isConnected){ fit(); const top = wrap.scrollTop; draw(); wrap.scrollTop = top; fit(); }
+    })();
   }
-  // Edit a vendor's contact details. Name and ID stay fixed (BOMs refer to the name).
+  // Edit a vendor: contact details, and its name. A new name renames it everywhere; another vendor's name merges the two.
   function openEditVendorDialog(id){
     const cur = vendorLib.list.find(v => v.id === id); if(!cur) return;
-    const ov = document.createElement("div");
+    const ov = document.createElement("div"), canName = imCanEdit();
     ov.className = "ap-overlay";
     const F = [["contact","Contact Person"],["phone","Phone"],["email","Email"],["city","City"],["notes","Notes",true]];
     ov.innerHTML = `<div class="ap-modal" role="dialog" style="width:min(560px,100%);"><h3>${esc(cur.name)}</h3>
-      <div class="ap-sub">Vendor ID ${esc(cur.id)}. The name and ID stay as they are because BOMs use them; change a name in ${esc(VENDOR_MASTER_FILE)} only together with the BOMs.</div>
-      <div class="ap-grid">${F.map(([k, label, wide]) => `<label class="${wide ? "ap-wide" : ""}"><span>${esc(label)}</span><input class="input" data-f="${k}" autocomplete="off" value="${esc(cur[k])}"></label>`).join("")}</div>
-      <div class="ap-warn" data-warn></div>
+      <div class="ap-sub">Vendor ID ${esc(cur.id)}. A new name changes it in every BOM, production process and the Item Master. To merge this vendor into another one, type or pick that vendor's name.</div>
+      <div class="ap-grid"><label class="ap-wide"><span>Vendor Name</span><input class="input" data-f="name" list="v-names" autocomplete="off" value="${esc(cur.name)}"${canName ? "" : " disabled"}></label>${F.map(([k, label, wide]) => `<label class="${wide ? "ap-wide" : ""}"><span>${esc(label)}</span><input class="input" data-f="${k}" autocomplete="off" value="${esc(cur[k])}"></label>`).join("")}</div>
+      <datalist id="v-names">${vendorLib.list.filter(v => v !== cur).map(v => `<option value="${esc(v.name)}"></option>`).join("")}</datalist>
+      <div class="vl-merge" data-merge hidden></div><div class="ap-warn" data-warn></div>
       <div class="ap-actions"><div class="spacer"></div><button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok">Save</button></div></div>`;
     document.body.appendChild(ov);
-    const close = () => ov.remove();
+    const close = () => ov.remove(), okBtn = ov.querySelector('[data-act="ok"]'), warn = ov.querySelector("[data-warn]"), nameIn = ov.querySelector('[data-f="name"]');
+    const typed = () => nameIn.value.trim().replace(/\s+/g, " ");
+    const other = () => { const k = vendorNameKey(typed()); return k ? vendorLib.list.find(v => v !== cur && v.id !== cur.id && vendorNameKey(v.name) === k) || null : null; };
+    const renamed = () => canName && typed() !== cur.name;
+    nameIn.addEventListener("input", () => { const o = other(), mg = ov.querySelector("[data-merge]"); warn.textContent = "";
+      mg.hidden = !renamed() || !typed(); mg.textContent = o ? `${o.name} (${o.id}) is already in the list. Saving merges ${cur.name} into it.` : `Saving renames ${cur.name} to ${typed()} everywhere it is used.`;
+      okBtn.textContent = !renamed() ? "Save" : o ? "Merge\u2026" : "Rename\u2026"; });
     ov.querySelector('[data-act="cancel"]').addEventListener("click", close);
     ov.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
-    ov.querySelector('[data-act="ok"]').addEventListener("click", async () => {
-      const okBtn = ov.querySelector('[data-act="ok"]'); okBtn.disabled = true;
+    okBtn.addEventListener("click", async () => {
+      warn.textContent = "";
+      const edits = Object.fromEntries(F.map(([k]) => [k, ov.querySelector(`[data-f="${k}"]`).value.trim()]));
+      if(renamed()){
+        const name = typed(), tgt = other();
+        if(!vendorNameOk(name)){ warn.textContent = name ? `"${name}" can't be used as a vendor name.` : "Vendor Name is required."; return; }
+        if(imState.running){ warn.textContent = "Other changes are still being saved. Try again in a moment."; return; }
+        okBtn.disabled = true; let ok = false;
+        const pg = imProgress("Finding where this vendor is used");
+        try{ pg.set("Reading the BOMs and production processes\u2026", .3); if(vendorLib.building) await vendorLib.building; await vlEnsureScan(); if(!vlState.ready) throw new Error("the BOMs and production processes couldn't be read"); }
+        catch(e){ pg.close(); okBtn.disabled = false; warn.textContent = `Couldn't start: ${e.message}`; return; }
+        pg.close();
+        const plan = vlPlan(cur, tgt, tgt ? tgt.name : name), k = vendorNameKey(cur.name);
+        const combos = vendorLib.list.filter(v => v !== cur && v !== tgt && v.name.split(/\s*[\/;]\s*|\s+-\s+/).filter((x, i, a) => a.length > 1).some(x => vendorNameKey(x) === k));
+        ok = await vlConfirm({ src:cur, tgt, name, plan, combos, det:tgt ? vlMergeDetails(Object.assign({}, cur, edits), tgt) : null, unread:vlState.problems.length + (imState.problems || []).length });
+        if(!ok){ okBtn.disabled = false; return; }
+        close();
+        await vlRename(Object.assign({}, cur), tgt ? tgt.name : name, tgt, edits);
+        if(currentModule === "vendors" && !viewLibrary.hidden) renderVendorsPage();
+        return;
+      }
+      okBtn.disabled = true;
       try{
         if(vendorLib.building) await vendorLib.building;
         let f = null; try{ f = await readVendorMaster(); }catch(e){ f = null; }
         const list = f ? f.list : vendorLib.list.slice(), extraCols = f ? f.extraCols : vendorLib.extraCols;
         const v = list.find(x => x.id === cur.id) || vendorFind(cur.name, list);
         if(!v) throw new Error("this vendor is no longer in the file");
-        F.forEach(([k]) => v[k] = ov.querySelector(`[data-f="${k}"]`).value.trim());
-        await writeVendorMaster(list, extraCols);
+        const diff = F.filter(([k]) => String(v[k] || "") !== edits[k]).map(([k, label]) => `${label} "${v[k] || ""}" \u2192 "${edits[k]}"`).join(", ");
+        Object.assign(v, edits);
+        await writeVendorMaster(list, extraCols, null, `Vendor ${v.name} (${v.id}): ${diff || "saved with no change"}`);
         vendorLib.list = list; vendorLib.extraCols = extraCols; vendorLib.ready = true; renderVendorStatus();
         showToast(`Saved ${v.name}`, "success"); close();
         if(currentModule === "vendors") renderVendorsPage();
-      }catch(e){ okBtn.disabled = false; ov.querySelector("[data-warn]").textContent = `Couldn't save ${VENDOR_MASTER_FILE} (is it open in Excel?): ${e.message}`; }
+      }catch(e){ okBtn.disabled = false; warn.textContent = `Couldn't save ${VENDOR_MASTER_FILE} (is it open in Excel?): ${e.message}`; }
     });
-    setTimeout(() => ov.querySelector('[data-f="contact"]').focus(), 0);
+    setTimeout(() => { nameIn.focus(); nameIn.setSelectionRange(nameIn.value.length, nameIn.value.length); }, 0);
+  }
+
+  /* =========================================================
+     VENDOR MASTER LIST: what each vendor provides (Deeksha, Dec 30)
+     Items = BOM rows that name the vendor (variants worked out from their base, as in the Master Item List).
+     Services = production process steps marked Outsourced that name the vendor. A step that only buys material
+     ("... Purchase") is an item, not a service. In-house steps and work centers are never counted.
+     Worked out from the files each time; nothing here is stored in Vendor Master.xlsx.
+  ========================================================= */
+  const vlState = { proc:new Map(), dirty:new Set(), cat:null, scanning:null, phase:"", done:0, total:0, at:0, ready:false, problems:[], res:null };
+  const VL_TYPES = [["item", "Item vendor"], ["svc", "Service provider"]];
+  const vlFresh = () => vlState.ready && vlState.cat === catalogState && !vlState.dirty.size && !imState.stale && imState.files && Date.now() - vlState.at < 5 * 60 * 1000;
+  // parse a routing sheet without touching the open product's own process issues
+  function vlParseRouting(buf){ const keep = PROC_ISSUES; try{ return procParseWorkbook(XLSX.read(new Uint8Array(buf), { type:"array" })); } finally{ PROC_ISSUES = keep; } }
+  async function vlReadFolder(f){
+    const out = { folder:f.name, handle:f.handle, base:"", file:null, parsed:null, changes:[], rec:null };
+    const mine = (imState.files || []).filter(x => x.folder === f.name);
+    const varRec = mine.some(x => x.kind === "bom") ? null : mine.find(x => x.kind === "variant");
+    if(varRec){ out.rec = varRec; out.base = varRec.base; out.changes = parseVariantWorkbook(await fsReadFile(varRec.handle)).proc; return out; }
+    const secs = await findSectionFolders(f.handle);
+    const take = async (dir, dirName, all) => {
+      const xl = [];
+      for await (const [name, h] of dir.entries()){ rememberHandle(h, dir, name); if(h.kind === "file" && XL_FILE_RE.test(name) && !name.startsWith("~$") && !name.startsWith(".")) xl.push({ name, handle:h, dirHandle:dir, dirName }); }
+      xl.sort((a, b) => a.name.localeCompare(b.name));
+      let err = null;
+      for(const x of xl){
+        if(!all && mine.some(m => m.name === x.name)) continue;   // already read as this product's BOM
+        try{ const p = vlParseRouting(await fsReadFile(x.handle)); return Object.assign(x, { parsed:p }); }
+        catch(e){ if(!/step id/i.test(e.message)) err = new Error(`${x.name}: ${e.message}`); }
+      }
+      if(err) throw err;
+      return null;
+    };
+    const hit = (secs.process && await take(secs.process, secs.process.name, true)) || (secs.bom && await take(secs.bom, secs.bom.name, false)) || await take(f.handle, "", false);
+    if(hit){ out.file = hit; out.parsed = hit.parsed; }
+    return out;
+  }
+  function vlEnsureScan(){
+    if(vlState.scanning) return vlState.scanning;
+    if(!catalogState || !catalogState.folders) return Promise.resolve();
+    if(vlFresh()) return Promise.resolve();
+    vlState.scanning = (async () => {
+      const newCat = vlState.cat !== catalogState, cat = catalogState;
+      if(newCat){ vlState.ready = false; vlState.res = null; vlState.proc = new Map(); }
+      vlState.phase = "bom"; vlSync();
+      if(imState.scanning && imState.cat !== cat) await imState.scanning.catch(() => {});
+      await imEnsureScan(imState.cat !== cat);
+      const all = newCat || Date.now() - vlState.at > 5 * 60 * 1000;
+      const todo = cat.folders.filter(f => all || vlState.dirty.has(f.name) || !vlState.proc.has(f.name));
+      vlState.dirty.clear();
+      const next = all ? new Map() : new Map(vlState.proc), problems = all ? [] : vlState.problems.filter(p => !todo.some(f => p.folder === f.name));
+      vlState.phase = "proc"; vlState.done = 0; vlState.total = todo.length; vlSync();
+      let i = 0;
+      const work = async () => { while(i < todo.length){ const f = todo[i++];
+        try{ next.set(f.name, await vlReadFolder(f)); }catch(e){ problems.push({ folder:f.name, msg:e.message }); next.delete(f.name); }
+        vlState.done++; if(vlState.done % 5 === 0) vlSync(); await new Promise(r => setTimeout(r, 0)); } };
+      await Promise.all([work(), work(), work(), work()]);
+      if(cat !== catalogState) return;   // another folder was opened meanwhile
+      vlState.proc = next; vlState.problems = problems; vlState.cat = cat; vlState.at = Date.now(); vlState.ready = true; vlState.res = null;
+    })().finally(() => { vlState.scanning = null; vlState.phase = ""; vlSync(); });
+    return vlState.scanning;
+  }
+  function vlSync(){
+    const el = document.getElementById("v-sync"); if(!el) return;
+    if(vlState.scanning || vlState.phase){
+      const t = vlState.phase === "proc" ? `Reading production processes\u2026 ${vlState.done} of ${vlState.total}` : `Reading BOMs\u2026${imState.scanning ? ` ${imState.done} of ${imState.total}` : ""}`;
+      el.innerHTML = `<span class="im-st im-spin"></span>${t}`;
+      if(vlState.phase === "bom") setTimeout(() => { if(vlState.phase === "bom") vlSync(); }, 700);
+      return;
+    }
+    const r = vlState.ready ? vlCompute() : null, bad = vlState.problems.length + (imState.problems || []).length;
+    el.innerHTML = !r ? "" : (r.missing.length ? `<button class="vl-more" id="v-missing" title="Names typed in BOMs or production processes that are not in this list">${r.missing.length} name${r.missing.length === 1 ? "" : "s"} not in this list</button>` : "")
+      + (bad ? `<span title="${esc((imState.problems || []).concat(vlState.problems.map(p => p.folder + ": " + p.msg)).join("\n"))}">\u26a0 ${bad} file${bad === 1 ? "" : "s"} couldn't be read</span>` : "");
+    const mb = document.getElementById("v-missing"); if(mb) mb.addEventListener("click", vlMissingDialog);
+  }
+  // Names in a vendor cell. The whole text first, then the longest listed names in a "A / B; C, D" cell (names may hold commas).
+  function vlMatcher(list){
+    const byName = new Map(), byId = new Map(), memo = new Map();
+    list.forEach(v => { const k = vendorNameKey(v.name); if(k && !byName.has(k)) byName.set(k, v); });
+    list.forEach(v => { const k = vendorNameKey(v.id); if(k && !byId.has(k)) byId.set(k, v); });
+    const find = (t) => { const k = vendorNameKey(t); return k ? byName.get(k) || byId.get(k) || null : null; };
+    const parts = (text) => {   // [{ text, v }] and the separators between them
+      const t = String(text || "").trim(); if(!t) return [];
+      if(memo.has(t)) return memo.get(t);
+      let out; const one = find(t);
+      if(one) out = [{ text:t, v:one, sep:"" }];
+      else {
+        const tok = t.split(/(\s*[,\/;\n]\s*)/); out = [];
+        for(let i = 0; i < tok.length; i += 2){
+          if(!tok[i].trim()) continue;
+          let hit = null, j = tok.length - 1;
+          for(; j > i; j -= 2){ hit = find(tok.slice(i, j + 1).join("")); if(hit) break; }
+          if(!hit){ j = i; hit = find(tok[i]); }
+          out.push({ text:tok.slice(i, j + 1).join(""), v:hit, sep:i ? tok[i - 1] : "" }); i = j;
+        }
+        // "International Label, Delhi" when only "International Label" is listed: the comma may be part of the name, so the
+        // whole "A, B" text counts as one unlisted name instead of guessing
+        const runs = []; out.forEach(p => { const l = runs[runs.length - 1]; if(l && p.sep.includes(",")) l.push(p); else runs.push([p]); });
+        out = runs.flatMap(r => r.length > 1 && r.some(p => !p.v) ? [{ text:r.map((p, i) => (i ? p.sep : "") + p.text).join(""), v:null, sep:r[0].sep }] : r);
+        if(!out.some(p => p.v)) out = [{ text:t, v:null, sep:"" }];
+      }
+      memo.set(t, out); return out;
+    };
+    return { find, parts };
+  }
+  const vlIsPurchase = (st) => /\b(purchas\w*|procur\w*|buy|buying)\b/i.test(String(st.name || ""));
+  // "out" = done by an outside vendor, "in" = in-house, "" = not filled in
+  const vlExec = (st) => { const e = String(st.execution || "").toLowerCase(); return e.includes("outsourc") ? "out" : e.includes("house") ? "in" : ""; };
+  // the steps a product really has: its own routing sheet, or (variant) its base's with the variant's changes
+  function vlStepsOf(p, byPN){
+    if(p.parsed) return p.parsed.order.map(id => p.parsed.steps[id]);
+    if(!p.base) return [];
+    const b = byPN.get(normKey(p.base)); if(!b || !b.parsed) return [];
+    const r = resolveVariantProcess(b.parsed, p.changes); return r.order.map(id => r.steps[id]);
+  }
+  const vlPN = (folder) => { const r = catalogState && catalogState.byFolderKey ? catalogState.byFolderKey.get(normKey(folder)) : null; if(r) return r.partNumber; const f = (imState.files || []).find(x => x.folder === folder); return (f && f.product) || folder; };
+  function vlCompute(){
+    if(vlState.res && vlState.res.list === vendorLib.list && vlState.res.g === imState.graph && vlState.res.g) return vlState.res;
+    const list = vendorLib.list, M = vlMatcher(list), use = new Map(), miss = new Map(), g = imLinkGraph();
+    list.forEach(v => use.set(v, { items:new Map(), services:new Map(), products:new Map() }));
+    const prod = (u, folder, variantOf) => { let p = u.products.get(folder); if(!p) u.products.set(folder, p = { folder, pn:vlPN(folder), variantOf:"", items:[], services:[] }); if(variantOf) p.variantOf = variantOf; return p; };
+    const missing = (text, src, folder) => { if(!vendorNameOk(text)) return; const k = vendorNameKey(text); let m = miss.get(k); if(!m) miss.set(k, m = { name:text, bom:new Set(), proc:new Set() }); m[src].add(folder); };
+    const addItem = (v, folder, k, id, desc, variantOf, step) => { const u = use.get(v); let it = u.items.get(k);
+      if(!it) u.items.set(k, it = { k, id:String(id || "").trim(), desc:String(desc || "").trim(), products:new Set() });
+      it.products.add(folder); const p = prod(u, folder, variantOf);
+      const was = p.items.find(x => x.k === k); if(!was) p.items.push({ k, it, step:step || "" }); else if(!step) was.step = ""; };
+    const row = (text, folder, k, id, desc, variantOf) => { if(!k || !vendorNameOk(text)) return; M.parts(text).forEach(p => p.v ? addItem(p.v, folder, k, id, desc, variantOf) : missing(p.text, "bom", folder)); };
+    (imState.files || []).forEach(f => {
+      if(f.kind === "bom") f.items.forEach(it => { if(!it.snapshot) row(it.vendor, f.folder, imKeyOf(it.id, it.desc), it.id, it.desc, ""); });
+      else imVariantResolve(f, g.baseFile.get(normKey(f.base))).list.forEach(x => { const r = x.added ? x.it : x.rr || x.o; row(r.vendor, f.folder, x.k, r.id || (x.o && x.o.id), r.desc || (x.o && x.o.desc), f.base); });
+    });
+    const byPN = new Map(); vlState.proc.forEach(p => { byPN.set(normKey(p.folder), p); }); vlState.proc.forEach(p => { const k = normKey(vlPN(p.folder)); if(!byPN.has(k)) byPN.set(k, p); });
+    vlState.proc.forEach(p => vlStepsOf(p, byPN).forEach(st => {
+      if(isLinkStep(st)) return;   // a shared sub-assembly's steps are counted in its own product
+      const ex = vlExec(st); if(ex === "in" || !st.vendor || !vendorNameOk(st.vendor)) return;
+      M.parts(st.vendor).forEach(x => {
+        if(!x.v){ if(ex === "out") missing(x.text, "proc", p.folder); return; }   // an unlisted name on a step that isn't Outsourced is a work center
+        if(vlIsPurchase(st)){ const nm = st.outputName || st.name; addItem(x.v, p.folder, imKeyOf(st.outputCode || "", nm), st.outputCode || "", nm, p.base, st.id); return; }
+        const u = use.get(x.v), nm = st.name || st.description || st.id, k = nm.toLowerCase().replace(/\s+/g, " ").trim();
+        let s = u.services.get(k); if(!s) u.services.set(k, s = { name:nm, products:new Set() });
+        s.products.add(p.folder); prod(u, p.folder, p.base).services.push({ id:st.id, name:nm }); });
+    }));
+    const cmp = (a, b) => String(a).localeCompare(String(b), undefined, { numeric:true, sensitivity:"base" });
+    use.forEach(u => { u.plist = [...u.products.values()].sort((a, b) => cmp(a.pn, b.pn)); u.ilist = [...u.items.values()].sort((a, b) => b.products.size - a.products.size || cmp(a.desc || a.id, b.desc || b.id)); u.slist = [...u.services.values()].sort((a, b) => b.products.size - a.products.size || cmp(a.name, b.name));
+      u.type = (u.ilist.length ? "item" : "") + (u.slist.length ? "svc" : "");
+      u.hay = u.ilist.map(i => i.id + " " + i.desc).concat(u.slist.map(s => s.name), u.plist.map(p => p.pn)).join(" ").toLowerCase(); });
+    return vlState.res = { list, g, use, M, missing:[...miss.values()].sort((a, b) => cmp(a.name, b.name)) };
+  }
+  const vlItemLabel = (i) => i.desc || i.id;
+  const vlTypeText = (u) => VL_TYPES.filter(([k]) => u.type.includes(k)).map(([, l]) => l).join(" + ");
+  const vlTypeHTML = (u) => u.type ? VL_TYPES.filter(([k]) => u.type.includes(k)).map(([k, l]) => `<span class="vl-pill ${k}">${l}</span>`).join("") : `<span class="vl-none">Not used</span>`;
+  function vlProvHTML(u){
+    const line = (label, tab, names) => names.length ? `<div><span class="vl-k">${label}:</span>${names.slice(0, 3).map(esc).join(", ")}${names.length > 3 ? ` <button class="vl-more" data-vtab="${tab}">+${names.length - 3} more</button>` : ""}</div>` : "";
+    const uniq = (a) => { const seen = new Set(); return a.filter(x => { const k = x.toLowerCase(); return seen.has(k) ? false : seen.add(k); }); };   // two item numbers can share a description
+    return line("Items", "items", uniq(u.ilist.map(vlItemLabel))) + line("Services", "services", u.slist.map(s => s.name)) || `<span class="vl-none">\u2013</span>`;
+  }
+  const vlChipHTML = (p) => p.items.some(i => !i.step) ? `<button class="vl-chip" data-vopen="${esc(p.folder)}" title="Open the ${esc(p.pn)} BOM tree at this vendor's items">${esc(p.pn)}</button>`
+    : `<button class="vl-chip svc" data-vopen="${esc(p.folder)}" title="This vendor is in the production process only. Open it at the step">${esc(p.pn)} \u00b7 process</button>`;
+  function vlUsedHTML(u){
+    const n = u.plist.length; if(!n) return `<span class="hint">not in any BOM or process</span>`;
+    return u.plist.slice(0, 4).map(vlChipHTML).join("") + `<button class="vl-more" data-vtab="products">${n > 4 ? `Show all ${n} products` : `${n} product${n === 1 ? "" : "s"}`}</button>`;
+  }
+  // open the product where the vendor appears: at the item's row in the BOM tree, or at the step in the production process
+  let vendorFocus = null;
+  // a product was opened: read it again for the vendor list afterwards, and forget the last vendor's highlight
+  function vlProductOpened(folder){ vlState.dirty.add(folder); vendorFocus = null; const b = document.getElementById("vf-bar"); if(b) b.hidden = true; }
+  async function vlOpen(vid, folder, o, panel){
+    const v = vendorLib.list.find(x => x.id === vid); if(!v) return;
+    o = o || {};
+    if(!o.key && !o.step && vlState.ready){ const p = vlCompute().use.get(v).products.get(folder); if(p){ const it = p.items.find(i => !i.step); if(it) o.key = it.k; else o.step = (p.items[0] || {}).step || (p.services[0] || {}).id; } }
+    const f = catalogState && catalogState.folders.find(x => x.name === folder); if(!f){ showToast("Couldn't find that product's folder", "error"); return; }
+    imReturn = { vendor:{ vid, panel:panel || null } };
+    await openOtherProduct(folder);
+    if(currentProductName !== folder) return;
+    vendorFocus = { folder, name:v.name, M:vlMatcher(vendorLib.list), id:v.id };
+    const b = document.getElementById("btn-back"); if(b){ b.innerHTML = "&larr; Vendor Master List"; b.title = "Back to the Vendor Master List"; }
+    if(o.step){ vfShow(null); await vlGoToStep(folder, o.step); } else vfShow(o.key || "");
+  }
+  const vfOn = () => vendorFocus && vendorFocus.folder === currentProductName;
+  const vfHit = (n) => !!(vfOn() && !n._linked && n.vendor && !isVariantDeleted(n) && vendorFocus.M.parts(n.vendor).some(p => p.v && p.v.id === vendorFocus.id));
+  function vfNodes(){ const out = []; if(currentBOM) (function walk(ns, path){ (ns || []).forEach(n => { if(isVariantDeleted(n)) return; if(vfHit(n)) out.push({ n, path }); walk(n.children, path.concat(n)); }); })(currentBOM.tree, []); return out; }
+  // key: select this item; null: only mark the rows (the process tab is about to open)
+  function vfShow(key){
+    let bar = document.getElementById("vf-bar");
+    if(!bar){ bar = document.createElement("div"); bar.id = "vf-bar"; treeRootEl.parentNode.insertBefore(bar, treeRootEl); }
+    const hits = vfOn() ? vfNodes() : [];
+    bar.hidden = !hits.length; if(!hits.length){ if(key != null) showToast(`${vendorFocus ? vendorFocus.name : "This vendor"} isn't on any row of this BOM now.`); return; }
+    hits.forEach(h => h.path.forEach(p => p.expanded = true));
+    let at = key ? Math.max(0, hits.findIndex(h => imKeyOf(h.n.itemNumber, h.n.description) === key)) : 0;
+    const go = () => { selectedId = hits[at].n.id; renderTree(); renderDetail(); const r = treeRootEl.querySelector(`.tree-row[data-id="${CSS.escape(String(selectedId))}"]`); if(r) r.scrollIntoView({ block:"center" });
+      bar.querySelector("span").textContent = `${vendorFocus.name}: item ${at + 1} of ${hits.length}`; };
+    bar.innerHTML = `<span></span>${hits.length > 1 ? `<button class="btn btn-sm" data-vf="next">Next item</button>` : ""}<button class="btn btn-sm" data-vf="off">Clear</button>`;
+    bar.onclick = (e) => { const b = e.target.closest("[data-vf]"); if(!b) return;
+      if(b.dataset.vf === "off"){ vendorFocus = null; bar.hidden = true; renderTree(); return; }
+      const now = vfNodes(); if(!now.length){ bar.hidden = true; return; } hits.splice(0, hits.length, ...now); hits.forEach(h => h.path.forEach(p => p.expanded = true)); at = (at + 1) % hits.length; go(); };
+    go();
+  }
+  async function vlGoToStep(folder, step){
+    const btn = document.querySelector('.tab-btn[data-tab="process"]'); if(!btn) return; btn.click();
+    for(let i = 0; i < 80; i++){ await new Promise(r => setTimeout(r, 120)); if(currentProductName !== folder) return; if(PROC_STEPS[step] && PROC_LAYOUT[step]) break; }
+    if(!PROC_STEPS[step] || !PROC_LAYOUT[step]) return;
+    await new Promise(r => setTimeout(r, 120));   // after the first zoom to fit
+    selectProcessStep(step); scrollToProcessStep(step);
+  }
+  // Everything one vendor provides: every product, every item, every service
+  function vlDialog(vid, st){
+    const v = vendorLib.list.find(x => x.id === vid); if(!v) return;
+    const u = vlCompute().use.get(v); st = Object.assign({ tab:"products", q:"", top:0 }, st);
+    const ov = document.createElement("div"); ov.className = "ap-overlay";
+    const tabs = [["products", "Products", u.plist.length], ["items", "Items", u.ilist.length], ["services", "Services", u.slist.length]];
+    ov.innerHTML = `<div class="ap-modal vl-modal" role="dialog" aria-label="${esc(v.name)}"><h3>${esc(v.name)}</h3><div class="ap-sub">${esc(v.id)} &nbsp; ${vlTypeHTML(u)}</div>
+      <div class="vl-bar"><div class="vl-seg">${tabs.map(([k, l, n]) => `<button data-t="${k}">${l} (${n})</button>`).join("")}</div><input class="input" type="search" placeholder="Search&hellip;" value="${esc(st.q)}"></div>
+      <div class="vl-body"></div><div class="ap-actions"><span class="hint" style="margin:0;">Click a product or item to open its BOM tree, or a service to open the production process.</span><div class="spacer"></div><button class="btn" data-close>Close</button></div></div>`;
+    document.body.appendChild(ov);
+    const body = ov.querySelector(".vl-body"), inp = ov.querySelector("input");
+    const has = (s) => { s = s.toLowerCase(); return st.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => s.includes(w)); };
+    const pchips = (set, key, stepOf) => [...set].map(fd => u.products.get(fd)).sort((a, b) => a.pn.localeCompare(b.pn, undefined, { numeric:true })).map(p => { const s = stepOf(p); return `<button class="vl-chip${s ? " svc" : ""}" data-vopen="${esc(p.folder)}"${s ? ` data-step="${esc(s)}"` : ` data-key="${esc(key)}"`}>${esc(p.pn)}</button>`; }).join("");
+    const draw = () => {
+      ov.querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === st.tab));
+      const desc = (p) => { const c = catalogState && catalogState.byFolderKey ? catalogState.byFolderKey.get(normKey(p.folder)) : null; return c ? c.description : ""; };
+      let rows = "";
+      if(st.tab === "products") rows = `<tr><th>Product</th><th>Description</th><th>Provided for this product</th></tr>` + u.plist.filter(p => has([p.pn, desc(p)].concat(p.items.map(i => i.it.id + " " + i.it.desc), p.services.map(s => s.name)).join(" "))).map(p =>
+        `<tr><td>${vlChipHTML(p)}${p.variantOf ? `<div class="hint" style="margin:0;font-size:11px;">variant of ${esc(p.variantOf)}</div>` : ""}</td><td>${esc(desc(p))}</td><td>${p.items.map(i => `<button class="vl-chip${i.step ? " svc" : ""}" data-vopen="${esc(p.folder)}"${i.step ? ` data-step="${esc(i.step)}"` : ` data-key="${esc(i.k)}"`} title="${esc(i.it.id)}">${esc(vlItemLabel(i.it))}</button>`).join("")}${p.services.map(s => `<button class="vl-chip svc" data-vopen="${esc(p.folder)}" data-step="${esc(s.id)}" title="Step ${esc(s.id)}">${esc(s.name)}</button>`).join("")}</td></tr>`).join("");
+      else if(st.tab === "items") rows = `<tr><th>Item Number</th><th>Item</th><th>Products</th></tr>` + u.ilist.filter(i => has([i.id, i.desc].concat([...i.products].map(vlPN)).join(" "))).map(i => `<tr><td class="mono">${esc(i.id)}</td><td>${esc(i.desc)}</td><td>${pchips(i.products, i.k, p => (p.items.find(x => x.k === i.k) || {}).step)}</td></tr>`).join("");
+      else rows = `<tr><th>Service</th><th>Products</th></tr>` + u.slist.filter(s => has([s.name].concat([...s.products].map(vlPN)).join(" "))).map(s => `<tr><td>${esc(s.name)}</td><td>${pchips(s.products, "", p => (p.services.find(x => x.name.toLowerCase().replace(/\s+/g, " ").trim() === s.name.toLowerCase().replace(/\s+/g, " ").trim()) || {}).id)}</td></tr>`).join("");
+      body.innerHTML = `<table>${rows}</table>${/<td/.test(rows) ? "" : `<div class="hint" style="padding:14px;">${st.q ? "Nothing matches." : "None."}</div>`}`;
+    };
+    draw(); body.scrollTop = st.top;
+    const close = () => ov.remove();
+    inp.addEventListener("input", () => { st.q = inp.value; draw(); });
+    ov.addEventListener("keydown", e => { if(e.key === "Escape") close(); });
+    ov.addEventListener("click", e => {
+      if(e.target === ov || e.target.closest("[data-close]")) return close();
+      const t = e.target.closest("[data-t]"); if(t){ st.tab = t.dataset.t; draw(); body.scrollTop = 0; return; }
+      const o = e.target.closest("[data-vopen]"); if(o){ st.top = body.scrollTop; close(); vlOpen(vid, o.dataset.vopen, { key:o.dataset.key, step:o.dataset.step }, st); }
+    });
+    inp.focus();
+  }
+  function vlMissingDialog(){
+    const r = vlCompute(), ov = document.createElement("div"); ov.className = "ap-overlay";
+    const names = (set) => { const a = [...set].map(vlPN).sort(); return a.slice(0, 6).map(esc).join(", ") + (a.length > 6 ? ` <span title="${esc(a.join(", "))}">+${a.length - 6} more</span>` : ""); };
+    ov.innerHTML = `<div class="ap-modal vl-modal" role="dialog"><h3>Names not in the Vendor Master List</h3><div class="ap-sub">These names are typed in BOMs or on Outsourced production steps, but no vendor in the list has that name, so what they provide isn't shown. If it is another spelling of a listed vendor, add it, then click it in the list and type the right vendor's name to merge the two.</div>
+      <div class="vl-body"><table><tr><th>Name</th><th>In BOMs of</th><th>In production processes of</th><th></th></tr>${r.missing.map((m, i) => `<tr><td><b>${esc(m.name)}</b></td><td>${names(m.bom)}</td><td>${names(m.proc)}</td><td>${imCanEdit() ? `<button class="btn btn-sm" data-add="${i}">Add vendor</button>` : ""}</td></tr>`).join("")}</table></div>
+      <div class="ap-actions"><div class="spacer"></div><button class="btn" data-close>Close</button></div></div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener("keydown", e => { if(e.key === "Escape") ov.remove(); });
+    ov.addEventListener("click", async e => { if(e.target === ov || e.target.closest("[data-close]")) return ov.remove();
+      const b = e.target.closest("[data-add]"); if(!b) return; const v = await openAddVendorDialog(r.missing[Number(b.dataset.add)].name);
+      if(v){ b.replaceWith(Object.assign(document.createElement("span"), { className:"vl-none", textContent:"Added" })); if(currentModule === "vendors") renderVendorsPage(); } });
+    ov.querySelector("[data-close]").focus();
+  }
+  // Export: a copy of Vendor Master.xlsx with the page's worked-out columns added. The file itself is not changed.
+  async function vlExport(btn){
+    if(imDownloadBlocked()) return;
+    const label = btn.textContent; btn.disabled = true; btn.textContent = "Preparing\u2026";
+    try{
+      const h = await vendorMasterHandle(false); if(!h){ showToast(`${VENDOR_MASTER_FILE} isn't in its folder yet.`, "error"); return; }
+      await vlEnsureScan(); if(!vlState.ready) throw new Error("the BOMs and production processes couldn't be read");
+      const r = vlCompute(), wb = new ExcelJS.Workbook(); await loadXlsx(wb, await fsReadFile(h));
+      const ws = wb.getWorksheet("Vendors") || wb.worksheets[0]; let hr = 0;
+      for(let i = 1; i <= Math.min(20, ws.rowCount) && !hr; i++) ws.getRow(i).eachCell(c => { if(/^vendor\s*name$/i.test(imCellStr(c.value))) hr = i; });
+      if(!hr) throw new Error("no Vendor Name column found");
+      const col = {}; let last = 0; ws.getRow(hr).eachCell((c, i) => { col[imCellStr(c.value).toLowerCase()] = i; last = i; });
+      const need = (name, w) => { const k = name.toLowerCase(); if(!col[k]){ col[k] = ++last; const c = ws.getCell(hr, last), s = ws.getCell(hr, col["vendor name"]); c.value = name; if(s.style) c.style = JSON.parse(JSON.stringify(s.style)); ws.getColumn(last).width = w; } return col[k]; };
+      const ct = need("Vendor Type", 28), ci = need("Items Provided", 60), cs = need("Services Provided", 50), cu = need("Used In", 40);
+      const cut = (t) => t.length > 32000 ? t.slice(0, 32000) + "\u2026" : t;
+      for(let i = hr + 1; i <= ws.rowCount; i++){ const v = r.M.find(imCellStr(ws.getCell(i, col["vendor name"]).value)); if(!v) continue; const u = r.use.get(v);
+        ws.getCell(i, ct).value = vlTypeText(u) || "Not used"; ws.getCell(i, ci).value = cut(u.ilist.map(vlItemLabel).join("; ")) || null; ws.getCell(i, cs).value = cut(u.slist.map(s => s.name).join("; ")) || null; ws.getCell(i, cu).value = cut(u.plist.map(p => p.pn).join(", ")) || null; }
+      if(ws.autoFilter) ws.autoFilter = { from:{ row:hr, column:1 }, to:{ row:hr, column:last } };
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()], { type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+      a.download = `Vendor Master - ${imStampNow().slice(0, 10)}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      showToast(`Exported "${a.download}".`);
+    }catch(e){ showToast(`Couldn't export the Vendor Master: ${e.message}`, "error"); }
+    finally{ btn.disabled = false; btn.textContent = label; }
+  }
+
+  /* ---------- Rename a vendor, or merge it into another (Deeksha, Dec 30: "like we have for item master") ----------
+     Changes the name in every BOM, variant file, production process, the Item Master and the Vendor Master.
+     All or nothing: if any file can't be saved, the files already changed are put back. */
+  // new text for one vendor cell; the other vendors in a shared cell stay as they are
+  function vlSwap(M, text, src, name){
+    const t = String(text == null ? "" : text).trim(); if(!t) return t;
+    const parts = M.parts(t); if(!parts.some(p => p.v === src)) return t;
+    if(parts.length === 1) return name;
+    const out = [], seen = new Set();
+    parts.forEach(p => { const x = p.v === src ? name : p.text, k = vendorNameKey(x); if(seen.has(k)) return; seen.add(k); out.push((out.length ? p.sep : "") + x); });
+    return out.join("");
+  }
+  function vlNewId(M, text, id, src, tgt){   // only a merge changes the Vendor ID; notes typed in an ID cell are left alone
+    if(!tgt) return id; const cur = String(id || "").trim(), parts = M.parts(text); if(!parts.some(p => p.v === src)) return id;
+    if(cur && src.id && vendorNameKey(cur) === vendorNameKey(src.id)) return tgt.id;
+    return parts.length === 1 && parts[0].v === src && (!cur || vendorIdOk(cur)) ? tgt.id : id;
+  }
+  function vlPlan(src, tgt, name){
+    const M = vlMatcher(vendorLib.list), files = new Map();
+    const hit = (t) => !!t && vlSwap(M, t, src, name) !== String(t).trim();
+    const add = (key, o, n) => { if(!n) return; const x = files.get(key); if(x) x.rows += n; else files.set(key, Object.assign(o, { rows:n })); };
+    (imState.files || []).forEach(rec => add(rec.handle, { rec, what:rec.kind === "variant" ? "Variant" : "BOM", folder:rec.folder, name:rec.name, dirName:rec.dirName, handle:rec.handle, dirHandle:rec.dirHandle }, rec.items.filter(it => !it.snapshot && hit(it.vendor)).length));
+    vlState.proc.forEach(p => {
+      if(p.file) add(p.file.handle, { proc:p, what:"Production process", folder:p.folder, name:p.file.name, dirName:p.file.dirName, handle:p.file.handle, dirHandle:p.file.dirHandle }, p.parsed.order.filter(id => hit(p.parsed.steps[id].vendor)).length);
+      else if(p.rec) add(p.rec.handle, { rec:p.rec, what:"Variant", folder:p.folder, name:p.rec.name, dirName:p.rec.dirName, handle:p.rec.handle, dirHandle:p.rec.dirHandle }, p.changes.filter(c => hit(c.vendor)).length);
+    });
+    let items = 0; itemLib.map.forEach(e => { if(hit(e.vendor)) items++; });
+    return { M, files:[...files.values()].sort((a, b) => a.folder.localeCompare(b.folder, undefined, { numeric:true })), items };
+  }
+  const VL_DETAILS = [["contact", "Contact Person"], ["phone", "Phone"], ["email", "Email"], ["city", "City"], ["notes", "Notes"]];
+  // merge: blanks on the kept vendor are filled; a detail that differs is added to its Notes
+  function vlMergeDetails(src, tgt){
+    const out = Object.assign({}, tgt, { extra:Object.assign({}, tgt.extra) }), filled = [], noted = [];
+    VL_DETAILS.concat(Object.keys(src.extra || {}).map(k => ["x:" + k, k])).forEach(([f, label]) => {
+      const x = f.startsWith("x:"), a = String((x ? src.extra[label] : src[f]) || "").trim(), b = String((x ? out.extra[label] : tgt[f]) || "").trim();
+      if(!a || a.toLowerCase() === b.toLowerCase()) return;
+      if(!b){ if(x) out.extra[label] = a; else out[f] = a; filled.push(`${label}: ${a}`); } else noted.push(`${label}: ${a}`); });
+    if(noted.length) out.notes = [out.notes, `From ${src.name}: ${noted.join("; ")}`].filter(Boolean).join(" | ");
+    return { out, filled, noted };
+  }
+  function vlConfirm(o){
+    return new Promise(resolve => {
+      const ov = document.createElement("div"); ov.className = "ap-overlay"; const n = o.plan.files.length;
+      ov.innerHTML = `<div class="ap-modal" role="dialog" style="width:min(680px,100%);"><h3>${o.tgt ? `Merge ${esc(o.src.name)} into ${esc(o.tgt.name)}?` : `Rename ${esc(o.src.name)} to ${esc(o.name)}?`}</h3>
+        <div class="vl-note">${n ? `The name changes in <b>${n} file${n === 1 ? "" : "s"}</b> and ${o.plan.items} Item Master row${o.plan.items === 1 ? "" : "s"}.` : `No BOM or production process uses this name${o.plan.items ? `; ${o.plan.items} Item Master row${o.plan.items === 1 ? "" : "s"} will change` : ""}.`} ${o.tgt ? `<b>${esc(o.src.name)}</b> (${esc(o.src.id)}) then leaves the Vendor Master and <b>${esc(o.tgt.name)}</b> (${esc(o.tgt.id)}) stays.` : ""} Every file is backed up first.</div>
+        ${o.det && o.det.filled.length ? `<div class="vl-note">Added to ${esc(o.tgt.name)}: ${esc(o.det.filled.join("; "))}</div>` : ""}${o.det && o.det.noted.length ? `<div class="vl-note">${esc(o.tgt.name)} already has different details, so these go into its Notes: ${esc(o.det.noted.join("; "))}</div>` : ""}
+        ${o.combos.length ? `<div class="vl-note warn">These list entries hold several names in one and stay as they are: ${o.combos.slice(0, 6).map(v => esc(v.name)).join(" &nbsp;|&nbsp; ")}${o.combos.length > 6 ? ` and ${o.combos.length - 6} more` : ""}</div>` : ""}
+        ${o.unread ? `<div class="vl-note warn">\u26a0 ${o.unread} file${o.unread === 1 ? "" : "s"} couldn't be read, so the old name may stay in ${o.unread === 1 ? "it" : "them"}.</div>` : ""}
+        ${n ? `<div class="vl-files"><table><thead><tr><th>Product</th><th>Type</th><th>File</th><th class="n">Rows</th></tr></thead><tbody>${o.plan.files.map(f => `<tr><td>${esc(vlPN(f.folder))}</td><td>${f.what}</td><td>${esc(f.name)}</td><td class="n">${f.rows}</td></tr>`).join("")}</tbody></table></div>` : ""}
+        <div class="ap-actions"><div class="spacer"></div><button class="btn" data-a="0">Cancel</button><button class="btn btn-accent" data-a="1">${o.tgt ? "Merge" : "Rename"}</button></div></div>`;
+      document.body.appendChild(ov);
+      const done = (v) => { ov.remove(); resolve(v); };
+      ov.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if(b) done(b.dataset.a === "1"); else if(e.target === ov) done(false); });
+      ov.addEventListener("keydown", e => { if(e.key === "Escape") done(false); });
+      ov.querySelector('[data-a="0"]').focus();
+    });
+  }
+  async function vlWrite(dir, handle, buf){ const wasHeld = !!(dir && dir.id && held.has(dir.id)); try{ await fsWriteFile(handle, buf); } finally{ if(dir && dir._drive && !wasHeld && held.has(dir.id)) lockRelease(dir); } }
+  // change the vendor cells of one file; returns how many rows changed
+  function vlApplyWb(wb, f, M, src, tgt, name){
+    let n = 0;
+    const cell = (ws, r, cv, ci) => { const c = ws.getCell(r, cv), t = imCellStr(c.value); if(!t) return; const nt = vlSwap(M, t, src, name); let ch = false;
+      if(nt !== t){ c.value = nt; ch = true; }
+      if(ci){ const d = ws.getCell(r, ci), id = imCellStr(d.value), ni = vlNewId(M, t, id, src, tgt); if(ni !== id){ d.value = ni; ch = true; } }
+      if(ch) n++; };
+    if(f.what === "Production process"){
+      const ws = wb.getWorksheet(f.proc.parsed.sheetName) || wb.worksheets[0]; let hdr = 0;
+      for(let r = 1; r <= Math.min(ws.rowCount, 40) && !hdr; r++) ws.getRow(r).eachCell(c => { if(procNormHeader(cellText(c.value)) === "step id") hdr = r; });
+      if(!hdr) throw new Error("couldn't find the Step ID header row");
+      const heads = []; ws.getRow(hdr).eachCell({ includeEmpty:true }, (c, i) => { heads[i - 1] = cellText(c.value); }); for(let i = 0; i < heads.length; i++) heads[i] = heads[i] || "";
+      const cv = procMatchColumns(heads).vendor; if(cv === undefined) throw new Error("couldn't find the vendor column");
+      for(let r = hdr + 1; r <= ws.rowCount; r++){ const c = ws.getCell(r, cv + 1); if(!c.isMerged || c.master === c) cell(ws, r, cv + 1, 0); }
+    } else if(f.rec.kind === "variant"){
+      const sheet = (nm, vh, ih) => { const ws = wb.getWorksheet(nm); if(!ws) return; let hr = 0, cv = 0, ci = 0;
+        for(let r = 1; r <= Math.min(10, ws.rowCount) && !hr; r++) ws.getRow(r).eachCell(c => { if(normKey(imCellStr(c.value)) === "change") hr = r; });
+        if(!hr) return; ws.getRow(hr).eachCell((c, i) => { const k = normKey(imCellStr(c.value)); if(k === normKey(vh)) cv = i; else if(ih && k === normKey(ih)) ci = i; });
+        if(cv) for(let r = hr + 1; r <= ws.rowCount; r++) cell(ws, r, cv, ci); };
+      sheet("BOM Changes", "Vendor", "Vendor ID"); sheet("Process Changes", "Work Center / Vendor", "");
+    } else {
+      const ws = wb.worksheets[0];
+      for(let r = IM_BOM_HEADER_ROW + 1; imCellStr(ws.getCell(r, 1).value); r++) if(!/^\u21b3/.test(imCellStr(ws.getCell(r, IM_BOM_COL.link).value))) cell(ws, r, IM_BOM_COL.vendor, IM_BOM_COL.vendorId);
+    }
+    return n;
+  }
+  // Returns true when saved. edits = contact details typed in the same dialog.
+  async function vlRename(src0, name, tgt0, edits){
+    const pg = imProgress(tgt0 ? "Merging vendors" : "Renaming vendor");
+    const done = [], detail = [], op = bkStart(tgt0 ? `Merge vendor ${src0.name} (${src0.id}) into ${tgt0.name} (${tgt0.id})` : `Rename vendor ${src0.name} to ${name}`); let plan, failed = "", src, tgt;
+    const verb = tgt0 ? `Merge ${src0.name} into ${tgt0.name}` : `Rename ${src0.name} to ${name}`;
+    imState.running = true;
+    try{
+      pg.set("Reading the BOMs and production processes\u2026", 0);
+      if(itemLib.building) await itemLib.building; if(vendorLib.building) await vendorLib.building;
+      await vlEnsureScan(); if(!vlState.ready) throw new Error("the BOMs and production processes couldn't be read");
+      // the masters as they are in the files now (Excel edits win)
+      const vf = await readVendorMaster(); if(!vf) throw new Error(`${VENDOR_MASTER_FILE} wasn't found`);
+      src = vf.list.find(v => vendorNameKey(v.name) === vendorNameKey(src0.name)); tgt = tgt0 ? vf.list.find(v => vendorNameKey(v.name) === vendorNameKey(tgt0.name)) : null;
+      if(!src || (tgt0 && !tgt)) throw new Error(`${VENDOR_MASTER_FILE} was changed since it was read. Click Refresh and try again`);
+      if(!tgt0 && vf.list.some(v => v !== src && vendorNameKey(v.name) === vendorNameKey(name))) throw new Error(`"${name}" was just added to ${VENDOR_MASTER_FILE}. Click Refresh, then merge`);
+      vendorLib.list = vf.list; vendorLib.extraCols = vf.extraCols; vlState.res = null;
+      Object.assign(src, edits || {});
+      plan = vlPlan(src, tgt, name);
+      const xls = plan.files.filter(f => !/\.(xlsx|xlsm)$/i.test(f.name));
+      if(xls.length) throw new Error(`${xls[0].folder}/${xls[0].name} is an old .xls file, which the app can't change. Save it as .xlsx in Excel first`);
+      for(let i = 0; i < plan.files.length; i++){ const f = plan.files[i];
+        pg.set(`Updating files: ${i + 1} of ${plan.files.length} (${f.folder})`, i / (plan.files.length + 2));
+        try{
+          const buf = await fsReadFile(f.handle), wb = new ExcelJS.Workbook(); await loadXlsx(wb, buf);
+          const n = vlApplyWb(wb, f, plan.M, src, tgt, name); if(!n) continue;
+          const out = await wb.xlsx.writeBuffer(); done.push({ f, buf, log:bkRecName(f) }); await bkSave(op, { name:bkRecName(f), handle:f.handle, buf, write:() => vlWrite(f.dirHandle, f.handle, out) });
+          detail.push({ folder:f.folder, name:(f.dirName ? f.dirName + " / " : "") + f.name, kind:f.what === "Variant" ? "variant" : "bom", rows:n, refs:0 });
+        }catch(e){ throw new Error(`${f.folder}/${f.name}: ${e.message}`); }
+      }
+      pg.set(`Saving ${ITEM_MASTER_FILE}\u2026`, plan.files.length / (plan.files.length + 2));
+      const ih = await itemMasterHandle(false); let m = null, items = 0;
+      if(ih){ const buf = await fsReadFile(ih); m = await readItemMaster();
+        if(m){ m.forEach(e => { const nt = vlSwap(plan.M, e.vendor, src, name), ni = vlNewId(plan.M, e.vendor, e.vendorId, src, tgt); if(nt !== String(e.vendor || "").trim() || (ni || "") !== (e.vendorId || "")){ e.vendor = nt; e.vendorId = ni; items++; } });
+          if(items){ done.push({ f:{ folder:"", name:ITEM_MASTER_FILE, handle:ih, dirHandle:null }, buf, log:ITEM_MASTER_FILE }); await writeItemMaster(m, op); } } }
+      pg.set(`Saving ${VENDOR_MASTER_FILE}\u2026`, .97);
+      const vh = await vendorMasterHandle(false), vbuf = await fsReadFile(vh); done.push({ f:{ folder:"", name:VENDOR_MASTER_FILE, handle:vh, dirHandle:null }, buf:vbuf, log:VENDOR_MASTER_FILE });
+      let list = vf.list;
+      if(tgt){ const t = vlMergeDetails(src, tgt).out; t.products = new Set([...tgt.products, ...src.products]); list = list.filter(v => v !== src).map(v => v === tgt ? t : v); }
+      else src.name = name;
+      await writeVendorMaster(list, vf.extraCols, op);
+      vendorLib.list = list; if(m && items) itemLib.map = m;
+      bkFinish(op, `${detail.map(d => `${d.folder}/${d.name} (${d.rows} row${d.rows === 1 ? "" : "s"})`).join("; ") || "Not in any BOM or process"}. ${ITEM_MASTER_FILE}: ${items} row${items === 1 ? "" : "s"}.`);
+      imToastCard(tgt ? `Merged ${src0.name} into ${tgt.name}` : `Renamed ${src0.name} to ${name}`, detail, `${ITEM_MASTER_FILE}: ${items} row${items === 1 ? "" : "s"} updated. ${VENDOR_MASTER_FILE}: ${tgt ? `${src0.name} removed` : "name updated"}`, false, "file");
+    }catch(err){
+      console.error(err); failed = err.message;
+      const stuck = [];
+      for(let i = done.length - 1; i >= 0; i--){ const d = done[i]; pg.set(`Putting files back: ${done.length - i} of ${done.length}`, 1 - i / done.length); 
+        try{ const now = new Uint8Array(await fsReadFile(d.f.handle)), was = new Uint8Array(d.buf); if(now.length === was.length && now.every((x, k) => x === was[k])) continue; }catch(e){}   // never changed
+        const lf = op.files.find(x => x.name === d.log);
+        try{ await vlWrite(d.f.dirHandle, d.f.handle, d.buf); if(lf) lf.state = "PUT BACK as it was before"; }
+        catch(e){ let nm = lf && lf.copy; if(!nm) try{ nm = await imBackupCopy(d.log, d.buf); }catch(_){}
+          if(lf){ lf.state = "NOT PUT BACK, it still has the change"; lf.note = e.message; } stuck.push(nm || d.log); } }
+      try{ const f = await readVendorMaster(); if(f){ vendorLib.list = f.list; vendorLib.extraCols = f.extraCols; } }catch(e){}
+      const back = stuck.length ? `These files could not be put back; copy them back from the "${IM_BACKUP_FOLDER} / ${imState.stamp}" folder: ${stuck.join(", ")}` : "Nothing was changed.";
+      bkFinish(op, `STOPPED. ${failed}. ${back}`, true);
+      imToastCard(`${verb}: not done`, [], `${failed}. ${back}`, true, "file");
+    }
+    // read the changed files again so the page shows what is in them
+    for(const d of done){ try{ if(d.f.rec) await imIndexFile(d.f.rec); }catch(e){} if(d.f.folder) vlState.dirty.add(d.f.folder); }
+    imState.graph = null; vlState.res = null; imState.running = false;
+    try{ await vlEnsureScan(); }catch(e){}
+    pg.close(); renderVendorStatus(); updateItemSuggest(); renderItemLibStatus();
+    return !failed;
   }
 
   /* ---------- Stores & Inventory ---------- */
@@ -9512,7 +10028,7 @@
     return v;
   }
   const imCellStr = (v) => String(imCellVal(v)).trim();
-  const imState = { files:null, scanning:null, done:0, total:0, at:0, stale:false, problems:[], stamp:"", backupDir:null, backedUp:new Set(), log:[], queue:[], running:false, status:new Map() };
+  const imState = { files:null, scanning:null, done:0, total:0, at:0, stale:false, problems:[], stamp:"", backupDir:null, log:[], queue:[], running:false, status:new Map() };
 
   // Which rows of a BOM / variant workbook hold items (fast read with SheetJS)
   function imIndexWorkbook(buf, folderName){
@@ -9574,6 +10090,7 @@
   function imEnsureScan(force){
     if(imState.scanning) return imState.scanning;
     if(imState.files && !force && !imState.stale && Date.now() - imState.at < 5 * 60 * 1000) return Promise.resolve(imState.files);
+    imState.cat = catalogState;
     imState.scanning = (async () => {
       const folders = catalogState && catalogState.folders ? catalogState.folders.slice() : [];
       const files = [], problems = [];
@@ -9692,7 +10209,7 @@
       [...e.products].forEach(pn => { if(vpn.has(normKey(pn)) && !keep.has(normKey(pn))){ e.products.delete(pn); changed++; } }); });
     imState.usedSynced = true;
     if(changed && imState.writeAfterSync){ imState.writeAfterSync = false;
-      writeItemMaster(itemLib.map).catch(err => showToast("Couldn't update the Used In column in " + ITEM_MASTER_FILE + ": " + err.message, "error")); }
+      writeItemMaster(itemLib.map, null, "Used In column refreshed after the rebuild").catch(err => showToast("Couldn't update the Used In column in " + ITEM_MASTER_FILE + ": " + err.message, "error")); }
     return changed;
   }
   function imStocked(g, k){ const e = itemLib.map.get(k); return skuVal(e ? e.sku : (g.info.get(k) || {}).sku) === "Y"; }
@@ -10055,7 +10572,7 @@
     return { found, missing:"" };
   }
   // Vendor Master "Used In" for the vendors and products an edit touched (file re-read first, Excel edits win)
-  async function imVendorMasterSync(products, vendors){
+  async function imVendorMasterSync(products, vendors, op){
     if(vendorLib.building) await vendorLib.building;
     const h = await vendorMasterHandle(false), f = h ? await readVendorMaster() : null;
     const list = f ? f.list : vendorLib.list.slice(), extraCols = f ? f.extraCols : vendorLib.extraCols, before = vendorSig(list);
@@ -10072,7 +10589,7 @@
       touched.forEach(v => { [...v.products].filter(p => normKey(p) === normKey(pn)).forEach(p => v.products.delete(p)); if(has.has(v)) v.products.add(pn); });
     });
     const changed = vendorSig(list) !== before;
-    if(changed){ if(h) await imBackupCopy("vendors", VENDOR_MASTER_FILE, await fsReadFile(h)); await writeVendorMaster(list, extraCols); }
+    if(changed) await writeVendorMaster(list, extraCols, op);
     vendorLib.list = list; vendorLib.extraCols = extraCols; vendorLib.ready = true; renderVendorStatus();
     return changed;
   }
@@ -10142,9 +10659,9 @@
   }
   // Deeksha, Dec 30: set the unit on just these Used in rows (base BOM rows and variant rows of their own), then Item Master.
   // A variant row that takes the item unchanged from its base follows the base, so it is never written on its own.
-  const imSetUomRows = (rows, key, unit) => imSetRowFields(rows, key, { uom:unit });
+  const imSetUomRows = (rows, key, unit, op) => imSetRowFields(rows, key, { uom:unit }, null, op);
   // set = { uom } or { vendor, vendorId }. masterOk (optional): asked after the BOMs are saved, says whether Item Master takes the value too
-  async function imSetRowFields(rows, key, set, masterOk){
+  async function imSetRowFields(rows, key, set, masterOk, op){
     const main = Object.keys(set)[0];
     const byFile = new Map(); rows.forEach(u => { const r = u.rec; if(!byFile.has(r)) byFile.set(r, []); byFile.get(r).push(u); });
     const detail = [], errors = [];
@@ -10166,10 +10683,8 @@
             if(imKeyOf(id, desc) !== key) throw new Error("this BOM was changed since it was read. Click Refresh and try again");
             Object.entries(set).forEach(([f, v]) => imSetText(ws.getCell(u.row, IM_BOM_COL[f]), v)); n++; });
         }
-        await imBackupCopy("f:" + rec.folder + "/" + rec.dirName + "/" + rec.name, `${rec.folder} - ${rec.dirName ? rec.dirName + " - " : ""}${rec.name}`, buf);
-        const d = rec.dirHandle, wasHeld = !!(d && d.id && held.has(d.id));
         const out = await wb.xlsx.writeBuffer();
-        try{ await fsWriteFile(rec.handle, out); } finally{ if(d && d._drive && !wasHeld && held.has(d.id)) lockRelease(d); }
+        await bkSaveRec(op, rec, buf, out);
         await imIndexFile(rec, out);
         detail.push({ folder:rec.folder, name:(rec.dirName ? rec.dirName + " / " : "") + rec.name, kind:rec.kind, rows:n, refs:0 });
       }catch(err){ errors.push(`${rec.product || rec.folder}: ${err.message}`); }
@@ -10179,19 +10694,17 @@
     const cur = itemLib.map.get(key);
     if(cur && Object.entries(set).some(([f, v]) => String(cur[f] || "").trim() !== v) && !errors.length && (!masterOk || masterOk())){
       try{
-        const h = await itemMasterHandle(false);
-        if(h) await imBackupCopy("master", ITEM_MASTER_FILE, await fsReadFile(h));
         let m = null; try{ m = await readItemMaster(); }catch(err){ m = null; }
         if(!m) m = itemLib.map;
         const e = m.get(key) || cur; Object.assign(e, set); if(!m.has(key)) m.set(key, e);
         if(cur.products && !(e.products && e.products.size)) e.products = cur.products;
-        await writeItemMaster(m); itemLib.map = m; master = true;
+        await writeItemMaster(m, op); itemLib.map = m; master = true;
       }catch(err){ errors.push(`${ITEM_MASTER_FILE}: ${err.message}`); }
     }
     imState.graph = null;
     return { detail, errors, master };
   }
-  async function imSetVariantQty(u, key, q){
+  async function imSetVariantQty(u, key, q, op){
     const rec = u.rec, buf = await fsReadFile(rec.handle);
     const wb = new ExcelJS.Workbook(); await loadXlsx(wb, buf);
     const ws = wb.getWorksheet("BOM Changes"); if(!ws) throw new Error("the variant file has no BOM Changes sheet");
@@ -10227,16 +10740,13 @@
           const id2 = wb.addImage({ buffer:media.buffer, extension:media.extension || "png" });
           ws.addImage(id2, { tl:{ col:col.image - 1 + 0.1, row:r - 1 + 0.1 }, ext:{ width:64, height:64 } }); }); }catch(e){ console.warn("picture not copied", e); }
     }
-    await imBackupCopy("f:" + rec.folder + "/" + rec.dirName + "/" + rec.name, `${rec.folder} - ${rec.dirName ? rec.dirName + " - " : ""}${rec.name}`, buf);
-    const d = rec.dirHandle, wasHeld = !!(d && d.id && held.has(d.id));
     const out = await wb.xlsx.writeBuffer();
-    try{ await fsWriteFile(rec.handle, out); }
-    finally{ if(d && d._drive && !wasHeld && held.has(d.id)) lockRelease(d); }
+    await bkSaveRec(op, rec, buf, out);
     await imIndexFile(rec, out);
     return old;
   }
   // save one BOM row's quantity (that BOM only, that row only), backup first, costs rolled up again
-  async function imSetQtyRow(rec, row, key, q){
+  async function imSetQtyRow(rec, row, key, q, op){
     const buf = await fsReadFile(rec.handle);
     const wb = new ExcelJS.Workbook(); await loadXlsx(wb, buf);
     const ws = wb.worksheets[0];
@@ -10246,11 +10756,8 @@
     ws.getCell(row, IM_BOM_COL.qty).value = /\//.test(q) ? q : Number(q);
     const rows = []; for(let r = IM_BOM_HEADER_ROW + 1; ; r++){ if(!imCellStr(ws.getCell(r, 1).value)) break; rows.push(r); }
     imRecomputeCosts(ws, rows);
-    await imBackupCopy("f:" + rec.folder + "/" + rec.dirName + "/" + rec.name, `${rec.folder} - ${rec.dirName ? rec.dirName + " - " : ""}${rec.name}`, buf);
-    const d = rec.dirHandle, wasHeld = !!(d && d.id && held.has(d.id));
     const out = await wb.xlsx.writeBuffer();
-    try{ await fsWriteFile(rec.handle, out); }
-    finally{ if(d && d._drive && !wasHeld && held.has(d.id)) lockRelease(d); }
+    await bkSaveRec(op, rec, buf, out);
     await imIndexFile(rec, out);
     return old;
   }
@@ -10405,41 +10912,117 @@
   }
   const imP2 = (x) => String(x).padStart(2, "0");
   function imStampNow(){ const d = new Date(); return `${d.getFullYear()}-${imP2(d.getMonth()+1)}-${imP2(d.getDate())} ${imP2(d.getHours())}${imP2(d.getMinutes())}`; }
-  async function imBackupDir(){
+  /* BACKUP + CHANGE LOG BEFORE EVERY SAVE (Deeksha, Dec 30)
+     Every item list, vendor and production process save goes through bkSave():
+       1. copy the file as it is now, 2. write the change log (what is about to change), 3. save the file.
+     If step 1 or 2 fails the file is not saved. Afterwards the log says if the save worked, failed or was put back.
+     One folder per session: Stores / _Item Master Backups / <date time>, holding the copies and "Change log.txt".
+     Routing sheets keep their copies in the product's own _Process Backups folder; they are logged in the same log. */
+  const imClock = () => { const d = new Date(); return imP2(d.getHours()) + imP2(d.getMinutes()) + imP2(d.getSeconds()); };
+  const bkNames = new Set();
+  // "X.xlsx" -> "X - before 104912.xlsx"; two copies in the same second get (2), (3)...
+  function bkName(name, tag){
+    const m = String(name).replace(/[\\/:*?"<>|]/g, "_").match(/^(.*?)(\.[A-Za-z0-9]{1,5})?$/);
+    for(let n = 1; ; n++){ const x = `${m[1]} - ${tag}${n > 1 ? ` (${n})` : ""}${m[2] || ""}`; if(!bkNames.has(x.toLowerCase())){ bkNames.add(x.toLowerCase()); return x; } }
+  }
+  function bkForget(){ imState.backupDir = null; imState.logHandle = null; imState.stamp = ""; }
+  function imBackupDir(){
+    const base = (appLayout === "modules" && moduleDirs.stores) || rootDirHandle, day = imStampNow().slice(0, 10);
+    // another app folder, or a new day: a new backup folder, with its own log from here on
+    if(imState.backupDir && (imState.backupBase !== base || imState.backupDay !== day)){ bkForget(); const i = imState.log.findIndex(o => !o.done); imState.logFrom = i < 0 ? imState.log.length : i; }
     if(imState.backupDir) return imState.backupDir;
-    const base = (appLayout === "modules" && moduleDirs.stores) || rootDirHandle;
-    const top = await base.getDirectoryHandle(IM_BACKUP_FOLDER, { create:true });
-    imState.stamp = imState.stamp || imStampNow();
-    imState.backupDir = await top.getDirectoryHandle(imState.stamp, { create:true });
-    return imState.backupDir;
+    imState.backupBase = base; imState.backupDay = day;
+    const p = imState.backupDir = (async () => {
+      const top = await base.getDirectoryHandle(IM_BACKUP_FOLDER, { create:true }), s0 = imStampNow();
+      for(let n = 1; ; n++){   // never share a folder with another session that started in the same minute
+        const nm = s0 + (n > 1 ? ` (${n})` : ""); let there = true;
+        try{ await top.getDirectoryHandle(nm); }catch(e){ if(e.name !== "NotFoundError") throw e; there = false; }
+        if(!there){ const d = await top.getDirectoryHandle(nm, { create:true }); imState.stamp = nm; return d; }
+      }
+    })();
+    p.catch(() => { if(imState.backupDir === p) imState.backupDir = null; });
+    return p;
   }
-  async function imBackupCopy(key, name, buf){
-    if(imState.backedUp.has(key)) return;
-    const dir = await imBackupDir();
-    const h = await dir.getFileHandle(name.replace(/[\\/:*?"<>|]/g, "_"), { create:true });
-    await fsWriteFile(h, buf);
-    imState.backedUp.add(key);
+  // The backup folder may have been moved or deleted while the app is open: try once more with a new one
+  async function bkTwice(fn){ try{ return await fn(); }catch(e){ if(e.name !== "NotFoundError") throw e; bkForget(); return await fn(); } }
+  async function imBackupCopy(name, buf){
+    const nm = bkName(name, "before " + imClock());
+    await bkTwice(async () => { await fsWriteFile(await fsCreateFile(await imBackupDir(), nm), buf); });
+    return nm;
   }
-  async function imWriteLog(){
+  async function procBackupCopy(name, buf){
+    const folder = (await getSectionFolder("process", false)) || currentProductHandle;
+    const bdir = await folder.getDirectoryHandle("_Process Backups", { create:true });
+    const nm = bkName(name, `before edits ${imStampNow().slice(0, 10)} ${imClock()}`);
+    await fsWriteFile(await fsCreateFile(bdir, nm), buf);
+    return nm;
+  }
+  // The file as it is now. On Google Drive this read must not count as "the user has seen this version" (that would hide someone else's change).
+  async function bkRead(h){
+    const id = h && h._drive ? h.id : null, had = id && drive.seen.has(id), seen = id ? drive.seen.get(id) : null;
+    try{ return await fsReadFile(h); } finally{ if(id){ if(had) drive.seen.set(id, seen); else drive.seen.delete(id); } }
+  }
+  const bkFileText = (f) => `${f.name}: ${f.state === "saving" ? "save started, not confirmed" : f.state}${f.note ? ` (${f.note})` : ""}. ${f.copy ? `Copy from before: ${f.where ? f.where + " / " : ""}${f.copy}` : f.isNew ? "New file, nothing to back up" : "No copy made"}`;
+  function imLogText(){
+    return imState.log.slice(imState.logFrom || 0).map(o => [`${o.time}  ${o.msg}`, ...o.files.map(f => `      ${f.at}  ${bkFileText(f)}`), ...(o.result ? [`      Result: ${o.result}`] : [])].join("\r\n")).join("\r\n\r\n") + "\r\n";
+  }
+  let bkLogChain = Promise.resolve();   // one write at a time, so an older log can't land on top of a newer one
+  function bkLogSave(){
+    const p = bkLogChain.then(() => bkTwice(async () => {
+      const dir = await imBackupDir(); if(!imState.logHandle) imState.logHandle = await fsCreateFile(dir, "Change log.txt");
+      await fsWriteFile(imState.logHandle, new TextEncoder().encode(imLogText())); }));
+    bkLogChain = p.catch(() => {}); return p;
+  }
+  function bkCount(){ ["s-log", "v-log"].forEach(id => { const b = document.getElementById(id); if(b) b.textContent = `Change log (${imState.log.length})`; }); }
+  // One change (it can touch many files). Goes into the log with its first save.
+  function bkStart(msg){ return { time:new Date().toLocaleString(), msg, files:[], result:"", err:false, done:false }; }
+  function bkFinish(op, result, err){
+    op.done = true; op.result = result || ""; op.err = !!err || op.files.some(f => f.state !== "saved");
+    if(!op.files.length && !err) return Promise.resolve();   // nothing had to be saved
+    if(!imState.log.includes(op)) imState.log.push(op);
+    bkCount();
+    return bkLogSave().catch(e => { console.warn("Change log not written:", e); if(!(drive && drive.on && drive.readOnly)) showToast(`The last lines of the change log couldn't be written: ${e.message}`, "error"); });
+  }
+  /* o: name (shown in the log), handle (null = new file), write() does the save.
+     Optional: buf (the file as just read; otherwise it is read here), copyName, copy(name, buf), where (folder of the copy) */
+  async function bkSave(op, o){
+    const f = { name:o.name, at:new Date().toLocaleTimeString(), state:"saving", note:"", copy:"", where:"", isNew:false };
+    op.files.push(f); if(!imState.log.includes(op)) imState.log.push(op);
     try{
-      const dir = await imBackupDir();
-      const h = await dir.getFileHandle("Change log.txt", { create:true });
-      await fsWriteFile(h, new TextEncoder().encode(imState.log.map(l => `${l.time}  ${l.msg}`).join("\r\n") + "\r\n"));
-    }catch(e){ /* the toast already told the user */ }
+      const buf = o.buf || (o.handle ? await bkRead(o.handle) : null);
+      if(buf && buf.byteLength){
+        try{ f.copy = await (o.copy || imBackupCopy)(o.copyName || o.name, buf); f.where = o.where || ""; }
+        catch(e){ throw new Error(`not saved, because the backup copy couldn't be made: ${e.message}`); }
+      } else f.isNew = true;
+      try{ await bkLogSave(); }catch(e){ throw new Error(`not saved, because the change log couldn't be written: ${e.message}`); }
+      await o.write(); f.state = "saved";
+    }catch(e){ f.state = "NOT SAVED"; f.note = e.message; throw e; }
+    return f;
   }
+  // a BOM or variant file of the item list index; on Google Drive the BOM Tree lock taken for the save is released after
+  const bkRecName = (r) => `${r.folder} - ${r.dirName ? r.dirName + " - " : ""}${r.name}`;
+  const bkSaveRec = (op, rec, buf, out) => bkSave(op, { name:bkRecName(rec), handle:rec.handle, buf, write:async () => {
+    const d = rec.dirHandle, wasHeld = !!(d && d.id && held.has(d.id));
+    try{ await fsWriteFile(rec.handle, out); } finally{ if(d && d._drive && !wasHeld && held.has(d.id)) lockRelease(d); } } });
+  // Item Master / Vendor Master: every write goes through here. Without op the save gets its own log entry (why).
+  async function bkSaveMaster(op, why, fileName, getHandle, data){
+    const own = !op; if(own) op = bkStart(why || `${fileName} updated`);
+    try{ await bkSave(op, { name:fileName, handle:await getHandle(false), write:async () => { await fsWriteFile(await getHandle(true), data); } }); }
+    catch(e){ if(own) bkFinish(op, "", true); throw e; }
+    if(own) bkFinish(op);
+  }
+  // Result line of an item change
+  const imResult = (detail, errors, extra) => `${detail.length ? detail.map(d => `${d.folder}/${d.name} (${d.rows} row${d.rows === 1 ? "" : "s"}${d.refs ? `, ${d.refs} link${d.refs > 1 ? "s" : ""}` : ""})`).join("; ") : "No BOM file changed"}${extra ? `. ${extra}` : ""}${errors && errors.length ? `. NOT SAVED: ${errors.join("; ")}` : ""}`;
   // Open one BOM / variant file, apply the change, back it up, save it. On Google Drive the BOM Tree lock is taken for the save and released after.
-  async function imApplyToFile(rec, job){
+  async function imApplyToFile(rec, job, op){
     const buf = await fsReadFile(rec.handle);
     await imIndexFile(rec, buf);
     const wb = new ExcelJS.Workbook();
     await loadXlsx(wb, buf);
     const res = rec.kind === "variant" ? imApplyVariantWb(wb, job) : imApplyBomSheet(wb.worksheets[0], job);
     if(res.itemRows || res.parentRefs){
-      await imBackupCopy("f:" + rec.folder + "/" + rec.dirName + "/" + rec.name, `${rec.folder} - ${rec.dirName ? rec.dirName + " - " : ""}${rec.name}`, buf);
-      const d = rec.dirHandle, wasHeld = !!(d && d.id && held.has(d.id));
       const out = await wb.xlsx.writeBuffer();
-      try{ await fsWriteFile(rec.handle, out); }
-      finally{ if(d && d._drive && !wasHeld && held.has(d.id)) lockRelease(d); }
+      await bkSaveRec(op, rec, buf, out);
       await imIndexFile(rec, out);
     }
     return res;
@@ -10490,20 +11073,20 @@
     else if(imState.files){ t = `Click any cell to edit · ${imState.files.length} BOM files linked`; }
     el.innerHTML = (cls === "busy" && !imState.scanning && saving ? `<span class="im-st im-spin"></span>` : cls === "busy" && imState.scanning ? `<span class="im-st im-spin"></span>` : "") + esc(t); el.className = "s-sync " + cls; el.hidden = !t;
   }
-  function imToastCard(title, detail, extra, isErr){
+  function imToastCard(title, detail, extra, isErr, noun){
     let box = document.getElementById("im-confirms");
     if(!box){ box = document.createElement("div"); box.id = "im-confirms"; document.body.appendChild(box); }
     const total = detail.reduce((a, d) => a + d.rows, 0);
     const card = document.createElement("div");
     card.className = "im-confirm" + (isErr ? " err" : "");
     card.innerHTML = `<button class="im-x" title="Close">×</button><div class="im-title">${isErr ? "" : "✓ "}${esc(title)}</div>
-      <div class="im-sum">${detail.length ? `${detail.length} BOM file${detail.length > 1 ? "s" : ""} updated, ${total} item row${total === 1 ? "" : "s"} in all` : "Not used in any BOM, so no BOM files changed"}</div>
+      <div class="im-sum">${detail.length ? `${detail.length} ${noun || "BOM file"}${detail.length > 1 ? "s" : ""} updated, ${total} ${noun ? "row" : "item row"}${total === 1 ? "" : "s"} in all` : noun ? (isErr ? "" : "Not used in any BOM or production process") : "Not used in any BOM, so no BOM files changed"}</div>
       ${detail.length ? `<div class="im-tablewrap"><table><thead><tr><th>Product</th><th>File</th><th class="n">Rows</th></tr></thead><tbody>${detail.map(d => `<tr><td>${esc(d.folder)}</td><td>${esc(d.name)}${d.kind === "variant" ? " <i>(variant)</i>" : ""}</td><td class="n">${d.rows}${d.refs ? ` + ${d.refs} link${d.refs > 1 ? "s" : ""}` : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}
       ${extra ? `<div class="im-extra">${esc(extra)}</div>` : ""}`;
     card.querySelector(".im-x").addEventListener("click", () => card.remove());
     box.prepend(card);
     while(box.children.length > 3) box.lastElementChild.remove();
-    const lb = document.getElementById("s-log"); if(lb) lb.textContent = `Change log (${imState.log.length})`;
+    bkCount();
   }
   // One edit: write it into every BOM that uses the item, then into Item Master.xlsx
   async function imSaveEdit(key, f, v){
@@ -10518,18 +11101,16 @@
     let descCount = 0; if(f === "description") itemLib.map.forEach(x => { if(imDescKey(x.description) === imDescKey(before.description)) descCount++; });
     const job = { matcher:imMatcher(before.itemNumber, before.description), set, newId:renaming ? v : null,
       descRename:(f === "description" && before.description && v !== before.description && descCount <= 1) ? { from:before.description, to:v } : null };
-    const detail = [], errors = [];
+    const detail = [], errors = [], op = bkStart(`${label}: ${f === "itemNumber" ? "Item Number" : IM_LABEL[f]} "${before[f] == null ? "" : before[f]}" \u2192 "${v == null ? "" : v}"`);
     try{
       const files = await imEnsureScan();
       for(const rec of imFilesForJob(files, job)){
         try{
-          const res = await imApplyToFile(rec, job);
+          const res = await imApplyToFile(rec, job, op);
           if(res.itemRows || res.parentRefs) detail.push({ folder:rec.folder, name:(rec.dirName ? rec.dirName + " / " : "") + rec.name, kind:rec.kind, rows:res.itemRows, refs:res.parentRefs });
         }catch(err){ errors.push(`${rec.folder}/${rec.name}: ${err.message}`); }
       }
-      // Item Master.xlsx: re-read (Excel edits win), change this item, write back (backup first)
-      const h = await itemMasterHandle(false);
-      if(h) await imBackupCopy("master", ITEM_MASTER_FILE, await fsReadFile(h));
+      // Item Master.xlsx: re-read (Excel edits win), change this item, write back (the write makes its own backup first)
       let m = null; try{ m = await readItemMaster(); }catch(err){ m = null; }
       if(!m) m = itemLib.map;
       let e = m.get(key) || m.get(itemLibKey(before));
@@ -10539,13 +11120,11 @@
       const used = new Set(); (imState.files || []).forEach(rec => (rec.items || []).forEach(it => { if(!it.snapshot && imMatcher(e.itemNumber, e.description).item(it.id, it.desc)) used.add(rec.product); }));
       if(used.size) e.products = used;
       m.set(itemLibKey(e), e);
-      await writeItemMaster(m);
+      await writeItemMaster(m, op);
       itemLib.map = m;
       const newKey = itemLibKey(e);
       imState.status.delete(key);
-      const what = f === "itemNumber" ? `Item Number ${before.itemNumber} → ${v}` : `${IM_LABEL[f]} → "${v === "" || v == null ? "(blank)" : v}"`;
-      imState.log.push({ time:new Date().toLocaleString(), msg:`${label}: ${what}. ${detail.length ? detail.map(d => `${d.folder}/${d.name} (${d.rows} row${d.rows === 1 ? "" : "s"}${d.refs ? `, ${d.refs} link${d.refs > 1 ? "s" : ""}` : ""})`).join("; ") : "Not in any BOM."}${errors.length ? " NOT SAVED: " + errors.join("; ") : ""}` });
-      imWriteLog();
+      bkFinish(op, imResult(detail, errors), errors.length);
       if(errors.length){
         imState.status.set(newKey, { state:"error", f, error:errors.join("\n") });
         imToastCard(`${label}: ${errors.length} BOM file${errors.length > 1 ? "s" : ""} couldn't be saved`, detail, errors[0], true);
@@ -10558,6 +11137,7 @@
       updateItemSuggest(); renderItemLibStatus();
     }catch(err){
       console.error(err);
+      bkFinish(op, `STOPPED. ${err.message}. ${detail.length} BOM file${detail.length === 1 ? "" : "s"} already changed`, true);
       imState.status.set(key, { state:"error", f, error:err.message });
       imToastCard(`${label}: not saved`, detail, err.message, true);
       imPaintRow(key);
@@ -10574,24 +11154,21 @@
     IM_FIELDS.forEach(f => { const v = tgt[f]; if(f === "itemNumber" || v == null || v === "" || (f === "unitCost" && !(Number(v) > 0))) return; set[f] = f === "sku" ? skuVal(v) : v; });
     set.itemNumber = tgt.itemNumber;
     const job = { matcher:imMatcher(before.itemNumber, before.description), set, newId:tgt.itemNumber, descRename:null };
-    const detail = [], errors = [];
+    const detail = [], errors = [], op = bkStart(`Merge ${label} into ${tgt.itemNumber}`);
     try{
       const files = await imEnsureScan();
       for(const rec of imFilesForJob(files, job)){
         try{
-          const res = await imApplyToFile(rec, job);
+          const res = await imApplyToFile(rec, job, op);
           if(res.itemRows || res.parentRefs) detail.push({ folder:rec.folder, name:(rec.dirName ? rec.dirName + " / " : "") + rec.name, kind:rec.kind, rows:res.itemRows, refs:res.parentRefs });
         }catch(err){ errors.push(`${rec.folder}/${rec.name}: ${err.message}`); }
       }
       if(errors.length){
         imState.status.set(key, { state:"error", f:"itemNumber", error:errors.join("\n") });
-        imState.log.push({ time:new Date().toLocaleString(), msg:`Merge ${label} into ${tgt.itemNumber}: STOPPED, ${errors.length} file(s) not saved: ${errors.join("; ")}. ${detail.length} file(s) already changed.` });
-        imWriteLog();
+        bkFinish(op, `STOPPED, ${errors.length} file(s) not saved: ${errors.join("; ")}. ${detail.length} file(s) already changed. ${label} stays in ${ITEM_MASTER_FILE}`, true);
         imToastCard(`Merge of ${label} into ${tgt.itemNumber} not finished`, detail, `${errors[0]} ${label} stays in the Item Master; fix the file and type ${tgt.itemNumber} again to finish.`, true);
         imPaintRow(key); imSyncStatus(); return;
       }
-      const h = await itemMasterHandle(false);
-      if(h) await imBackupCopy("master", ITEM_MASTER_FILE, await fsReadFile(h));
       let m = null; try{ m = await readItemMaster(); }catch(err){ m = null; }
       if(!m) m = itemLib.map;
       m.delete(key); m.delete(itemLibKey(before));
@@ -10599,11 +11176,10 @@
       const used = new Set(t.products || []); (before.products || []).forEach(p => used.add(p));
       (imState.files || []).forEach(rec => (rec.items || []).forEach(it => { if(!it.snapshot && imMatcher(t.itemNumber, t.description).item(it.id, it.desc)) used.add(rec.product); }));
       t.products = used;
-      await writeItemMaster(m);
+      await writeItemMaster(m, op);
       itemLib.map = m;
       imState.status.delete(key);
-      imState.log.push({ time:new Date().toLocaleString(), msg:`Merged ${label} into ${tgt.itemNumber}. ${detail.map(d => `${d.folder}/${d.name} (${d.rows} row${d.rows === 1 ? "" : "s"}${d.refs ? `, ${d.refs} link${d.refs > 1 ? "s" : ""}` : ""})`).join("; ") || "Not in any BOM."} ${label} removed from ${ITEM_MASTER_FILE}.` });
-      imWriteLog();
+      bkFinish(op, imResult(detail, null, `${label} removed from ${ITEM_MASTER_FILE}`));
       const tr = document.querySelector(`#s-body tr[data-k="${CSS.escape(key)}"]`); if(tr) tr.remove();
       imState.status.set(tKey, { state:"saved", f:"itemNumber" }); imPaintRow(tKey);
       imToastCard(`Merged ${label} into ${tgt.itemNumber}`, detail, `${ITEM_MASTER_FILE}: ${label} removed, ${tgt.itemNumber} kept`);
@@ -10611,6 +11187,7 @@
       updateItemSuggest(); renderItemLibStatus();
     }catch(err){
       console.error(err);
+      bkFinish(op, `STOPPED. ${err.message}. ${detail.length} BOM file(s) already changed`, true);
       imState.status.set(key, { state:"error", f:"itemNumber", error:err.message });
       imToastCard(`Merge of ${label} not finished`, detail, err.message, true);
       imPaintRow(key);
@@ -10622,8 +11199,8 @@
     ov.className = "ap-overlay";
     const list = imState.log.slice().reverse();
     ov.innerHTML = `<div class="ap-modal" role="dialog" style="width:min(760px,100%);"><h3>Change log</h3>
-      <div class="ap-sub">Every change made from the Master Item List in this session. A copy (and backups of every file before it changed) is in "${esc(IM_BACKUP_FOLDER)}${imState.stamp ? " / " + esc(imState.stamp) : ""}" in the Stores and Inventory folder.</div>
-      <div class="im-log">${list.length ? list.map(l => `<div class="im-log-line${/NOT SAVED|STOPPED/.test(l.msg) ? " err" : ""}"><span>${esc(l.time)}</span>${esc(l.msg)}</div>`).join("") : `<div class="hint">No changes yet.</div>`}</div>
+      <div class="ap-sub">Every item list, vendor and production process change since you opened the app. A copy of each file is made, and this log is written, before every save. They are in "${esc(IM_BACKUP_FOLDER)}${imState.stamp ? " / " + esc(imState.stamp) : ""}" in the Stores and Inventory folder; copies of routing sheets are in the product's own "_Process Backups" folder.</div>
+      <div class="im-log">${list.length ? list.map(l => `<div class="im-log-line${l.err ? " err" : ""}"><span>${esc(l.time)}</span>${esc(l.msg)}${l.result ? `<div>${esc(l.result)}</div>` : ""}${l.files.length ? `<details${l.err ? " open" : ""}><summary>${l.files.length} save${l.files.length === 1 ? "" : "s"}</summary>${l.files.map(f => `<div class="im-log-f">${esc(f.at)} ${esc(bkFileText(f))}</div>`).join("")}</details>` : ""}</div>`).join("") : `<div class="hint">No changes yet.</div>`}</div>
       <div class="ap-actions"><button class="btn btn-accent" data-close>Close</button></div></div>`;
     document.body.appendChild(ov);
     const done = () => ov.remove();
@@ -10862,7 +11439,7 @@
   async function imBulkRecat(keys, cat, sub, label){
     const items = keys.map(k => [k, itemLib.map.get(k)]).filter(([, e]) => e && (catText(e.category) !== cat || (sub != null && catText(e.subcategory) !== sub)));
     if(!items.length){ showToast("Nothing to change: the items already have that category."); return; }
-    const pg = imProgress("Updating categories");
+    const pg = imProgress("Updating categories"), op = bkStart(`Category change ${label}: ${items.length} item${items.length === 1 ? "" : "s"}: ${items.map(([, e]) => e.itemNumber || e.description).join(", ")}`);
     imState.running = true;
     const detail = [], errors = [];
     try{
@@ -10874,33 +11451,31 @@
         const rec = targets[i];
         pg.set(`Updating BOM files: ${i + 1} of ${targets.length} (${rec.folder})`, i / (targets.length + 1));
         try{
-          const res = await imApplyJobsToFile(rec, jobs.filter(j => imFilesForJob([rec], j).length));
+          const res = await imApplyJobsToFile(rec, jobs.filter(j => imFilesForJob([rec], j).length), op);
           if(res.itemRows) detail.push({ folder:rec.folder, name:(rec.dirName ? rec.dirName + " / " : "") + rec.name, kind:rec.kind, rows:res.itemRows, refs:0 });
         }catch(err){ errors.push(`${rec.folder}/${rec.name}: ${err.message}`); }
       }
       pg.set(`Saving ${ITEM_MASTER_FILE}…`, targets.length / (targets.length + 1));
-      const h = await itemMasterHandle(false);
-      if(h) await imBackupCopy("master", ITEM_MASTER_FILE, await fsReadFile(h));
       let m = null; try{ m = await readItemMaster(); }catch(err){ m = null; }
       if(!m) m = itemLib.map;
       let n = 0;
       items.forEach(([k, e0]) => { const e = m.get(k) || m.get(itemLibKey(e0)); if(!e) return; e.category = cat; if(sub != null) e.subcategory = sub; n++; });
-      await writeItemMaster(m);
+      await writeItemMaster(m, op);
       itemLib.map = m;
-      imState.log.push({ time:new Date().toLocaleString(), msg:`Category change ${label}: ${n} item${n === 1 ? "" : "s"}. ${detail.map(d => `${d.folder}/${d.name} (${d.rows} row${d.rows === 1 ? "" : "s"})`).join("; ") || "Not in any BOM."}${errors.length ? " NOT SAVED: " + errors.join("; ") : ""}` });
-      imWriteLog();
+      bkFinish(op, imResult(detail, errors, `${ITEM_MASTER_FILE}: ${n} row${n === 1 ? "" : "s"}`), errors.length);
       pg.close();
       if(errors.length) imToastCard(`${label}: ${errors.length} BOM file${errors.length > 1 ? "s" : ""} couldn't be saved`, detail, `${errors[0]} The Item Master was updated; edit the items in those BOMs again later.`, true);
       else imToastCard(`${label}: ${n} item${n === 1 ? "" : "s"} updated`, detail, `${ITEM_MASTER_FILE}: ${n} row${n === 1 ? "" : "s"} updated`);
       updateItemSuggest(); renderItemLibStatus();
     }catch(err){
       console.error(err); pg.close();
+      bkFinish(op, `STOPPED. ${err.message}. ${detail.length} BOM file(s) already changed`, true);
       imToastCard(`${label}: not finished`, detail, err.message, true);
     }finally{ imState.running = false; }
     if(currentModule === "stores") renderStoresPage();
   }
   // Several item changes into one BOM / variant file: opened, backed up and saved once
-  async function imApplyJobsToFile(rec, jobs){
+  async function imApplyJobsToFile(rec, jobs, op){
     const buf = await fsReadFile(rec.handle);
     await imIndexFile(rec, buf);
     const wb = new ExcelJS.Workbook();
@@ -10908,11 +11483,8 @@
     let itemRows = 0;
     jobs.forEach(job => { const r = rec.kind === "variant" ? imApplyVariantWb(wb, job) : imApplyBomSheet(wb.worksheets[0], job); itemRows += r.itemRows; });
     if(itemRows){
-      await imBackupCopy("f:" + rec.folder + "/" + rec.dirName + "/" + rec.name, `${rec.folder} - ${rec.dirName ? rec.dirName + " - " : ""}${rec.name}`, buf);
-      const d = rec.dirHandle, wasHeld = !!(d && d.id && held.has(d.id));
       const out = await wb.xlsx.writeBuffer();
-      try{ await fsWriteFile(rec.handle, out); }
-      finally{ if(d && d._drive && !wasHeld && held.has(d.id)) lockRelease(d); }
+      await bkSaveRec(op, rec, buf, out);
       await imIndexFile(rec, out);
     }
     return { itemRows };
@@ -11015,7 +11587,7 @@
     const colsHTML = () => imCols().map(([, f]) => `<col data-col="${f}" style="width:${imColW(f)}px">`).join("");
     const tableW = () => cols.reduce((a, [, f]) => a + imColW(f), 0);
     libraryContent.innerHTML = `<div class="mod-wrap stores-full">
-      ${heroHTML(m, `<button class="btn btn-ghost" id="s-home" title="Back to the category boxes">&larr; Categories</button><span class="s-sync" id="s-sync" hidden></span><button class="btn" id="s-log" title="Every change made from this screen in this session">Change log (${imState.log.length})</button><button class="btn" id="s-cols-all" hidden>Reset columns</button><button class="btn" id="s-rebuild" title="Read every product's BOM again and update Item Master.xlsx and Vendor Master.xlsx (values typed in the files are kept)">Rebuild Item &amp; Vendor Masters</button><button class="btn btn-accent" id="s-export-view" title="Download this list (with the current filters and column order) as Excel, with every item's Used in rows">Export this view</button><button class="btn" id="s-export">Export Item Master</button>`)}${subbarHTML("stores")}
+      ${heroHTML(m, `<button class="btn btn-ghost" id="s-home" title="Back to the category boxes">&larr; Categories</button><span class="s-sync" id="s-sync" hidden></span><button class="btn" id="s-log" title="Every item list, vendor and process change since you opened the app">Change log (${imState.log.length})</button><button class="btn" id="s-cols-all" hidden>Reset columns</button><button class="btn" id="s-rebuild" title="Read every product's BOM again and update Item Master.xlsx and Vendor Master.xlsx (values typed in the files are kept)">Rebuild Item &amp; Vendor Masters</button><button class="btn btn-accent" id="s-export-view" title="Download this list (with the current filters and column order) as Excel, with every item's Used in rows">Export this view</button><button class="btn" id="s-export">Export Item Master</button>`)}${subbarHTML("stores")}
       ${ready ? `<div class="mod-tools s-filters">
           <span class="pv-mode" id="s-mode" title="List the items, or the products that use them"><button data-m="item" class="${storesUI.mode === "product" ? "" : "on"}">By item</button><button data-m="product" class="${storesUI.mode === "product" ? "on" : ""}">By product</button></span>
           <input class="input" type="search" id="s-search" placeholder="Search anything&hellip;" value="${esc(storesUI.q)}">
@@ -11247,9 +11819,9 @@
       pvMark(id, "saving");
       await pvQueue(async () => {
         const x = pvFresh(k, u); if(!x.editable) throw new Error(x.block);
-        const old = x.kind === "variant" ? await imSetVariantQty(x, k, v) : await imSetQtyRow(x.rec, x.row, k, v);
-        imState.graph = null;
-        imState.log.push({ time:new Date().toLocaleString(), msg:`${label}: Qty per parent under ${x.parent || "(top level)"} in ${x.folder}/${x.rec.name} ${old || "(blank)"} \u2192 ${v}` }); imWriteLog();
+        const op = bkStart(`${label}: Qty per parent under ${x.parent || "(top level)"} in ${x.folder}/${x.rec.name} "${x.qty == null ? "" : x.qty}" \u2192 "${v}"`); let old;
+        try{ old = x.kind === "variant" ? await imSetVariantQty(x, k, v, op) : await imSetQtyRow(x.rec, x.row, k, v, op); }catch(err){ bkFinish(op, `NOT SAVED. ${err.message}`, true); throw err; }
+        imState.graph = null; bkFinish(op);
         imToastCard(`${label}: Qty per parent saved`, [{ folder:x.folder, name:(x.rec.dirName ? x.rec.dirName + " / " : "") + x.rec.name, kind:x.kind, rows:1, refs:0 }], `Under ${x.parent || "(top level)"}: ${old || "(blank)"} \u2192 ${v}. ${x.kind === "variant" ? `Saved in the ${x.pn} variant only; the ${x.base} BOM is unchanged.` : "Costs rolled up again."}`);
         pvMark(id, "saved");
       });
@@ -11295,12 +11867,12 @@
         const fresh = rows.map(x => pvFresh(k, x)).filter(x => x.vendor !== target.vendor || x.vendorId !== target.vendorId);
         const olds = fresh.map(x => ({ vendor:x.vendor, vendorId:x.vendorId })).filter(x => x.vendor);
         const agree = () => imUsages(k).filter(isOwn).every(x => imVendorSame(x.vendor, target.vendor));
-        const res = await imSetRowFields(fresh, k, target, agree);
+        const to = target.vendor || "(no vendor)", op = bkStart(`${label}: vendor ${[...new Set(fresh.map(x => x.vendor || "(blank)"))].join(" / ") || "(blank)"} \u2192 ${to} in ${[...new Set(fresh.map(x => x.pn))].join(", ") || "no BOM"}`);
+        const res = await imSetRowFields(fresh, k, target, agree, op);
         const recs = new Set(fresh.map(x => x.rec)), products = new Set();
         imState.files.forEach(x => { if(recs.has(x) || (x.kind === "variant" && [...recs].some(b => b.kind === "bom" && normKey(b.product) === normKey(x.base)))) products.add(normKey(x.product)); });
-        let vm = false; try{ vm = await imVendorMasterSync(products, olds.concat(target.vendor ? [target] : [])); }catch(err){ res.errors.push(`${VENDOR_MASTER_FILE}: ${err.message}`); }
-        const to = target.vendor || "(no vendor)";
-        imState.log.push({ time:new Date().toLocaleString(), msg:`${label}: vendor ${[...new Set(fresh.map(x => x.vendor || "(blank)"))].join(" / ")} \u2192 ${to} in ${res.detail.map(d => `${d.folder}/${d.name}`).join(", ") || "no BOM"}${res.master ? " + Item Master" : ""}${vm ? " + Vendor Master" : ""}${res.errors.length ? " NOT SAVED: " + res.errors.join("; ") : ""}` }); imWriteLog();
+        let vm = false; try{ vm = await imVendorMasterSync(products, olds.concat(target.vendor ? [target] : []), op); }catch(err){ res.errors.push(`${VENDOR_MASTER_FILE}: ${err.message}`); }
+        bkFinish(op, imResult(res.detail, res.errors, [res.master ? ITEM_MASTER_FILE : "", vm ? VENDOR_MASTER_FILE : ""].filter(Boolean).join(" and ")), res.errors.length);
         const cur = itemLib.map.get(k), keep = !res.master && cur && !imVendorSame(cur.vendor, target.vendor) && !res.errors.length;
         if(res.errors.length) imToastCard(`${label}: vendor not saved everywhere`, res.detail, res.errors.join("\n"), true);
         else imToastCard(`${label}: vendor set to ${to}`, res.detail, `${[res.master ? ITEM_MASTER_FILE : "", vm ? VENDOR_MASTER_FILE : ""].filter(Boolean).join(" and ") || "Masters"} ${res.master || vm ? "updated" : "already up to date"}.${keep ? ` The Item Master still lists ${cur.vendor || "no vendor"}, because the BOMs use different vendors.` : ""}`);
@@ -11344,8 +11916,9 @@
       }
       const box = body.querySelector(`.us-wrap[data-for="${CSS.escape(k)}"] .us-top`); if(box) box.insertAdjacentHTML("beforeend", ` <span class="im-st im-spin"></span>`);
       try{
-        const res = await imSetUomRows(toWrite, k, unit);
-        imState.log.push({ time:new Date().toLocaleString(), msg:`${label}: unit \u2192 ${unit} in ${res.detail.map(d => `${d.folder}/${d.name}`).join(", ") || "no BOM"}${res.master ? " + Item Master" : ""}` }); imWriteLog();
+        const op = bkStart(`${label}: unit ${[...new Set(toWrite.map(u => u.uom || "(not set)"))].join(" / ") || "(not set)"} \u2192 ${unit} in ${[...new Set(toWrite.map(u => u.pn))].join(", ") || "no BOM"}`);
+        const res = await imSetUomRows(toWrite, k, unit, op);
+        bkFinish(op, imResult(res.detail, res.errors, res.master ? ITEM_MASTER_FILE : ""), res.errors.length);
         if(res.errors.length) imToastCard(`${label}: unit not saved everywhere`, res.detail, res.errors.join("\n"), true);
         else imToastCard(`${label}: unit set to ${unit}`, res.detail, `${res.detail.length} BOM file${res.detail.length === 1 ? "" : "s"} updated${res.master ? `; ${ITEM_MASTER_FILE}: 1 row updated` : ""}. Files that already had ${unit} were not changed.`);
       }catch(err){ showToast(`Not saved: ${err.message}`, "error"); }
@@ -11382,8 +11955,9 @@
         td.innerHTML = `<span class="im-st im-spin"></span> ${esc(v)}`;
         const label = itemLib.map.get(k) ? (itemLib.map.get(k).itemNumber || itemLib.map.get(k).description) : k;
         try{
-          const old = u.kind === "variant" ? await imSetVariantQty(u, k, v) : await imSetQtyRow(u.rec, u.row, k, v);
-          imState.log.push({ time:new Date().toLocaleString(), msg:`${label}: Qty per parent under ${u.parent || "(top level)"} in ${u.folder}/${u.rec.name} ${old || "(blank)"} \u2192 ${v}` }); imWriteLog();
+          const op = bkStart(`${label}: Qty per parent under ${u.parent || "(top level)"} in ${u.folder}/${u.rec.name} "${u.qty == null ? "" : u.qty}" \u2192 "${v}"`); let old;
+          try{ old = u.kind === "variant" ? await imSetVariantQty(u, k, v, op) : await imSetQtyRow(u.rec, u.row, k, v, op); }catch(err){ bkFinish(op, `NOT SAVED. ${err.message}`, true); throw err; }
+          bkFinish(op);
           imToastCard(`${label}: Qty per parent saved`, [{ folder:u.folder, name:(u.rec.dirName ? u.rec.dirName + " / " : "") + u.rec.name, kind:"bom", rows:1, refs:0 }], `Under ${u.parent || "(top level)"}: ${old || "(blank)"} \u2192 ${v}${imUnitsPer(v) !== "\u2013" ? ` (${imUnitsPer(v)} units per item)` : ""}. ${u.kind === "variant" ? `Saved in the ${u.pn} variant only; the ${u.base} BOM is unchanged.` : "Costs rolled up again."}`);
           toggleUsed(k, true);
           const r2 = body.querySelector(`.us-wrap[data-for="${CSS.escape(k)}"] td.us-q[data-i="${td.dataset.i}"]`); if(r2) r2.insertAdjacentHTML("beforeend", ` <span class="im-st im-ok">\u2713</span>`);
