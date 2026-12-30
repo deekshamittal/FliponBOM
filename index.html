@@ -1177,7 +1177,7 @@
   table.us-t td{padding:4px 12px;border-bottom:1px solid #EEF2F7;vertical-align:middle;white-space:nowrap;}
   table.us-t tr.us-more,table.us-t tr.lk-hide{display:none;}
   table.us-t td.us-q{font-family:var(--font-mono);text-align:right;min-width:90px;}
-  table.us-t td.us-u.ed{cursor:text;background:#FFFDF2;} table.us-t td.us-u.ed:hover{outline:1px solid #E0B93A;} .us-uset{color:#1E6FD9;font-size:11.5px;font-style:italic;} .us-qw{color:#B45309;font-weight:700;cursor:help;}
+  table.us-t td.us-u.ed{cursor:text;background:#FFFDF2;} table.us-t td.us-u.ed:hover{outline:1px solid #E0B93A;} .us-uset{color:#1E6FD9;font-size:11.5px;font-style:italic;} table.us-t td.us-err{outline:2px solid #C62828 !important;background:#FDECEC !important;} .us-errt{color:#C62828;font-weight:700;} .us-qw{color:#B45309;font-weight:700;cursor:help;}
   table.us-t td.us-q.ed{cursor:text;background:#FFFDF2;} table.us-t td.us-q.ed:hover{outline:1px solid #E0B93A;}
   table.us-t td.us-n{font-family:var(--font-mono);text-align:right;font-weight:600;color:#0F2A44;}
   table.us-t th:nth-child(3),table.us-t th:nth-child(5){text-align:right;}
@@ -1199,7 +1199,7 @@
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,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" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.30-6</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.30-7</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -9934,6 +9934,54 @@
     showToast(`Exported ${rows.length} item${rows.length === 1 ? "" : "s"} and ${uses} Used in row${uses === 1 ? "" : "s"} to "${a.download}".`);
   }
   // variant: change the qty on its existing Replace / Add row, or add a Replace row copied from the base row (picture included)
+  // Deeksha, Dec 30: set the unit on just these Used in rows (base BOM rows and variant rows of their own), then Item Master.
+  // A variant row that takes the item unchanged from its base follows the base, so it is never written on its own.
+  async function imSetUomRows(rows, key, unit){
+    const byFile = new Map(); rows.forEach(u => { const r = u.rec; if(!byFile.has(r)) byFile.set(r, []); byFile.get(r).push(u); });
+    const detail = [], errors = [];
+    for(const [rec, us] of byFile){
+      try{
+        const buf = await fsReadFile(rec.handle);
+        const wb = new ExcelJS.Workbook(); await loadXlsx(wb, buf);
+        let n = 0;
+        if(rec.kind === "variant"){
+          const ws = wb.getWorksheet("BOM Changes"); if(!ws) throw new Error("the variant file has no BOM Changes sheet");
+          const col = {}; ws.getRow(1).eachCell((c, ci) => { const t = imCellStr(c.value); const hit = BOM_CHANGE_COLS.find(([l]) => normKey(l) === normKey(t)); if(hit && !col[hit[1]]) col[hit[1]] = ci; });
+          if(!col.uom) throw new Error("the variant file has no UOM column");
+          us.forEach(u => { const id = col.itemNumber ? imCellStr(ws.getCell(u.vrow, col.itemNumber).value) : "", desc = col.description ? imCellStr(ws.getCell(u.vrow, col.description).value) : "";
+            if(imKeyOf(id, desc) !== key) throw new Error("the variant file was changed since it was read. Click Refresh and try again");
+            ws.getCell(u.vrow, col.uom).value = unit; n++; });
+        } else {
+          const ws = wb.worksheets[0];
+          us.forEach(u => { const id = imCellStr(ws.getCell(u.row, IM_BOM_COL.itemNumber).value), desc = imCellStr(ws.getCell(u.row, IM_BOM_COL.description).value);
+            if(imKeyOf(id, desc) !== key) throw new Error("this BOM was changed since it was read. Click Refresh and try again");
+            ws.getCell(u.row, IM_BOM_COL.uom).value = unit; n++; });
+        }
+        await imBackupCopy("f:" + rec.folder + "/" + rec.dirName + "/" + rec.name, `${rec.folder} - ${rec.dirName ? rec.dirName + " - " : ""}${rec.name}`, buf);
+        const d = rec.dirHandle, wasHeld = !!(d && d.id && held.has(d.id));
+        const out = await wb.xlsx.writeBuffer();
+        try{ await fsWriteFile(rec.handle, out); } finally{ if(d && d._drive && !wasHeld && held.has(d.id)) lockRelease(d); }
+        await imIndexFile(rec, out);
+        detail.push({ folder:rec.folder, name:(rec.dirName ? rec.dirName + " / " : "") + rec.name, kind:rec.kind, rows:n, refs:0 });
+      }catch(err){ errors.push(`${rec.product || rec.folder}: ${err.message}`); }
+    }
+    // Item Master: same unit as the BOMs (re-read first, Excel edits win)
+    let master = false;
+    const cur = itemLib.map.get(key);
+    if(cur && String(cur.uom || "").trim() !== unit && !errors.length){
+      try{
+        const h = await itemMasterHandle(false);
+        if(h) await imBackupCopy("master", ITEM_MASTER_FILE, await fsReadFile(h));
+        let m = null; try{ m = await readItemMaster(); }catch(err){ m = null; }
+        if(!m) m = itemLib.map;
+        const e = m.get(key) || cur; e.uom = unit; if(!m.has(key)) m.set(key, e);
+        if(cur.products && !(e.products && e.products.size)) e.products = cur.products;
+        await writeItemMaster(m); itemLib.map = m; master = true;
+      }catch(err){ errors.push(`${ITEM_MASTER_FILE}: ${err.message}`); }
+    }
+    imState.graph = null;
+    return { detail, errors, master };
+  }
   async function imSetVariantQty(u, key, q){
     const rec = u.rec, buf = await fsReadFile(rec.handle);
     const wb = new ExcelJS.Workbook(); await loadXlsx(wb, buf);
@@ -10907,23 +10955,47 @@
     window.__imOpenUsed = (k) => toggleUsed(k, true);
     on("s-export-view", "click", () => imExportView());
     // Deeksha, Dec 30: the unit must be the same in every BOM: changing it in one row changes it everywhere, after a confirmation
-    async function usedSetUnit(k, unit){
+    // Deeksha, Dec 30: the unit must be the same in every BOM.
+    //  - the new unit matches every other BOM: save only the BOM(s) that differ
+    //  - it doesn't: validation error + "inconsistent with other BOMs, update all of them too?"  Yes = all BOMs, No = nothing saved
+    async function usedSetUnit(k, unit, rowIdx, td){
       unit = String(unit || "").trim(); if(!unit) return false;
       const e = itemLib.map.get(k); const label = e ? (e.itemNumber || e.description) : k;
-      const list = imUsages(k), boms = new Map();
-      list.forEach(u => { const b = boms.get(u.folder) || { pn:u.pn, kind:u.kind, base:u.base, own:false, old:new Set() };
-        if(u.kind !== "variant" || u.vmode === "row") b.own = true; if(u.uom) b.old.add(u.uom); boms.set(u.folder, b); });
-      const olds = new Set(list.map(u => String(u.uom || "").trim()).filter(Boolean)); if(e && e.uom) olds.add(String(e.uom).trim());
-      const oldTxt = olds.size ? [...olds].join(" / ") : "not set";
-      if(olds.size === 1 && [...olds][0].toLowerCase() === unit.toLowerCase() && list.every(u => String(u.uom || "").trim() === [...olds][0]) && (!e || String(e.uom || "").trim() === [...olds][0])){ showToast(`The unit is already ${unit} everywhere.`); return false; }
-      const lines = [...boms.values()].map(b => `\u2022 ${b.pn}${b.kind === "variant" ? (b.own ? " (variant)" : ` (variant: follows the ${b.base} BOM)`) : ""}${b.old.size ? `: ${[...b.old].join(" / ")}` : ": not set"}`);
-      const nb = [...boms.values()].filter(b => b.own).length;
-      const ok = await choiceDialog(`Change the unit of ${label} to ${unit}?`,
-        `${oldTxt} \u2192 ${unit}\n\nThe unit must be the same in every BOM, so this updates Item Master and every BOM that uses ${label}:\n${lines.join("\n")}${boms.size > nb ? "\n\nVariants that take this item unchanged from their base follow the base BOM, so they change with it." : ""}\n\nA backup of each file is kept and the change is written to the change log.`,
-        [{ label:"Cancel", v:false }, { label:`Update ${boms.size} BOM${boms.size === 1 ? "" : "s"}`, cls:"btn-accent", v:true }]);
-      if(!ok) return false;
-      imEnqueue(k, "uom", unit); showToast(`Setting the unit of ${label} to ${unit} in Item Master and every BOM\u2026`);
-      const wait = () => { if(imState.running || imState.queue.length) return setTimeout(wait, 400); toggleUsed(k, true); }; setTimeout(wait, 400);
+      const list = imUsages(k);
+      const own = list.map((u, i) => Object.assign({ _i:i }, u)).filter(u => u.kind !== "variant" || u.vmode === "row");   // rows stored in their own file
+      const same = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+      const edited = rowIdx != null ? list[rowIdx] : null;
+      const editedOwn = edited ? (edited.kind !== "variant" || edited.vmode === "row" ? own.filter(u => u._i === rowIdx) : own.filter(u => u.kind === "bom" && u.rec === edited.baseRec && u.row === edited.baseRow)) : [];
+      const others = own.filter(u => !editedOwn.includes(u));
+      const bad = others.filter(u => !same(u.uom, unit));
+      const nameOf = (u) => `${u.pn}${u.kind === "variant" ? " (variant)" : ""}${u.parent ? ` under ${u.parent}` : ""}`;
+      const follow = (u) => list.filter(x => x.kind === "variant" && x.vmode !== "row" && x.baseRec === u.rec && x.baseRow === u.row).map(x => x.pn);
+      let toWrite;
+      if(!bad.length){
+        // consistent with every other BOM: only the BOM(s) whose unit is different
+        toWrite = own.filter(u => String(u.uom || "").trim() !== unit);
+        if(!toWrite.length && e && String(e.uom || "").trim() === unit){ showToast(`The unit is already ${unit} everywhere.`); return false; }
+        const ok = await choiceDialog(`Save ${unit} for ${label}?`,
+          `${others.length ? `${unit} matches the unit in every other BOM, so only ${toWrite.length === 1 ? "this BOM is" : "these BOMs are"} updated:` : `${label} has no other BOM with its own unit, so only ${toWrite.length === 1 ? "this BOM is" : "these BOMs are"} updated:`}\n${toWrite.map(u => { const f = follow(u); return `\u2022 ${nameOf(u)}: ${u.uom || "not set"} \u2192 ${unit}${f.length ? ` (also used by ${f.join(", ")}, which follow${f.length === 1 ? "s" : ""} it)` : ""}`; }).join("\n") || "\u2022 none (Item Master only)"}${e && String(e.uom || "").trim() !== unit ? `\nItem Master: ${e.uom || "not set"} \u2192 ${unit}` : ""}\n\nA backup of each file is kept.`,
+          [{ label:"Cancel", v:false }, { label:"Save", cls:"btn-accent", v:true }]);
+        if(!ok) return false;
+      } else {
+        if(td){ td.classList.add("us-err"); td.innerHTML = `<span class="us-errt">\u26a0 ${esc(unit)}</span>`; }
+        const units = [...new Set(bad.map(u => String(u.uom || "").trim() || "not set"))];
+        const ok = await choiceDialog(`Unit inconsistent with other BOMs`,
+          `${unit} doesn't match the unit used for ${label} in ${bad.length === 1 ? "another BOM" : `${bad.length} other BOM rows`} (${units.join(" / ")}). The unit must be the same in every BOM:\n${bad.slice(0, 15).map(u => `\u2022 ${nameOf(u)}: ${u.uom || "not set"}`).join("\n")}${bad.length > 15 ? `\n\u2026 and ${bad.length - 15} more` : ""}\n\nShould all the other BOMs be updated to ${unit} too?${list.some(x => x.kind === "variant" && x.vmode !== "row") ? "\n(Variants that take this item unchanged from their base follow the base BOM.)" : ""}`,
+          [{ label:"No, keep the old unit", v:false }, { label:`Yes, update all BOMs to ${unit}`, cls:"btn-accent", v:true }]);
+        if(!ok){ showToast("Not saved. The unit is unchanged."); toggleUsed(k, true); return true; }
+        toWrite = own.filter(u => String(u.uom || "").trim() !== unit);
+      }
+      const box = body.querySelector(`.us-wrap[data-for="${CSS.escape(k)}"] .us-top`); if(box) box.insertAdjacentHTML("beforeend", ` <span class="im-st im-spin"></span>`);
+      try{
+        const res = await imSetUomRows(toWrite, k, unit);
+        imState.log.push({ time:new Date().toLocaleString(), msg:`${label}: unit \u2192 ${unit} in ${res.detail.map(d => `${d.folder}/${d.name}`).join(", ") || "no BOM"}${res.master ? " + Item Master" : ""}` }); imWriteLog();
+        if(res.errors.length) imToastCard(`${label}: unit not saved everywhere`, res.detail, res.errors.join("\n"), true);
+        else imToastCard(`${label}: unit set to ${unit}`, res.detail, `${res.detail.length} BOM file${res.detail.length === 1 ? "" : "s"} updated${res.master ? `; ${ITEM_MASTER_FILE}: 1 row updated` : ""}. Files that already had ${unit} were not changed.`);
+      }catch(err){ showToast(`Not saved: ${err.message}`, "error"); }
+      toggleUsed(k, true); if(typeof imPaintRow === "function") try{ imPaintRow(k); }catch(e){}
       return true;
     }
     function usedUnitEdit(td){
@@ -10940,7 +11012,7 @@
         let v = inp.value.trim();
         if(v){ const hit = seen.get(v.toLowerCase()); if(hit) v = hit; }   // snap to the existing spelling
         if(!save || !v || v === String(u.uom || "").trim()){ toggleUsed(k, true); return; }
-        const went = await usedSetUnit(k, v); if(!went) toggleUsed(k, true); };
+        const went = await usedSetUnit(k, v, Number(td.dataset.i), td); if(!went) toggleUsed(k, true); };
       inp.addEventListener("keydown", ev => { if(ev.key === "Enter"){ ev.preventDefault(); close(true); } else if(ev.key === "Escape"){ close(false); } });
       inp.addEventListener("blur", () => setTimeout(() => close(true), 150));
     }
