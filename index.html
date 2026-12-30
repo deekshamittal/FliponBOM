@@ -960,6 +960,9 @@
   .vl-files{max-height:34vh;overflow:auto;border:1px solid #D9DEE2;border-radius:4px;margin:10px 0;}
   .vl-files table{width:100%;border-collapse:collapse;font-size:12.5px;} .vl-files th{position:sticky;top:0;background:#FFFFFF;text-align:left;color:#6B7580;font-size:11.5px;padding:6px 10px;border-bottom:2px solid #D9DEE2;} .vl-files td{padding:5px 10px;border-bottom:1px solid #EEF0F2;} .vl-files .n{text-align:right;}
   .vl-note{font-size:12.5px;line-height:1.5;margin:8px 0;} .vl-note.warn{background:#FFF9DB;border:1px solid #E9CF6A;border-radius:4px;padding:7px 10px;}
+  .vl-del{width:min(820px,100%);display:flex;flex-direction:column;max-height:92vh;} .vl-del .vl-scroll{overflow:auto;min-height:0;} .vl-del .vl-files td{vertical-align:top;} .vl-del .vl-files td:first-child{white-space:nowrap;font-weight:600;}
+  .vl-opt{border:1px solid #D9DEE2;border-radius:4px;padding:9px 12px;margin:8px 0;font-size:13px;} .vl-pick{display:flex;align-items:center;gap:8px;font-size:12.5px;} .vl-pick .input{flex:1;min-width:0;} .vl-pick .btn{white-space:nowrap;}
+  .vl-del .btn:disabled{opacity:.45;cursor:not-allowed;}
   .vl-merge{font-size:12.5px;color:#5C4A00;background:#FFF9DB;border:1px solid #E9CF6A;border-radius:4px;padding:6px 10px;margin-top:6px;}
   #vf-bar{display:flex;align-items:center;gap:8px;margin:0 12px 6px;padding:6px 10px;background:#FFF9DB;border:1px solid #E9CF6A;border-radius:4px;font-size:12px;color:#5C4A00;} #vf-bar[hidden]{display:none;} #vf-bar span{flex:1;min-width:0;}
   .tree-row.vf-hit{background:#FFF4C2;border-color:#E9CF6A;} .tree-row.vf-hit.selected{background:#FFE98A;border-color:#B99A1F;}
@@ -1251,7 +1254,7 @@
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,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" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.30-16</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.30-17</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -4102,7 +4105,7 @@
     if(imReturn && imReturn.vendor){   // opened from the Vendor Master List: back to the same place in it, with its window open again
       const back = imReturn.vendor; imReturn = null;
       currentModule = "vendors"; subUI.vendors = "master"; renderModuleBar(); await renderLibrary();
-      if(back.panel) vlDialog(back.vid, back.panel);
+      if(back.panel){ if(back.panel.del) await vlDeleteDialog(back.vid, back.panel); else vlDialog(back.vid, back.panel); }
       return;
     }
     if(imReturn){   // opened from the Master Item List: go back there, with the same filters and the item's links open
@@ -9471,7 +9474,7 @@
       ${heroHTML(m, `<button class="btn" id="v-log">Change log (${imState.log.length})</button><button class="btn" id="v-export">Export Vendor Master</button><button class="btn btn-accent" id="v-add">+ Add Vendor</button>`)}${subbarHTML("vendors")}
       ${vendorLib.ready ? `<div class="mod-tools"><input class="input" type="search" id="v-search" placeholder="Search vendor name, ID, city, contact, item, service, product&hellip;" value="${esc(vendorUI.q)}">
         <select class="input vl-ftype" id="v-type" title="Show one vendor type"><option value="">All vendor types</option><option value="item">Item vendors</option><option value="svc">Service providers</option><option value="itemsvc">Both</option><option value="none">Not used</option></select>
-        <span class="hint" id="v-count" style="margin:0;"></span><span class="hint" style="margin:0;">Click a vendor to edit, rename or merge it.</span><span class="vl-sync" id="v-sync"></span></div>
+        <span class="hint" id="v-count" style="margin:0;"></span><span class="hint" style="margin:0;">Click a vendor to edit, rename, merge or delete it.</span><span class="vl-sync" id="v-sync"></span></div>
         <div class="mod-table-wrap vendors-table-wrap" id="v-wrap"><table class="mod-table vl-t"><thead><tr><th>Vendor ID</th><th>Vendor Name</th><th>Vendor Type</th><th>Items / Services Provided</th><th>Contact Person</th><th>Phone</th><th>Email</th><th>City</th><th>Notes</th><th>Used In</th></tr></thead><tbody id="v-body"></tbody></table></div>`
         : `<div class="library-empty"><p>Loading ${esc(VENDOR_MASTER_FILE)}&hellip;</p></div>`}</div>`;
     wireSubbar("vendors");
@@ -9527,8 +9530,9 @@
       <div class="ap-grid"><label class="ap-wide"><span>Vendor Name</span><input class="input" data-f="name" list="v-names" autocomplete="off" value="${esc(cur.name)}"${canName ? "" : " disabled"}></label>${F.map(([k, label, wide]) => `<label class="${wide ? "ap-wide" : ""}"><span>${esc(label)}</span><input class="input" data-f="${k}" autocomplete="off" value="${esc(cur[k])}"></label>`).join("")}</div>
       <datalist id="v-names">${vendorLib.list.filter(v => v !== cur).map(v => `<option value="${esc(v.name)}"></option>`).join("")}</datalist>
       <div class="vl-merge" data-merge hidden></div><div class="ap-warn" data-warn></div>
-      <div class="ap-actions"><div class="spacer"></div><button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok">Save</button></div></div>`;
+      <div class="ap-actions">${canName ? `<button class="btn btn-danger" data-act="del">Delete vendor\u2026</button>` : ""}<div class="spacer"></div><button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok">Save</button></div></div>`;
     document.body.appendChild(ov);
+    if(canName) ov.querySelector('[data-act="del"]').addEventListener("click", () => { ov.remove(); vlDeleteDialog(id); });
     const close = () => ov.remove(), okBtn = ov.querySelector('[data-act="ok"]'), warn = ov.querySelector("[data-warn]"), nameIn = ov.querySelector('[data-f="name"]');
     const typed = () => nameIn.value.trim().replace(/\s+/g, " ");
     const other = () => { const k = vendorNameKey(typed()); return k ? vendorLib.list.find(v => v !== cur && v.id !== cur.id && vendorNameKey(v.name) === k) || null : null; };
@@ -9859,8 +9863,8 @@
     const t = String(text == null ? "" : text).trim(); if(!t) return t;
     const parts = M.parts(t); if(!parts.some(p => p.v === src)) return t;
     if(parts.length === 1) return name;
-    const out = [], seen = new Set();
-    parts.forEach(p => { const x = p.v === src ? name : p.text, k = vendorNameKey(x); if(seen.has(k)) return; seen.add(k); out.push((out.length ? p.sep : "") + x); });
+    const out = [], seen = new Set();   // an empty name takes the vendor out of the cell
+    parts.forEach(p => { const x = p.v === src ? name : p.text, k = vendorNameKey(x); if(!k || seen.has(k)) return; seen.add(k); out.push((out.length ? p.sep : "") + x); });
     return out.join("");
   }
   function vlNewId(M, text, id, src, tgt){   // only a merge changes the Vendor ID; notes typed in an ID cell are left alone
@@ -9871,14 +9875,15 @@
   function vlPlan(src, tgt, name){
     const M = vlMatcher(vendorLib.list), files = new Map();
     const hit = (t) => !!t && vlSwap(M, t, src, name) !== String(t).trim();
-    const add = (key, o, n) => { if(!n) return; const x = files.get(key); if(x) x.rows += n; else files.set(key, Object.assign(o, { rows:n })); };
-    (imState.files || []).forEach(rec => add(rec.handle, { rec, what:rec.kind === "variant" ? "Variant" : "BOM", folder:rec.folder, name:rec.name, dirName:rec.dirName, handle:rec.handle, dirHandle:rec.dirHandle }, rec.items.filter(it => !it.snapshot && hit(it.vendor)).length));
+    const add = (key, o, hits) => { if(!hits.length) return; const x = files.get(key); if(x){ x.rows += hits.length; x.hits.push(...hits); } else files.set(key, Object.assign(o, { rows:hits.length, hits })); };
+    const step = (id, s) => ({ step:String(id || ""), label:s.name || s.description || String(id || "step"), inhouse:vlExec(s) === "in" });
+    (imState.files || []).forEach(rec => add(rec.handle, { rec, what:rec.kind === "variant" ? "Variant" : "BOM", folder:rec.folder, name:rec.name, dirName:rec.dirName, handle:rec.handle, dirHandle:rec.dirHandle }, rec.items.filter(it => !it.snapshot && hit(it.vendor)).map(it => ({ key:imKeyOf(it.id, it.desc), label:it.desc || it.id || it.target || "item" }))));
     vlState.proc.forEach(p => {
-      if(p.file) add(p.file.handle, { proc:p, what:"Production process", folder:p.folder, name:p.file.name, dirName:p.file.dirName, handle:p.file.handle, dirHandle:p.file.dirHandle }, p.parsed.order.filter(id => hit(p.parsed.steps[id].vendor)).length);
-      else if(p.rec) add(p.rec.handle, { rec:p.rec, what:"Variant", folder:p.folder, name:p.rec.name, dirName:p.rec.dirName, handle:p.rec.handle, dirHandle:p.rec.dirHandle }, p.changes.filter(c => hit(c.vendor)).length);
+      if(p.file) add(p.file.handle, { proc:p, what:"Production process", folder:p.folder, name:p.file.name, dirName:p.file.dirName, handle:p.file.handle, dirHandle:p.file.dirHandle }, p.parsed.order.filter(id => hit(p.parsed.steps[id].vendor)).map(id => step(id, p.parsed.steps[id])));
+      else if(p.rec) add(p.rec.handle, { rec:p.rec, what:"Variant", folder:p.folder, name:p.rec.name, dirName:p.rec.dirName, handle:p.rec.handle, dirHandle:p.rec.dirHandle }, p.changes.filter(c => !/^delete$/i.test(c.change) && hit(c.vendor)).map(c => step(c.id, c)));
     });
-    let items = 0; itemLib.map.forEach(e => { if(hit(e.vendor)) items++; });
-    return { M, files:[...files.values()].sort((a, b) => a.folder.localeCompare(b.folder, undefined, { numeric:true })), items };
+    const itemHits = []; itemLib.map.forEach(e => { if(hit(e.vendor)) itemHits.push(e.description || e.itemNumber); });
+    return { M, files:[...files.values()].sort((a, b) => a.folder.localeCompare(b.folder, undefined, { numeric:true })), items:itemHits.length, itemHits };
   }
   const VL_DETAILS = [["contact", "Contact Person"], ["phone", "Phone"], ["email", "Email"], ["city", "City"], ["notes", "Notes"]];
   // merge: blanks on the kept vendor are filled; a detail that differs is added to its Notes
@@ -9935,11 +9940,12 @@
     }
     return n;
   }
-  // Returns true when saved. edits = contact details typed in the same dialog.
-  async function vlRename(src0, name, tgt0, edits){
-    const pg = imProgress(tgt0 ? "Merging vendors" : "Renaming vendor");
-    const done = [], detail = [], op = bkStart(tgt0 ? `Merge vendor ${src0.name} (${src0.id}) into ${tgt0.name} (${tgt0.id})` : `Rename vendor ${src0.name} to ${name}`); let plan, failed = "", src, tgt;
-    const verb = tgt0 ? `Merge ${src0.name} into ${tgt0.name}` : `Rename ${src0.name} to ${name}`;
+  // Returns true when saved. edits = contact details typed in the same dialog. del = delete src0: tgt0 takes its place without
+  // getting its contact details; with no tgt0 it only leaves the masters, and nothing is done if a BOM or process still names it.
+  async function vlRename(src0, name, tgt0, edits, del){
+    const pg = imProgress(del ? "Deleting vendor" : tgt0 ? "Merging vendors" : "Renaming vendor");
+    const done = [], detail = [], op = bkStart(del ? `Delete vendor ${src0.name} (${src0.id})${tgt0 ? `, replaced by ${tgt0.name} (${tgt0.id})` : ""}` : tgt0 ? `Merge vendor ${src0.name} (${src0.id}) into ${tgt0.name} (${tgt0.id})` : `Rename vendor ${src0.name} to ${name}`); let plan, failed = "", src, tgt;
+    const verb = del ? `Delete ${src0.name}` : tgt0 ? `Merge ${src0.name} into ${tgt0.name}` : `Rename ${src0.name} to ${name}`;
     imState.running = true;
     try{
       pg.set("Reading the BOMs and production processes\u2026", 0);
@@ -9949,10 +9955,12 @@
       const vf = await readVendorMaster(); if(!vf) throw new Error(`${VENDOR_MASTER_FILE} wasn't found`);
       src = vf.list.find(v => vendorNameKey(v.name) === vendorNameKey(src0.name)); tgt = tgt0 ? vf.list.find(v => vendorNameKey(v.name) === vendorNameKey(tgt0.name)) : null;
       if(!src || (tgt0 && !tgt)) throw new Error(`${VENDOR_MASTER_FILE} was changed since it was read. Click Refresh and try again`);
-      if(!tgt0 && vf.list.some(v => v !== src && vendorNameKey(v.name) === vendorNameKey(name))) throw new Error(`"${name}" was just added to ${VENDOR_MASTER_FILE}. Click Refresh, then merge`);
+      if(!tgt0 && !del && vf.list.some(v => v !== src && vendorNameKey(v.name) === vendorNameKey(name))) throw new Error(`"${name}" was just added to ${VENDOR_MASTER_FILE}. Click Refresh, then merge`);
       vendorLib.list = vf.list; vendorLib.extraCols = vf.extraCols; vlState.res = null;
       Object.assign(src, edits || {});
       plan = vlPlan(src, tgt, name);
+      if(del && !tgt && plan.files.length) throw new Error(`${src0.name} is used in ${plan.files.map(f => `${f.folder}/${f.name}`).slice(0, 5).join(", ")}. Pick a replacement, or remove the items or steps first`);
+      const idTo = del && !tgt ? { id:"" } : tgt;
       const xls = plan.files.filter(f => !/\.(xlsx|xlsm)$/i.test(f.name));
       if(xls.length) throw new Error(`${xls[0].folder}/${xls[0].name} is an old .xls file, which the app can't change. Save it as .xlsx in Excel first`);
       for(let i = 0; i < plan.files.length; i++){ const f = plan.files[i];
@@ -9967,17 +9975,18 @@
       pg.set(`Saving ${ITEM_MASTER_FILE}\u2026`, plan.files.length / (plan.files.length + 2));
       const ih = await itemMasterHandle(false); let m = null, items = 0;
       if(ih){ const buf = await fsReadFile(ih); m = await readItemMaster();
-        if(m){ m.forEach(e => { const nt = vlSwap(plan.M, e.vendor, src, name), ni = vlNewId(plan.M, e.vendor, e.vendorId, src, tgt); if(nt !== String(e.vendor || "").trim() || (ni || "") !== (e.vendorId || "")){ e.vendor = nt; e.vendorId = ni; items++; } });
+        if(m){ m.forEach(e => { const nt = vlSwap(plan.M, e.vendor, src, name), ni = vlNewId(plan.M, e.vendor, e.vendorId, src, idTo); if(nt !== String(e.vendor || "").trim() || (ni || "") !== (e.vendorId || "")){ e.vendor = nt; e.vendorId = ni; items++; } });
           if(items){ done.push({ f:{ folder:"", name:ITEM_MASTER_FILE, handle:ih, dirHandle:null }, buf, log:ITEM_MASTER_FILE }); await writeItemMaster(m, op); } } }
       pg.set(`Saving ${VENDOR_MASTER_FILE}\u2026`, .97);
       const vh = await vendorMasterHandle(false), vbuf = await fsReadFile(vh); done.push({ f:{ folder:"", name:VENDOR_MASTER_FILE, handle:vh, dirHandle:null }, buf:vbuf, log:VENDOR_MASTER_FILE });
       let list = vf.list;
-      if(tgt){ const t = vlMergeDetails(src, tgt).out; t.products = new Set([...tgt.products, ...src.products]); list = list.filter(v => v !== src).map(v => v === tgt ? t : v); }
+      if(del && !tgt) list = list.filter(v => v !== src);
+      else if(tgt){ const t = del ? Object.assign({}, tgt) : vlMergeDetails(src, tgt).out; t.products = new Set([...tgt.products, ...src.products]); list = list.filter(v => v !== src).map(v => v === tgt ? t : v); }
       else src.name = name;
       await writeVendorMaster(list, vf.extraCols, op);
       vendorLib.list = list; if(m && items) itemLib.map = m;
       bkFinish(op, `${detail.map(d => `${d.folder}/${d.name} (${d.rows} row${d.rows === 1 ? "" : "s"})`).join("; ") || "Not in any BOM or process"}. ${ITEM_MASTER_FILE}: ${items} row${items === 1 ? "" : "s"}.`);
-      imToastCard(tgt ? `Merged ${src0.name} into ${tgt.name}` : `Renamed ${src0.name} to ${name}`, detail, `${ITEM_MASTER_FILE}: ${items} row${items === 1 ? "" : "s"} updated. ${VENDOR_MASTER_FILE}: ${tgt ? `${src0.name} removed` : "name updated"}`, false, "file");
+      imToastCard(del ? `Deleted ${src0.name}${tgt ? `, replaced by ${tgt.name}` : ""}` : tgt ? `Merged ${src0.name} into ${tgt.name}` : `Renamed ${src0.name} to ${name}`, detail, `${ITEM_MASTER_FILE}: ${items} row${items === 1 ? "" : "s"} updated. ${VENDOR_MASTER_FILE}: ${tgt || del ? `${src0.name} removed` : "name updated"}`, false, "file");
     }catch(err){
       console.error(err); failed = err.message;
       const stuck = [];
@@ -9998,6 +10007,62 @@
     try{ await vlEnsureScan(); }catch(e){}
     pg.close(); renderVendorStatus(); updateItemSuggest(); renderItemLibStatus();
     return !failed;
+  }
+
+  /* ---------- Delete a vendor (Deeksha, Dec 30) ----------
+     Not used anywhere: confirm, then delete. Used in a BOM or production process: list where, and either replace it
+     there with another vendor and delete it, or stop so the items / steps can be removed first. */
+  async function vlDeleteDialog(vid, st){
+    st = Object.assign({ pick:"" }, st);
+    const find = () => vendorLib.list.find(v => v.id === vid); if(!find()) return;
+    if(imState.running){ showToast("Other changes are still being saved. Try again in a moment.", "error"); return; }
+    const pg = imProgress("Finding where this vendor is used");
+    try{ pg.set("Reading the BOMs and production processes\u2026", .3); if(itemLib.building) await itemLib.building; if(vendorLib.building) await vendorLib.building;
+      for(let i = 0; i < 3 && !vlFresh(); i++) await vlEnsureScan(); if(!vlState.ready) throw new Error("the BOMs and production processes couldn't be read"); }
+    catch(e){ pg.close(); showToast(`Couldn't check where this vendor is used: ${e.message}`, "error"); return; }
+    pg.close();
+    const src = find(); if(!src || currentModule !== "vendors") return;
+    const plan = vlPlan(src, null, ""), n = plan.files.length, k = vendorNameKey(src.name), pl = (x, w) => `${x} ${w}${x === 1 ? "" : "s"}`;
+    const combos = vendorLib.list.filter(v => v !== src && v.name.split(/\s*[\/;]\s*|\s+-\s+/).filter((x, i, a) => a.length > 1).some(x => vendorNameKey(x) === k));
+    const bad = (imState.problems || []).concat(vlState.problems.map(p => p.folder + ": " + p.msg));
+    const inFile = new Set(plan.files.map(f => f.folder)), follow = vlCompute().use.get(src).plist.filter(p => p.variantOf && !inFile.has(p.folder));
+    const kinds = [plan.files.some(f => f.what !== "Production process" && f.hits.some(h => !h.step)) && "items", plan.files.some(f => f.hits.some(h => h.step)) && "services (process steps)"].filter(Boolean).join(" and ");
+    const ov = document.createElement("div"); ov.className = "ap-overlay";
+    const chip = (f, h) => `<button class="vl-chip${h.step ? " svc" : ""}" data-vopen="${esc(f.folder)}" ${h.step ? `data-step="${esc(h.step)}"` : `data-key="${esc(h.key)}"`} title="${h.step ? `Open step ${esc(h.step)} in the production process` : "Open this item in the BOM tree"}">${esc(h.label)}${h.inhouse ? " (in-house)" : ""}</button>`;
+    const picker = `<label class="vl-pick"><span>Replace with</span><input class="input" data-pick list="v-repl" autocomplete="off" placeholder="Type or pick a vendor from the list" value="${esc(st.pick)}"><button class="btn btn-sm" data-new>+ New vendor</button></label><datalist id="v-repl">${vendorLib.list.filter(v => v !== src).map(v => `<option value="${esc(v.name)}"></option>`).join("")}</datalist><div class="ap-warn" data-warn></div>`;
+    const itemsOnly = !n && plan.items;
+    ov.innerHTML = `<div class="ap-modal vl-del" role="dialog" aria-label="Delete ${esc(src.name)}"><h3>${n ? `${esc(src.name)} is still in use` : `Delete ${esc(src.name)}?`}</h3>
+      <div class="vl-scroll">
+      ${n ? `<div class="vl-note warn">\u26a0 ${pl(new Set(plan.files.map(f => f.folder)).size, "product")} below ${new Set(plan.files.map(f => f.folder)).size === 1 ? "has" : "have"} ${kinds} supplied by <b>${esc(src.name)}</b> (${esc(src.id)}). It can't be deleted until another vendor takes its place or they are removed.</div>
+        <div class="vl-files"><table><thead><tr><th>Product</th><th>Where</th><th>Items / steps (click to open)</th></tr></thead><tbody>${plan.files.map(f => `<tr><td>${esc(vlPN(f.folder))}</td><td>${f.what === "Variant" ? "Variant changes" : f.what}</td><td>${f.hits.map(h => chip(f, h)).join("")}</td></tr>`).join("")}</tbody></table></div>
+        ${follow.length ? `<div class="vl-note">These variants follow their base product, so they change with it: ${follow.map(p => esc(p.pn)).join(", ")}</div>` : ""}
+        <div class="vl-opt"><b>1. Replace it with another vendor</b><div class="hint" style="font-size:12px;margin:2px 0 6px;">Updates every BOM and production process above and ${pl(plan.items, "Item Master row")}, then deletes ${esc(src.name)}. Its phone, email and other contact details are not copied.</div>${picker}</div>
+        <div class="vl-opt"><b>2. Or remove the items and steps first</b><div class="hint" style="font-size:12px;margin:2px 0 0;">Click one above to open it, delete it there (Edit BOM first, for a BOM) and save. Come back here with the back button; when nothing is left, the vendor can be deleted.</div></div>`
+      : itemsOnly ? `<div class="vl-note">No BOM or production process uses <b>${esc(src.name)}</b> (${esc(src.id)}). ${pl(plan.items, "Item Master row")} still name${plan.items === 1 ? "s" : ""} it: ${plan.itemHits.slice(0, 8).map(esc).join(", ")}${plan.items > 8 ? ` and ${plan.items - 8} more` : ""}. Pick another vendor for ${plan.items === 1 ? "it" : "them"}, or leave the box empty to clear the vendor there.</div>${picker}`
+      : `<div class="vl-note">No BOM, production process or Item Master row uses <b>${esc(src.name)}</b> (${esc(src.id)}). It will be removed from the Vendor Master with its contact details.</div>`}
+      ${bad.length ? `<div class="vl-note warn">\u26a0 ${pl(bad.length, "file")} couldn't be read, so ${esc(src.name)} may still be named there: ${bad.slice(0, 5).map(esc).join("; ")}${bad.length > 5 ? ` and ${bad.length - 5} more` : ""}</div>` : ""}
+      ${combos.length ? `<div class="vl-note">These list entries hold several names in one. They are separate vendors and stay as they are: ${combos.slice(0, 6).map(v => esc(v.name)).join(" &nbsp;|&nbsp; ")}${combos.length > 6 ? ` and ${combos.length - 6} more` : ""}</div>` : ""}
+      <div class="hint" style="margin:8px 0 0;">Every file is backed up first.</div></div>
+      <div class="ap-actions"><div class="spacer"></div><button class="btn" data-a="0">Cancel</button><button class="btn btn-danger" data-a="1"></button></div></div>`;
+    document.body.appendChild(ov);
+    const inp = ov.querySelector("[data-pick]"), go = ov.querySelector('[data-a="1"]'), warn = ov.querySelector("[data-warn]"), close = () => ov.remove();
+    const typed = () => inp ? inp.value.trim().replace(/\s+/g, " ") : "";
+    const target = () => { const t = vendorNameKey(typed()); return t ? vendorLib.list.find(v => v.id !== vid && vendorNameKey(v.name) === t) || null : null; };
+    const sync = () => { const t = target(), x = typed(); if(warn) warn.textContent = x && !t ? (vendorNameKey(x) === k ? "Pick a different vendor." : `"${x}" is not in the vendor list. Pick a listed vendor or add it as a new one.`) : "";
+      go.disabled = n ? !t : !!x && !t; go.textContent = n || t ? "Replace and delete" : bad.length ? "Delete anyway" : "Delete vendor"; };
+    if(inp) inp.addEventListener("input", sync); sync();
+    ov.addEventListener("keydown", e => { if(e.key === "Escape") close(); });
+    ov.addEventListener("click", async e => {
+      if(e.target === ov || e.target.closest('[data-a="0"]')) return close();
+      const o = e.target.closest("[data-vopen]"); if(o){ const pick = typed(); close(); vlOpen(vid, o.dataset.vopen, { key:o.dataset.key, step:o.dataset.step }, { del:true, pick }); return; }
+      if(e.target.closest("[data-new]")){ e.preventDefault(); const v = await openAddVendorDialog(target() ? "" : typed()); if(v && v.id !== vid){ inp.value = v.name; sync(); } return; }
+      if(!e.target.closest('[data-a="1"]') || go.disabled) return;
+      if(imState.running){ showToast("Other changes are still being saved. Try again in a moment.", "error"); return; }
+      const t = target(); close();
+      await vlRename(Object.assign({}, src), t ? t.name : "", t, null, true);
+      if(currentModule === "vendors" && !viewLibrary.hidden) renderVendorsPage();
+    });
+    (inp || ov.querySelector('[data-a="0"]')).focus();
   }
 
   /* ---------- Stores & Inventory ---------- */
