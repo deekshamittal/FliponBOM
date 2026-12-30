@@ -1197,6 +1197,13 @@
   .us-pd{color:#6B7580;}
   tr.dup td.us-par{background:#FFF4C2;} .us-dup{font-size:10px;font-weight:700;color:#5C4A00;text-transform:uppercase;}
   .us-in{width:90px;text-align:right;}
+  table.pv-t td.ed{cursor:text;} table.pv-t td.ed:hover{outline:1px solid #1E6FD9;outline-offset:-1px;background:#F3F8FE;} table.pv-t td.blk{cursor:help;}
+  table.pv-t td.pv-editing{padding:2px;outline:2px solid #1E6FD9 !important;outline-offset:-2px;background:#fff;} .pv-in{min-width:0;padding:0 8px;} .pv-in.num{text-align:right;}
+  .pv-mv{display:block;font-size:11px;color:#8A5A00;line-height:1.35;}
+  .vd-warn{background:#FFF4C2;border:1px solid #E9CF6A;border-radius:4px;color:#5C4A00;padding:9px 12px;font-size:13px;line-height:1.45;margin:8px 0 12px;}
+  .vd-list{max-height:34vh;overflow:auto;border:1px solid #D9DEE2;} .vd-list table{border-collapse:collapse;width:100%;font-size:13px;} .vd-list th{position:sticky;top:0;background:#0F2A44;color:#fff;text-align:left;font-size:11.5px;padding:6px 10px;}
+  .vd-list td{padding:6px 10px;border-bottom:1px solid #EEF1F4;vertical-align:top;overflow-wrap:anywhere;} .vd-list tr.me td{background:#EAF2FC;} .vd-me{font-size:11px;font-weight:600;color:#1E6FD9;margin-left:4px;} .vd-note{font-size:11.5px;color:#6B7580;}
+  .vd-opts{margin-top:14px;display:flex;flex-direction:column;gap:8px;} .vd-o{display:flex;align-items:center;gap:12px;} .vd-o > .btn-accent{flex:1;white-space:normal;} .vd-l{flex:1;min-width:0;font-size:13.5px;color:#0F2A44;font-weight:600;} .vd-l small{display:block;font-weight:400;font-size:12px;color:#6B7580;} .vd-l select.input{width:auto;max-width:100%;display:inline-block;} .vd-o .btn[disabled]{opacity:.45;cursor:not-allowed;}
   table.us-t td.us-q.blk{cursor:help;color:#8A939C;}
   table.us-t th{position:static !important;top:auto !important;z-index:auto !important;}
   #s-table > thead th{z-index:6 !important;}
@@ -1210,7 +1217,7 @@
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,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" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.30-10</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.30-12</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -9526,7 +9533,7 @@
         if(!get("_change") && !get("itemNumber") && !get("description")) continue;
         items.push({ row:i + 1, id:get("itemNumber"), desc:get("description"), snapshot:/^delete$/i.test(get("_change")),
           change:get("_change").toLowerCase(), target:get("_target"), parent:get("_parent"), sku:get("sku"),
-          qty:qtyCol >= 0 ? imCellStr(qAt(wb.Sheets["BOM Changes"], i, qtyCol).qty) : "", qtyWarn:qtyCol >= 0 ? qAt(wb.Sheets["BOM Changes"], i, qtyCol).warn : "", uom:get("uom") });
+          qty:qtyCol >= 0 ? imCellStr(qAt(wb.Sheets["BOM Changes"], i, qtyCol).qty) : "", qtyWarn:qtyCol >= 0 ? qAt(wb.Sheets["BOM Changes"], i, qtyCol).warn : "", uom:get("uom"), vendor:get("vendor"), vendorId:get("vendorId") });
         ["_target","_parent","_key"].forEach(f => { const v = get(f); if(v) refs.push(v); });
       }
       const baseRow = vrows.find(r => r && normKey(r[0]) === "basepartnumber");
@@ -9544,7 +9551,7 @@
       if(r[0] == null || imCellStr(r[0]) === "") break;
       const link = imCellStr(r[IM_BOM_COL.link - 1]);
       const it = { row:i + 1, lvl:Number(imCellStr(r[0])) || 1, via:/^\u21b3/.test(link) ? link.replace(/^\u21b3\s*/, "").trim() : "", id:imCellStr(r[1]), desc:imCellStr(r[3]), snapshot:/^\u21b3/.test(link), sku:skuCol >= 0 ? imCellStr(r[skuCol]) : "", par:null,
-        qty:imCellStr(qAt(first, i, IM_BOM_COL.qty - 1).qty), qtyWarn:qAt(first, i, IM_BOM_COL.qty - 1).warn, uom:imCellStr(r[IM_BOM_COL.uom - 1]) };
+        qty:imCellStr(qAt(first, i, IM_BOM_COL.qty - 1).qty), qtyWarn:qAt(first, i, IM_BOM_COL.qty - 1).warn, uom:imCellStr(r[IM_BOM_COL.uom - 1]), vendor:imCellStr(r[IM_BOM_COL.vendor - 1]), vendorId:imCellStr(r[IM_BOM_COL.vendorId - 1]) };
       const lvl = Number(imCellStr(r[0]));
       if(!it.snapshot && isFinite(lvl)){   // parent = the nearest row above with a smaller level
         while(stack.length && stack[stack.length - 1].lvl >= lvl) stack.pop();
@@ -9609,7 +9616,7 @@
     const occ = [];
     f.items.forEach((it, i) => { if(!keys[i]) return;
       const path = pathOf(i);
-      occ.push({ i, pi:it.par, k:keys[i], pk:it.par != null ? keys[it.par] : "", id:it.id, desc:it.desc, qty:it.qty, qtyWarn:it.qtyWarn || "", uom:it.uom, rec:f, row:it.row,
+      occ.push({ i, pi:it.par, k:keys[i], pk:it.par != null ? keys[it.par] : "", id:it.id, desc:it.desc, qty:it.qty, qtyWarn:it.qtyWarn || "", uom:it.uom, vendor:it.vendor, vendorId:it.vendorId, rec:f, row:it.row,
         tkey:it.id && idCount[normKey(it.id)] === 1 ? it.id : "path:" + path, pathN:imPathNorm(path), uniqueId:!!(it.id && idCount[normKey(it.id)] === 1), kids:hasKids.has(i), root:it.par == null }); });
     f._occItems = f.items; return (f._occ = occ);
   }
@@ -9824,7 +9831,7 @@
       f.items.forEach((it, i) => { if(!keys[i]) return;
         const pk = it.par != null ? keys[it.par] : "";
         occ.push({ k:keys[i], pk, qty:it.qty, qtyWarn:it.qtyWarn || "", uom:it.uom, rec:f, row:it.row, tkey:it.id && idCount[it.id] === 1 ? it.id : "path:" + pathOf(i), kids:hasKids.has(i), root:it.par == null });
-        if(keys[i] === key) out.push({ folder:f.folder, pn:f.product, kind:"bom", rec:f, row:it.row, parentKey:pk, parent:lab(pk), qty:it.qty, qtyWarn:it.qtyWarn || "", uom:it.uom, editable:true }); });
+        if(keys[i] === key) out.push({ folder:f.folder, pn:f.product, kind:"bom", rec:f, row:it.row, parentKey:pk, parent:lab(pk), qty:it.qty, qtyWarn:it.qtyWarn || "", uom:it.uom, vendor:it.vendor || "", vendorId:it.vendorId || "", editable:true }); });
       baseOcc.set(normKey(f.product), occ);
     });
     files.filter(f => f.kind === "variant").forEach(f => {
@@ -9834,13 +9841,13 @@
       const ownId = (po) => !po || R.keyOf(po) !== po.k;
       R.list.forEach(x => { if(x.k !== key) return;
         if(x.added){ const it = x.it;
-          out.push({ folder:f.folder, pn:f.product, kind:"variant", base:f.base, rec:f, parentKey:x.pk, parent:lab(x.pk), qty:it.qty, qtyWarn:it.qtyWarn || "", uom:it.uom, editable:true, vmode:"row", vrow:it.row, added:true }); return; }
+          out.push({ folder:f.folder, pn:f.product, kind:"variant", base:f.base, rec:f, parentKey:x.pk, parent:lab(x.pk), qty:it.qty, qtyWarn:it.qtyWarn || "", uom:it.uom, vendor:it.vendor || "", vendorId:it.vendorId || "", editable:true, vmode:"row", vrow:it.row, added:true }); return; }
         const o = x.o, rr = x.rr; let block = "";
         if(!rr){
           if(x.po && !ownId(x.po)) block = `${lab(x.po.k)} still has the base Item ID in ${f.product}. Changing a quantity inside it means it needs its own Item ID for this variant first: open the ${f.product} BOM to do that.`;
           else if(o.kids) block = `${lab(o.k)} is a base sub-assembly with the base Item ID. Give it its own Item ID in the ${f.product} BOM to change its quantity.`;
         }
-        out.push({ folder:f.folder, pn:f.product, kind:"variant", base:f.base, rec:f, parentKey:x.pk, parent:lab(x.pk), qty:rr && rr.qty !== "" ? rr.qty : o.qty, qtyWarn:rr && rr.qty !== "" ? (rr.qtyWarn || "") : (o.qtyWarn || ""), uom:rr && rr.uom ? rr.uom : o.uom,
+        out.push({ folder:f.folder, pn:f.product, kind:"variant", base:f.base, rec:f, parentKey:x.pk, parent:lab(x.pk), qty:rr && rr.qty !== "" ? rr.qty : o.qty, qtyWarn:rr && rr.qty !== "" ? (rr.qtyWarn || "") : (o.qtyWarn || ""), uom:rr && rr.uom ? rr.uom : o.uom, vendor:(rr ? rr.vendor : o.vendor) || "", vendorId:(rr ? rr.vendorId : o.vendorId) || "",
           editable:!block, block, vmode:rr ? "row" : "replace", vrow:rr ? rr.row : 0, baseRec:o.rec, baseRow:o.row, tkey:o.tkey }); });
     });
     out.sort((a, b) => String(a.pn).localeCompare(String(b.pn), undefined, { numeric:true }) || String(a.parent).localeCompare(String(b.parent)));
@@ -9965,8 +9972,28 @@
     imState.files.filter(f => f.kind === "bom").forEach(f => { const list = [];
       f.items.forEach((it, i) => { if(!it.snapshot || !it.via) return; const k = imKeyOf(it.id, it.desc); if(!keys.has(k)) return;
         let p = null; for(let j = i - 1; j >= 0; j--){ if((f.items[j].lvl || 1) < (it.lvl || 1)){ p = f.items[j]; break; } }
-        list.push({ k, parent:p ? (p.id || p.desc) : "", parentDesc:p ? p.desc : "", qty:it.qty, qtyWarn:it.qtyWarn || "", uom:it.uom, via:it.via }); });
+        list.push({ k, parent:p ? (p.id || p.desc) : "", parentDesc:p ? p.desc : "", qty:it.qty, qtyWarn:it.qtyWarn || "", uom:it.uom, vendor:it.vendor || "", via:it.via }); });
       if(list.length) out.set(f, list); });
+    return out;
+  }
+  // the row of a linked shared sub-assembly's own BOM that a grey copy row stands for (null when it can't be told apart)
+  function imSharedSource(x, depth){
+    const list = imUsages(x.k).filter(u => u.kind === "bom" && normKey(u.pn) === normKey(x.via));
+    if(!list.length){   // a shared sub-assembly inside a shared sub-assembly: follow the link one step further
+      const f = imState.files.find(y => y.kind === "bom" && normKey(y.product) === normKey(x.via)), next = f && (depth || 0) < 6 ? (imSharedUses(new Set([x.k])).get(f) || []) : [];
+      const m = next.length > 1 ? next.filter(y => normKey(y.parent) === normKey(x.parent)) : next;
+      return m.length === 1 ? imSharedSource(m[0], (depth || 0) + 1) : null;
+    }
+    if(list.length < 2) return list[0];
+    const same = list.filter(u => normKey(u.parent) === normKey(x.parent));
+    return same.length === 1 ? same[0] : null;
+  }
+  // products (and their variants) that link a shared sub-assembly holding this item: Map shared part number -> [product part numbers]
+  function imSharedLinkers(key){
+    const out = new Map(), add = (via, pn) => { const v = normKey(via); if(!out.has(v)) out.set(v, []); if(!out.get(v).includes(pn)) out.get(v).push(pn); };
+    imSharedUses(new Set([key])).forEach((list, f) => list.forEach(x => { const src = (imSharedSource(x) || {}).pn || x.via; add(src, f.product);
+      imState.files.filter(v => v.kind === "variant" && normKey(v.base) === normKey(f.product)).forEach(v => {
+        if(imVariantResolve(v, f).list.some(y => y.o && normKey(y.o.id) === normKey(x.via))) add(src, v.product); }); }));
     return out;
   }
   function imProductGroups(itemRows){
@@ -9974,10 +10001,12 @@
     const g = imLinkGraph(); const groups = new Map();
     const grp = (folder, pn, kind, base) => { let x = groups.get(folder); if(!x){ const cr = imCatRow(pn) || (kind === "variant" ? null : null);
         x = { folder, pn, kind, base, cat:cr, rows:[] }; groups.set(folder, x); } return x; };
-    itemRows.forEach(([k, e]) => imUsages(k).forEach(u => grp(u.folder, u.pn, u.kind, u.base).rows.push({ k, e, parent:u.parent, parentKey:u.parentKey, qty:u.qty, qtyWarn:u.qtyWarn, uom:u.uom, via:"" })));
+    itemRows.forEach(([k, e]) => imUsages(k).forEach(u => grp(u.folder, u.pn, u.kind, u.base).rows.push({ k, e, parent:u.parent, parentKey:u.parentKey, qty:u.qty, qtyWarn:u.qtyWarn, uom:u.uom, vendor:u.vendor, via:"", u })));
     // shared sub-assemblies: in the base BOM, and in its variants unless the variant deleted the link
     const shared = imSharedUses(keys);
     shared.forEach((list, f) => {
+      // the grey rows are only a copy: show (and edit) the row in the shared sub-assembly's own BOM
+      list.forEach(x => { const u = imSharedSource(x); if(u) Object.assign(x, { u, qty:u.qty, qtyWarn:u.qtyWarn, uom:u.uom, vendor:u.vendor }); });
       list.forEach(x => grp(f.folder, f.product, "bom", "").rows.push(Object.assign({ e:byKey.get(x.k) }, x)));
       (imState.files || []).filter(v => v.kind === "variant" && normKey(v.base) === normKey(f.product)).forEach(v => {
         const R = imVariantResolve(v, f);
@@ -9989,6 +10018,10 @@
   const IM_PCOLS = [["Item Number", "itemNumber", 15], ["Item Description", "description", 17], ["Material Spec", "spec", 15], ["Qty per parent", "_qty", 7], ["Unit", "_uom", 7], ["Vendor", "vendor", 11], ["Parent it sits under", "_parent", 17], ["Item Sub-category", "subcategory", 11]];
   function imProdHTML(groups, open){
     if(!groups.length) return `<div class="hint" style="padding:16px;">No product uses these items${storesUI.pfam || storesUI.psub ? " in the chosen product family / sub-category" : ""}.</div>`;
+    const ed = imCanEdit(), st = imState.pvStatus || (imState.pvStatus = new Map());
+    const pvCls = (r, f) => !ed ? "" : f === "q" && (!r.u || !r.u.editable) ? " blk" : r.u ? " ed" : " blk";
+    const pvAt = (r, f) => ` data-pe="${f}" data-gi="${r._gi}" data-ri="${r._ri}" title="${esc(!ed ? "" : !r.u ? `Open the ${r.via} BOM to change this` : f === "q" ? (r.u.editable ? "Click to change the quantity in this BOM only (you can type a fraction like 1/100)" : r.u.block) : "Click to change the vendor")}"`;
+    const pvIcon = (r, f) => { const s = r.u && st.get(imPvId(r, f)); return !s ? "" : s === "saving" ? `<span class="im-st im-spin" title="Saving"></span>` : `<span class="im-st im-ok" title="Saved">\u2713</span>`; };
     const head = `<tr>${IM_PCOLS.map(([h, , w]) => `<th style="width:${w}%">${esc(h)}</th>`).join("")}</tr>`;
     return `<table class="pv-t"><thead>${head}</thead><tbody>${groups.map((x, gi) => {
       const c = x.cat; const fam = c ? [c.family, c.subcat].filter(Boolean).map(esc).join(" \u203a ") : "";
@@ -9998,11 +10031,80 @@
         <span class="pv-tw">\u25be</span><span class="pv-pn"><b class="mono">${esc(x.pn)}</b>${x.kind === "variant" ? ` <span class="us-var" title="Variant of ${esc(x.base)}">variant</span>` : ""}</span>
         <span class="pv-d">${esc(c ? c.description : "")}</span><span class="pv-fc">${fam ? `<span class="pv-fam">${fam}</span>` : ""}</span><span class="pv-n">${items} item${items === 1 ? "" : "s"}${n !== items ? ` \u00b7 ${n} places` : ""}</span>
         <span class="pv-bc"><button class="us-bom pv-open" data-folder="${esc(x.folder)}" title="Open the ${esc(x.pn)} BOM tree">Open BOM tree</button></span></div></td></tr>` +
-        x.rows.sort((a, b) => String(a.e && a.e.itemNumber || a.k).localeCompare(String(b.e && b.e.itemNumber || b.k), undefined, { numeric:true })).map(r => { const e = r.e || {};
+        x.rows.sort((a, b) => String(a.e && a.e.itemNumber || a.k).localeCompare(String(b.e && b.e.itemNumber || b.k), undefined, { numeric:true })).map((r, ri) => { const e = r.e || {}; r._gi = gi; r._ri = ri;
           return `<tr class="pv-i" data-pvof="${esc(x.folder)}"${open.has(x.folder) ? "" : " hidden"}><td class="mono">${esc(e.itemNumber || "")}</td><td>${esc(e.description || "")}</td><td>${esc(e.spec || "")}</td>
-            <td class="num">${r.qtyWarn ? `<span class="us-qw" title="${esc(r.qtyWarn)}">\u26a0</span> ` : ""}${esc(r.qty === "" || r.qty == null ? "\u2013" : r.qty)}</td><td>${esc(r.uom || "")}</td><td>${esc(e.vendor || "")}</td>
+            <td class="num${pvCls(r, "q")}"${pvAt(r, "q")}>${pvIcon(r, "q")}${r.qtyWarn ? `<span class="us-qw" title="${esc(r.qtyWarn)}">\u26a0</span> ` : ""}${esc(r.qty === "" || r.qty == null ? "\u2013" : r.qty)}</td><td>${esc(r.uom || "")}</td><td class="${pvCls(r, "v").trim()}"${pvAt(r, "v")}>${pvIcon(r, "v")}${esc(r.vendor || "")}${imVendorSame(r.vendor, e.vendor) ? "" : `<span class="pv-mv" title="The Item Master lists a different vendor than this BOM">${r.vendor ? "" : "Not set in this BOM. "}Item Master: ${esc(e.vendor || "not set")}</span>`}</td>
             <td>${r.via ? `<span class="pv-sh" title="Part of the shared sub-assembly ${esc(r.via)}, linked into this product">in shared ${esc(r.via)}</span> ` : ""}<b class="mono">${esc(r.parent || "(top of BOM)")}</b></td><td>${esc(e.subcategory || "")}</td></tr>`; }).join("");
     }).join("")}</tbody></table>`;
+  }
+  const imVendorSame = (a, b) => vendorNameKey(a) === vendorNameKey(b);
+  // one stored row = one id, so the same edit shows its tick wherever that row is listed
+  const imPvId = (r, f) => { const u = r.u; return [u.folder, u.rec.name, r.k, u.kind === "variant" && u.added ? "a" + u.vrow : "b" + (u.kind === "variant" ? u.baseRow : u.row), f].join("|"); };
+  // "Rajat Industries, Chandigarh" can be one vendor's name or two vendors: the longest names in the Vendor Master win
+  function imVendorParts(text, list){
+    const t = String(text || "").trim(); if(!t) return { found:[], missing:"" };
+    const one = vendorFind(t, list); if(one) return { found:[one], missing:"" };
+    const tok = t.split(/(\s*[,\/;]\s*)/), found = [];
+    for(let i = 0; i < tok.length; i += 2){
+      if(!tok[i].trim()) continue;
+      let hit = null, j = tok.length - 1; if(j % 2) j--;
+      for(; j >= i; j -= 2){ hit = vendorFind(tok.slice(i, j + 1).join(""), list); if(hit) break; }
+      if(!hit) return { found, missing:tok.length === 1 ? t : tok[i].trim() };
+      if(!found.includes(hit)) found.push(hit); i = j;
+    }
+    return { found, missing:"" };
+  }
+  // Vendor Master "Used In" for the vendors and products an edit touched (file re-read first, Excel edits win)
+  async function imVendorMasterSync(products, vendors){
+    if(vendorLib.building) await vendorLib.building;
+    const h = await vendorMasterHandle(false), f = h ? await readVendorMaster() : null;
+    const list = f ? f.list : vendorLib.list.slice(), extraCols = f ? f.extraCols : vendorLib.extraCols, before = vendorSig(list);
+    const touched = new Set();
+    vendors.forEach(({ vendor, vendorId }) => { let p = imVendorParts(vendor, list);
+      if(p.missing){ vendorMergeItems(list, [{ vendor, vendorId }]); p = imVendorParts(vendor, list); }
+      p.found.forEach(v => touched.add(v)); });
+    const g = imLinkGraph();
+    imState.files.filter(x => products.has(normKey(x.product))).map(x => x.product).filter((x, i, a) => a.indexOf(x) === i).forEach(pn => {
+      const has = new Set();
+      imState.files.filter(x => normKey(x.product) === normKey(pn)).forEach(x => {
+        const names = x.kind === "variant" ? imVariantResolve(x, g.baseFile.get(normKey(x.base))).list.map(y => y.added ? y.it.vendor : y.rr ? y.rr.vendor : y.o.vendor) : x.items.filter(it => !it.snapshot).map(it => it.vendor);
+        new Set(names).forEach(n => imVendorParts(n, list).found.forEach(v => has.add(v))); });
+      touched.forEach(v => { [...v.products].filter(p => normKey(p) === normKey(pn)).forEach(p => v.products.delete(p)); if(has.has(v)) v.products.add(pn); });
+    });
+    const changed = vendorSig(list) !== before;
+    if(changed){ if(h) await imBackupCopy("vendors", VENDOR_MASTER_FILE, await fsReadFile(h)); await writeVendorMaster(list, extraCols); }
+    vendorLib.list = list; vendorLib.extraCols = extraCols; vendorLib.ready = true; renderVendorStatus();
+    return changed;
+  }
+  /* Deeksha, Dec 30: vendor changed for an item that is in several BOMs. Shows every BOM's vendor now and four choices.
+     Resolves to { all:true } | { only:true } (new vendor in this BOM, the others keep theirs) | { vendor, vendorId } (this BOM takes the vendor the other BOMs use) | null (save nothing). */
+  function imVendorDialog(o){
+    return new Promise(resolve => {
+      const show = (v) => v ? esc(v) : "<i>no vendor</i>", nv = o.vendor || "no vendor";
+      const ov = document.createElement("div"); ov.className = "ap-overlay";
+      const c2 = o.split && o.choices.length ? `Update only ${esc(o.pn)}, to <select class="input" data-pick>${o.choices.map((c, i) => `<option value="${i}">${esc(c.vendor)} (${c.n} BOM${c.n === 1 ? "" : "s"})</option>`).join("")}</select>`
+        : o.choices.length ? `Update only ${esc(o.pn)}, to ${esc(o.choices[0].vendor)}` : `Update only ${esc(o.pn)}`;
+      const n2 = o.split && o.choices.length ? "The other BOMs don't all use the same vendor. Pick which one this BOM should take."
+        : o.noMatch || `The same vendor as ${o.blanks ? "the other BOMs that have one" : "every other BOM"}. ${esc(nv)} is not used.`;
+      ov.innerHTML = `<div class="ap-modal vd" role="dialog" aria-label="Item used in several BOMs" style="width:min(640px,100%);"><h3>${esc(o.label)} is used in ${o.count} BOMs</h3>
+        <div class="vd-warn">\u26a0 You changed the vendor to <b>${esc(nv)}</b> in ${esc(o.at)}${normKey(o.at) !== normKey(o.pn) ? ` (it takes this item from ${esc(o.pn)})` : ""}. This item is used in multiple BOMs, and all of them will be updated if you continue with option 1.</div>
+        <div class="vd-list"><table><thead><tr><th>BOM</th><th>Vendor now</th></tr></thead><tbody>${o.rows.map(r => `<tr class="${r.me ? "me" : ""}"><td><b class="mono">${esc(r.pn)}</b>${r.variant ? ` <span class="us-var">variant</span>` : ""}${r.me ? ` <span class="vd-me">this BOM</span>` : ""}${r.note ? `<div class="vd-note">${esc(r.note)}</div>` : ""}</td><td>${show(r.vendor)}</td></tr>`).join("")}</tbody></table></div>
+        <div class="vd-opts">
+          <div class="vd-o"><button class="btn btn-accent" data-a="1">1. Update ${o.count === 2 ? "both" : `all ${o.count}`} BOMs to ${esc(nv)}</button></div>
+          <div class="vd-o"><div class="vd-l"><span>2. ${c2}</span><small>${n2}</small></div><button class="btn" data-a="2"${o.noMatch ? " disabled" : ""}>Update only this BOM</button></div>
+          <div class="vd-o"><div class="vd-l"><span>3. Save nothing</span><small>No BOM, Item Master or Vendor Master is changed.</small></div><button class="btn" data-a="3">Make no change</button></div>
+          <div class="vd-o"><div class="vd-l"><span>4. Use ${esc(nv)} only in ${esc(o.pn)}</span><small>${o.noOther ? "The other BOMs follow this BOM, so this is the same as option 1." : `${o.also.length ? `${o.also.map(esc).join(", ")} follow${o.also.length === 1 ? "s" : ""} ${esc(o.pn)} and will change too. ` : ""}The other BOMs keep their vendors, so the BOMs will have different vendors. The Item Master keeps ${o.master ? esc(o.master) : "its vendor blank"}.`}</small></div><button class="btn" data-a="4"${o.noOther ? " disabled" : ""}>Use only in this BOM</button></div>
+        </div></div>`;
+      document.body.appendChild(ov);
+      const done = (v) => { ov.remove(); resolve(v); };
+      ov.addEventListener("click", ev => { const b = ev.target.closest("[data-a]"); if(!b){ if(ev.target === ov) done(null); return; }
+        if(b.dataset.a === "1") done({ all:true });
+        else if(b.dataset.a === "2"){ const s = ov.querySelector("[data-pick]"); done(o.choices[s ? Number(s.value) : 0]); }
+        else if(b.dataset.a === "4") done({ only:true });
+        else done(null); });
+      ov.addEventListener("keydown", ev => { if(ev.key === "Escape") done(null); });
+      ov.querySelector('[data-a="3"]').focus();
+    });
   }
   function imDownloadBlocked(){
     let framed = false; try{ framed = window.top !== window.self; }catch(e){ framed = true; }
@@ -10025,7 +10127,7 @@
       const sh = ws.addRow(["", ...IM_PCOLS.map(([h]) => h).slice(0, 7)]); sh.outlineLevel = 1;
       for(let i = 2; i <= 8; i++){ const cc = sh.getCell(i); fill(cc, NAVY); cc.font = { bold:true, size:9, color:{ argb:"FFFFFFFF" } }; }
       x.rows.forEach(r => { const e = r.e || {}; const q = /^\d+(\.\d+)?$/.test(String(r.qty).trim()) ? Number(r.qty) : String(r.qty == null ? "" : r.qty);
-        const rr = ws.addRow(["", e.itemNumber || "", e.description || "", e.spec || "", r.qtyWarn ? `\u26a0 ${q}` : q, r.uom || "", e.vendor || "", (r.via ? `in shared ${r.via}: ` : "") + (r.parent || "(top of BOM)")]); rr.outlineLevel = 1; n++;
+        const rr = ws.addRow(["", e.itemNumber || "", e.description || "", e.spec || "", r.qtyWarn ? `\u26a0 ${q}` : q, r.uom || "", r.vendor || "", (r.via ? `in shared ${r.via}: ` : "") + (r.parent || "(top of BOM)")]); rr.outlineLevel = 1; n++;
         for(let i = 2; i <= 8; i++) rr.getCell(i).alignment = { vertical:"top", wrapText:true, horizontal:i === 5 ? "right" : "left" }; });
       ws.addRow([]).outlineLevel = 1; });
     [28, 30, 34, 28, 14, 12, 22, 40].forEach((w, i) => ws.getColumn(i + 1).width = w);
@@ -10040,7 +10142,10 @@
   }
   // Deeksha, Dec 30: set the unit on just these Used in rows (base BOM rows and variant rows of their own), then Item Master.
   // A variant row that takes the item unchanged from its base follows the base, so it is never written on its own.
-  async function imSetUomRows(rows, key, unit){
+  const imSetUomRows = (rows, key, unit) => imSetRowFields(rows, key, { uom:unit });
+  // set = { uom } or { vendor, vendorId }. masterOk (optional): asked after the BOMs are saved, says whether Item Master takes the value too
+  async function imSetRowFields(rows, key, set, masterOk){
+    const main = Object.keys(set)[0];
     const byFile = new Map(); rows.forEach(u => { const r = u.rec; if(!byFile.has(r)) byFile.set(r, []); byFile.get(r).push(u); });
     const detail = [], errors = [];
     for(const [rec, us] of byFile){
@@ -10051,15 +10156,15 @@
         if(rec.kind === "variant"){
           const ws = wb.getWorksheet("BOM Changes"); if(!ws) throw new Error("the variant file has no BOM Changes sheet");
           const col = {}; ws.getRow(1).eachCell((c, ci) => { const t = imCellStr(c.value); const hit = BOM_CHANGE_COLS.find(([l]) => normKey(l) === normKey(t)); if(hit && !col[hit[1]]) col[hit[1]] = ci; });
-          if(!col.uom) throw new Error("the variant file has no UOM column");
+          if(!col[main]) throw new Error(`the variant file has no ${main === "uom" ? "UOM" : "Vendor"} column`);
           us.forEach(u => { const id = col.itemNumber ? imCellStr(ws.getCell(u.vrow, col.itemNumber).value) : "", desc = col.description ? imCellStr(ws.getCell(u.vrow, col.description).value) : "";
             if(imKeyOf(id, desc) !== key) throw new Error("the variant file was changed since it was read. Click Refresh and try again");
-            ws.getCell(u.vrow, col.uom).value = unit; n++; });
+            Object.entries(set).forEach(([f, v]) => { if(col[f]) imSetText(ws.getCell(u.vrow, col[f]), v); }); n++; });
         } else {
           const ws = wb.worksheets[0];
           us.forEach(u => { const id = imCellStr(ws.getCell(u.row, IM_BOM_COL.itemNumber).value), desc = imCellStr(ws.getCell(u.row, IM_BOM_COL.description).value);
             if(imKeyOf(id, desc) !== key) throw new Error("this BOM was changed since it was read. Click Refresh and try again");
-            ws.getCell(u.row, IM_BOM_COL.uom).value = unit; n++; });
+            Object.entries(set).forEach(([f, v]) => imSetText(ws.getCell(u.row, IM_BOM_COL[f]), v)); n++; });
         }
         await imBackupCopy("f:" + rec.folder + "/" + rec.dirName + "/" + rec.name, `${rec.folder} - ${rec.dirName ? rec.dirName + " - " : ""}${rec.name}`, buf);
         const d = rec.dirHandle, wasHeld = !!(d && d.id && held.has(d.id));
@@ -10069,16 +10174,16 @@
         detail.push({ folder:rec.folder, name:(rec.dirName ? rec.dirName + " / " : "") + rec.name, kind:rec.kind, rows:n, refs:0 });
       }catch(err){ errors.push(`${rec.product || rec.folder}: ${err.message}`); }
     }
-    // Item Master: same unit as the BOMs (re-read first, Excel edits win)
-    let master = false;
+    // Item Master: same value as the BOMs (re-read first, Excel edits win)
+    let master = false; imState.graph = null;
     const cur = itemLib.map.get(key);
-    if(cur && String(cur.uom || "").trim() !== unit && !errors.length){
+    if(cur && Object.entries(set).some(([f, v]) => String(cur[f] || "").trim() !== v) && !errors.length && (!masterOk || masterOk())){
       try{
         const h = await itemMasterHandle(false);
         if(h) await imBackupCopy("master", ITEM_MASTER_FILE, await fsReadFile(h));
         let m = null; try{ m = await readItemMaster(); }catch(err){ m = null; }
         if(!m) m = itemLib.map;
-        const e = m.get(key) || cur; e.uom = unit; if(!m.has(key)) m.set(key, e);
+        const e = m.get(key) || cur; Object.assign(e, set); if(!m.has(key)) m.set(key, e);
         if(cur.products && !(e.products && e.products.size)) e.products = cur.products;
         await writeItemMaster(m); itemLib.map = m; master = true;
       }catch(err){ errors.push(`${ITEM_MASTER_FILE}: ${err.message}`); }
@@ -10551,9 +10656,8 @@
       v = known.get(catText(v).toLowerCase()) || catText(v);
     }
     if(f === "vendor" && v && vendorLib.ready && vendorLib.list.length){
-      const parts = v.split(/\s*[,\/;]\s*/).filter(Boolean);
-      const found = parts.map(p => vendorFind(p));
-      if(found.some(x => !x)){ showToast(`"${parts[found.indexOf(null)]}" isn't in the Vendor Master. Add it under Vendor Management first.`, "error"); return { ok:false }; }
+      const { found, missing } = imVendorParts(v);
+      if(missing){ showToast(`"${missing}" isn't in the Vendor Master. Add it under Vendor Management first.`, "error"); return { ok:false }; }
       v = found.map(x => x.name).join(", ");
     }
     if(f === "itemNumber"){
@@ -10958,7 +11062,11 @@
       storesUI.pfam = fill("s-pfam", "All product families", uniq(crow.map(r => r.family)), storesUI.pfam);
       storesUI.psub = fill("s-psub", "All product sub-categories", uniq(crow.filter(r => !storesUI.pfam || key(r.family) === key(storesUI.pfam)).map(r => r.subcat)), storesUI.psub);
     };
+    let pvDirty = false;
     const draw = () => {
+      const pw0 = document.getElementById("s-pwrap");
+      if(storesUI.mode === "product" && pw0 && pw0.querySelector(".pv-in")){ pvDirty = true; return; }   // someone is typing in a cell: redraw when they finish
+      pvDirty = false;
       const g0 = imLinkGraph(); if(g0) g0.cache.clear();   // SKU edits change which items count as stocked
       const words = storesUI.q.toLowerCase().split(/\s+/).filter(Boolean);
       const idq = key(storesUI.id);
@@ -10991,10 +11099,12 @@
         groups = groups.filter(x => { const c = x.cat; if(storesUI.pfam && !(c && key(c.family) === key(storesUI.pfam))) return false; if(storesUI.psub && !(c && key(c.subcat) === key(storesUI.psub))) return false; return true; });
         imState.viewGroups = groups;
         if(!imState.pvOpen || imState.pvOpenFor !== groups.map(x => x.folder).join("|")){ imState.pvOpen = new Set(groups.map(x => x.folder)); imState.pvOpenFor = groups.map(x => x.folder).join("|"); }
+        const top0 = pw.scrollTop, left0 = pw.scrollLeft;
         pw.innerHTML = imProdHTML(groups, imState.pvOpen);
         const ir = groups.reduce((a, x) => a + x.rows.length, 0);
         document.getElementById("s-count").textContent = `${groups.length} product${groups.length === 1 ? "" : "s"} \u00b7 ${ir} item row${ir === 1 ? "" : "s"} \u00b7 from ${rows.length} items${storesUI.sku !== "all" ? " (SKU filter on)" : ""}`;
         pw.style.height = Math.max(240, window.innerHeight - pw.getBoundingClientRect().top - 14) + "px";
+        pw.scrollTop = top0; pw.scrollLeft = left0;
       }
     };
     const drawHead = () => {
@@ -11087,9 +11197,117 @@
     on("s-psub", "change", e => { storesUI.psub = e.target.value; draw(); });
     on("s-pwrap", "click", ev => {
       const ob = ev.target.closest(".pv-open"); if(ob){ ev.stopPropagation(); imOpenBom(ob.dataset.folder, ""); return; }
+      const pe = ev.target.closest("td[data-pe]"); if(pe){ if(pe.classList.contains("ed")) pvEdit(pe); else if(pe.classList.contains("blk")) showToast(pe.title); return; }
       const p = ev.target.closest("tr.pv-p"); if(!p) return; const f = p.dataset.pv, shut = !p.classList.contains("shut");
       p.classList.toggle("shut", shut); if(shut) imState.pvOpen.delete(f); else imState.pvOpen.add(f);
       document.querySelectorAll(`#s-pwrap tr.pv-i[data-pvof="${CSS.escape(f)}"]`).forEach(r => r.hidden = shut); });
+    /* Deeksha, Dec 30: quantity and vendor can be changed in the By product view.
+       Quantity: that BOM (or variant) only. Vendor: one BOM -> saved; several BOMs with another vendor -> imVendorDialog. */
+    const pvLabel = (k) => { const e = itemLib.map.get(k); return e ? (e.itemNumber || e.description) : k; };
+    // edits are saved one after another; the row is looked up again just before saving, because an earlier save can move it
+    const pvQueue = (fn) => { const run = async () => { while(imState.running) await new Promise(r => setTimeout(r, 150)); return fn(); };
+      return (imState.pvChain = (imState.pvChain || Promise.resolve()).then(run, run)); };
+    const sameFile = (a, b) => a.folder === b.folder && a.dirName === b.dirName && a.name === b.name;
+    const pvFresh = (k, u) => { const hit = imUsages(k).find(x => sameFile(x.rec, u.rec) && x.kind === u.kind && !!x.added === !!u.added && (u.kind === "bom" ? x.row === u.row : u.added ? x.vrow === u.vrow : x.baseRow === u.baseRow));
+      if(!hit) throw new Error("this BOM was changed since it was read. Click Refresh and try again"); return hit; };
+    const pvMark = (id, s) => { if(s) imState.pvStatus.set(id, s); else imState.pvStatus.delete(id); if(document.getElementById("s-pwrap")) draw(); };
+    function pvEdit(td){
+      if(!imCanEdit() || td.querySelector("input")) return;
+      const f = td.dataset.pe, g = (imState.viewGroups || [])[Number(td.dataset.gi)], r = g && g.rows[Number(td.dataset.ri)];
+      if(!r || !r.u) return;
+      const id = imPvId(r, f); if(imState.pvStatus.get(id) === "saving"){ showToast("This cell is still being saved. Edit it again in a moment."); return; }
+      const cur = String((f === "q" ? r.qty : r.vendor) == null ? "" : f === "q" ? r.qty : r.vendor).trim();
+      const inp = document.createElement("input"); inp.className = "im-input pv-in" + (f === "q" ? " num" : ""); inp.value = cur;
+      inp.setAttribute("aria-label", f === "q" ? "Qty per parent" : "Vendor");
+      if(f === "v"){ imFillList("vendor", r.e || {}); inp.setAttribute("list", "im-dl-vendor"); inp.placeholder = "Pick a vendor"; }
+      td.textContent = ""; td.classList.add("pv-editing"); td.appendChild(inp); inp.focus(); inp.select();
+      let done = false;
+      const close = (save) => { if(done) return;
+        const raw = inp.value.trim(), v = f === "q" ? raw.replace(/\s+/g, "") : raw.replace(/\s+/g, " ");
+        const same = f === "q" ? v === cur.replace(/\s+/g, "") : vendorNameKey(v) === vendorNameKey(cur);
+        if(save && !same && f === "q" && (!/^(\d+(\.\d+)?)(\/\d+(\.\d+)?)?$/.test(v) || /^0+(\.0+)?(\/|$)/.test(v) || /\/0+(\.0+)?$/.test(v))){
+          showToast("Qty per parent must be a number like 2 or 0.5, or a fraction like 1/100.", "error"); inp.focus(); return; }
+        done = true; inp.remove();
+        if(!save || same){ draw(); return; }
+        (f === "q" ? pvSaveQty : pvSaveVendor)(r, g, id, v).catch(err => { pvMark(id, null); showToast(`Not saved: ${err.message}`, "error"); });
+      };
+      inp.addEventListener("keydown", ev => { if(ev.key === "Enter"){ ev.preventDefault(); close(true); } else if(ev.key === "Escape"){ ev.preventDefault(); close(false); } });
+      inp.addEventListener("blur", () => setTimeout(() => close(true), 0));
+    }
+    async function pvSaveQty(r, g, id, v){
+      const k = r.k, u = r.u, label = pvLabel(k);
+      const follow = u.kind === "bom" ? imUsages(k).filter(x => x.kind === "variant" && x.vmode !== "row" && x.baseRec === u.rec && x.baseRow === u.row).map(x => x.pn) : [];
+      const linked = u.kind === "bom" ? (imSharedLinkers(k).get(normKey(u.pn)) || []) : [];
+      if(r.via || follow.length || linked.length){
+        const go = await choiceDialog(`Change the quantity in ${u.pn}?`,
+          `${r.via ? `${label} is inside the shared sub-assembly ${u.pn}, so its quantity is kept in the ${u.pn} BOM, not in ${g.pn}.\n\n` : ""}${label} under ${u.parent || "(top of BOM)"}: ${u.qty === "" ? "(blank)" : u.qty} \u2192 ${v}\n${linked.length ? `\nProducts that link ${u.pn} also get this quantity: ${linked.join(", ")}.` : ""}${follow.length ? `\nVariants that take this item unchanged from ${u.pn} also get this quantity: ${[...new Set(follow)].join(", ")}. To keep a different quantity in a variant, change it on the variant's own row.` : ""}\n\nNo other BOM is changed.`,
+          [{ label:"Cancel", v:false }, { label:`Change to ${v}`, cls:"btn-accent", v:true }]);
+        if(!go){ draw(); return; }
+      }
+      pvMark(id, "saving");
+      await pvQueue(async () => {
+        const x = pvFresh(k, u); if(!x.editable) throw new Error(x.block);
+        const old = x.kind === "variant" ? await imSetVariantQty(x, k, v) : await imSetQtyRow(x.rec, x.row, k, v);
+        imState.graph = null;
+        imState.log.push({ time:new Date().toLocaleString(), msg:`${label}: Qty per parent under ${x.parent || "(top level)"} in ${x.folder}/${x.rec.name} ${old || "(blank)"} \u2192 ${v}` }); imWriteLog();
+        imToastCard(`${label}: Qty per parent saved`, [{ folder:x.folder, name:(x.rec.dirName ? x.rec.dirName + " / " : "") + x.rec.name, kind:x.kind, rows:1, refs:0 }], `Under ${x.parent || "(top level)"}: ${old || "(blank)"} \u2192 ${v}. ${x.kind === "variant" ? `Saved in the ${x.pn} variant only; the ${x.base} BOM is unchanged.` : "Costs rolled up again."}`);
+        pvMark(id, "saved");
+      });
+    }
+    async function pvSaveVendor(r, g, id, typed){
+      const k = r.k, label = pvLabel(k); draw();
+      if(!vendorLib.ready){ await buildVendorMaster(); if(!vendorLib.ready) throw new Error("the Vendor Master isn't loaded yet"); }
+      await imEnsureScan();
+      const p0 = imVendorParts(typed), name = p0.missing ? typed : p0.found.map(x => x.name).join(", ");
+      const isOwn = (x) => x.kind !== "variant" || x.vmode === "row";   // rows stored in their own file; the other variant rows follow the base
+      const u = pvFresh(k, r.u), list = imUsages(k), own = list.filter(isOwn);
+      const rec = isOwn(u) ? u.rec : u.baseRec, mine = own.filter(x => x.rec === rec), others = own.filter(x => x.rec !== rec);
+      const minePn = mine[0].pn, linkers = imSharedLinkers(k);
+      // one line per BOM: its vendor(s) now, and which variants / linking products follow it
+      const byPn = new Map(); own.forEach(x => { let b = byPn.get(x.rec); if(!b) byPn.set(x.rec, b = { pn:x.pn, variant:x.kind === "variant", me:x.rec === rec, vs:[], follow:new Set(), linked:new Set(linkers.get(normKey(x.pn)) || []) });
+        if(!b.vs.some(v => imVendorSame(v, x.vendor))) b.vs.push(x.vendor);
+        list.filter(y => !isOwn(y) && y.baseRec === x.rec && y.baseRow === x.row).forEach(y => b.follow.add(y.pn)); });
+      const pns = new Set(); byPn.forEach(b => { pns.add(b.pn); b.follow.forEach(x => pns.add(x)); b.linked.forEach(x => pns.add(x)); });
+      const clash = others.some(x => !imVendorSame(x.vendor, name)) || (!others.length && pns.size > 1);
+      let target = { vendor:name, vendorId:"" }, rows = mine, isNew = true;
+      if(clash){
+        const cm = new Map(); byPn.forEach(b => { if(!b.me) b.vs.filter(Boolean).forEach(v => { const vk = vendorNameKey(v); if(!cm.has(vk)) cm.set(vk, { vendor:v, vendorId:(others.find(x => imVendorSame(x.vendor, v) && x.vendorId) || {}).vendorId || "", n:0 }); cm.get(vk).n++; }); });
+        const all = [...cm.values()].sort((a, b) => b.n - a.n), choices = all.filter(c => !mine.every(x => imVendorSame(x.vendor, c.vendor)));
+        const noMatch = !others.length ? "No other BOM keeps its own vendor for this item: the others follow this BOM." : !all.length ? "None of the other BOMs has a vendor for this item." : !choices.length ? `${esc(minePn)} already has the same vendor as the other BOMs, so there is nothing to change.` : "";
+        const pick = await imVendorDialog({ label, at:g.pn, pn:minePn, vendor:name, count:pns.size, choices, noMatch, split:all.length > 1, noOther:!others.length, also:[...new Set([...byPn.values()].filter(b => b.me).flatMap(b => [...b.follow, ...b.linked]))], master:(itemLib.map.get(k) || {}).vendor || "", blanks:others.some(x => !x.vendor),
+          rows:[...byPn.values()].sort((a, b) => (b.me - a.me) || a.pn.localeCompare(b.pn, undefined, { numeric:true })).map(b => ({ pn:b.pn, variant:b.variant, me:b.me, vendor:b.vs.filter(Boolean).join(" / "),
+            note:[b.follow.size ? `Also applies to variant${b.follow.size === 1 ? "" : "s"} ${[...b.follow].join(", ")}` : "", b.linked.size ? `Shared: also applies to ${[...b.linked].join(", ")}` : ""].filter(Boolean).join(". ") })) });
+        if(!pick){ showToast("Nothing saved. The vendor is unchanged."); draw(); return; }
+        if(pick.all) rows = own; else if(!pick.only){ target = { vendor:pick.vendor, vendorId:pick.vendorId }; isNew = false; }
+      }
+      if(isNew && p0.missing){   // only asked once the user has decided to use the new vendor
+        const add = await choiceDialog(`"${p0.missing}" isn't in the Vendor Master`, `Every vendor in a BOM must be in the Vendor Master. Add ${p0.missing} now, or cancel and pick a vendor from the list.`, [{ label:"Cancel", v:false }, { label:"Add this vendor", cls:"btn-accent", v:true }]);
+        const nv = add ? await openAddVendorDialog(p0.missing) : null;
+        if(!nv){ showToast("Nothing saved. The vendor is unchanged."); draw(); return; }
+        const p1 = imVendorParts(typed); if(p1.missing && typed !== p0.missing) throw new Error(`"${p1.missing}" isn't in the Vendor Master`);
+        target.vendor = p1.missing ? nv.name : p1.found.map(x => x.name).join(", ");
+      }
+      const pt = imVendorParts(target.vendor);
+      if(pt.found.length === 1 && !pt.missing) target = { vendor:pt.found[0].name, vendorId:pt.found[0].id || "" };
+      else if(pt.found.length > 1) target.vendorId = "";   // several vendors in one cell: no single ID fits
+      pvMark(id, "saving");
+      await pvQueue(async () => {
+        const fresh = rows.map(x => pvFresh(k, x)).filter(x => x.vendor !== target.vendor || x.vendorId !== target.vendorId);
+        const olds = fresh.map(x => ({ vendor:x.vendor, vendorId:x.vendorId })).filter(x => x.vendor);
+        const agree = () => imUsages(k).filter(isOwn).every(x => imVendorSame(x.vendor, target.vendor));
+        const res = await imSetRowFields(fresh, k, target, agree);
+        const recs = new Set(fresh.map(x => x.rec)), products = new Set();
+        imState.files.forEach(x => { if(recs.has(x) || (x.kind === "variant" && [...recs].some(b => b.kind === "bom" && normKey(b.product) === normKey(x.base)))) products.add(normKey(x.product)); });
+        let vm = false; try{ vm = await imVendorMasterSync(products, olds.concat(target.vendor ? [target] : [])); }catch(err){ res.errors.push(`${VENDOR_MASTER_FILE}: ${err.message}`); }
+        const to = target.vendor || "(no vendor)";
+        imState.log.push({ time:new Date().toLocaleString(), msg:`${label}: vendor ${[...new Set(fresh.map(x => x.vendor || "(blank)"))].join(" / ")} \u2192 ${to} in ${res.detail.map(d => `${d.folder}/${d.name}`).join(", ") || "no BOM"}${res.master ? " + Item Master" : ""}${vm ? " + Vendor Master" : ""}${res.errors.length ? " NOT SAVED: " + res.errors.join("; ") : ""}` }); imWriteLog();
+        const cur = itemLib.map.get(k), keep = !res.master && cur && !imVendorSame(cur.vendor, target.vendor) && !res.errors.length;
+        if(res.errors.length) imToastCard(`${label}: vendor not saved everywhere`, res.detail, res.errors.join("\n"), true);
+        else imToastCard(`${label}: vendor set to ${to}`, res.detail, `${[res.master ? ITEM_MASTER_FILE : "", vm ? VENDOR_MASTER_FILE : ""].filter(Boolean).join(" and ") || "Masters"} ${res.master || vm ? "updated" : "already up to date"}.${keep ? ` The Item Master still lists ${cur.vendor || "no vendor"}, because the BOMs use different vendors.` : ""}`);
+        updateItemSuggest(); renderItemLibStatus();
+        pvMark(id, res.errors.length ? null : "saved");
+      });
+    }
     // Deeksha, Dec 30: the unit must be the same in every BOM: changing it in one row changes it everywhere, after a confirmation
     // Deeksha, Dec 30: the unit must be the same in every BOM.
     //  - the new unit matches every other BOM: save only the BOM(s) that differ
