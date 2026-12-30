@@ -1245,6 +1245,17 @@
   table.us-t th{position:static !important;top:auto !important;z-index:auto !important;}
   #s-table > thead th{z-index:6 !important;}
   .us-box,.lk-sticky{z-index:1;}
+
+  /* Semi-finished items made in the process (Deeksha, Dec 30) */
+.sm-tag{display:inline-block;font:600 10.5px/1.4 var(--font-ui);color:#008A40;background:#E6F8EE;border:1px solid #A9D8BC;border-radius:4px;padding:0 6px;white-space:nowrap;margin-right:4px;}
+.sm-pill{float:right;margin-left:10px;color:#fff;background:#008A40;border-radius:4px;padding:0 6px;font-weight:600;cursor:pointer;}
+.sm-add{float:right;margin-left:10px;color:#1E6FD9;background:#fff;border:1px solid #BFD3EE;border-radius:4px;padding:0 5px;font-weight:600;cursor:pointer;} .sm-add:hover{background:#E8F1FC;}
+.sm-box{margin-top:8px;padding:9px 11px;border:1px solid #D9DEE2;border-radius:4px;font-size:12.5px;line-height:1.5;color:#2B3138;} .sm-box.on{border-color:#5FB98A;background:#F2FBF6;}
+.sm-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;} .sm-acts a.btn{text-decoration:none;}
+.sm-sw{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:13.5px;cursor:pointer;} .sm-sw input,.sm-t input[type=checkbox]{width:17px;height:17px;accent-color:#008A40;}
+.sm-note{font-size:12.5px;line-height:1.5;margin-top:10px;color:#2B3138;} .sm-note.warn{padding:8px 10px;border:1px solid #E9CF6A;background:#FFFBEA;border-radius:4px;}
+.ap-modal.sm-modal{width:min(1340px,96vw);max-width:none;} .sm-scroll{overflow:auto;max-height:60vh;border:1px solid #D9DEE2;} table.us-t.sm-t{width:100%;max-width:none;border:0;} table.us-t.sm-t td.c{text-align:center;} table.us-t.sm-t th{text-align:left !important;position:sticky !important;top:0 !important;} table.us-t.sm-t td{padding:4px 8px;} table.us-t.sm-t td:nth-child(2){white-space:normal;} table.us-t.sm-t .input{width:100%;min-width:215px;font-size:12px;padding:4px 7px;} table.us-t.sm-t [data-c=code]{min-width:285px;} table.us-t.sm-t select.input{max-width:230px;}
+.sm-t tr.sm-hide{display:none;} .sm-t.all tr.sm-hide{display:table-row;} .sm-st{font-size:11.5px;color:#6B7580;} .sm-st.no{color:#0F2A44;font-weight:600;} .sm-st.bom{color:#008A40;}
 </style>
 </head>
 <body class="flat">
@@ -1254,7 +1265,7 @@
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPkAAABICAYAAAA02VNAAAAjBklEQVR4nO2deZwdVZn3f885VXfr7ixIwuY+gtoB9ZWMr/qK3Q0EAjqAYnVMIIBBOyhEXF7UV4G6BYw6KoOgwKQ1LCYIuVfEEcUkgOkGXl9HwOXVtOOG+0QSIEv33arOOc/8UXU7ndB9t76dvsL95nM/naSrTp265zxnebZDaFM7DAKBAQD3v3spYvZ7SAev54BSIkZ/ZsGbOF9ci9Pu2Y6MI9Gf1bNc4zZtQGDQbFdiUsrCVCv1vEe9ZU8s/3trYjL29E3GplVsEShQYAZIWoAtAGX+wmOli3Fa9tttQW/TCohIzFvvUy8zWTYAwCUQQNYzd/AhyVXsa4O80giYoZi5FBge9TUzv5A6Yv+OB5edgv6sRsaRjT2vTZvmQHT/8m9C0uGsDGO2J3Vig6RlUV49zKfc9TGwK0CeqXiP6wp4nsGWs29AIvmPKCkFJjFp2XHLQjH4MU7ZePH4fbWwtcdC37DClhUraX7ia7y74AMcm/RaZoWEZcHXf8JY/lic+e2x8PmNDi5t2kwPC2Teio7ECxBMXFUyQLPQJw2ATgtc8EcBANmR6qNOGoAHAHIxOq03AgyI8m0UFUqAYaBTAL6pf2btHdZgJnpwxRoEJQPw1GUQWShqhS77xUKnzjSEDdjaYwHDqu7ntmnTBCwYGuV8MA+BCdVKs4uG1BKEfP23cg7FQKOkNECTCaGGIAkjc3UV60ariS3LjyTibs5DoLxDrzwOshG6F8CGup7Xpk2TESAIALKlPpMtt6tCtb5HfWWno58KhzJTB5clu5KAU7T7JxwGANi5sL1UbzNriJbsfQ2I+IyRDn8k4mIPwMWa1jocKfhY7AYAODNVuTZtqtNK4rSP2tRhBwfPYzCoKI7+K8g8QbYwVK2GDICIBMT/AwAM7ZjtbVCb5zGtKeStBWOoR6LPUwSxjpIxwYypbd/MBjEhaEztMqb4DQCE3qG2rbzNrNEW8lroHdZwXfEiK3ETdhf+g+bFY2D4YDbg6A9gwKwgCEjZgqE/glPv2YGMI0CzYapo0yakfiFnNgD0jH7CZ7QOBAY8/LHv9mKiZM6i0eARmhePIWkLWESQRLCFQFfcophk7M5/FCdvvK3t8damFbDqupoBJGwBi6qZjxrDsESHDeRKnTNQ+vTwYOBC5N+e/Rvcnj5xwuEXsZTngvkYMiYOtneC9SOsgutxavbRyJGnLeBtZp3ahZzBkERUDH4M8I7Q9NbkZSizgYBk4IcAgG3drbXM9WBC09iwMsCXAXwZDzkLWKs44kc9jTdfVwAAZBzZFvA2rULtQk4wiEvJOXUZTs1+fwbrtI9a3U4PJqETDGGoR6J3WIOyO8d/t7XHws6FjP7s7NabQUi7hDT29xrc1s1Ie9Pw328zIzAIcGm/tnK6GWhOW9W3XAcAFilkHImXzxc4/oiZma3SaE0BD4ni0SI31XJ0GoHRN4uuq+wKDA0J9Paa0N/f49Dd9wA87Bukdi5kOFnTokJPTsYRO7Z108JFI5wNB04GANd1xciiRZR1HDOu1GQmJ9svurd1EwDjtW7/ifqME+rDKKsjnc/UbbC1x0LvQgYaa6v6hVywiaKrgMWDrftFzhQMQhqE9AFf9sRQ1zQIHhgzo7k44JmOCDuKZwAYYBi49fwEXiwPgxo9FBZ1wJCwtMiLBHb5VvJvoFtG9/Ol39pjhauSFhB2ZupJp+Ww56nsFErLSQWYiLPYz7RJTsYREweHWYddgewIgbIamPBu9zkLbBk/jOHPVYyYRfDJiN0B6x04Pbtzv8kj40g43Vw1cGsC9Qv585EoWcRrNp/b8YsH/U2mTywQW5iZCFxWS5R/MmkstW28Ra/Fkjv/dcY07BlH7tdZHuh/Pcg+hWDeClPsZqbDEZNxCAsEhjYME2gFnX8KD674DRg/hNCb8ZR5GH1ZP6y7I0GzJxROxpFZIj0MqKVr1sSPXCh7BPSZRimJfOmyWz63bgxEfJ530WnxRPwCP1/8+O3e2j8AwPKrLjg6Jbo8UvQbw+LeW7wvPlYeJBzHkdnsLFo5GISss08Re5+zQMSskwzMEhJ0PBt+iWYzj2M2iMORigINgHbTA+/+IxMeg6AHUFAP4vRoe5hxZK2rsLaQ10GpIyZQ9I9F3JrHYDAhis6d8D1rAEkLKKgjAAALmuztxkxIpwn9nkbGSYpD4ysAXMhk3sSpGEgrmEABygABMShgBgAmYkEWhDgctjgcljiBlLiMFqhfYeu5G0yR14Hu2B4+o4YQ3ybiuq7w0h5nKauXf2Tg0OS85IUCfJ60qDuV6oLvByhKXA+iXwKAYHHR3Pnzz3jaf/ohADcCgNTJvvkL5i8PCgFy+dyVq66+ZNiwGLzt59s3ZrNZ7WQcOSuz+oTB2N684nUqJt8Po9/BSXsBBIN9DSgDow1QAoOYwSAmIkg5jy0xDzH5WjBfKAzv5K0rvsmmcDNOyv5svPwqk0jbGaZeCHkUtOFAafiBQVEZFPW+jzI+isqA4Tf92RlHgojheUY8uGIFHWY/zinrqxyjN0EzMFpQplDSCIyBpiiqkARAIgqaYQSGUVAae0sKBWVYWq/klHW1SOBn4sEV/wfXL42DPHOwkl04jiM9zzMg8Crvkg90zE893tWR/Gyi0+4OfH97bvfYLc/kR5euu+Lm/+xxeywAYFCxUCwpEbkXu65rLZiTWP/0kzvfuze3517DQaGjs6MnkYzdseq4BY+scgdOiWZ1dl334PX5sgDet/SFeGjZV5SNRykuBwAsQM7XNBooFJWBCsfh8fYiCicGxYyiMtjrK4wG2pBYgJS1mmT8URo6ZxDfOuPIWhKTtGfyemEICAgwMQQ9e5ZmCBAJEDd5Bo9mhIxzFB1qf9kk5VnwDbC3qAEmEAkA1vjyYvKnl4OJJSha55XCgYotsQCd9qfx2kPehU3O+7E0+6PxZ84QPa5rZT1PnfepgX+wEsmbY8nYEgnCWH5sG5P+smX0Nwa9G58CALjAQieM5iNiIvB+ffe6j15XALAOwLrlV60+WufyF0iW7+vs6HxjIV/YfH764i+Dxy7zPK8448v3sracPC22OMs5Zl/HcXkYlwLwWFERQ7JAKJiTdKFxQqEnlCdjZZj3+BoEG13yfZjX8U/ie+++1Jx2Vwbsiqm08e2ZfIagZi52t/ZYoKzGA2efIA6zf4hk7CyMBuFKgiAjAS8/ud6aChAsKMPYXVSQ4vWUjD2ETe9eBcrqMOFF8+lxXWvY89S5V6xeYifijyQ7k0v8YrA3l8994knlv+GWy2/+t0Fv8Ckn40jHOXCmYoiy3+WEF+lxXct1XXHnlWt/c/vlX/pUoMziwt7COiOBVFf8Eou6vj/w8YEXZ7NZ/ewym0RZMUueoc3LP89dya8DdJjYEyhiAAIWywbzNhAIFE3Me0oKTIfzHHsj3b/isyDPIO1OmrOxPZO3OuXUU5veeRbF7btgKE57S4plNJM1a4dJIBBZKCjNgmKYE1uHTcsXou/Oz47XoUmUBfycy9e8Kx7HHYlELFbIjT2qSLz3a1fe+P/Hr0l7OjvFSoIJkHK/OYqHPU8NI9zjDwFivef9CcB7z7vqA5tYm5uSnR1vKhG2nnP5qtPvuOaWXzV9Ri/P4GmP6a3L13NX/FzsKWkwCwiyYDiKUGzCswRZCLRhZRjzEx/HlmVH4BTvfCxyJHh/hVwDdnJIbO2xUBiV2NrThOr2AkMwLWwXbwhuxhop40j0ZZX87rLTTMrOIlCWUVpDRO3W5B0BAIAgYQwj5yuaH/sMbzlboe/uLzRL0EMFmKfOv+L9b5M2vh6Lx+xCPn+Pv2d05YZrN+Rc17U8z9PDnqcmtfPvqyf0FBG/kYnNRPtv4V3pfeMcd80I5/L3JDvjx6gx872V7gd713s3/Ml1XdEkmzqVoxXxwLLbeF7sXOwqBADZIIB5QgrFpg3M0QpuVzEQ8xPn0eZ3Kn1q9sID043VJ+QEwOjdUWM3aWQfbk4xzzXKvu/3vuNYTlkbWRsplDFMIlzsjav2Z0BZTERgSB4NFDqTn5ebnT/ovuw3pmsOdF1XeP2evuDyi4+TtrgzlrTtQi73jdv4sGW49mbjZBzp9XtV+xUzouCJylUpC/vAwIA96H1pZKU7sKQwRvd3dHQeM5Ybvdu51nnryA9H/LKJtNH3AgBkHIG+rKLNy9I8J3U+nskHILKnVWbt2LzbD/iQuavElmVPmL6N/zxxUK7Hd13AN4Al/zfud84mYwsQT7OHCY2UZfNY4ZtYmtl6sE03LUt5X/UDJ0lFcZexZRfli9qQkNHvxy+cogADjrQCZVXbvrxVYv89/BQQCMYIlMiYmLUO9y37CU7b+MQ02ohGRkZowB1IBcQbEh2Jrtxo4aHYf5kVvDbNaUB4/bX7+xNTNRkfZ3BwMOhxXWu95/3pnMsvOoMK5uHOzs7F2I0v3p69ebWTdWQW01i2lwe/7604GSnhYm9RgahW2YrClLF/jsV9/xaoYYHPYAt7iooT9jX43rL/i76NQ+V61eO7TggMqDNxBiQ3Zz2qGZgfA/LF7QC2YmhIoLXywjQMmWnMsVlHoN/TuN+5GnNji2hXSbEUVvUC2QDEsKVE3AobyDDADMhIUetroKCiHPRVhJ1IIDAaXbE5UMFaEJYgU0MG3UmIvM/0Su+SK+d0pl6Tz49tj/vxFWsHvxzs2rWrzr0x1/3dDnueirYCv7rgioELS9K/J55KDlzorrlnXf+XNjW8P2cQ0t2MzAc6ydo9yMwMY/aZwSrfqyEgkbQlZJRR2ETZhgWF8lFQgGENQjVFYTgoQ4BsfIW//fbX4vHuIhg1jzblYsA5X0ejTDNQkLAAbiA763OUcPQ12Np/LJG4lMf8MMtstV7NrBGzJdkSyJf+yH7pQUHiMTL4Cwia2Sw0Aq+FlH2Usl8LAnFeVe88BMljvqLO2El0/7J+s2TjxnpNa9Ey3bzHXd1NUlyqAgWt8KG1n77ur5Hg1b/1YwBV+/3+eJ6nBgYG7MGrB+89L33RV+bMnX/RaKHwhTXXr9l6yDOHBGhk/5N1BDxPiy3LP4K58Zfx7kL1WZyjFXBXXIqc73POH2aihwTj10TYq7WeCymOIcJbmdCDrriN0VJkS68weBAJFJTC/MQrRIAPGc/7NHp7rEa0640aAJ5NWG2rseysrc00FzoMRS53xS3sLanonJtKV2vMiUvK699SXl1jLH03+rJjky6JXFeIE39/stH+FeiKvQU538BAVGxTZsGBZga7+IVzD5CtSyBGRkaiBPjik10dqcTe3Xs2f827OdPToIATlZ0Q6p94B9euVe4RR4gnYk9dPjY6dlbHnNSiPbtGV3zJ824ta/1rLoxBoKzuvM9ZkJf8IZMr8RTpwPdhmGELIksAOXWr5csv+KffMQI8ewnLAPDg2YtQoI9RMnYeBxoI9OT+GWUECR4LGDY+goffdjNO+O7u55xw/V3DrkB/VmPT8ldB0pkY8xkkKs/iDIWumEQh+DrrjsVmyR23oy87BnZCK0jGkchEf9/aY8HzjO752hY+8a4TkA88iluCBOmKK2AigaI26Ii9Gtvpn0BgbO2paRp1XVdks1m9/KoPHk1Snl3IF0xg4SoAWLhopMEdjWAjGNyIToiIhwCx/pM3Pm2MuUFICyD6YGiyS2vUY+AaCr+DMQvnoys2n5TRFc8uMMyISYKgUVHks/nkr6/yT79jBOwKbO2xwAe0FbsCJ929DSfedb4ooF9IMUYxSTAV31tAGY058RdYuc5zgAO8htrMMpFOQgp1nkklbd7rK1CFNmJodNkWxkprsWTjRQAmRJRVWE7vi2RK0+blO7jDvhEFX6PS+pcAgJhYXMjA3ejtNbVYRoZCxZGJK6zoOKQjMbZr99YN3toflDXtVQuYBIYRACvmCifZVKAXMMMA+SV5S24097FkPPW6l+d2/K9houHIx722evUORy6ltNL4qrKOnsGwBUOggLx+mz5t48N4bMDGvUdMiCA8kOHwcI8jvyP1Keuz8v6zdyKe+B5ilg0VDnOTPotA7DNrIc4F843tmXyGaMjjrW9YY2uPZUieyb5GlUW/RoclKVf6PpZsvAgZR8J1BfqGVVVzUH9WAx7jsQHbnHrnTTzmX4/OmETFLLQQKCgCUQ8eOO8okGdQgx/4sOdpx3EkCXWmYQYsaz0wLvwNwkEilrSIrfpOw4nwPM84Tkbc9ZkbnhSa700lkyws6x0AEMWj11AFN9xEzaFjYdFxKGjAVFiqEwwStkAx+ABO2/gwMk4MiweDqv4hnmew+vEAGSeml9w9ZIrBGiSkBFVUUEsUA2Li12PLykVtIW8V2A2PX8Jhr2LLeiV8jQrabwaRoEDnWPHq8f+tx6mDwDh+UCHjSMS3fwL50m8pYYkpk2gSCJo1d1gpoHgCAKB3qGL/iZxReH73YUcLS7wmNzZayMM8AISzac11jchkMgYAKGB39OndF83vjGcBwPPqXxHs6N5GAMiAvx0EARkEJzoZR0Y6guqCPhS9u8W9SMUITLrCXRopS4qx4v04NXs7tvZY6M/WF8DUn/WxtcfCKZmvYtQfQsqWqKSUYGgkLVuQOrmBbK0T//D0PojKEM+9lMV1K96iTiNgLUbSkjBVGrDTJvbNBizN/jbqNPUvfQmMBTsIfcNFGHweMUFV8vZxZIp7Uy3FD0WztWJzfLKjU4Lx041X3PxnANSIlxlFWWBuu2btb9Z+6vq11152bXkmr7v/9IaDDCuoH+VyYyUi61X2tkNfAgCu61YX8t7o6Ctt3oBqqgFmgmEYFp8Fgxo+NmvnwjAMFeazkWm0aj0J/Ob6hdwSBLv8kdP7CLIRKhLauoEIY3BcOaFRhcskippB4vZpdRog3FcChIL4Jkb93bBITqmEIxAUg5gWAQCGeisKam/00wg6VlgWwPKnANDjutMKDnFdV7iua2EaXuCeF6ZbKo7s+itY/jaRTNgxwUcDwMiiWnwBojx+FDsa4dw/xT1sELcECuoJ7NGPgICGvQb7I590+8lh5Et/Dn0hpkpfzgTN0ODu+oScAGjzDJTZjsD8DUpvn9bH8F9Q0k8CvLehl34uEQkqKfNSGA2Qock39mwQE0S++usRhdGfgRDmaWsUAsN1CWfc+RQbPI64hSn3e8wEbQDCkcg4MtoeTCkQI5H2nGBeCmYQid8A+4S/UTzPM9GyejorQC5r/pnweytmg4heAtSwLy+r2O5bGifCQhjGlIEETAYxAiQ/iv6sj4wznS0yh/EMw0VAPgZbYtyz8VlQ2Fagw+uZQTUSlkQ+eB/Y3gxRsmA1YKicyE4A+TzhhYcXAWBWEyE2mbo93iJBJYEXmCgmcfICiGEJIDBPbD/jO3kw07RPaOkdEvDAJPg/WdJJUzs7EUEz2GA+OmMdAPZWiqrqLqfUZrFA6wBEvAMAhqZV2eYxhNCawQh2kBCAsRbUVYA5JAVQRxRdNsVcHjkWKvyegelnCirfb/j3VVSXFA4+1FX/MtmYPJZuaEir2aY6xugUuEpcgyAweCz8R7pZUSrMxuyu4SoQsdU1z7eqLb/KS2IhKAkQgkC12CDeC2AYYJEHABIUq+t2EVjMljUhD9gkRCHeJIrTquoBMOkCiCMzzhTSzgCIrUYUbxIMCo310RtM9/McpGGPN8FUVZEDgGoPgKgdaWJVxwsiMIj3JlPVtwhRUZq1ARhSHJSMUvXDUgKA+HuKmxDl3Up18am/K0oKRXPnwmaJ+HNOs94Q420VWdKmItoXM3AEXDQnaq+sD2D7RRVj1IkZRCBGDtvnFKoV66ZDLbUB7YEAhGU6pl3XJjLucSfMXGaGYv13tEI14UxSQ06Btp28JanQLEQE34CIXoGTnRcCQC1OKRUg9IdpnoTB6xFogKZYhzCiaDbsxOlfKgEVfbzKe15IYLskCdb0YmD6irdmkXEiuzvRUdooaNL/BbSOzqAytTd5W8hniIZzvBme2ioSFQ3NGh12EgGdBqCqU0pFMo4Agyx15D9yTByNouIww+ukjzawCCD+3fi9FekFABiIXzMbZjavBoCRkUZ91psKERGf+9GPdjDT0UGphLjAEwCwsK76tf6Rd20hbzkIouoSjIl9A9LiEmQcWXaSaOhxC3YQCKzZfJjjggCq3GuJwMyPjd9bgfJymNn6me/7xITFS9esiUdx27Oqiyk7vFidxVfatjwyKOhdHCR/DQDZyLOuNmbrNdoz+awznVDTqjJOJFBUmjvtYzEXl6I/q5F16k81tPZ4G33DSm52ThQJ+S6R1wZUMVuQRCFgKH4YAKo54WSj5XAA8WO/UNwdi8VfvvAQ67UAyHGmZS+eNkPlvi/Qm+xMsQA/us677hnXdcW0TZIHQmHyl+ZSe3ltIW81BPYdvVQJgkBBa0rGPo0tTg/6sz4eG7BrntHXDthY/XiAe52j2Ja3MwuYiqYgNohLgq9/g0Of+AnCvXzlnkbEruuKO71/fcpoHk52JFlI9Q4AvKO7xkCQGWI4lBIibRwYkAbui35Vp0zM1s6jLeR/59TULIRAC9YcR9z+Fr6/7CQsHgyiWO8wFnmiwDMIbhS37EJg9WCAB5f9A3XGNhvbfqEpBRyFcE7+NCaDhAWSYiMWPx5E8eRVe/jQ+MvIu1RJEzHOWfUvl3UNpdN6tsynjuNIeB6vvGLgjTJhvSG/dzSnWd4T/brOKbeGtuJ95yM0j/ZyfdaZQcXbPgQRAm1gMA9SbMJw/+XYfG5HGG7q7X8YHoHheQZ9wwoeDB4451wi6wewaBGKvoaokJ2HwZAQNKoKHPAtAKr6rZcZDiPESI/tubc4Nvb7jq7Ei3Sx8B4i4p709HzYG8YBALBN1mWpVKcoQn9rvXfDn6IotDpbrvVN620hbzlqUbxNvJwEfM0IYCEev5os9RN8f/mncP/K/4GtTuf4dbeen8D9y47B95cN4MFlP6CEWM/ghVzwDahKDjmGRkdMsFG34rSNf5jgt14L3OO6csO1G3Ka1HUGGkLgYxe6Hz6kd19u9INGOSnEue5FJ9pJ64xCblRZgr4AAMg2UmJb8fa8ZUYVbwciKEwJtDfQbImjKSWvgdA/Ftr6FW3p/5nYtPwndJT/SwJto2RsLWL2mzjvG2jNEEJUXnSzQUwI5Pxd0P41YBDKPuk1Mux52nVdkd/T8dX83uIvOzpSRykqft7zPLN9+/aDN5szE7KAc+2HkxbRDXYiIQOlbr/98pt+6mRm8Hy0tuKtzX7Uqng7kPCcLAlfG96rFIwBW+JITtivMR3ydRyjl0KQhVGlqRAYiOj0TK42F5FGyhJQfBlOu2d7lJ203h7LIyMjlL3uugIxf7CYL3Ainli1Mv2BlYODg8HAwMBBOYRgYPVqK5vN6q49pRs6OjsX5fYWtheLsU+5riuydQ5c+2gr3p63TG8RNy0HNlE2g7GvwqNvC4FBoA1rZiaWTBTO3uXjFqYqijnA3IRNe/y7cOrGddM5QSU8Izwjb/VufsAP1BesmAXbkjef5w689SAIOg0MDNiDg4PByisvuiyWir/X9wMESq2+6zM3PDkyMkKNH9PVVrw9f5mG4o1qVbxVgyg80pgmnFFeez0UdcVtGi09ymy9F+yKacWtA8j29xsn48iXYeEncqNjm1LJZIdlxb/5nqs/8JbBwcFguokgJiNKMEGDg4PBBZe//9J4zP4cpESp5F+x4eqb7+1xXWt6y/S24q1N3VDTjzavG+YAc2MWCqWfsyq+HaduyCENNCGYiLu3dbOXTrNIdvbnR3OPJJLxF0jI+y5IX7KsnAiix23CcckMig5uMJ7nmfekL/1nO5X4YiwWRy5fvP5r3k3X1J1nfVJaX/HWTrs0QxxUxVuz4OiYpXlxG2P+I1zc806cvmlnM8+o8zzPuIDwvM+PnuOe8zYao2y8K3kKSsW7Vnlr/ifGcu4t3i2jQHh8cS9g6jBrkeu6NASIYfKUB09dcNUHjxbA9bFk/DQYhWK+8Ln16Rs/7jiOzDaQALIhZlnx1hbyVqNmjzcC2JgwpHiaJ9AwMxgaCcuCLYCcvxbF3Zfi9E2lmTiE0vM8Ex0ZvNd13bf9Obf7i1Y8dnEsYX24wHrpBe7F1/wev8iUzxtnZkqn03IIYfBId/c+JdnIohHasa2bgCEMe8MqSlRhzvrExS84pEOuBuijqa6OQwpjuZxWxY/ell67Njr3zKApWrPWV7xZ4dUcOU5UnEMMmKllM6uG2WNN5Eky2XuE9ecGTt2YCHHl74vIgNlQQ8d7IGo7gYrRTQSAuYSYFYckIB8YgEwYIlqjwIchLeEgEZMSSctCIfgtiuYTOPGuuwGEIawzdMqs53mGmYmINIBLLkhf+rAK9GdSc7tebXz/jqPzx37kFdccd5sKgu8Q0R9Qy1HZDFp19ZrXadIODM5NpeIvMkwo7s0/pLX68G3e2h87mYzM9vc3bwYnUUN/gKmSBbd+yv2dUO7zU2EsACnELAEylbcXhgUSFlBUrZneQyCOhCXgs4CYpJ+P11/Hp/Ucpuj74snzO2iOIWEBY6pBbXGoeKvQIzRStsSo/6As+l81CeuTnLQWw5ICJQUEJnRe2VezUN02MQMrsYAlBBKWBAFUMH/gnPo37M3dhLO+PRqesJI1M32MdJRimZyMI2/rv37jyk+sfECaQz/CpN+bmNd5PAHH50Zz/3LBVZf8h2DxQ2P0LyD0n42hPRIppXQuLmxzCDj2cgHzOnj8ZpJ43Zy5c6AChWLeH2Ey16278kvrAHDoCNNEAS8ogkUpxGICagpbpOYY4haAUnOtByRtJCyBgo5BVhBcZmGR4V+iqPfAaMPEtG9DX27f6DRhFoYKymI2o02t7HRJRz+VeELkgsNZacWkny3lDIMiWcT4XaND6u5O36AoR1DUC6HZTK6tJkUFbRPUkwxgPD93zYSKt6o3CbBekr0HLv4dJ7z7JCi9DAYnkqSXcdKWKGd+K68niMY7IfkaHPBOKvIjzME3eLRwL876dtiu0zCTNQhn+7PayThyff/6pwF8apV78Y25fGE5G+63Sb6hoyvRJ6Ts00ojCHwYZWCMQjweg7Ql4nYckAIqUCjkCvnc3twQGbrjyb8Uv/WdwcE8MH6yanPfq8NSIGxDycyBVpOnciRWKEobxtoBoIH+cADj99OTKOrfQnMAbaJt96QnfxtCxpHYtoOwqIaHb9tBSA/rlkzZxK5AekhUfI9tOwjp3unNUBlHYsEOQu9CRhZlP+h9ZBHGWfcOmylTG09OKJab+x+lVGwxF9VUZ5NpdNgSOf+72GXOBLAvj/fW8xPQhW4IcRwZvIoNHwlgTpSYLQdJTwrQ74zgXyCR+jnevO6Z8VLZkUDWzGrbMsjJhueYl//rgqsuPg5GvZkgFwN0DCQfAS06QZBgDgi0G4Q/sxQjis2PbMR/eMsV1/6xfH9dZ5s1wsT+MBVDOwhDvaZxW/wkuK5A75DAzoX8rD44kewsB+632Y9QyO/vfxRJezEKurqQL9n49vDAvYh6OzO7AhihWRfuA2Bm6k2n5WTmrR63x1qIRQkUlSwkEHzHGyzggE2T67piZNEIZfubpVz7+6YR54NW/tJqeZfp1r/6M8Ikmo09pxbF24GUhZtBgEvj53QB+yd2KGdy2bmQD8aeu1GivboCQoEdAsTCRSOccTKGiBQwPDbx+vI1ANBbn8mtKdWtesV0+kPlcmtyb7LQ2kJbLwfjXWrIlzy94qso3io9lwFvJoyys0YksGHCxfCLDb/dCdmIJ15T/TDlpjPD/aFiuTV1k7advOWoUfH2/CX8atobzZppu7W2ILPt1drmuUVbyFuNRkNN27SZgraQtxoG03N8b9PmANq9qeXgOs3rbdpUpi3kLUcLhJq2eU7RFvIWpC3jbZpJ24TWahAzgzkKKJlMAxf+rtmnfLR5ztIW8laDyIZlEYSxICaZ0g1bsET4s02bGmh3lJaDn4RvdsBwAMOT+677ygbwFADAaTTLaJvnC/8N18nkIQIiO34AAAAASUVORK5CYII=" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.30-17</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.30-18</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -1494,6 +1505,7 @@
   const TYPE_NAMES = Object.keys(TYPE_META);
   /* Stock keeping unit (Y/N): mandatory on every BOM item, "Y" unless set. Saved in its own column of the BOM file
      (column U, after "Linked To", so older files and their column positions are unchanged). */
+  const SEMI_COL = "Stock This Output (Y/N)", SEMI_INTO = "Goes Into (BOM Item)";
   const SKU_HEADER = "Stock Keeping Unit (Y/N)";
   /* Item category (e.g. Screws, Inner Cartons): free text with suggestions, independent of Item Type.
      Saved in its own column of the BOM file (column V, after the stock keeping unit), found by its header. */
@@ -5525,6 +5537,8 @@
       else if(h.includes("output item name") || (h.includes("output item") && map.outputCode !== idx)) map.outputName = idx;
       else if(h.includes("qc")) map.qc = idx;
       else if(h === "notes") map.notes = idx;
+      else if(h.startsWith("stock this output")) map.stockOut = idx;
+      else if(h.startsWith("goes into")) map.goesInto = idx;
     });
     return map;
   }
@@ -5597,6 +5611,7 @@
             outputName: String(get("outputName")||"").trim() || null,
             qc: String(get("qc")||"").trim(),
             notes: String(get("notes")||"").trim(),
+            stockOut: String(get("stockOut")||"").trim(), goesInto: String(get("goesInto")||"").trim(),
             inputs: []
           };
           steps[id] = current;
@@ -5747,7 +5762,7 @@
       if(!currentVariant){
         PROC_FILE = { handle:fileHandle, name:fileName, sheetName:parsed.sheetName };
         const bar = document.getElementById("proc-variant-bar");
-        bar.innerHTML = procRemovedLinkHTML() + procLinkHintHTML() + `<button class="btn btn-sm" data-act="add-link">+ Add shared sub-assembly</button><button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
+        bar.innerHTML = procRemovedLinkHTML() + procLinkHintHTML() + `${SEMI_BTN}<button class="btn btn-sm" data-act="add-link">+ Add shared sub-assembly</button><button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
         bar.querySelector('[data-act="add-step"]').addEventListener("click", () => openStepForm(null));
         attachProcLinkBar(bar);
       }
@@ -5813,6 +5828,7 @@
   document.getElementById("btn-proc-replace").addEventListener("click", pickAndAttachProcessFile);
 
   function renderProcessDiagram(){
+    queueMicrotask(semiAfterDiagram);
     const canvas = document.getElementById("proc-canvas");
     const edgesSvg = document.getElementById("proc-edges");
     canvas.querySelectorAll(".pnode,.pio-box,.pstart-end,.lane-band,.lane-label").forEach(n=>n.remove());
@@ -5840,7 +5856,7 @@
         const box = pEl("div","pio-box output-box");
         box.dataset.forStep = id;
         const nameLine = (step.outputName && step.outputName !== step.outputCode) ? `<div class="pio-line">${esc(step.outputName)}</div>` : "";
-        box.innerHTML = `<div class="pio-title">Output</div><div class="pio-line"><b>${esc(step.outputCode)}</b></div>${nameLine}`;
+        box.innerHTML = `<div class="pio-title">Output${semiOutTag(step)}</div><div class="pio-line"><b>${esc(step.outputCode)}</b></div>${nameLine}`;
         canvas.appendChild(box);
         outputEls[id] = box;
       }
@@ -6333,6 +6349,7 @@
         ${step.outputName && step.outputName!==step.outputCode ? `<div class="poutput-card-name">${esc(step.outputName)}</div>` : ""}
       </div></div>`;
     }
+    { const sm = semiDrawer(step); if(sm) html += `<div class="pdrawer-section">${step.outputCode ? "" : `<div class="pdrawer-section-title">Output</div>`}${sm}</div>`; }
     if(step.description) html += `<div class="pdrawer-section"><div class="pdrawer-section-title">Description</div><div class="pdrawer-body-text">${esc(step.description)}</div></div>`;
     if(step.qc) html += `<div class="pdrawer-section"><div class="pdrawer-section-title">QC &amp; final steps</div><div class="pdrawer-body-text">${esc(step.qc)}</div></div>`;
     if(step.notes) html += `<div class="pdrawer-section"><div class="pdrawer-section-title">Notes</div><div class="pdrawer-body-text">${esc(step.notes)}</div></div>`;
@@ -6342,6 +6359,7 @@
     html = html.replace('<div class="pdrawer-badges">', addedNote + variantStepActionsHTML(own || step) + '<div class="pdrawer-badges">');
 
     wrap.innerHTML = html;
+    wrap.querySelectorAll("[data-sm]").forEach(b => b.addEventListener("click", () => { const o = semiOfStep(step); if(b.dataset.sm === "form") semiOpenForm(o); else semiOpenItem(o.k); }));
     if(own){
       if(currentVariant) attachVariantStepActions(wrap, own); else if(PROC_FILE) attachBaseStepActions(wrap, own);
       const ah = wrap.querySelector('[data-lact="addhere"]');
@@ -6772,7 +6790,7 @@
     ["Vendor Part # / Tool #","vendorPN"],["Process Steps","processSteps"],["Unit Cost","unitCost"],["Lead Time (Days)","leadTime"],["Comments","comments"],["Linked To","linkPN"],[SKU_HEADER,"sku"],[CAT_HEADER,"category"],[SUBCAT_HEADER,"subcategory"]];
   const PROC_CHANGE_COLS = [["Change","change"],["Step ID","id"],["Step Name","name"],["Parent Sub-Assembly","parentSubAssembly"],
     ["Predecessor(s)","predecessorRaw"],["Execution","execution"],["Work Center / Vendor","vendor"],["Flow Type","flowType"],
-    ["Step Description","description"],["Inputs","inputs"],["Output Item Code","outputCode"],["Output Item Name","outputName"],["QC","qc"],["Notes","notes"]];
+    ["Step Description","description"],["Inputs","inputs"],["Output Item Code","outputCode"],["Output Item Name","outputName"],["QC","qc"],["Notes","notes"],[SEMI_COL,"stockOut"],[SEMI_INTO,"goesInto"]];
   const VARIANT_HEADER_ROWS = [["Base Part Number","base"],["Variant Part Number","partNumber"],["Internal Project Name","internalProjectName"],
     ["Date","date"],["Created By","createdBy"],["Approved By","approvedBy"],["Product Description","productDescription"],["Notes","notes"]];
 
@@ -7485,7 +7503,7 @@
   function stepFromChange(ch){
     return { id:ch.id, parentSubAssembly:ch.parentSubAssembly||"", name:ch.name||"", description:ch.description||"", predecessorRaw:ch.predecessorRaw||"",
       predecessors:[], flowType:ch.flowType||"", execution:ch.execution||"", vendor:ch.vendor||"", outputCode:ch.outputCode||null,
-      outputName:ch.outputName||null, qc:ch.qc||"", notes:ch.notes||"", inputs:parseInputs(ch.inputs) };
+      outputName:ch.outputName||null, qc:ch.qc||"", notes:ch.notes||"", stockOut:ch.stockOut||"", goesInto:ch.goesInto||"", inputs:parseInputs(ch.inputs) };
   }
   function changeFromStep(step, change){
     const o = { change };
@@ -7569,7 +7587,7 @@
     bar.innerHTML = `<span class="v-pill">Variant</span> of ${esc(currentVariant.basePN)}
       <span class="vb vb-replaced">${counts.replaced} replaced</span><span class="vb vb-added">${counts.added} added</span><span class="vb vb-deleted">${counts.deleted} deleted</span>
       ${res.deleted.map(s => `<span class="v-del-step" title="${esc(s.name)}">${esc(s.id)} deleted <a href="#" data-restore="${esc(s.id)}">Restore</a></span>`).join("")}
-      ${procRemovedLinkHTML()}${procLinkHintHTML()}<button class="btn btn-sm" data-act="add-link">+ Add shared sub-assembly</button><button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
+      ${procRemovedLinkHTML()}${procLinkHintHTML()}${SEMI_BTN}<button class="btn btn-sm" data-act="add-link">+ Add shared sub-assembly</button><button class="btn btn-sm btn-accent" data-act="add-step">+ Add step</button>`;
     bar.querySelector('[data-act="add-step"]').addEventListener("click", () => openStepForm(null));
     attachProcLinkBar(bar);
     bar.querySelectorAll("[data-restore]").forEach(a => a.addEventListener("click", async (e) => {
@@ -7603,7 +7621,7 @@
       const cv = currentVariant;
       await procSave(`variant change: ${(cv.procLog || []).join("; ") || "saved"}`, { name:VARIANT_FILE_NAME, handle:cv.fileHandle, write:() => writeVariantFile(cv.savedBomChanges || [], cv.procChanges) });
       cv.procLog = [];
-      showToast("Process change saved", "success");
+      showToast("Process change saved", "success"); return true;
     }catch(e){ showToast("Couldn't save the process change: " + e.message, "error"); }
   }
   function setProcChange(id, change){
@@ -7634,7 +7652,7 @@
     const defPred = selStep ? (selStep._linked || selStep.id) : "";
     const v = step || { id:"", name:"", parentSubAssembly: addTo ? addTo + " (shared)" : "", predecessorRaw: addTo ? (opts.after || "") : defPred, execution:"In-house", vendor:"", flowType: addTo ? "Added to shared " + addTo : "", description:"", inputs:[], outputCode:"", outputName:"", qc:"", notes:"" };
     const F = [["id","Step ID",true],["name","Step Name"],["parentSubAssembly","Parent Sub-Assembly (lane)"],["predecessorRaw","Predecessor step(s), comma separated"],
-      ["execution","Execution"],["vendor","Work Center / Vendor"],["flowType","Flow Type"],["outputCode","Output Item Code"],["outputName","Output Item Name"],
+      ["execution","Execution"],["vendor","Work Center / Vendor"],["flowType","Flow Type"],["outputCode","Output Item Code"],["outputName","Output Item Name"],["stockOut","Keep this output in stock?"],
       ["description","Step Description",false,true],["inputs","Inputs: one per line, e.g. Bracket (Component)",false,true],["qc","QC & final steps",false,true],["notes","Notes",false,true]];
     const ov = document.createElement("div");
     ov.className = "ap-overlay";
@@ -7649,6 +7667,7 @@
       <div class="ap-grid">${F.map(([k, label, req, area]) => `<label class="${area ? "ap-wide" : ""}"><span>${esc(label)}${req ? ' <span class="ap-req">*</span>' : ""}</span>
         ${area ? `<textarea class="input" rows="2" data-f="${k}"></textarea>`
           : k === "execution" ? `<select class="input" data-f="execution"><option>In-house</option><option>Outsourced</option><option>QC</option><option value="">Unspecified</option></select>`
+          : k === "stockOut" ? `<select class="input" data-f="stockOut"><option value="">No, or it is already a BOM part</option><option value="Y">Yes, it is a semi-finished item we stock</option></select>`
           : `<input class="input" data-f="${k}" autocomplete="off" ${k === "parentSubAssembly" ? 'list="sf-lanes"' : ""} ${k === "id" && !isNew ? "readonly" : ""}>`}</label>`).join("")}
         <datalist id="sf-lanes">${lanes.map(l => `<option value="${esc(l)}">`).join("")}</datalist></div>
       <div class="ap-warn" data-warn></div>
@@ -7657,6 +7676,7 @@
     document.body.appendChild(ov);
     const set = (k, val) => { const el = ov.querySelector(`[data-f="${k}"]`); if(el) el.value = val == null ? "" : val; };
     F.forEach(([k]) => set(k, k === "inputs" ? (v.inputs || []).map(i => i.type && i.type !== "—" ? `${i.item} (${i.type})` : i.item).join("\n") : v[k]));
+    set("stockOut", semiYes(v.stockOut) ? "Y" : "");
     const ex = ov.querySelector('[data-f="execution"]');
     const exv = String(v.execution||"").toLowerCase();
     ex.value = exv.includes("outsourc") ? "Outsourced" : exv.includes("house") ? "In-house" : exv === "qc" ? "QC" : (isNew ? "In-house" : "");
@@ -7680,12 +7700,13 @@
       const badPred = g("predecessorRaw").split(",").map(x => x.trim()).filter(x => x && x !== id && (addTo ? !(addSrcIds.includes(x) || addOwnIds.includes(x)) : !procKnownId(x)));
       if(badPred.length){ warn.textContent = "Unknown predecessor step(s): " + badPred.join(", "); return; }
       const s = { id, name:g("name"), parentSubAssembly:g("parentSubAssembly"), predecessorRaw:g("predecessorRaw"), execution:g("execution"), vendor:g("vendor"),
-        flowType:g("flowType"), description:g("description"), inputs:parseInputs(g("inputs").replace(/\n/g,";")), outputCode:g("outputCode"), outputName:g("outputName"), qc:g("qc"), notes:g("notes") };
+        flowType:g("flowType"), description:g("description"), inputs:parseInputs(g("inputs").replace(/\n/g,";")), outputCode:g("outputCode"), outputName:g("outputName"), qc:g("qc"), notes:g("notes"), stockOut:g("stockOut"), goesInto:v.goesInto || "" };
+      if(s.stockOut){ const b = ov.querySelector('[data-act="ok"]'); b.disabled = true; await semiEnsure(); b.disabled = false; const bad = semiState.ready ? semiCheck({ o:{ k:semiYes(v.stockOut) ? imKeyOf(v.outputCode || "", "") : "" }, stock:true, code:s.outputCode, name:s.outputName }) : "The BOMs and production processes could not be read. Try again."; if(bad){ warn.textContent = bad; return; } }
       if(baseMode){
         const okBtn = ov.querySelector('[data-act="ok"]'); okBtn.disabled = true;
         try{
           await saveBaseStep(s, isNew);
-          close();
+          close(); await semiStepSaved(isNew ? null : v, s);
         }catch(e){ okBtn.disabled = false; warn.textContent = "Couldn't save to the routing sheet: " + e.message; }
         return;
       }
@@ -7694,7 +7715,7 @@
       renderVariantProcess(false); renderVariantBar();
       const selId = PROC_STEPS[id] ? id : Object.keys(PROC_STEPS).find(k => PROC_STEPS[k]._rawId === id);
       if(selId){ selectProcessStep(selId); scrollToProcessStep(selId); }
-      await persistProcChanges();
+      await persistProcChanges(); await semiStepSaved(isNew ? null : v, s);
     });
   }
 
@@ -8215,7 +8236,7 @@
   const ITEM_LIB_FIELDS = ["itemNumber","description","partDescription","itemType","uom","spec","makeBuy","vendor","vendorId","vendorPN","processSteps","unitCost","leadTime","sku","category","subcategory"];
   const ITEM_LIB_HEAD = { "item number":"itemNumber", "item description":"description", "description":"partDescription", "item type":"itemType",
     "uom":"uom", "material spec":"spec", "make/buy":"makeBuy", "vendor":"vendor", "vendor id":"vendorId", "vendor part # / tool #":"vendorPN",
-    "process steps":"processSteps", "unit cost":"unitCost", "lead time (days)":"leadTime", "stock keeping unit (y/n)":"sku", "stock keeping unit":"sku", "item category":"category", "category":"category", "item sub-category":"subcategory", "item subcategory":"subcategory", "sub-category":"subcategory", "subcategory":"subcategory", "linked to":"_link", "change":"_change", "used in":"_usedIn" };
+    "process steps":"processSteps", "unit cost":"unitCost", "lead time (days)":"leadTime", "stock keeping unit (y/n)":"sku", "stock keeping unit":"sku", "item category":"category", "category":"category", "item sub-category":"subcategory", "item subcategory":"subcategory", "sub-category":"subcategory", "subcategory":"subcategory", "linked to":"_link", "change":"_change", "used in":"_usedIn", "made in (process step)":"_madeIn" };
   const itemLib = { map:new Map(), ready:false, building:null, done:0, total:0, gen:0 };
   function itemLibKey(it){
     const id = String(it.itemNumber || "").trim();
@@ -8235,6 +8256,7 @@
       if(f === "unitCost" || f === "leadTime"){ const nv = Number(v); if(!isFinite(nv)) return; v = nv; }
       if(overwrite || e[f] === "" || e[f] == null) e[f] = v;
     });
+    if(it._madeIn && !e._madeIn) e._madeIn = String(it._madeIn).trim();
     if(Array.isArray(product)) product.forEach(p => p && e.products.add(p)); else if(product) e.products.add(product);
   }
   function itemLibAddTree(tree, product, map){
@@ -8257,7 +8279,7 @@
   const ITEM_MASTER_FILE = "Item Master.xlsx";
   const ITEM_MASTER_COLS = [["Item Number","itemNumber",18],["Item Description","description",34],["Description","partDescription",34],["Item Type","itemType",15],[CAT_HEADER,"category",18],[SUBCAT_HEADER,"subcategory",18],
     ["UOM","uom",8],["Material Spec","spec",20],["Make/Buy","makeBuy",9],["Vendor","vendor",20],["Vendor ID","vendorId",11],["Vendor Part # / Tool #","vendorPN",18],
-    ["Process Steps","processSteps",20],["Unit Cost","unitCost",11],["Lead Time (Days)","leadTime",10],[SKU_HEADER,"sku",12],["Used In","_usedIn",40]];
+    ["Process Steps","processSteps",20],["Unit Cost","unitCost",11],["Lead Time (Days)","leadTime",10],[SKU_HEADER,"sku",12],["Used In","_usedIn",40],["Made In (Process Step)","_madeIn",34]];
   async function itemMasterHandle(create){ return moduleFileHandle("stores", ITEM_MASTER_FILE, create); }
   async function readItemMaster(){
     const h = await itemMasterHandle(false);
@@ -8275,7 +8297,7 @@
     head.font = { bold:true, color:{ argb:"FFFFFFFF" } };
     head.eachCell(c => { c.fill = { type:"pattern", pattern:"solid", fgColor:{ argb:"FF0E7A9E" } }; c.alignment = { vertical:"middle" }; });
     const list = [...map.values()].sort((a, b) => String(a.itemNumber || "~").localeCompare(String(b.itemNumber || "~"), undefined, { numeric:true }) || String(a.description).localeCompare(String(b.description)));
-    list.forEach(e => ws.addRow(ITEM_MASTER_COLS.map(([, f]) => f === "_usedIn" ? [...e.products].sort().join(", ") : (e[f] === "" || e[f] == null ? null : e[f]))));
+    list.forEach(e => ws.addRow(ITEM_MASTER_COLS.map(([, f]) => f === "_usedIn" ? [...e.products].sort().join(", ") : f === "_madeIn" ? (semiMade(itemLibKey(e)) || e._madeIn || null) : (e[f] === "" || e[f] == null ? null : e[f]))));
     ws.getColumn(ITEM_MASTER_COLS.findIndex(c => c[1] === "unitCost") + 1).numFmt = "$#,##0.00##";
     ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:1, column:ITEM_MASTER_COLS.length } };
     await bkSaveMaster(op, why, ITEM_MASTER_FILE, itemMasterHandle, await wb.xlsx.writeBuffer());
@@ -8379,14 +8401,16 @@
     if(file) for(const [k, fe] of file){
       const e = m.get(k);
       if(!e){ m.set(k, fe); continue; }
+      if(fe._madeIn) e._madeIn = fe._madeIn;
       ITEM_LIB_FIELDS.forEach(f => { if(fe[f] !== "" && fe[f] != null) e[f] = fe[f]; });
     }
-    itemLib.map = m; itemLib.ready = true;
+    itemLib.map = m; itemLib.ready = true; semiState.ready = false;
     const op = bkStart("Rebuild Item & Vendor Masters from all BOMs");
     try{ await writeItemMaster(m, op); showToast(`${ITEM_MASTER_FILE} rebuilt: ${m.size} items`, "success"); }
     catch(e){ showToast("Couldn't write " + ITEM_MASTER_FILE + " (is it open in Excel?): " + e.message, "error"); }
     renderItemLibStatus();
     await rebuildVendorMaster(op);
+    { imState.stale = true; await semiEnsure(); }   // items that are only in a production process are read again too
     bkFinish(op);
   }
   function renderItemLibStatus(){
@@ -9061,6 +9085,7 @@
     const { ws, cols } = ctx;
     const inputs = cols.inputItem !== undefined && step.inputs.length ? step.inputs : [null];
     const need = inputs.length;
+    if(step.stockOut || step.goesInto) semiCols(ctx);
     const styleRow = ws.getRow(count ? start : Math.max(ctx.hdr + 1, start - 1));
     const styles = [];
     for(let c = 1; c <= ctx.width; c++) styles[c] = styleRow.getCell(c).style ? JSON.parse(JSON.stringify(styleRow.getCell(c).style)) : {};
@@ -9082,6 +9107,7 @@
       routingSet(ctx, row, "outputName", first ? step.outputName : "");
       routingSet(ctx, row, "qc", first ? step.qc : "");
       routingSet(ctx, row, "notes", first ? step.notes : "");
+      routingSet(ctx, row, "stockOut", first ? step.stockOut : ""); routingSet(ctx, row, "goesInto", first ? step.goesInto : "");
       routingSet(ctx, row, "inputItem", inputs[i] ? inputs[i].item : "");
       routingSet(ctx, row, "inputType", inputs[i] && inputs[i].type !== "\u2014" ? inputs[i].type : "");
       row.commit && row.commit();
@@ -9136,7 +9162,7 @@
         ctx.ws.spliceRows(b.start, b.end - b.start + 1);
       });
       showToast(`Step ${step.id} deleted from ${PROC_FILE.name}`, "success");
-      await renderProcessFromHandle(PROC_FILE.handle, PROC_FILE.name, { keepView:true });
+      await renderProcessFromHandle(PROC_FILE.handle, PROC_FILE.name, { keepView:true }); await semiStepSaved(step, null);
     }catch(e){ showToast("Couldn't delete the step: " + e.message, "error"); }
   }
   // A new, empty routing sheet for a product that has none
@@ -10256,6 +10282,7 @@
     inBom.forEach((folders, k) => folders.forEach(fd => add(usedIn, k, pnOf.get(fd) || fd)));
     imState.files.filter(f => f.kind === "bom").forEach(f => f.items.forEach(it => { if(!it.snapshot){ const k = imKeyOf(it.id, it.desc); if(k) add(usedIn, k, f.product); } }));
     imState.files.filter(f => f.kind === "variant").forEach(f => (vUse.get(f.folder) || new Set()).forEach(k => add(usedIn, k, f.product)));
+    semiInject(add, par, kid, src, info);
     imState.graph = { at:imState.at, n:imState.files.length, par, kid, info, src, pnOf, inBom, usedIn, baseFile, cache:new Map() };
     return imState.graph;
   }
@@ -10359,13 +10386,13 @@
     const more = (side, n) => n > SHOW ? `<tr class="lk-hd lk-sa ${side}"><td colspan="${ncols}"><div class="lk-sticky" style="width:${width}px"><button class="lk-showall" data-lkall="${side}">Show all ${n}</button></div></td></tr>` : "";
     const find = n => n > 8 ? `<input class="lk-find" placeholder="Find\u2026" data-lkfind>` : "";
     const boms = imBomsFor(key);
-    const bomBtns = boms.length ? `<span class="lk-boms">Open BOM tree:${imBomBtns(boms, "lk-bomgo")}</span>` : `<span class="lk-boms hint">Not in any BOM file</span>`;
+    const bomBtns = boms.length ? `<span class="lk-boms">Open BOM tree:${imBomBtns(boms, "lk-bomgo")}</span>` : `<span class="lk-boms hint">${semiItem(key) ? "Made in the production process, not a BOM part" : "Not in any BOM file"}</span>`;
     return head("top", `Links for <b class="mono">${esc(e.itemNumber || e.description || "")}</b>`, "", bomBtns)
       + head("up", "\u2191 Goes into: stocked parents (immediate)", ups.length, find(ups.length))
-      + (ups.length ? ups.map(([k, via], i) => row(k, { linked:true, side:"up", via, more:i >= SHOW, boms:imPathBoms(g, [k].concat(via.slice().reverse(), [key])) })).join("") + more("up", ups.length)
+      + (ups.length ? ups.map(([k, via], i) => row(k, { linked:true, side:"up", via, more:i >= SHOW, boms:semiItem(key) || semiItem(k) ? [] : imPathBoms(g, [k].concat(via.slice().reverse(), [key])) })).join("") + more("up", ups.length)
           : `<tr class="lk-r up lk-none"><td colspan="${ncols}"><div class="lk-sticky" style="width:${width}px">No stocked item directly above it.</div></td></tr>`)
       + head("down", `\u2193 Made from: all children${downs.length !== stockedDown ? ` <span class="lk-sub">(${stockedDown} stocked)</span>` : ""}`, downs.length, find(downs.length))
-      + (downs.length ? downs.map((d, i) => row(d.k, { linked:true, side:"down" + (d.deep ? " deep" : ""), via:d.via, ns:d.ns, more:i >= SHOW, boms:imPathBoms(g, [key].concat(d.via, [d.k])) })).join("") + more("down", downs.length)
+      + (downs.length ? downs.map((d, i) => row(d.k, { linked:true, side:"down" + (d.deep ? " deep" : ""), via:d.via, ns:d.ns, more:i >= SHOW, boms:semiItem(key) || semiItem(d.k) ? [] : imPathBoms(g, [key].concat(d.via, [d.k])) })).join("") + more("down", downs.length)
           : `<tr class="lk-r down lk-none"><td colspan="${ncols}"><div class="lk-sticky" style="width:${width}px">Nothing below it in the BOMs.</div></td></tr>`)
       + `<tr class="lk-end"><td colspan="${ncols}"></td></tr>`;
   }
@@ -10436,11 +10463,13 @@
     return out;
   }
   function imUsedChip(key){
+    if(semiItem(key)) return semiChip(key);
     const n = (imState.files ? imUsages(key) : []).length; if(!n) return "";
     const boms = new Set(imUsages(key).map(u => u.folder)).size;
     return `<button class="us-chip" data-us="${esc(key)}" title="Show every BOM this item is used in, with quantity per parent">\u25b8 Used in ${boms} BOM${boms === 1 ? "" : "s"}${n !== boms ? ` \u00b7 ${n} places` : ""}</button>`;
   }
   function imUsedRowsHTML(key, width, ncols){
+    if(semiItem(key)) return semiRowsHTML(key, width, ncols);
     const e = itemLib.map.get(key); if(!e) return "";
     const list = imUsages(key), SHOW = 8;
     const perBom = new Map(); list.forEach(u => perBom.set(u.folder, (perBom.get(u.folder) || 0) + 1));
@@ -10594,6 +10623,7 @@
         const R = imVariantResolve(v, f);
         list.forEach(x => { if(R.list.some(y => y.o && normKey(y.o.id) === normKey(x.via))) grp(v.folder, v.product, "variant", v.base).rows.push(Object.assign({ e:byKey.get(x.k) }, x)); }); });
     });
+    itemRows.forEach(([k, e]) => { const s = semiItem(k); if(s) s.makers.forEach(o => grp(o.folder, o.pn, o.variantOf ? "variant" : "bom", o.variantOf).rows.push({ k, e, parent:o.next ? semiLabel(o.next).id : "", parentKey:o.next, qty:"", uom:e.uom, vendor:"", via:"", u:null, semi:o })); });
     groups.forEach(x => { if(!x.cat && x.kind === "variant") x.cat = imCatRow(x.pn); });
     return [...groups.values()].sort((a, b) => String(a.pn).localeCompare(String(b.pn), undefined, { numeric:true }));
   }
@@ -10602,7 +10632,7 @@
     if(!groups.length) return `<div class="hint" style="padding:16px;">No product uses these items${storesUI.pfam || storesUI.psub ? " in the chosen product family / sub-category" : ""}.</div>`;
     const ed = imCanEdit(), st = imState.pvStatus || (imState.pvStatus = new Map());
     const pvCls = (r, f) => !ed ? "" : f === "q" && (!r.u || !r.u.editable) ? " blk" : r.u ? " ed" : " blk";
-    const pvAt = (r, f) => ` data-pe="${f}" data-gi="${r._gi}" data-ri="${r._ri}" title="${esc(!ed ? "" : !r.u ? `Open the ${r.via} BOM to change this` : f === "q" ? (r.u.editable ? "Click to change the quantity in this BOM only (you can type a fraction like 1/100)" : r.u.block) : "Click to change the vendor")}"`;
+    const pvAt = (r, f) => ` data-pe="${f}" data-gi="${r._gi}" data-ri="${r._ri}" title="${esc(!ed ? "" : r.semi ? "Made in the production process, not a BOM row" : !r.u ? `Open the ${r.via} BOM to change this` : f === "q" ? (r.u.editable ? "Click to change the quantity in this BOM only (you can type a fraction like 1/100)" : r.u.block) : "Click to change the vendor")}"`;
     const pvIcon = (r, f) => { const s = r.u && st.get(imPvId(r, f)); return !s ? "" : s === "saving" ? `<span class="im-st im-spin" title="Saving"></span>` : `<span class="im-st im-ok" title="Saved">\u2713</span>`; };
     const head = `<tr>${IM_PCOLS.map(([h, , w]) => `<th style="width:${w}%">${esc(h)}</th>`).join("")}</tr>`;
     return `<table class="pv-t"><thead>${head}</thead><tbody>${groups.map((x, gi) => {
@@ -10614,8 +10644,8 @@
         <span class="pv-d">${esc(c ? c.description : "")}</span><span class="pv-fc">${fam ? `<span class="pv-fam">${fam}</span>` : ""}</span><span class="pv-n">${items} item${items === 1 ? "" : "s"}${n !== items ? ` \u00b7 ${n} places` : ""}</span>
         <span class="pv-bc"><button class="us-bom pv-open" data-folder="${esc(x.folder)}" title="Open the ${esc(x.pn)} BOM tree">Open BOM tree</button></span></div></td></tr>` +
         x.rows.sort((a, b) => String(a.e && a.e.itemNumber || a.k).localeCompare(String(b.e && b.e.itemNumber || b.k), undefined, { numeric:true })).map((r, ri) => { const e = r.e || {}; r._gi = gi; r._ri = ri;
-          return `<tr class="pv-i" data-pvof="${esc(x.folder)}"${open.has(x.folder) ? "" : " hidden"}><td class="mono">${esc(e.itemNumber || "")}</td><td>${esc(e.description || "")}</td><td>${esc(e.spec || "")}</td>
-            <td class="num${pvCls(r, "q")}"${pvAt(r, "q")}>${pvIcon(r, "q")}${r.qtyWarn ? `<span class="us-qw" title="${esc(r.qtyWarn)}">\u26a0</span> ` : ""}${esc(r.qty === "" || r.qty == null ? "\u2013" : r.qty)}</td><td>${esc(r.uom || "")}</td><td class="${pvCls(r, "v").trim()}"${pvAt(r, "v")}>${pvIcon(r, "v")}${esc(r.vendor || "")}${imVendorSame(r.vendor, e.vendor) ? "" : `<span class="pv-mv" title="The Item Master lists a different vendor than this BOM">${r.vendor ? "" : "Not set in this BOM. "}Item Master: ${esc(e.vendor || "not set")}</span>`}</td>
+          return `<tr class="pv-i" data-pvof="${esc(x.folder)}"${open.has(x.folder) ? "" : " hidden"}><td class="mono">${esc(e.itemNumber || "")}${r.semi ? `<br><span class="sm-tag">From process</span>` : ""}</td><td>${esc(e.description || "")}${r.semi ? `<div class="hint" style="margin:0;">after ${esc(r.semi.id)} ${esc(r.semi.stepName)}</div>` : ""}</td><td>${esc(e.spec || "")}</td>
+            <td class="num${pvCls(r, "q")}"${pvAt(r, "q")}>${pvIcon(r, "q")}${r.qtyWarn ? `<span class="us-qw" title="${esc(r.qtyWarn)}">\u26a0</span> ` : ""}${esc(r.qty === "" || r.qty == null ? "\u2013" : r.qty)}</td><td>${esc(r.uom || "")}</td><td class="${pvCls(r, "v").trim()}"${pvAt(r, "v")}>${pvIcon(r, "v")}${esc(r.vendor || "")}${r.semi || imVendorSame(r.vendor, e.vendor) ? "" : `<span class="pv-mv" title="The Item Master lists a different vendor than this BOM">${r.vendor ? "" : "Not set in this BOM. "}Item Master: ${esc(e.vendor || "not set")}</span>`}</td>
             <td>${r.via ? `<span class="pv-sh" title="Part of the shared sub-assembly ${esc(r.via)}, linked into this product">in shared ${esc(r.via)}</span> ` : ""}<b class="mono">${esc(r.parent || "(top of BOM)")}</b></td><td>${esc(e.subcategory || "")}</td></tr>`; }).join("");
     }).join("")}</tbody></table>`;
   }
@@ -11109,7 +11139,7 @@
   // Column order: drag a column header onto another to move it; remembered in this browser
   const IM_ORDER_KEY = "flipon-item-col-order-v2";   // v2: new default order (Dec 23), so an order dragged before doesn't hide it
   // Deeksha, Dec 23: default column order for every item list
-  const IM_DEFAULT_ORDER = ["itemNumber","description","partDescription","itemType","category","subcategory","spec","_usedIn","vendor"];
+  const IM_DEFAULT_ORDER = ["itemNumber","description","partDescription","itemType","category","subcategory","spec","_usedIn","_madeIn","vendor"];
   function imDefaultCols(){
     const byF = new Map(ITEM_MASTER_COLS.map(c => [c[1], c]));
     const out = IM_DEFAULT_ORDER.filter(f => byF.has(f)).map(f => byF.get(f));
@@ -11327,6 +11357,7 @@
   function imCellHTML(e, f, key, opt){
     if(f === "_usedIn"){ const used = [...e.products].sort(); return `<td class="used">${used.length ? `<b>${used.length}</b>: ${esc(used.join(", "))}` : ""}</td>`; }
     const v = f === "sku" ? skuVal(e.sku) : e[f];
+    if(f === "_madeIn") return `<td class="used">${esc(semiMade(key))}</td>`;
     const mono = ["itemNumber", "unitCost", "vendorId", "leadTime"].includes(f);
     const st = imState.status.get(key);
     const stc = st && st.f === f ? " im-" + st.state : "";
@@ -11353,6 +11384,7 @@
     if(!imCanEdit() || td.querySelector("input")) return;
     const tr = td.closest("tr"), key = tr.dataset.k, f = td.dataset.f, e = itemLib.map.get(key);
     if(!e || !f) return;
+    if(semiItem(key) && ["itemNumber","description","sku","_madeIn"].includes(f)){ semiForm(semiItem(key).makers[0]); return; }
     const st = imState.status.get(key);
     if(st && (st.state === "saving" || st.state === "queued")){ showToast("This item is still being saved to the BOMs. Edit it again in a moment."); return; }
     if(st && st.state === "error") imState.status.delete(key);
@@ -11439,7 +11471,7 @@
     exportMasterFile(btn, itemMasterHandle, ITEM_MASTER_FILE);   // local folder: a browser can't start Excel, so it downloads a copy to open
   }
   function imOpenList(cat, sub){
-    Object.assign(storesUI, { q:"", sku:storesUI.homeSku || "all", type:"", id:"", used:"", vendor:"", cat:cat || "", sub:sub || "", view:"list", mode:"item" });   // Deeksha, Dec 30: a list always opens in By item
+    Object.assign(storesUI, { q:"", sku:storesUI.homeSku || "all", type:"", id:"", used:"", vendor:"", src:"", cat:cat || "", sub:sub || "", view:"list", mode:"item" });   // Deeksha, Dec 30: a list always opens in By item
     if(cat === IM_NONE_CAT) storesUI.cat = IM_NONE_KEY;
     if(sub === IM_NONE_SUB) storesUI.sub = IM_NONE_KEY;
     renderStoresPage();
@@ -11608,7 +11640,7 @@
     groups.forEach(g => { shown += g.items; g.prods.forEach(p => prods.add(p)); });
     const n = (x, one, many) => `${x} ${x === 1 ? one : many}`;
     libraryContent.innerHTML = `<div class="mod-wrap stores-full">
-      ${heroHTML(m, `<button class="btn btn-accent" id="s-all" title="The full Item Master: every item, with filters and editing">View all items &middot; Item Master (${shown})</button><button class="btn" id="s-rebuild" title="Read every product's BOM again and update Item Master.xlsx and Vendor Master.xlsx (values typed in the files are kept)">Rebuild Item &amp; Vendor Masters</button>`)}${subbarHTML("stores")}
+      ${heroHTML(m, `<button class="btn btn-accent" id="s-all" title="The full Item Master: every item, with filters and editing">View all items &middot; Item Master (${shown})</button><button class="btn" id="s-semi" title="Semi-finished items that are made in a production process, kept in stock, and not in any BOM">Semi-finished from process (${[...itemLib.map.keys()].filter(semiItem).length})</button><button class="btn" id="s-rebuild" title="Read every product's BOM again and update Item Master.xlsx and Vendor Master.xlsx (values typed in the files are kept)">Rebuild Item &amp; Vendor Masters</button>`)}${subbarHTML("stores")}
       <div class="ic-bar"><select class="input${storesUI.homeSku !== "all" ? " flt-on" : ""}" id="s-home-sku" title="Which items to count and list">
           <option value="Y"${storesUI.homeSku === "Y" ? " selected" : ""}>Stock keeping units only (SKU = Y)</option>
           <option value="N"${storesUI.homeSku === "N" ? " selected" : ""}>Non-SKU items only (SKU = N)</option>
@@ -11624,6 +11656,7 @@
       </div>`;
     wireSubbar("stores");
     document.getElementById("s-all").addEventListener("click", () => imOpenList("", ""));
+    document.getElementById("s-semi").addEventListener("click", () => { imOpenList("", ""); storesUI.src = "proc"; storesUI.sku = "all"; renderStoresPage(); });
     imLayoutBoxes();
     imWireBoxes(m, groups);
     const rb = document.getElementById("s-box-reset");
@@ -11660,6 +11693,7 @@
           <select class="input" id="s-type"></select><select class="input" id="s-cat"></select><select class="input" id="s-sub"></select>
           <select class="input" id="s-used"></select><select class="input" id="s-vendor"></select>
           <select class="input" id="s-sku"><option value="all">All SKU</option><option value="Y">SKU only (Y)</option><option value="N">Not SKU (N)</option></select>
+          <select class="input${storesUI.src ? " flt-on" : ""}" id="s-src" title="Where the item comes from"><option value="">All sources</option><option value="bom">In a BOM</option><option value="proc">From process</option></select>
           <button class="btn btn-ghost btn-sm" id="s-clear">Clear filters</button>
           <span class="hint" id="s-count" style="margin:0;"></span></div>
         <div class="mod-tools s-prow" id="s-prow"${storesUI.mode === "product" ? "" : " hidden"}><span class="pv-lbl">Products:</span><select class="input" id="s-pfam"></select><select class="input" id="s-psub"></select><span class="hint" style="margin:0;">Only products in this family / sub-category of the product catalog</span></div>
@@ -11671,6 +11705,7 @@
     document.getElementById("s-export").addEventListener("click", (e) => exportMasterFile(e.currentTarget, itemMasterHandle, ITEM_MASTER_FILE));
     document.getElementById("s-rebuild").addEventListener("click", async () => { await rebuildItemMaster(); imState.stale = true; imState.writeAfterSync = true; imState.usedSynced = false; if(currentModule === "stores") renderStoresPage(); });
     if(!ready){ pollModule("stores", () => itemLib.ready && !itemLib.scanning); return; }
+    if(!semiState.ready || !vlFresh()) semiEnsure().then(() => { if(currentModule === "stores" && viewWorkspace.hidden){ if(storesUI.view !== "list") renderItemsHome(m); else if(window.__imRedraw && !document.querySelector("#s-body .im-editing, #s-body .us-in, #s-pwrap .pv-in")) window.__imRedraw(); } });
     if(storesUI.view !== "list"){ renderItemsHome(m);
       if(!imState.usedSynced) imEnsureScan().then(() => { if(currentModule === "stores" && storesUI.view !== "list" && libraryContent.querySelector(".ic-grid")) renderItemsHome(m); }).catch(() => {});
       else imEnsureScan().catch(() => {});
@@ -11709,6 +11744,7 @@
       const idq = key(storesUI.id);
       const all = allKeys();
       const rows = all.filter(([, e]) => {
+        if(!semiSrcOk(itemLibKey(e))) return false;
         if(storesUI.sku !== "all" && skuVal(e.sku) !== storesUI.sku) return false;
         if(storesUI.type && key(e.itemType) !== key(storesUI.type)) return false;
         if(storesUI.cat && (storesUI.cat === IM_NONE_KEY ? norm(e.category) : key(e.category) !== key(storesUI.cat))) return false;
@@ -11763,9 +11799,10 @@
     on("s-type", "change", e => { storesUI.type = e.target.value; draw(); });
     on("s-cat", "change", e => { storesUI.cat = e.target.value; storesUI.sub = ""; fillAll(); draw(); });
     on("s-sub", "change", e => { storesUI.sub = e.target.value; draw(); });
+    document.getElementById("s-src").value = storesUI.src || ""; on("s-src", "change", e => { storesUI.src = e.target.value; e.target.classList.toggle("flt-on", !!storesUI.src); draw(); });
     on("s-used", "change", e => { storesUI.used = e.target.value; draw(); });
     on("s-vendor", "change", e => { storesUI.vendor = e.target.value; draw(); });
-    on("s-clear", "click", () => { Object.assign(storesUI, { q:"", sku:"all", type:"", cat:"", sub:"", id:"", used:"", vendor:"", pfam:"", psub:"" });
+    on("s-clear", "click", () => { Object.assign(storesUI, { q:"", sku:"all", type:"", cat:"", sub:"", id:"", used:"", vendor:"", pfam:"", psub:"", src:"" }); document.getElementById("s-src").value = "";
       document.getElementById("s-search").value = ""; document.getElementById("s-id").value = ""; document.getElementById("s-sku").value = "all"; skuMark(); fillAll(); draw(); });
     on("s-cols-all", "click", () => { imWidths = {}; imSaveWidths(); imOrder = []; imSaveOrder(); drawHead(); draw(); });
     // drag a header onto another header to move the column there (a blue bar shows where it lands)
@@ -12052,6 +12089,7 @@
       box.querySelectorAll("tr.us-r").forEach((r, i) => { r.classList.toggle("lk-hide", !!t && !r.textContent.toLowerCase().includes(t)); r.classList.toggle("us-more", !t && i >= 8 && !box.classList.contains("all")); });
       const sa = box.querySelector(".us-all"); if(sa) sa.hidden = !!t; });
     body.addEventListener("click", ev => {
+      if(semiListClick(ev)) return;
       const uc = ev.target.closest(".us-chip");
       if(uc){ ev.stopPropagation(); toggleUsed(uc.dataset.us); return; }
       if(ev.target.closest(".us-wrap")){
@@ -12086,6 +12124,291 @@
     window.__imOpenLinks = (k) => toggleLinks(k, true);
     draw(); fit(); window.addEventListener("resize", fit);
   }
+
+  /* =========================================================
+     SEMI-FINISHED ITEMS MADE IN THE PROCESS (Deeksha, Dec 30)
+     A process step's output that is kept in stock but has no row in the BOM tree.
+     Entered on the production process (routing sheet columns "Stock This Output (Y/N)" and "Goes Into (BOM Item)").
+     Item Master gets a normal SKU row for it. It is NOT shown in the BOM tree (Deeksha: confusing there) and nothing is written to the BOM file.
+  ========================================================= */
+  
+  const semiState = { map:new Map(), byStep:new Map(), byPn:new Map(), gone:new Set(), ready:false, running:null };
+  const semiYes = (v) => /^\s*y/i.test(String(v || ""));
+  const semiPn = (folder) => { const c = catalogState && catalogState.byFolderKey ? catalogState.byFolderKey.get(normKey(folder)) : null; return c ? c.partNumber : folder; };
+  const semiFolder = (pn) => { const f = findCatalogFolder(pn); return f ? f.name : ""; };
+  const semiLabel = (k) => { const g = imLinkGraph(), x = g ? imLinkInfo(g, k) : {}, s = semiState.map.get(k) || {}; return { id:x.id || s.code || "", desc:x.desc || s.name || "" }; };
+  // proc-only = stocked, made by a step, and not a row of any BOM
+  const semiItem = (k) => { const s = semiState.map.get(k); return s && s.stocked && !s.bomPns.size ? s : null; };
+  function semiMade(k){ const s = semiItem(k); return s ? s.makers.map(m => `${m.pn}: ${m.id} ${m.stepName}`).join("; ") : ""; }
+
+  // Read every product's process once (same reader as the Vendor list) and work out what each output is
+  function semiEnsure(){
+    if(semiState.running) return semiState.running;
+    semiState.running = (async () => {
+      await buildItemLibrary(); await imEnsureScan(); await vlEnsureScan(); if(!vlFresh()) await vlEnsureScan();
+      semiCompute(); semiState.ready = true; try{ await semiSync(); }catch(e){ showToast(`Couldn't update the process items in ${ITEM_MASTER_FILE}: ${e.message}`, "error"); }
+    })().catch(e => console.warn("Process items not read:", e)).finally(() => { semiState.running = null; });
+    return semiState.running;
+  }
+  function semiCompute(){
+    imState.graph = null; const g = imLinkGraph(); if(!g) return;
+    const map = new Map(), byStep = new Map(), byPn = new Map();
+    const pnsOf = (k) => new Set([...(g.usedIn.get(k) || []), ...((itemLib.map.get(k) || {}).products || [])]);   // BOM files, and the Item Master's Used In
+    const usedBy = (k) => new Set([...pnsOf(k)].map(normKey));
+    const prods = [];
+    vlState.proc.forEach((x, folder) => {
+      let parsed = x.parsed, base = null, ren = new Map(); const pn = semiPn(folder);
+      if(x.rec){
+        base = [...vlState.proc.values()].find(b => b !== x && normKey(semiPn(b.folder)) === normKey(x.base));
+        if(!base || !base.parsed) return;
+        parsed = resolveVariantProcess(base.parsed, x.changes);
+        x.rec.items.forEach(it => { if(it.change === "replace" && it.target && it.id) ren.set(normKey(it.target), it.id); });   // the variant's own number for a base item
+      }
+      if(!parsed) return;
+      const list = [];
+      parsed.order.forEach(id => { const st = parsed.steps[id]; if(!st || isLinkStep(st)) return;
+        const raw = String(st.outputCode || "").trim(), code = ren.get(normKey(raw)) || raw, k = code ? imKeyOf(code, "") : "";
+        const o = { folder, pn, id, stepName:st.name || "", step:st, k, code, raw, name:st.outputName || "", bom:!!k && usedBy(k).has(normKey(pn)), any:!!k && usedBy(k).size > 0, buy:vlIsPurchase(st), stock:semiYes(st.stockOut), manual:st.goesInto || "",
+          variantOf:x.rec ? x.base : "", own:!x.rec || st._vstatus === "added" || st._vstatus === "replaced", vstatus:st._vstatus || "", ownFolder:x.rec && !(st._vstatus === "added" || st._vstatus === "replaced") ? base.folder : folder };
+        list.push(o); byStep.set(folder + "|" + id, o);
+        if(!k) return;
+        let s = map.get(k); if(!s) map.set(k, s = { k, code, name:o.name, makers:[], stocked:false, bomPns:pnsOf(k) });
+        s.makers.push(o); if(!s.name) s.name = o.name; if(o.stock && !o.bom) s.stocked = true; });
+      byPn.set(normKey(pn), list); prods.push({ list, parsed });
+    });
+    // what each output turns into: follow the next steps until one makes a BOM part of this product (or the next stocked stage)
+    prods.forEach(({ list, parsed }) => { const by = new Map(list.map(o => [o.id, o]));
+      const follow = (o, stop) => { let q = [o.id]; const seen = new Set(q); while(q.length){ const n = []; for(const id of q) for(const s of parsed.order){ if(seen.has(s) || !parsed.steps[s].predecessors.includes(id)) continue; seen.add(s); const y = by.get(s); if(y && y.k && y.k !== o.k && stop(y)) return y.k; n.push(s); } q = n; } return ""; };
+      list.forEach(o => { o.auto = follow(o, y => y.bom);
+        const mk = o.manual ? imKeyOf(o.manual, "") : ""; o.into = mk && usedBy(mk).has(normKey(o.pn)) ? mk : o.auto;
+        o.next = follow(o, y => y.bom || (map.get(y.k) || {}).stocked) || o.into; }); });
+    map.forEach(s => s.makers.sort((a, b) => (a.variantOf ? 1 : 0) - (b.variantOf ? 1 : 0) || a.pn.localeCompare(b.pn)));
+    Object.assign(semiState, { map, byStep, byPn }); imState.graph = null;
+  }
+  // parent / child links of the item list ("Parent also stocked", "Goes into", "Made from")
+  function semiInject(add, par, kid, src, info){
+    semiState.map.forEach(s => { if(!s.stocked || s.bomPns.size) return; info.set(s.k, { id:s.code, desc:s.name, sku:"Y" });
+      s.makers.forEach(m => { const p = m.next; if(!p || p === s.k) return; add(kid, p, s.k); add(par, s.k, p); add(src, p + "|" + s.k, m.folder); }); });
+  }
+  // suggested category: that of the BOM part it turns into, but never a finished product's
+  function semiCat(k, lib){ const p = (k && lib.get(k)) || {}; if(p.category && !/^\s*finish/i.test(p.category) && p.itemType !== "Finished Product") return p;
+    let c = ""; lib.forEach(e => { if(!c && /^\s*semi/i.test(e.category || "")) c = e.category; }); return { category:c, subcategory:"", uom:p.uom }; }
+  // Item Master rows. Also run after a Rebuild, so an item that is only in a process is never lost.
+  async function semiSync(op, vals){
+    const complete = !vlState.problems.length && !(imState.problems || []).length, gone = semiState.gone; semiState.gone = new Set();
+    const apply = (lib) => { let changed = false;
+      semiState.map.forEach(s => { if(!semiItem(s.k)) return;
+        let e = lib.get(s.k);
+        if(!e){ e = { products:new Set() }; ITEM_LIB_FIELDS.forEach(f => e[f] = ""); const p = semiCat(s.makers[0].into, lib);
+          Object.assign(e, { itemNumber:s.code, description:s.name || s.code, itemType:"Semi-Finished", uom:p.uom || "Each", makeBuy:"Make", category:p.category || "", subcategory:p.subcategory || "" }); lib.set(s.k, e); changed = true; }
+        if(skuVal(e.sku) !== "Y" || !e.sku){ e.sku = "Y"; changed = true; }
+        const v = vals && vals.get(s.k); if(v) ["description", "category", "subcategory", "uom"].forEach(f => { if(v[f] != null && String(e[f] || "") !== v[f]){ e[f] = v[f]; changed = true; } });
+        const m = semiMade(s.k); if((e._madeIn || "") !== m){ e._madeIn = m; changed = true; } });
+      // only an item the user just took out of stock (or renamed) leaves the list; one whose file can't be found right now stays
+      gone.forEach(k => { if(semiItem(k)) return; const e = lib.get(k); if(e && e._madeIn && !(e.products && e.products.size)){ lib.delete(k); changed = true; } });
+      if(complete) lib.forEach((e, k) => { if(e._madeIn && !semiItem(k)){ e._madeIn = ""; changed = true; } });
+      return changed; };
+    if(!apply(itemLib.map)) return;
+    if(imCanEdit()){
+      let m = null; try{ m = await readItemMaster(); }catch(e){ m = null; }   // the file as it is now: values typed in Excel win
+      if(m){ apply(m); itemLib.map = m; imState.graph = null; imSyncUsedIn(); }
+      await writeItemMaster(itemLib.map, op, "Items made in the production process updated");
+    }
+    updateItemSuggest(); renderItemLibStatus();
+  }
+  /* ---------- saving ---------- */
+  async function semiEditSheet(folder, op, fn){
+    const x = vlState.proc.get(folder), pf = x && x.file; if(!pf) throw new Error(`${folder} has no routing sheet`); if(!/\.(xlsx|xlsm)$/i.test(pf.name)) throw new Error(`${pf.name} is an old .xls file. Save it as .xlsx in Excel first`);
+    const buf = await fsReadFile(pf.handle), wb = new ExcelJS.Workbook(); await loadXlsx(wb, buf);
+    const ws = wb.getWorksheet(x.parsed.sheetName) || wb.worksheets[0]; let hdr = -1;
+    for(let r = 1; r <= Math.min(ws.rowCount, 40) && hdr < 0; r++) ws.getRow(r).eachCell(c => { if(procNormHeader(cellText(c.value)) === "step id") hdr = r; });
+    if(hdr < 0) throw new Error("the Step ID header row wasn't found");
+    const vals = []; ws.getRow(hdr).eachCell({ includeEmpty:true }, (c, i) => vals[i - 1] = cellText(c.value)); for(let i = 0; i < vals.length; i++) if(vals[i] === undefined) vals[i] = "";
+    const ctx = { ws, hdr, cols:procMatchColumns(vals), width:vals.length }; semiCols(ctx);
+    let rows = 0;
+    for(let r = hdr + 1; r <= ws.rowCount; r++){ const id = cellText(ws.getRow(r).getCell(ctx.cols.stepId + 1).value).trim(); if(id && fn(ctx, ws.getRow(r), id)) rows++; }
+    if(!rows) return null;
+    const out = await wb.xlsx.writeBuffer();
+    const log = bkRecName({ folder, dirName:pf.dirName, name:pf.name }), undo = { log, folder, dir:pf.dirHandle, handle:pf.handle, buf };
+    try{ await bkSave(op, { name:log, handle:pf.handle, buf, write:() => vlWrite(pf.dirHandle, pf.handle, out) }); }catch(e){ e.undo = undo; throw e; }
+    return { undo, folder:semiPn(folder), name:pf.name, kind:"bom", rows, refs:0 };
+  }
+  // adds the two columns at the end of the routing sheet's header when they are missing
+  function semiCols(ctx){
+    [["stockOut", SEMI_COL], ["goesInto", SEMI_INTO]].forEach(([k, label]) => { if(ctx.cols[k] !== undefined) return;
+      const c = ctx.width; ctx.width++; ctx.cols[k] = c; const cell = ctx.ws.getRow(ctx.hdr).getCell(c + 1), prev = ctx.ws.getRow(ctx.hdr).getCell(c);
+      cell.value = label; if(prev && prev.style) cell.style = JSON.parse(JSON.stringify(prev.style)); ctx.ws.getColumn(c + 1).width = 20; });
+  }
+  // edits: [{ o (output record), stock, code, name, into (item number or ""), category, subcategory, uom }]
+  async function semiApply(edits){
+    const byFolder = new Map(), vals = new Map(), errors = [], detail = [], varEdits = [];
+    const put = (folder, id, e, nameToo) => { if(!byFolder.has(folder)) byFolder.set(folder, new Map()); byFolder.get(folder).set(id, { e, nameToo }); };
+    edits.forEach(e => { const o = e.o;
+      if(e.stock) vals.set(imKeyOf(e.code, ""), { description:e.name, category:e.category, subcategory:e.subcategory, uom:e.uom });
+      const targets = [o].concat(o.k ? (semiState.map.get(o.k) || { makers:[] }).makers.filter(m => m !== o && !m.bom) : []);
+      targets.forEach(m => { if(m.variantOf && m.own){ if(currentVariant && m.folder === currentProductName) varEdits.push({ m, e }); else errors.push(`${m.pn} step ${m.id} is the variant's own step: open that variant to change it`); }
+        else put(m.ownFolder, m.id, e, m === o || m.ownFolder === o.ownFolder); }); });
+    const same = (a, b) => (a || "") === (b || "");
+    const names = edits.map(e => `${e.o.pn} step ${e.o.id}: ${e.o.k && semiItem(e.o.k) ? "in stock" : "not in stock"} \u2192 ${e.stock ? "in stock" : "not in stock"}${same(e.o.raw, e.code) ? "" : `, output "${e.o.raw}" \u2192 "${e.code}"`}${same(e.o.name, e.name) ? "" : `, name "${e.o.name}" \u2192 "${e.name}"`}${same(e.o.manual, e.into) ? "" : `, goes into "${e.o.manual}" \u2192 "${e.into}"`}`).join("; ");
+    const op = bkStart(`Semi-finished items: ${names}`);
+    // every file or none: a stock item has one number everywhere
+    const undo = [];
+    try{
+      if(errors.length) throw new Error(errors.join("; "));
+      for(const [folder, steps] of byFolder){
+        const d = await semiEditSheet(folder, op, (ctx, row, id) => { const t = steps.get(id); if(!t) return false; const e = t.e;
+          routingSet(ctx, row, "stockOut", e.stock ? "Y" : ""); routingSet(ctx, row, "outputCode", e.code); if(t.nameToo){ routingSet(ctx, row, "outputName", e.name); routingSet(ctx, row, "goesInto", e.into || ""); } return true; });
+        if(d){ detail.push(d); undo.push(d.undo); }
+        vlState.dirty.add(folder); procLinkCache.delete(normKey(semiPn(folder)));
+      }
+      if(varEdits.length){ const was = currentVariant.procChanges.slice();
+        varEdits.forEach(({ m, e }) => setProcChange(m.id, changeFromStep(Object.assign({}, m.step, { stockOut:e.stock ? "Y" : "", outputCode:e.code, outputName:e.name, goesInto:e.into || "" }), m.vstatus === "added" ? "Add" : "Replace")));
+        if(!(await persistProcChanges())){ currentVariant.procChanges = was; throw new Error("the variant file couldn't be saved"); }
+        detail.push({ folder:semiPn(currentProductName), name:VARIANT_FILE_NAME, kind:"variant", rows:varEdits.length, refs:0 }); vlState.dirty.add(currentProductName); }
+    }catch(err){
+      if(err.undo) undo.push(err.undo); const stuck = [];
+      for(const u of undo.reverse()){ const lf = op.files.find(f => f.name === u.log);
+        try{ const now = new Uint8Array(await fsReadFile(u.handle)), was = new Uint8Array(u.buf); if(now.length === was.length && now.every((x, i) => x === was[i])) continue; }catch(e){}
+        try{ await vlWrite(u.dir, u.handle, u.buf); if(lf) lf.state = "PUT BACK as it was before"; }catch(e){ stuck.push(u.log); if(lf) lf.state = "NOT PUT BACK, it still has the change"; } }
+      const msg = `${err.message}. ${stuck.length ? `Couldn't put back: ${stuck.join(", ")}. A copy from before is in "${IM_BACKUP_FOLDER}"` : "Nothing was changed"}`;
+      bkFinish(op, `STOPPED. ${msg}`, true); throw new Error(msg);
+    }
+    edits.forEach(e => { if(e.o.k) semiState.gone.add(e.o.k); });
+    if(semiState.running) await semiState.running;
+    await vlEnsureScan(); semiCompute(); try{ await semiSync(op, vals); }catch(e){ errors.push(`The production process is saved, but ${ITEM_MASTER_FILE} couldn't be updated (is it open in Excel?): ${e.message}`); }
+    bkFinish(op, "", errors.length);
+    const on = edits.filter(e => e.stock).length;
+    if(!viewWorkspace.hidden && !errors.length) showToast(edits.length === 1 ? (on ? `${edits[0].code} is kept in stock. Item Master updated, BOM not changed.` : `${edits[0].code} is no longer kept in stock.`) : `${edits.length} outputs saved, ${on} kept in stock. Item Master updated, BOM not changed.`, "success");
+    else imToastCard(edits.length === 1 ? `${edits[0].code || edits[0].o.code}: ${on ? "kept in stock" : "no longer kept in stock"}` : `${edits.length} outputs saved, ${on} kept in stock`, detail, errors.length ? errors.join("\n") : `Item Master updated. BOM files were not changed.`, !!errors.length, "process file");
+    await semiRefresh();
+  }
+  async function semiRefresh(){
+    if(!viewWorkspace.hidden){
+      if(processTabLoaded){ const keep = PROC_SELECTED;
+        if(currentVariant){ currentVariant.baseProc = null; await loadVariantProcessTab(); }
+        else if(PROC_FILE) await renderProcessFromHandle(PROC_FILE.handle, PROC_FILE.name, { keepView:true });
+        const id = keep || null; if(id && PROC_STEPS[id]){ selectProcessStep(id); } }
+    } else if(currentModule === "stores") renderStoresPage();
+  }
+  /* ---------- one output: the form ---------- */
+  const semiSuggest = (o) => { const p = o.into || o.auto, base = p ? semiLabel(p).id : o.pn; return (base + "-" + (o.stepName.split(/\s+/)[0] || o.id)).toUpperCase().replace(/\s+/g, "-"); };
+  function semiIntoOptions(o, sel){
+    const g = imLinkGraph(), items = []; g.usedIn.forEach((pns, k) => { if([...pns].some(p => normKey(p) === normKey(o.pn))) items.push(semiLabel(k)); });
+    items.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric:true })); const a = o.auto ? semiLabel(o.auto) : null;
+    return `<option value="">${a ? `${esc(a.id)} ${esc(a.desc)} (from the next steps)` : "Pick the BOM part it turns into"}</option>` + items.filter(x => x.id).map(x => `<option value="${esc(x.id)}"${sel && normKey(sel) === normKey(x.id) ? " selected" : ""}>${esc(x.id)} ${esc(x.desc)}</option>`).join("");
+  }
+  function semiForm(o){
+    const e = (o.k && itemLib.map.get(o.k)) || {}, p = semiCat(o.into, itemLib.map), was = !!(o.k && semiItem(o.k));
+    const others = o.k ? semiState.map.get(o.k).makers.filter(m => m !== o) : [];
+    const cats = [...new Set([...itemLib.map.values()].map(x => catText(x.category)).filter(Boolean))], subs = [...new Set([...itemLib.map.values()].map(x => catText(x.subcategory)).filter(Boolean))];
+    const ov = document.createElement("div"); ov.className = "ap-overlay";
+    ov.innerHTML = `<div class="ap-modal" role="dialog"><h3>${was ? "Semi-finished item in stock" : "Keep this output in stock"}</h3>
+      <div class="ap-sub">Made by step <b>${esc(o.id)} ${esc(o.stepName)}</b> of ${esc(o.pn)}. It is not a BOM part.</div>
+      <label class="sm-sw"><input type="checkbox" data-f="stock" checked> <b>Keep this output in stock (SKU)</b></label>
+      <div class="ap-grid"><label><span>Item Number <span class="ap-req">*</span></span><input class="input" data-f="code" value="${esc(o.code)}" placeholder="e.g. ${esc(semiSuggest(o))}"></label>
+        <label><span>Item name <span class="ap-req">*</span></span><input class="input" data-f="name" value="${esc(e.description || o.name)}"></label>
+        <label class="ap-wide"><span>Goes into (BOM part)</span><select class="input" data-f="into">${semiIntoOptions(o, o.manual)}</select></label>
+        <label><span>Category</span><input class="input" data-f="category" list="sm-cats" value="${esc(e.category || p.category || "")}"></label>
+        <label><span>Sub-category</span><input class="input" data-f="subcategory" list="sm-subs" value="${esc(e.subcategory || p.subcategory || "")}"></label>
+        <label><span>Unit</span><input class="input" data-f="uom" value="${esc(e.uom || p.uom || "Each")}"></label></div>
+      <datalist id="sm-cats">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist><datalist id="sm-subs">${subs.map(c => `<option value="${esc(c)}">`).join("")}</datalist>
+      ${others.length ? `<div class="sm-note"><b>Same item in ${others.length} other product${others.length > 1 ? "s" : ""}:</b> ${others.map(m => `${esc(m.pn)} (${esc(m.id)} ${esc(m.stepName)})`).join(", ")}. It is one stock item, so this applies there too.</div>` : ""}
+      ${o.vstatus === "replaced" && others.some(m => normKey(m.pn) === normKey(o.variantOf)) ? `<div class="sm-note warn">${esc(o.variantOf)} makes the same Item Number in its own ${esc(o.id)} step. If this variant's part is different, give it its own number.</div>` : ""}
+      <div class="sm-note">Saved in the routing sheet and the Item Master. The BOM file and its cost stay as they are.</div>
+      <div class="ap-warn" data-warn></div><div class="ap-actions"><div class="spacer"></div><button class="btn" data-act="x">Cancel</button><button class="btn btn-accent" data-act="ok">Save</button></div></div>`;
+    document.body.appendChild(ov);
+    const f = (k) => ov.querySelector(`[data-f="${k}"]`), close = () => ov.remove();
+    if(!o.code) f("code").value = semiSuggest(o);
+    ov.querySelector('[data-act="x"]').onclick = close; ov.addEventListener("keydown", ev => { if(ev.key === "Escape") close(); });
+    ov.querySelector('[data-act="ok"]').onclick = async (ev) => {
+      const v = { o, stock:f("stock").checked }; ["code", "name", "into", "category", "subcategory", "uom"].forEach(k => v[k] = f(k).value.trim());
+      const bad = semiCheck(v); if(bad){ ov.querySelector("[data-warn]").textContent = bad; return; }
+      ev.target.disabled = true; ev.target.textContent = "Saving\u2026"; try{ await semiApply([v]); close(); }catch(err){ ev.target.disabled = false; ev.target.textContent = "Save"; ov.querySelector("[data-warn]").textContent = "Not saved: " + err.message; }
+    };
+  }
+  function semiCheck(v){
+    if(!v.stock) return "";
+    if(!v.code) return "Item Number is required for an item kept in stock."; if(!v.name) return "Item name is required.";
+    const k = imKeyOf(v.code, ""), g = imLinkGraph(), u = g.usedIn.get(k);
+    if(u && u.size) return `${v.code} is already a BOM part (in ${[...u].slice(0, 3).join(", ")}). Give this stage its own Item Number.`;
+    if(k !== v.o.k && itemLib.map.has(k) && !semiItem(k)) return `${v.code} is already in the Item Master for another item.`;
+    return "";
+  }
+  /* ---------- all outputs of the open process ---------- */
+  async function semiListDialog(){
+    const pg = semiState.ready && vlFresh() ? null : imProgress("Reading the BOMs and production processes\u2026"), pn0 = currentProductName; try{ await semiEnsure(); }finally{ if(pg) pg.close(); } if(currentProductName !== pn0) return;
+    if(!semiState.ready){ showToast("The BOMs and production processes couldn't be read. Try again.", "error"); return; }
+    const list = (semiState.byPn.get(normKey(semiPn(currentProductName))) || []); let all = false;
+    const ov = document.createElement("div"); ov.className = "ap-overlay";
+    const status = (o) => o.bom ? `<span class="sm-st bom">In the BOM</span>` : o.any ? `<span class="sm-st bom" title="It is a BOM part of ${esc([...semiState.map.get(o.k).bomPns].join(", "))}">In another BOM</span>` : o.buy ? `<span class="sm-st bom">Purchased</span>` : !o.code ? `<span class="sm-st">No output item</span>` : `<span class="sm-st no">Not in the BOM</span>`;
+    ov.innerHTML = `<div class="ap-modal sm-modal" role="dialog"><h3>What does each step of ${esc(semiPn(currentProductName))} make?</h3>
+      <div class="ap-sub">Tick the outputs you keep in stock. Outputs that are already BOM parts are stocked through the BOM (SKU).</div>
+      <label class="sm-sw"><input type="checkbox" id="sm-all"> Show every step (${list.length})</label>
+      <div class="sm-scroll"><table class="us-t sm-t"><thead><tr><th>Keep in stock</th><th>Step</th><th>Output Item Number</th><th>Output name</th><th></th><th>Goes into</th></tr></thead><tbody>${list.map((o, i) => { const can = !o.any && !o.buy;
+        return `<tr data-i="${i}" class="${can && o.code ? "" : "sm-hide"}"><td class="c">${can ? `<input type="checkbox" data-c="stock"${o.k && semiItem(o.k) ? " checked" : ""} aria-label="Keep the output of ${esc(o.id)} in stock">` : ""}</td><td><b>${esc(o.id)}</b> ${esc(o.stepName)}</td>
+          <td>${can ? `<input class="input mono" data-c="code" value="${esc(o.code)}" placeholder="${esc(semiSuggest(o))}">` : `<span class="mono">${esc(o.code)}</span>`}</td><td>${can ? `<input class="input" data-c="name" value="${esc(o.name)}">` : esc(o.name)}</td><td>${status(o)}</td><td>${can ? `<select class="input" data-c="into">${semiIntoOptions(o, o.manual)}</select>` : ""}</td></tr>`; }).join("")}</tbody></table></div>
+      <div class="ap-warn" data-warn></div><div class="ap-actions"><span class="hint" style="margin:0;">Steps of shared sub-assemblies are set in their own process.</span><div class="spacer"></div><button class="btn" data-act="x">Cancel</button>${imCanEdit() ? `<button class="btn btn-accent" data-act="ok">Save</button>` : ""}</div></div>`;
+    document.body.appendChild(ov); const close = () => ov.remove();
+    ov.querySelector("#sm-all").onchange = (e) => ov.querySelector(".sm-t").classList.toggle("all", e.target.checked);
+    ov.addEventListener("change", e => { const tr = e.target.closest("tr"); if(e.target.dataset.c !== "stock" || !e.target.checked) return; const o = list[tr.dataset.i], c = tr.querySelector('[data-c="code"]'), n = tr.querySelector('[data-c="name"]'); if(!c.value) c.value = semiSuggest(o); if(!n.value) n.value = `${o.into ? semiLabel(o.into).desc : o.pn}, after ${o.stepName.toLowerCase()}`; });
+    ov.querySelector('[data-act="x"]').onclick = close; ov.addEventListener("keydown", ev => { if(ev.key === "Escape") close(); });
+    if(imCanEdit()) ov.querySelector('[data-act="ok"]').onclick = async (ev) => {
+      const edits = []; for(const tr of ov.querySelectorAll("tbody tr")){ const o = list[tr.dataset.i], q = (c) => tr.querySelector(`[data-c="${c}"]`); if(!q("stock")) continue;
+        const v = { o, stock:q("stock").checked, code:q("code").value.trim(), name:q("name").value.trim(), into:q("into").value }, was = !!(o.k && semiItem(o.k));
+        if(v.stock === was && v.code === o.code && v.name === o.name && normKey(v.into) === normKey(o.manual)) continue;
+        const bad = semiCheck(v); if(bad){ ov.querySelector("[data-warn]").textContent = `${o.id}: ${bad}`; return; }
+        edits.push(v); }
+      if(!edits.length){ close(); return; }
+      ev.target.disabled = true; ev.target.textContent = "Saving\u2026"; try{ await semiApply(edits); close(); }catch(err){ ev.target.disabled = false; ev.target.textContent = "Save"; ov.querySelector("[data-warn]").textContent = "Not saved: " + err.message; }
+    };
+  }
+  /* ---------- production process screen ---------- */
+  // Opening a process doesn't read every product: the Item Master already says which items are BOM parts and which are stocked stages.
+  function semiOfStep(step){
+    if(step._linkStep || isLinkStep(step)) return null;
+    const folder = step._linked ? semiFolder(step._linked) : currentProductName, id = step._linked ? step._srcId || step.id : step._rawId || step.id;
+    const full = semiState.ready && vlFresh() ? semiState.byStep.get(folder + "|" + id) : null; if(full) return Object.assign({ on:!!(full.k && semiItem(full.k)) }, full);
+    const code = String(step.outputCode || "").trim(), k = code ? imKeyOf(code, "") : "", e = k ? itemLib.map.get(k) : null;
+    const vr = !step._linked && currentVariant ? (currentVariant.savedBomChanges || []).some(c => normKey(c.target) === normKey(code)) : false;
+    return { folder, id, code, k, any:vr || !!(e && e.products && e.products.size), bom:false, buy:vlIsPurchase(step), on:!!(e && e._madeIn && !(e.products && e.products.size)), light:true, made:e && e._madeIn || "" }; }
+  function semiOutTag(step){ if(!itemLib.ready) return ""; const o = semiOfStep(step); if(!o || !o.code) return "";
+    if(o.on) return ` <span class="sm-pill" title="Kept in stock. Not a BOM part">In stock</span>`;
+    if(o.any || o.buy || !imCanEdit()) return ""; return ` <span class="sm-add" title="This output isn't a BOM part. Click to keep it in stock">+ Stock</span>`; }
+  function semiDrawer(step){ if(!itemLib.ready) return ""; const o = semiOfStep(step); if(!o || o.buy || !o.code) return "";
+    if(o.any) return `<div class="sm-box">This output is the BOM part <b>${esc(o.code)}</b>.</div>`;
+    const into = !o.light && o.into ? semiLabel(o.into) : null, others = o.light ? "" : semiState.map.get(o.k).makers.filter(m => m.folder !== o.folder).map(m => m.pn).join(", ");
+    return `<div class="sm-box${o.on ? " on" : ""}"><b>${o.on ? "\u2713 Kept in stock" : "Not a BOM part, not kept in stock"}</b>${o.on && into ? `<div>Turns into BOM part <b>${esc(into.id)}</b> ${esc(into.desc)}</div>` : ""}${o.on && others ? `<div>Also made in ${esc(others)}</div>` : ""}
+      <div class="sm-acts">${imCanEdit() ? `<button class="btn btn-sm${o.on ? "" : " btn-accent"}" data-sm="form">${o.on ? "Edit" : "Keep this output in stock"}</button>` : ""}${o.on ? `<button class="btn btn-sm" data-sm="item">Show in Master Item List</button>` : ""}</div></div>`; }
+  // the form needs what every product makes: read them (once, then kept for 5 minutes) and open it
+  async function semiOpenForm(o){ const pn = currentProductName; const pg = semiState.ready && vlFresh() ? null : imProgress("Reading the BOMs and production processes\u2026");
+    try{ await semiEnsure(); }finally{ if(pg) pg.close(); } if(currentProductName !== pn) return;
+    const f = semiState.byStep.get(o.folder + "|" + o.id); if(!f || !semiState.ready){ showToast("The BOMs and production processes couldn't be read. Try again.", "error"); return; }
+    if(f.any){ showToast(`${f.code} is already a BOM part. It is stocked through the BOM (SKU).`); return; } semiForm(f); }
+  function semiProcBar(){ const b = document.getElementById("sm-procbtn"); if(!b) return; b.hidden = !Object.keys(PROC_STEPS || {}).length || !rootDirHandle; const n = Object.values(PROC_STEPS || {}).filter(s => !s._linked && (semiOfStep(s) || {}).on).length; b.textContent = itemLib.ready ? `Stocked outputs (${n})` : "Stocked outputs"; }
+  const SEMI_BTN = `<button class="btn btn-sm" id="sm-procbtn" data-act="semi" title="See what each step makes and tick what you keep in stock">Stocked outputs</button>`;
+  document.getElementById("proc-variant-bar").addEventListener("click", e => { if(e.target.closest('[data-act="semi"]')) semiListDialog(); });
+  function semiAfterDiagram(){ semiProcBar(); if(itemLib.ready) return; const pn = currentProductName;
+    Promise.resolve(buildItemLibrary()).then(() => { if(itemLib.ready && currentProductName === pn && !viewWorkspace.hidden && PROC_ORDER.length) procRedrawKeepSelection(); }).catch(() => {}); }
+  // a step was added, edited or deleted in the normal step form
+  async function semiStepSaved(before, after){
+    if(!semiYes((before || {}).stockOut) && !semiYes((after || {}).stockOut)) return;
+    if(before && before.outputCode) semiState.gone.add(imKeyOf(before.outputCode, "")); if(semiState.running) await semiState.running;
+    vlState.dirty.add(currentProductName); await semiEnsure(); if(!viewWorkspace.hidden && PROC_ORDER.length) procRedrawKeepSelection(); }
+  document.getElementById("proc-canvas").addEventListener("click", e => { const t = e.target.closest(".sm-add,.sm-pill"); if(!t) return; const st = PROC_STEPS[t.closest(".pio-box").dataset.forStep]; const o = st && semiOfStep(st); if(o && imCanEdit()) semiOpenForm(o); });
+  async function semiGoStep(folder, id){ if(folder !== currentProductName || viewWorkspace.hidden) await openOtherProduct(folder); if(currentProductName === folder) await vlGoToStep(folder, id); }
+  /* ---------- Master Item List ---------- */
+  function semiChip(k){ const s = semiItem(k); if(!s) return ""; const n = new Set(s.makers.map(m => m.folder)).size;
+    return `<span class="sm-tag" title="Made in the production process, not in any BOM">From process</span><button class="us-chip" data-us="${esc(k)}" title="Show the steps that make this item and what it turns into">\u25b8 Made in ${n} product${n === 1 ? "" : "s"}</button>`; }
+  function semiRowsHTML(k, width, ncols){ const s = semiItem(k), u = (itemLib.map.get(k) || {}).uom || "";
+    return `<tr class="us-wrap"><td colspan="${ncols}"><div class="us-box" style="width:${width}px"><div class="us-top"><span class="us-title">Made in <b>${s.makers.length}</b> production process${s.makers.length === 1 ? "" : "es"}, not a row of any BOM</span><button class="us-unit" data-sm-edit="${esc(k)}">Edit</button></div>
+      <table class="us-t"><thead><tr><th>Product</th><th>Made by step</th><th style="text-align:left">Turns into</th><th>Unit</th></tr></thead><tbody>${s.makers.map(m => { const p = m.next ? semiLabel(m.next) : null;
+        return `<tr><td><b>${esc(m.pn)}</b>${m.variantOf ? `<span class="us-var" title="Variant of ${esc(m.variantOf)}">variant</span>` : ""}</td><td><button class="us-bom" data-sm-go="${esc(m.id)}" data-f="${esc(m.folder)}" title="Open this step in the production process">${esc(m.id)} ${esc(m.stepName)}</button></td><td>${p ? `<b class="mono">${esc(p.id)}</b> ${esc(p.desc)}` : "Not chosen yet"}</td><td>${esc(u)}</td></tr>`; }).join("")}</tbody></table></div></td></tr>`; }
+  function semiListClick(ev){ const g = ev.target.closest("[data-sm-go]"); if(g){ ev.stopPropagation(); imReturn = { key:g.closest(".us-wrap").dataset.for, panel:"used" }; semiGoStep(g.dataset.f, g.dataset.smGo).then(() => { const b = document.getElementById("btn-back"); if(b) b.innerHTML = "&larr; Master Item List"; }); return true; }
+    const e = ev.target.closest("[data-sm-edit]"); if(e){ if(imCanEdit()) semiForm(semiState.map.get(e.dataset.smEdit).makers[0]); return true; } return false; }
+  async function semiOpenItem(k){ const e = itemLib.map.get(k); if(!(await okToLeaveProduct())) return; document.getElementById("btn-back").click(); await new Promise(r => setTimeout(r, 60));
+    setModule("stores"); Object.assign(storesUI, { q:"", sku:"all", type:"", cat:"", sub:"", id:e.itemNumber, used:"", vendor:"", src:"", view:"list", mode:"item" }); await renderStoresPage(); setTimeout(() => { const c = document.querySelector(`#s-body .us-chip[data-us="${CSS.escape(k)}"]`); if(c && !document.querySelector("#s-body .us-wrap")) c.click(); }, 500); }
+  const semiSrcOk = (k) => !storesUI.src || (storesUI.src === "proc") === !!semiItem(k);
+
 
   /* =========================================================
      INIT
