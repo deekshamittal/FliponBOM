@@ -623,6 +623,15 @@
   .cat-table .sub-row.open .g-chev{transform:rotate(90deg);}
   .cat-table .g-sub{font-weight:600;color:var(--text);}
   .cat-table .sub-cell{padding-left:48px;color:var(--text-faint);font-size:11.5px;}
+  .cat-table .g-grip{display:inline-block;width:20px;margin:-4px 4px -4px -4px;padding:4px 0;border:0;background:none;text-align:center;color:var(--text-faint);font-size:14px;line-height:1;cursor:grab;user-select:none;touch-action:none;border-radius:3px;vertical-align:middle;}
+  .cat-table .g-grip:hover,.cat-table .g-grip:focus-visible{color:var(--cyan);background:var(--bg-panel-3);}
+  .cat-table .sub-cell .g-grip{margin-left:-30px;margin-right:10px;}
+  .cat-table-wrap{position:relative;}
+  .cat-table-wrap.reordering,.cat-table-wrap.reordering *{cursor:grabbing !important;user-select:none;}
+  .cat-table tr.drag-src td{opacity:.45;}
+  .cat-drop-ind{position:absolute;left:0;right:0;height:4px;background:var(--cyan);border-radius:2px;pointer-events:none;z-index:5;}
+  .cat-order-hint{font-size:11.5px;color:var(--text-muted);}
+  .cat-order-hint button{border:0;background:none;padding:0;font:inherit;color:var(--cyan);text-decoration:underline;cursor:pointer;}
   .cat-table .cat-cell{color:var(--text-muted);font-size:11.5px;}
   .sec-dots{display:flex;gap:3px;}
   .sec-dot{width:19px;height:17px;border-radius:3px;border:1px solid var(--line);background:var(--bg-panel-2);font-family:var(--font-mono);font-size:8.5px;display:flex;align-items:center;justify-content:center;color:var(--text-faint);}
@@ -876,7 +885,7 @@
   body.flat .mod-hero{margin-bottom:12px;}
   body.flat .cat-hero{align-items:center;gap:16px;margin-bottom:12px;}
   body.flat .cat-stats{gap:8px;}
-  body.flat .cat-stat{padding:6px 12px;min-width:0;}
+  body.flat .cat-stat{padding:6px 12px;min-width:0;background:#EAF2FC;border-color:#D6E4F5;}   /* pale light blue (Deeksha, Dec 31) */
   body.flat .cat-stat b{font-size:17px;display:inline;margin-right:6px;}
   body.flat .cat-stat span{font-size:10px;}
   body.flat .cat-stat em{font-size:10.5px;}
@@ -1307,7 +1316,7 @@
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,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" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.31-5</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.31-7</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -3239,14 +3248,17 @@
           family: col("productfamily","family"),
           subcat: col("subcategory","subcat"),
           description: col("description","productdescription","itemdescription"),
+          order: col("apporder"),
         };
+        const at = XLSX.utils.decode_range(wb.Sheets[sn]["!ref"] || "A1").s;   // where the used range starts (normally A1)
         const out = [];
         for(let r=i+1; r<rows.length; r++){
           const row = rows[r] || [];
           const get = (k) => (idx[k] >= 0 && row[idx[k]] != null) ? String(row[idx[k]]).replace(/\s+/g," ").trim() : "";
           const partNumber = get("pn");
           if(!partNumber) continue;
-          out.push({ id:out.length, rowNum:r+1, sl:get("sl"), category:get("category"), family:get("family"),
+          const ordText = get("order"), ord = ordText !== "" && isFinite(Number(ordText)) ? Number(ordText) : null;
+          out.push({ id:out.length, rowNum:r+1, xlRow:at.r+r+1, ord, sl:get("sl"), category:get("category"), family:get("family"),
             subcat:get("subcat"), partNumber, description:get("description"), key:normKey(partNumber), folder:null });
         }
         // The sheet has inconsistent capitalisation ("accessory for..." vs "Accessory for...") -- unify each
@@ -3257,7 +3269,7 @@
           const best = new Map([...tally].map(([k,m]) => [k, [...m].sort((a,b)=> b[1]-a[1])[0][0]]));
           out.forEach(r => { if(r[f]) r[f] = best.get(r[f].toLowerCase()); });
         });
-        return { sheet:sn, rows:out, headerRow:i, idx };
+        return { sheet:sn, rows:out, headerRow:i, idx, xlHead:at.r+i+1, xlCol0:at.c };
       }
     }
     return null;
@@ -3272,8 +3284,8 @@
     xl.sort((a,b)=> (/catalog/i.test(b.name)?1:0) - (/catalog/i.test(a.name)?1:0) || a.name.localeCompare(b.name));
     for(const f of xl){
       try{
-        const parsed = parseCatalogWorkbook(await fsReadFile(f.handle));
-        if(parsed && parsed.rows.length) return Object.assign({ file:f }, parsed);
+        const buf = await fsReadFile(f.handle), parsed = parseCatalogWorkbook(buf);
+        if(parsed && parsed.rows.length) return Object.assign({ file:f, buf }, parsed);
       }catch(e){ /* not a catalog -- try the next file */ }
     }
     return null;
@@ -3286,6 +3298,7 @@
     folders.forEach(f => { const k = normKey(f.name); if(k && !folderByKey.has(k)) folderByKey.set(k, f); });
     const st = { file: found ? found.file : null, sheet: found ? found.sheet : "", rows: found ? found.rows : null,
       headerRow: found ? found.headerRow : 0, idx: found ? found.idx : {},
+      buf: found ? found.buf : null, xlHead: found ? found.xlHead : 1, xlCol0: found ? found.xlCol0 : 0,
       folders, folderByKey, byFolderKey:new Map(), status:new Map(), orphans:[] };
     if(st.rows){
       st.rows.forEach(r => {
@@ -3344,7 +3357,7 @@
     const cats = catUnique(st.rows, "category");
     libraryContent.innerHTML = `<div class="cat-wrap">${currentModule === "product" ? subbarHTML("product") : ""}
       <div class="cat-hero">
-        <div><h1>Product Catalog, BOMs &amp; Production Process</h1>
+        <div><h1>Product Catalog</h1>
           <div class="cat-src">${esc(st.file.name)} &middot; sheet "${esc(st.sheet)}" &middot; ${st.rows.length} products</div></div>
         <div class="spacer"></div>
         <button class="btn" id="cat-export" title="Download the whole product catalog as an Excel file, read fresh from the catalog file, with columns showing which sections each product has">Export Catalog</button>
@@ -3366,6 +3379,7 @@
         <button class="btn btn-sm btn-ghost" id="cat-expand-all">Expand all</button>
         <button class="btn btn-sm btn-ghost" id="cat-collapse-all">Collapse all</button>
         <span class="hint" id="cat-count" style="margin:0;"></span>
+        <span class="cat-order-hint" id="cat-order-hint"></span>
       </div>
       <div class="cat-table-wrap"><table class="cat-table" id="cat-table"></table></div>
       <div class="cat-legend"><span><span class="sec-link on">Section</span> has files (number = how many)</span>
@@ -3446,22 +3460,262 @@
       }
       return true;
     });
-    const k = catUI.sort, d = catUI.dir;
-    // Default ("excel") keeps the catalog Excel's row order; clicking a column header sorts by that column.
-    const val = (r) => k === "excel" ? r.id : k === "sl" ? (Number(r.sl) || 1e9) : k === "sections" ? filledCount(rowStatus(r)) + (r.folder?0.5:0) : String(r[k]||"").toLowerCase();
-    rows.sort((a,b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : a.id - b.id) * d; });
-    // Families, and sub-categories within each family, appear in the order they first show up in the catalog Excel
-    // (stable, so the chosen column sort applies within a sub-category). Accessories, Misc, Packaging Material / Cartons
-    // and Archived always go last, in that order.
-    const firstSeen = new Map();   // first Excel row of each family / family+sub-category (whole catalog, so filters don't reshuffle groups)
-    catalogState.rows.forEach(r => { [famKey(r), subKey(r)].forEach(g => { if(!firstSeen.has(g) || r.id < firstSeen.get(g)) firstSeen.set(g, r.id); }); });
-    const seen = (g) => firstSeen.has(g) ? firstSeen.get(g) : 1e9;
-    const famRank = (r) => Math.max(lastRank(r.family), normKey(r.category).startsWith("packaging") ? 3 : 0);
-    const famRankOf = new Map();   // a family goes last if any of its rows does (keeps each family in one group)
-    rows.forEach(r => { const k = normKey(r.family); famRankOf.set(k, Math.max(famRankOf.get(k) || 0, famRank(r))); });
-    rows.sort((a,b) => (famRankOf.get(normKey(a.family)) - famRankOf.get(normKey(b.family))) || (seen(famKey(a)) - seen(famKey(b)))
-      || (lastRank(a.subcat) - lastRank(b.subcat)) || (seen(subKey(a)) - seen(subKey(b))));
+    // Default ("excel") is the catalog's own order (see catDefaultOrder); clicking a column header sorts by that
+    // column inside each sub-category. Families and sub-categories always keep the catalog's order.
+    const k = catUI.sort, d = catUI.dir, groupAt = new Map(), at = new Map();
+    catOrdered().forEach((r,i) => { at.set(r, i); [famKey(r), subKey(r)].forEach(g => { if(!groupAt.has(g)) groupAt.set(g, i); }); });
+    const val = (r) => k === "excel" ? at.get(r) : k === "sl" ? (Number(r.sl) || 1e9) : k === "sections" ? filledCount(rowStatus(r)) + (r.folder?0.5:0) : String(r[k]||"").toLowerCase();
+    rows.sort((a,b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : at.get(a) - at.get(b)) * d; });
+    rows.sort((a,b) => (groupAt.get(famKey(a)) - groupAt.get(famKey(b))) || (groupAt.get(subKey(a)) - groupAt.get(subKey(b))));
     return rows;
+  }
+
+  /* =========================================================
+     CATALOG ORDER (drag to reorder)
+     The order is kept in the catalog Excel file itself, in one extra
+     column, "App Order": 1, 2, 3... for every product in the order the
+     page shows them. No row is moved and no other cell is touched.
+     Without the column: Excel row order, with Accessories, Misc,
+     Packaging / Cartons and Archived last. With it: families and
+     sub-categories sit where most of their products are numbered, and
+     anything without a number yet (a new product) goes to the end of its
+     group; a new family goes before the forced-last ones.
+  ========================================================= */
+  const CAT_ORDER_HEADER = "App Order";
+  const catOrd = { busy:false };
+  function catDefaultOrder(rows){
+    const groupBy = (list, keyOf) => { const m = new Map(); list.forEach(r => { const g = keyOf(r); if(!m.has(g)) m.set(g, []); m.get(g).push(r); }); return [...m.values()]; };
+    // middle number of a group, so one product that was given another family in Excel doesn't pull that family along
+    const mid = (list) => { const n = list.map(r => r.ord).filter(x => x !== null && x !== undefined).sort((a,b) => a - b); return n.length ? n[(n.length - 1) >> 1] : null; };
+    const arrange = (groups, rank) => {
+      const g = groups.map(list => ({ list, m:mid(list), rank:rank(list) }));   // groups arrive in Excel row order
+      const out = g.filter(x => x.m !== null).sort((a,b) => a.m - b.m);
+      g.filter(x => x.m === null).forEach(x => { let i = out.length; while(i > 0 && out[i-1].rank > x.rank) i--; out.splice(i, 0, x); });
+      return out.map(x => x.list);
+    };
+    const famRank = (list) => Math.max(...list.map(r => Math.max(lastRank(r.family), normKey(r.category).startsWith("packaging") ? 3 : 0)));
+    return arrange(groupBy([...rows].sort((a,b) => a.id - b.id), famKey), famRank).flatMap(fam =>
+      arrange(groupBy(fam, subKey), (list) => lastRank(list[0].subcat)).flatMap(sub =>
+        [...sub].sort((a,b) => (a.ord ?? Infinity) === (b.ord ?? Infinity) ? a.id - b.id : (a.ord ?? Infinity) - (b.ord ?? Infinity))));
+  }
+  function catOrdered(){ const st = catalogState; return st.ordered || (st.ordered = catDefaultOrder(st.rows)); }
+
+  const catFiltersOn = () => !!(catUI.q.trim() || catUI.category || catUI.family || catUI.subcat || catUI.status !== "all" || catUI.sort !== "excel");
+  const catOrderFileOk = () => /\.(xlsx|xlsm)$/i.test(catalogState.file.name);
+  const catCanDrag = () => !catOrd.busy && !catFiltersOn() && catOrderFileOk() && !(drive.on && drive.readOnly);
+  function renderCatOrderHint(){
+    const el = document.getElementById("cat-order-hint"); if(!el) return;
+    if(drive.on && drive.readOnly) el.textContent = "";
+    else if(!catOrderFileOk()) el.textContent = "To change the order here, save the catalog as .xlsx in Excel.";
+    else if(catOrd.busy) el.textContent = "Saving the order…";
+    else if(catFiltersOn()){
+      el.innerHTML = `To drag and reorder, <button type="button">clear the search, filters and sorting</button>.`;
+      el.querySelector("button").addEventListener("click", () => {
+        Object.assign(catUI, { q:"", category:"", family:"", subcat:"", status:"all", sort:"excel", dir:1 });
+        renderCatalogShell(); renderCatalogRows();
+      });
+    } else el.textContent = "Drag ⠿ to reorder. The order is saved in the catalog Excel.";
+  }
+
+  // What can be moved together with this row: families; sub-categories of one family; products of one sub-category.
+  function catDragUnits(tr){
+    const list = catOrdered(), key = tr.dataset.toggle;
+    const r0 = key ? list.find(r => famKey(r) === key || subKey(r) === key) : catalogState.rows[Number(tr.dataset.id)];
+    if(!r0) return null;
+    const level = !key ? "product" : key.startsWith("S||") ? "sub" : "family";
+    const keyOf = level === "family" ? famKey : level === "sub" ? subKey : (r) => r.id;
+    const scope = level === "family" ? () => true : level === "sub" ? (r) => famKey(r) === famKey(r0) : (r) => subKey(r) === subKey(r0);
+    const units = [...new Set(list.filter(scope).map(keyOf))];
+    return { level, keyOf, scope, units, from:units.indexOf(keyOf(r0)),
+      name:level === "family" ? (r0.family || "(no family)") : level === "sub" ? (r0.subcat || "(no sub-category)") : r0.partNumber,
+      within:level === "sub" ? r0.family : level === "product" ? [r0.family, r0.subcat].filter(Boolean).join(" / ") : "" };
+  }
+  const catUnitRow = (u, key) => [...document.querySelectorAll(u.level === "product" ? "#cat-table tr.cat-row" : "#cat-table tr[data-toggle]")]
+    .find(tr => u.level === "product" ? Number(tr.dataset.id) === key : tr.dataset.toggle === key);
+  async function catMove(u, to){
+    if(!catCanDrag() || to === u.from || to < 0 || to >= u.units.length) return;
+    const units = [...u.units], [m] = units.splice(u.from, 1); units.splice(to, 0, m);
+    const place = new Map(units.map((k,i) => [k, i])), list = catOrdered();
+    const inScope = list.filter(u.scope), start = list.indexOf(inScope[0]);   // a scope is always one unbroken stretch
+    const moved = inScope.map((r,i) => ({ r, i })).sort((a,b) => place.get(u.keyOf(a.r)) - place.get(u.keyOf(b.r)) || a.i - b.i).map(x => x.r);
+    const what = u.level === "family" ? "product family" : u.level === "sub" ? "sub-category" : "product";
+    await catSaveOrder([...list.slice(0, start), ...moved, ...list.slice(start + moved.length)],
+      `Product catalog order: ${what} "${u.name}"${u.within ? ` (in ${u.within})` : ""} moved from place ${u.from + 1} to place ${to + 1} of ${units.length}`);
+  }
+  const catSameBytes = (a, b) => { if(!a || !b || a.byteLength !== b.byteLength) return false; const x = new Uint8Array(a), y = new Uint8Array(b); for(let i = 0; i < x.length; i++) if(x[i] !== y[i]) return false; return true; };
+  const catChangedErr = () => Object.assign(new Error("the catalog file changed since it was read"), { name:"CatalogChanged" });
+  async function catSaveOrder(list, msg){
+    const st = catalogState, before = st.ordered, h = st.file.handle;
+    const redraw = () => { if(catalogState === st) renderCatalogRows(); };
+    catOrd.busy = true; st.ordered = list; redraw();
+    const op = bkStart(msg);
+    try{
+      const buf = await bkRead(h);
+      if(!catSameBytes(buf, st.buf)) throw catChangedErr();
+      const out = await catOrderXlsx(buf, st, list);
+      await bkSave(op, { name:st.file.name, handle:h, buf, where:CATALOG_BACKUP_FOLDER,
+        copy:async (name, data) => {
+          const nm = bkName(name, `before reorder ${imStampNow().slice(0, 10)} ${imClock()}`);
+          await fsWriteFile(await fsCreateFile(await rootDirHandle.getDirectoryHandle(CATALOG_BACKUP_FOLDER, { create:true }), nm), data);
+          return nm;
+        },
+        write:async () => { if(!catSameBytes(await bkRead(h), buf)) throw catChangedErr(); await fsWriteFile(h, out); } });
+      st.buf = out; list.forEach((r,i) => { r.ord = i + 1; }); st.idx.order = parseCatalogWorkbook(out).idx.order;
+      bkFinish(op);
+      showToast(`Order saved in ${st.file.name}`, "success");
+    }catch(e){
+      console.error("Flipon: catalog order not saved", e);
+      st.ordered = before; bkFinish(op, "", op.files.length > 0);
+      if(e.name === "CatalogChanged"){
+        catOrd.busy = false;
+        showToast(`Order not saved: ${st.file.name} was changed since this page read it. The latest version is loaded now; please drag again.`, "error");
+        if(catalogState === st){ catalogState = null; await renderLibrary(); }
+      } else {
+        const locked = /NoModificationAllowed|InvalidState|being used|locked|NotReadable/i.test(e.name + " " + e.message);
+        showToast(locked ? "Order not saved. The catalog is probably open in Excel: close it there and drag again." : "Order not saved: " + e.message.replace(/^not saved, /, ""), "error");
+      }
+    }finally{ catOrd.busy = false; redraw(); }
+  }
+
+  // The catalog file with the "App Order" column filled in. Works on the sheet's own XML inside the .xlsx, so every other
+  // cell, formula, format, picture and sheet stays exactly as it was.
+  async function catOrderXlsx(buf, st, list){
+    const zip = await JSZip.loadAsync(buf);
+    const xml = async (path) => { const f = zip.file(path); if(!f) throw new Error("part of the Excel file is missing: " + path); const d = new DOMParser().parseFromString(await f.async("string"), "application/xml"); if(d.getElementsByTagName("parsererror").length) throw new Error("the Excel file couldn't be read: " + path); return d; };
+    const put = (path, d) => zip.file(path, '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n' + new XMLSerializer().serializeToString(d.documentElement), { createFolders:false });
+    const all = (d, tag) => [...d.getElementsByTagNameNS("*", tag)], kids = (el, tag) => [...el.children].filter(c => c.localName === tag);
+    const resolve = (base, target) => target.startsWith("/") ? target.slice(1) : target.split("/").reduce((a, x) => { if(x === "..") a.pop(); else if(x !== ".") a.push(x); return a; }, base.split("/").slice(0, -1)).join("/");
+    const rels = async (path) => { const p = path.replace(/([^/]+)$/, "_rels/$1.rels"); return zip.file(p) ? all(await xml(p), "Relationship").map(r => ({ id:r.getAttribute("Id"), type:r.getAttribute("Type") || "", path:r.getAttribute("TargetMode") === "External" ? "" : resolve(path, r.getAttribute("Target") || "") })) : []; };
+    const relId = (el) => { const a = [...el.attributes].find(x => x.localName === "id" && x.prefix); return a ? a.value : ""; };
+    const root = all(await xml("_rels/.rels"), "Relationship").find(r => /\/officeDocument$/.test(r.getAttribute("Type") || ""));
+    const wbPath = root ? resolve("", root.getAttribute("Target")) : "xl/workbook.xml", wbDoc = await xml(wbPath);
+    const sheets = all(wbDoc, "sheet"), shIdx = sheets.findIndex(x => x.getAttribute("name") === st.sheet), sh = sheets[shIdx];
+    const rel = sh && (await rels(wbPath)).find(r => r.id === relId(sh));
+    if(!rel) throw new Error(`sheet "${st.sheet}" wasn't found in the file`);
+    const doc = await xml(rel.path), ns = doc.documentElement.namespaceURI, px = doc.documentElement.prefix ? doc.documentElement.prefix + ":" : "";
+    const colNo = (ref) => XLSX.utils.decode_col(ref.replace(/[^A-Z]/gi, "").toUpperCase());
+
+    // rows and cells by position (both may leave their address out, meaning "the next one")
+    const rowMap = new Map(); let rn = 0, lastCol = 0;
+    all(doc, "sheetData").flatMap(d => kids(d, "row")).forEach(row => {
+      rn = Number(row.getAttribute("r")) || rn + 1; let c = -1;
+      const cells = kids(row, "c").map(el => { const a = el.getAttribute("r"); c = a ? colNo(a) : c + 1; return { el, c }; });
+      cells.forEach(x => { if([...x.el.children].some(k => k.localName === "v" || k.localName === "f" || k.localName === "is")) lastCol = Math.max(lastCol, x.c); });
+      rowMap.set(rn, { el:row, cells });
+    });
+    all(doc, "mergeCell").forEach(m => { lastCol = Math.max(lastCol, XLSX.utils.decode_range(m.getAttribute("ref")).e.c); });
+    const tables = [];
+    for(const r of (await rels(rel.path)).filter(x => /\/table$/.test(x.type) && x.path)){ const d = await xml(r.path); tables.push({ path:r.path, d, ref:XLSX.utils.decode_range(d.documentElement.getAttribute("ref")) }); }
+    tables.forEach(t => { lastCol = Math.max(lastCol, t.ref.e.c); });
+    const isNew = !(st.idx.order >= 0), col = isNew ? lastCol + 1 : st.xlCol0 + st.idx.order, L = XLSX.utils.encode_col(col), pnCol = st.xlCol0 + st.idx.pn;
+
+    const setCell = (n, text, styleCol) => {
+      const row = rowMap.get(n); if(!row) throw new Error(`row ${n} wasn't found in the file`);
+      let x = row.cells.find(y => y.c === col);
+      if(!x){
+        const el = doc.createElementNS(ns, px + "c"), next = row.cells.find(y => y.c > col), like = row.cells.find(y => y.c === styleCol) || row.cells.find(y => y.c === pnCol);
+        el.setAttribute("r", L + n);
+        if(like && like.el.hasAttribute("s")) el.setAttribute("s", like.el.getAttribute("s"));
+        row.el.insertBefore(el, next ? next.el : null); x = { el, c:col }; row.cells.push(x); row.cells.sort((a,b) => a.c - b.c);
+        row.el.removeAttribute("spans");   // only a hint for Excel, and no longer right
+      }
+      while(x.el.firstChild) x.el.firstChild.remove();
+      x.el.removeAttribute("t"); x.el.removeAttribute("cm"); x.el.removeAttribute("vm");
+      if(text === null) return;
+      const v = doc.createElementNS(ns, px + (typeof text === "number" ? "v" : "t")); v.textContent = String(text);
+      if(typeof text === "number") x.el.appendChild(v);
+      else { x.el.setAttribute("t", "inlineStr"); const is = doc.createElementNS(ns, px + "is"); is.appendChild(v); x.el.appendChild(is); }
+    };
+    if(isNew) setCell(st.xlHead, CAT_ORDER_HEADER, pnCol);
+    list.forEach((r,i) => setCell(r.xlRow, i + 1, st.idx.sl >= 0 ? st.xlCol0 + st.idx.sl : pnCol));
+
+    if(isNew){
+      const dim = all(doc, "dimension")[0];
+      if(dim){ const d = XLSX.utils.decode_range(dim.getAttribute("ref")); if(d.e.c < col){ d.e.c = col; dim.setAttribute("ref", XLSX.utils.encode_range(d)); } }
+      // Filter buttons and tables get the new column too: sorting with them in Excel then moves the numbers along with their products
+      const holds = (g) => g.s.r <= st.xlHead - 1 && g.e.r >= st.xlHead - 1 && g.s.c <= pnCol && g.e.c >= pnCol;
+      const af = [...doc.documentElement.children].find(c => c.localName === "autoFilter");
+      if(af){ const g = XLSX.utils.decode_range(af.getAttribute("ref"));
+        if(holds(g)){
+          g.e.c = col; af.setAttribute("ref", XLSX.utils.encode_range(g));
+          kids(af, "sortState").forEach(x => { const q = XLSX.utils.decode_range(x.getAttribute("ref")); q.e.c = col; x.setAttribute("ref", XLSX.utils.encode_range(q)); });
+          const dn = all(wbDoc, "definedName").find(x => x.getAttribute("name") === "_xlnm._FilterDatabase" && Number(x.getAttribute("localSheetId")) === shIdx);
+          if(dn){ dn.textContent = dn.textContent.replace(/\$[A-Z]+(\$\d+)$/, `$${L}$1`); put(wbPath, wbDoc); }
+        } }
+      for(const t of tables){
+        if(t.ref.s.r !== st.xlHead - 1 || !holds(t.ref) || t.ref.e.c !== col - 1) continue;
+        const te = t.d.documentElement, tc = all(t.d, "tableColumns")[0], cols = kids(tc, "tableColumn"), nc = t.d.createElementNS(te.namespaceURI, (te.prefix ? te.prefix + ":" : "") + "tableColumn");
+        nc.setAttribute("id", String(Math.max(...cols.map(c => Number(c.getAttribute("id")))) + 1)); nc.setAttribute("name", CAT_ORDER_HEADER);
+        tc.appendChild(nc); tc.setAttribute("count", String(cols.length + 1));
+        [te, ...kids(te, "autoFilter")].forEach(x => { const g = XLSX.utils.decode_range(x.getAttribute("ref")); g.e.c = col; x.setAttribute("ref", XLSX.utils.encode_range(g)); });
+        put(t.path, t.d);
+      }
+    }
+    put(rel.path, doc);
+    const out = await zip.generateAsync({ type:"arraybuffer", compression:"DEFLATE" });
+
+    // read the result back before anything is saved: same products, same values, right numbers
+    const chk = parseCatalogWorkbook(out), want = new Map(list.map((r,i) => [r.id, i + 1]));
+    const same = chk && chk.sheet === st.sheet && chk.rows.length === st.rows.length && chk.rows.every((r,i) => { const o = st.rows[i];
+      return r.ord === want.get(o.id) && ["xlRow","sl","category","family","subcat","partNumber","description"].every(k => r[k] === o[k]); });
+    if(!same) throw new Error("the new order didn't read back correctly, so the file was left as it was");
+    return out;
+  }
+
+  function bindCatalogDrag(table){
+    const wrap = table.closest(".cat-table-wrap");
+    table.querySelectorAll(".g-grip").forEach(b => {
+      b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); });
+      b.addEventListener("keydown", (e) => {
+        if(!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+        e.preventDefault();
+        const u = catDragUnits(b.closest("tr")); if(!u) return;
+        const key = u.units[u.from];
+        catMove(u, u.from + (e.key === "ArrowUp" ? -1 : 1)).then(() => { const tr = catUnitRow(u, key), g = tr && tr.querySelector(".g-grip"); if(g) g.focus(); });
+      });
+    });
+    table.querySelectorAll("tbody tr").forEach(tr => tr.addEventListener("pointerdown", (e) => {
+      const grip = e.target.closest(".g-grip");
+      // families and sub-categories can be grabbed anywhere on their row with a mouse; products only by the handle, so their text can be selected
+      if(e.button !== 0 || !(grip || (tr.dataset.toggle && e.pointerType === "mouse")) || !catCanDrag()) return;
+      const u = catDragUnits(tr); if(!u || u.units.length < 2) return;
+      const heads = u.units.map(k => catUnitRow(u, k)); if(heads.some(x => !x)) return;
+      const startY = e.clientY; let y = startY, moved = false, gap = u.from, ind = null, timer = null;
+      let sc = wrap.parentElement; while(sc && !(sc.scrollHeight > sc.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+      // bottom of the last unit: the row before the next group starts
+      const endRow = (i) => { if(i + 1 < heads.length) return heads[i+1].previousElementSibling; let x = heads[i];
+        while(x.nextElementSibling && !(u.level === "family" ? false : u.level === "sub" ? !x.nextElementSibling.classList.contains("cat-row") : true)) x = x.nextElementSibling; return x; };
+      const top = (i) => heads[i].getBoundingClientRect().top, bottom = (i) => endRow(i).getBoundingClientRect().bottom;
+      const place = () => {
+        gap = heads.length;
+        for(let i = 0; i < heads.length; i++) if(y < (top(i) + bottom(i)) / 2){ gap = i; break; }
+        const at = gap < heads.length ? top(gap) : bottom(heads.length - 1), w = wrap.getBoundingClientRect();
+        ind.style.top = Math.max(0, Math.min(at - w.top - 2, w.height - 5)) + "px";
+        ind.style.display = gap === u.from || gap === u.from + 1 ? "none" : "";
+      };
+      const scroll = () => { if(!sc) return; const r = sc.getBoundingClientRect(), dy = y < r.top + 50 ? -14 : y > r.bottom - 50 ? 14 : 0; if(dy){ sc.scrollTop += dy; place(); } };
+      const move = (ev) => {
+        if(ev.pointerId !== e.pointerId) return;
+        y = ev.clientY;
+        if(!moved){
+          if(Math.abs(y - startY) < 5) return;
+          moved = true; wrap.classList.add("reordering"); tr.classList.add("drag-src");
+          ind = document.createElement("div"); ind.className = "cat-drop-ind"; wrap.appendChild(ind);
+          timer = setInterval(scroll, 30);
+        }
+        ev.preventDefault(); place();
+      };
+      const finish = (commit) => {
+        window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel); document.removeEventListener("keydown", key, true);
+        clearInterval(timer); wrap.classList.remove("reordering"); tr.classList.remove("drag-src"); if(ind) ind.remove();
+        if(!moved) return;
+        // the click that follows a drag must not open or close the row
+        const eat = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; window.addEventListener("click", eat, { capture:true, once:true }); setTimeout(() => window.removeEventListener("click", eat, true), 60);
+        if(commit && table.isConnected && heads.every(x => x.isConnected)) catMove(u, gap > u.from ? gap - 1 : gap);
+      };
+      const up = (ev) => { if(ev.pointerId === e.pointerId) finish(true); }, cancel = () => finish(false), key = (ev) => { if(ev.key === "Escape"){ ev.stopPropagation(); finish(false); } };
+      window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", cancel); document.addEventListener("keydown", key, true);
+    }));
   }
 
   function sectionDotsHTML(r){
@@ -3493,6 +3747,9 @@
     if(!table) return;
     const rows = catalogFiltered();
     document.getElementById("cat-count").textContent = rows.length + " of " + catalogState.rows.length + " products";
+    renderCatOrderHint();
+    const canDrag = catCanDrag() || catOrd.busy;   // handles stay in place while an order is being saved
+    const grip = (what) => canDrag ? `<button type="button" class="g-grip" title="Drag to move this ${what} (Alt + ↑/↓ with the keyboard)" aria-label="Move this ${what}">⠿</button>` : "";
     const forceOpen = !!catUI.q.trim();
     ["cat-expand-all","cat-collapse-all"].forEach(id => { const b = document.getElementById(id); if(b) b.style.display = forceOpen ? "none" : ""; });
     // families and sub-categories both start collapsed
@@ -3512,7 +3769,7 @@
         lastF = fk; lastS = null;
         const s = stats.get(fk);
         html += `<tr class="group-row${isOpen(fk) ? " open" : ""}" data-toggle="${esc(fk)}"><td colspan="5">
-          <span class="g-chev">&#9656;</span><span class="g-fam">${esc(r.family || "—")}</span>
+          ${grip("product family")}<span class="g-chev">&#9656;</span><span class="g-fam">${esc(r.family || "—")}</span>
           <span class="g-meta">${s.subs.size} sub-categor${s.subs.size>1?"ies":"y"} &middot; ${meta(s)}</span></td></tr>`;
       }
       if(!isOpen(fk)) return;
@@ -3520,12 +3777,12 @@
         lastS = sk;
         const s = stats.get(sk);
         html += `<tr class="sub-row${isOpen(sk) ? " open" : ""}" data-toggle="${esc(sk)}"><td colspan="5">
-          <span class="g-chev">&#9656;</span><span class="g-sub">${esc(r.subcat || "(no sub-category)")}</span>
+          ${grip("sub-category")}<span class="g-chev">&#9656;</span><span class="g-sub">${esc(r.subcat || "(no sub-category)")}</span>
           <span class="g-meta">${meta(s)}</span></td></tr>`;
       }
       if(!isOpen(sk)) return;
       html += `<tr class="cat-row${r.folder?"":" nofolder"}" data-id="${r.id}">
-        <td class="sub-cell">${esc(r.subcat)}</td>
+        <td class="sub-cell">${grip("product")}${esc(r.subcat)}</td>
         <td class="cat-cell">${esc(r.category)}</td>
         <td class="pn">${esc(r.partNumber)}</td>
         <td class="desc">${esc(r.description)}</td>
@@ -3544,6 +3801,7 @@
       if(set.has(k)) set.delete(k); else set.add(k);
       renderCatalogRows();
     }));
+    if(canDrag) bindCatalogDrag(table);
     table.querySelectorAll("tr.cat-row").forEach(tr => tr.addEventListener("click", (e) => {
       const row = catalogState.rows[Number(tr.dataset.id)];
       const createBtn = e.target.closest("[data-create]");
@@ -3784,7 +4042,8 @@
     try{
       let parsed = null;
       try{ parsed = parseCatalogWorkbook(await fsReadFile(st.file.handle)); }catch(e){ parsed = null; }
-      const rows = (parsed && parsed.rows.length) ? parsed.rows : st.rows;
+      let rows = (parsed && parsed.rows.length) ? parsed.rows : st.rows;
+      if(rows.some(r => r.ord !== null)) rows = catDefaultOrder(rows);   // same order as the page, once one was set by dragging
       // folders may have been created since the landing page loaded
       const byKey = new Map();
       (await fsListProductFolders()).forEach(f => { const k = normKey(f.name); if(k && !byKey.has(k)) byKey.set(k, f); });
@@ -9293,7 +9552,7 @@
     if(!side.hidden){ side.innerHTML = navTreeHTML(); wireNavTree(side); }
     if(!crumb.hidden){
       const m = moduleByKey(currentModule), sub = m ? currentSub(m.key) : null;
-      crumb.innerHTML = `<button class="btn menu-btn" id="nav-menu">&#9776; Menu</button><div class="crumb"><a data-crumb="home">Home</a>${m ? `<span class="sep">&rsaquo;</span><a data-crumb="${m.key}">${esc(m.label)}</a>` : ""}${sub ? `<span class="sep">&rsaquo;</span><b>${esc(sub.label)}</b>` : ""}</div>`;
+      crumb.innerHTML = `<button class="btn menu-btn" id="nav-menu">&#9776; Menu</button><div class="crumb"><a data-crumb="home">Home</a>${m ? `<span class="sep">&rsaquo;</span><a data-crumb="${m.key}">${esc(m.label)}</a>` : ""}${sub ? `<span class="sep">&rsaquo;</span><b>${esc(sub.short || sub.label)}</b>` : ""}</div>`;
       crumb.querySelector("#nav-menu").addEventListener("click", openNavDrawer);
       crumb.querySelectorAll("[data-crumb]").forEach(a => a.addEventListener("click", () => setModule(a.dataset.crumb)));
     }
@@ -9388,7 +9647,7 @@
         cols:["Date","In / Out","Item Number","Description","Qty","UOM","From (Vendor / Line)","To (Line / Customer)","Reference (PO / Order / Challan)","Entered By"] },
     ],
     product: [
-      { key:"catalog", label:"Product Catalog, BOMs & Production Process", ready:true },   // one link since Dec 31 (Deeksha); every product row links to its eight sections
+      { key:"catalog", label:"Product Catalog, BOMs & Production Process", short:"Product Catalog", ready:true },   // one link since Dec 31 (Deeksha); every product row links to its eight sections
       { key:"labels", label:"Product Labels & Instructions", ready:true },
       { key:"tools", label:"Tools & Moulds List", file:"Tools and Moulds List.xlsx",
         about:"Every tool, mould, die, jig and fixture: which part and products it makes, which vendor holds it, who owns it, and its life. BOM items already have a Vendor Part # / Tool # field that will link here.",
