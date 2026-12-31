@@ -1256,6 +1256,42 @@
 .sm-note{font-size:12.5px;line-height:1.5;margin-top:10px;color:#2B3138;} .sm-note.warn{padding:8px 10px;border:1px solid #E9CF6A;background:#FFFBEA;border-radius:4px;}
 .ap-modal.sm-modal{width:min(1340px,96vw);max-width:none;} .sm-scroll{overflow:auto;max-height:60vh;border:1px solid #D9DEE2;} table.us-t.sm-t{width:100%;max-width:none;border:0;} table.us-t.sm-t td.c{text-align:center;} table.us-t.sm-t th{text-align:left !important;position:sticky !important;top:0 !important;} table.us-t.sm-t td{padding:4px 8px;} table.us-t.sm-t td:nth-child(2){white-space:normal;} table.us-t.sm-t .input{width:100%;min-width:215px;font-size:12px;padding:4px 7px;} table.us-t.sm-t [data-c=code]{min-width:285px;} table.us-t.sm-t select.input{max-width:230px;}
 .sm-t tr.sm-hide{display:none;} .sm-t.all tr.sm-hide{display:table-row;} .sm-st{font-size:11.5px;color:#6B7580;} .sm-st.no{color:#0F2A44;font-weight:600;} .sm-st.bom{color:#008A40;}
+  /* Current Inventory / Stock (Deeksha, Dec 31): Dashboard | Manage Stock | Master Stock List */
+  .st-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;} .st-top .pv-mode button{padding:8px 18px;font-size:13px;}
+  .st-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px;}
+  .st-tile{background:#fff;border:1px solid #D9DEE2;border-radius:4px;padding:12px 14px;text-align:left;cursor:pointer;font-family:inherit;color:#2B3138;}
+  .st-tile:hover{border-color:#1E6FD9;background:#F3F8FE;} .st-tile span{display:block;font-size:13px;font-weight:600;color:#0F2A44;} .st-tile b{display:block;font-size:28px;line-height:1.25;color:#0F2A44;font-weight:600;} .st-tile small{display:block;font-size:12px;color:#6B7580;line-height:1.35;}
+  .st-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start;}
+  .st-col{display:flex;flex-direction:column;gap:16px;min-width:0;}
+  .st-card{background:#fff;border:1px solid #D9DEE2;border-radius:4px;min-width:0;} .st-card > h3{margin:0;padding:10px 14px;font-size:14px;color:#0F2A44;background:#EAF2FC;border-bottom:1px solid #D6E4F5;display:flex;align-items:center;gap:10px;}
+  .st-card > h3 small{font-weight:400;font-size:12px;color:#6B7580;} .st-scroll{overflow:auto;max-height:430px;}
+  table.st-t{width:100%;border-collapse:collapse;font-size:12.5px;color:#2B3138;} table.st-t th{position:sticky;top:0;z-index:2;background:#fff;text-align:left;font-size:11.5px;color:#4A5560;font-weight:600;padding:7px 10px;border-bottom:2px solid #D9DEE2;white-space:nowrap;}
+  table.st-t td{padding:7px 10px;border-bottom:1px solid #EEF0F2;vertical-align:middle;} table.st-t .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;} table.st-t tbody tr:hover td{background:#F3F8FE;} table.st-t td.empty{padding:20px;text-align:center;color:#6B7580;}
+  .st-big th{background:#0F2A44 !important;color:#fff !important;border-bottom:0 !important;} .st-wrap{border:1px solid #D9DEE2;border-radius:4px;overflow:auto;max-height:calc(100vh - 275px);background:#fff;}
+  .st-id{font-family:var(--font-mono);font-weight:600;color:#0F2A44;white-space:nowrap;} .st-sub{font-size:11.5px;color:#6B7580;}
+  .st-p{display:inline-block;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 8px;white-space:nowrap;border:1px solid transparent;}
+  .st-p.out{background:#8A4B00;color:#fff;} .st-p.short{background:#FFE3B3;color:#6B3A00;border-color:#E0A84A;} .st-p.low{background:#FFF4C2;color:#5C4A00;border-color:#E9CF6A;} .st-p.ok{background:#E6F8EE;color:#00702F;border-color:#A9D8BC;} .st-p.none{background:#fff;color:#5A6570;border:1px dashed #B8C0C6;}
+  .st-neg{color:#8A4B00;font-weight:700;} .st-link{border:0;background:none;padding:0;color:#1E6FD9;font-size:inherit;cursor:pointer;} .st-link:not(.st-id){font-family:inherit;} .st-link:hover{text-decoration:underline;}
+  .st-act{white-space:nowrap;} .st-act .btn{padding:3px 8px;font-size:11.5px;margin-right:3px;}
+  .st-batch{padding:11px 14px;border-bottom:1px solid #EEF0F2;font-size:13px;} .st-batch:last-child{border-bottom:0;} .st-batch .r{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;} .st-batch .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+  .st-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;} .st-f .input{width:auto;flex:0 1 200px;min-width:120px;font-size:12.5px;} .st-f .hint{margin:0;} .st-f .grow{margin-left:auto;}
+  .st-info{border:1px solid #BFD3EE;background:#F3F8FE;border-radius:4px;padding:8px 12px;font-size:13px;margin-bottom:10px;color:#2B3138;}
+  .st-in{width:100px;text-align:right;padding:4px 8px !important;font-size:12.5px !important;} .st-in.loc{width:150px;text-align:left;} .st-in.chg{border-color:#1E6FD9 !important;box-shadow:0 0 0 1px #1E6FD9;} .st-in.bad{border-color:#8A4B00 !important;background:#FFF4C2;}
+  .st-save{display:flex;align-items:center;gap:10px;border:1px solid #E9CF6A;background:#FFFBEA;border-radius:4px;padding:8px 12px;margin-bottom:10px;font-size:13px;} .st-save[hidden]{display:none;} .st-save .btn{margin:0;}
+  .st-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;} .st-form label{font-size:12px;font-weight:600;color:#2B3138;} .st-form .input{display:block;width:100%;margin-top:4px;} .st-form .w{grid-column:1/-1;}
+  .st-calc{font-size:14px;margin:4px 0;} .st-err{color:#8A4B00;font-weight:600;font-size:13px;min-height:20px;}
+  .st-man td{vertical-align:top !important;} .st-man th .st-u{border:0 !important;padding:0 !important;} .st-uses{min-width:340px;} .st-u{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(130px,1fr);gap:10px;padding:0 0 5px;} .st-u + .st-u{border-top:1px solid #EEF0F2;padding-top:5px;}
+  .st-uses .x{display:none;} .st-uses.open .st-u.x{display:grid;} .st-uses.open span.x{display:inline;} .st-uses.open .m{display:none;} .st-uses .st-link{font-size:12px;} .st-pn{display:inline-block;font-size:12px;white-space:nowrap;margin-right:4px;} .st-pn.hit{font-weight:600;color:#0F2A44;} .st-cat{color:#4F6B5A;} .st-man .st-in{width:82px;} .st-man .st-in.loc{width:128px;} .st-uses .st-p{font-size:10.5px;padding:0 6px;}
+  .st-tn{display:flex;gap:6px;align-items:flex-start;} .st-tw{width:20px;height:20px;flex:0 0 20px;border:0;background:none;color:#1E6FD9;font-size:14px;line-height:20px;padding:0;} button.st-tw{cursor:pointer;} button.st-tw:hover{background:#E8F1FC;border-radius:4px;}
+  .st-tree tr.root td{background:#EAF2FC;border-top:2px solid #BFD3EE;} .st-tree tr.ns .st-id,.st-tree tr.ns .st-sub,.st-tree tr.ns td{color:#7A848E;} .st-tree tr.ns .st-id{font-weight:500;}
+  .st-k{display:inline-block;font-size:11.5px;font-weight:600;white-space:nowrap;border-radius:4px;padding:1px 8px;border:1px solid #D9DEE2;color:#2B3138;background:#fff;} .st-k.fin{background:#0F2A44;border-color:#0F2A44;color:#fff;} .st-k.par,.st-k.both{background:#E8F1FC;border-color:#BFD3EE;color:#1558AE;} .st-k.proc{background:#E6F6F7;border-color:#9FD3D8;color:#00656E;}
+  .st-tree tr.root.shut td{background:#fff;border-top:0;} .st-tree tbody tr.root.shut:hover td{background:#F3F8FE;}
+  .st-tree tr.st-gh td{padding:6px 10px 5px 34px;border-bottom:1px solid #D6E4F5;font-size:12px;color:#0F2A44;}
+  .st-uses.st-prods{min-width:130px;max-width:170px;} .st-prods .st-pn{display:block;} .st-prods .st-pn.x{display:none;} .st-prods.open .st-pn.x{display:block;}
+  .st-near{margin-top:5px;} .st-near label{display:flex;align-items:center;gap:7px;margin-top:3px;font-weight:400;} .st-near label .st-id{min-width:104px;font-size:12px;} .st-man .st-in.mini{width:72px;padding:2px 7px !important;font-size:12px !important;} .st-near .st-p{font-size:10.5px;padding:0 6px;}
+  .st-same{font-size:11.5px;color:#5C4A00;} .st-tree td:first-child{min-width:300px;}
+  @media(max-width:1000px){.st-grid{grid-template-columns:minmax(0,1fr);} .st-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .st-tree .st-tn .st-id{white-space:normal;overflow-wrap:anywhere;text-align:left;} .st-near label .st-id{flex:0 1 auto;max-width:150px;} .st-man .st-in.loc{width:108px;} .st-man .st-in{width:74px;}
 </style>
 </head>
 <body class="flat">
@@ -1265,7 +1301,7 @@
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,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" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.30-18</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2026.12.31-1</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -4045,7 +4081,7 @@
   document.getElementById("btn-refresh-catalog").addEventListener("click", async () => {
     driveCacheClear();
     if(appDirHandle){ try{ await resolveAppLayout(); }catch(e){ showToast("Couldn't read the app folder: " + e.message, "error"); } }
-    catalogState = null; renderLibrary();
+    catalogState = null; stk.ready = false; renderLibrary();
   });
 
   /* =========================================================
@@ -9197,7 +9233,7 @@
   let currentModule = (() => { try{ const k = localStorage.getItem("flipon-module"); return moduleByKey(k) || k === "home" ? k : "home"; }catch(e){ return "home"; } })();
   let modulePoll = null;
   function setModule(key){
-    currentModule = key;
+    currentModule = key; if(key === "stores") stk.ready = false;
     vendorUI.top = 0;
     try{ storesUI.view = "home"; }catch(e){}   // Deeksha, Dec 23: the Master Item List link always opens the category boxes
     try{ localStorage.setItem("flipon-module", key); }catch(e){}
@@ -9331,7 +9367,7 @@
     ],
     stores: [
       { key:"items", label:"Master Item List", ready:true },
-      { key:"stock", label:"Current Inventory / Stock", file:"Current Stock.xlsx",
+      { key:"stock", label:"Current Inventory / Stock", ready:true, file:"Current Stock.xlsx",
         about:"Stock on hand for every item, worked out from inward and outward entries: on hand, reserved for production, available, and items below their minimum level. Stage-wise stock (from the inventory demo) fits here too.",
         cols:["Item Number","Description","Item Category","Item Sub-category","UOM","Location / Stage","On Hand","Reserved","Available","Min Level","Last Movement"] },
       { key:"moves", label:"Inward / Outward", file:"Stock Movements.xlsx",
@@ -9373,7 +9409,7 @@
     return list.find(x => x.key === subUI[mod]) || list[0];
   }
   function setSub(mod, key){
-    subUI[mod] = key;
+    subUI[mod] = key; if(key === "stock") stk.ready = false;
     try{ storesUI.view = "home"; }catch(e){}
     try{ localStorage.setItem("flipon-sub", JSON.stringify(subUI)); }catch(e){}
     libraryContent.scrollTop = 0;
@@ -11068,7 +11104,7 @@
       await fsWriteFile(imState.logHandle, new TextEncoder().encode(imLogText())); }));
     bkLogChain = p.catch(() => {}); return p;
   }
-  function bkCount(){ ["s-log", "v-log"].forEach(id => { const b = document.getElementById(id); if(b) b.textContent = `Change log (${imState.log.length})`; }); }
+  function bkCount(){ ["s-log", "v-log", "st-log"].forEach(id => { const b = document.getElementById(id); if(b) b.textContent = `Change log (${imState.log.length})`; }); }
   // One change (it can touch many files). Goes into the log with its first save.
   function bkStart(msg){ return { time:new Date().toLocaleString(), msg, files:[], result:"", err:false, done:false }; }
   function bkFinish(op, result, err){
@@ -11215,6 +11251,7 @@
       const used = new Set(); (imState.files || []).forEach(rec => (rec.items || []).forEach(it => { if(!it.snapshot && imMatcher(e.itemNumber, e.description).item(it.id, it.desc)) used.add(rec.product); }));
       if(used.size) e.products = used;
       m.set(itemLibKey(e), e);
+      const stMsg = await stMoveItem(op, itemLibKey(before), e, false, before.uom);
       await writeItemMaster(m, op);
       itemLib.map = m;
       const newKey = itemLibKey(e);
@@ -11225,7 +11262,7 @@
         imToastCard(`${label}: ${errors.length} BOM file${errors.length > 1 ? "s" : ""} couldn't be saved`, detail, errors[0], true);
       } else {
         imState.status.set(newKey, { state:"saved", f });
-        imToastCard(`${label}${renaming ? ` → ${v}` : ""}: ${IM_LABEL[f]} saved`, detail, `${ITEM_MASTER_FILE}: 1 row updated`);
+        imToastCard(`${label}${renaming ? ` → ${v}` : ""}: ${IM_LABEL[f]} saved`, detail, `${ITEM_MASTER_FILE}: 1 row updated${stMsg ? `. ${stMsg}` : ""}`);
       }
       if(key !== newKey){ const tr = document.querySelector(`#s-body tr[data-k="${CSS.escape(key)}"]`); if(tr) tr.dataset.k = newKey; }
       imPaintRow(newKey);
@@ -11271,13 +11308,14 @@
       const used = new Set(t.products || []); (before.products || []).forEach(p => used.add(p));
       (imState.files || []).forEach(rec => (rec.items || []).forEach(it => { if(!it.snapshot && imMatcher(t.itemNumber, t.description).item(it.id, it.desc)) used.add(rec.product); }));
       t.products = used;
+      const stMsg = await stMoveItem(op, itemLibKey(before), t, true, before.uom);
       await writeItemMaster(m, op);
       itemLib.map = m;
       imState.status.delete(key);
       bkFinish(op, imResult(detail, null, `${label} removed from ${ITEM_MASTER_FILE}`));
       const tr = document.querySelector(`#s-body tr[data-k="${CSS.escape(key)}"]`); if(tr) tr.remove();
       imState.status.set(tKey, { state:"saved", f:"itemNumber" }); imPaintRow(tKey);
-      imToastCard(`Merged ${label} into ${tgt.itemNumber}`, detail, `${ITEM_MASTER_FILE}: ${label} removed, ${tgt.itemNumber} kept`);
+      imToastCard(`Merged ${label} into ${tgt.itemNumber}`, detail, `${ITEM_MASTER_FILE}: ${label} removed, ${tgt.itemNumber} kept${stMsg ? `. ${stMsg}` : ""}`);
       const cnt = document.getElementById("s-count"); if(cnt) cnt.textContent = cnt.textContent.replace(/^(\d+) of (\d+)/, (a, n1, n2) => `${Number(n1) - 1} of ${itemLib.map.size}`);
       updateItemSuggest(); renderItemLibStatus();
     }catch(err){
@@ -11294,7 +11332,7 @@
     ov.className = "ap-overlay";
     const list = imState.log.slice().reverse();
     ov.innerHTML = `<div class="ap-modal" role="dialog" style="width:min(760px,100%);"><h3>Change log</h3>
-      <div class="ap-sub">Every item list, vendor and production process change since you opened the app. A copy of each file is made, and this log is written, before every save. They are in "${esc(IM_BACKUP_FOLDER)}${imState.stamp ? " / " + esc(imState.stamp) : ""}" in the Stores and Inventory folder; copies of routing sheets are in the product's own "_Process Backups" folder.</div>
+      <div class="ap-sub">Every item list, stock, vendor and production process change since you opened the app. A copy of each file is made, and this log is written, before every save. They are in "${esc(IM_BACKUP_FOLDER)}${imState.stamp ? " / " + esc(imState.stamp) : ""}" in the Stores and Inventory folder; copies of routing sheets are in the product's own "_Process Backups" folder.</div>
       <div class="im-log">${list.length ? list.map(l => `<div class="im-log-line${l.err ? " err" : ""}"><span>${esc(l.time)}</span>${esc(l.msg)}${l.result ? `<div>${esc(l.result)}</div>` : ""}${l.files.length ? `<details${l.err ? " open" : ""}><summary>${l.files.length} save${l.files.length === 1 ? "" : "s"}</summary>${l.files.map(f => `<div class="im-log-f">${esc(f.at)} ${esc(bkFileText(f))}</div>`).join("")}</details>` : ""}</div>`).join("") : `<div class="hint">No changes yet.</div>`}</div>
       <div class="ap-actions"><button class="btn btn-accent" data-close>Close</button></div></div>`;
     document.body.appendChild(ov);
@@ -11675,7 +11713,547 @@
 
   /* Deeksha, Dec 21: Master Item List = full-height table with every Item Master column (horizontal scroll), one row of filters,
      every cell editable (saved into the BOMs that use the item, then Item Master.xlsx), columns can be collapsed / expanded. */
+  /* =========================================================
+     STORES: Current Inventory / Stock (Deeksha, Dec 31)
+     Three parts: Dashboard | Manage Stock | Master Stock List. Kept in Stores and Inventory / Current Stock.xlsx.
+     Available = on hand - blocked for production. Low = available below the minimum level.
+  ========================================================= */
+  // Deeksha, Dec 31: no blocking until Production Planning is built. true brings back the button, boxes, columns and sheet.
+  const ST_BLOCK = false;
+  const ST_BYPROD = false; // Deeksha, Dec 31: "remove the by product view"
+  const ST_DASH = false;   // Deeksha, Dec 31: "scratch the dashboard for now"
+  const STOCK_FILE = "Current Stock.xlsx";
+  const stk = { ready:false, loading:null, error:"", map:new Map(), batches:[], hist:[], tab:ST_DASH ? "dash" : "manage", draft:new Map(), open:new Map(), openAll:null, chain:Promise.resolve(),
+    f:{ mode:ST_BYPROD ? "product" : "item", view:"tree", pcat:"", psub:"", pn:"", cat:"", sub:"", id:"", ipc:"", ips:"", st:"" }, m:{ q:"", cat:"", sub:"", st:"", sku:"Y" } };
+  const stockHandle = (create) => moduleFileHandle("stores", STOCK_FILE, create);
+  const stRound = (n) => Math.round(n * 10000) / 10000;
+  const stNum = (v) => v == null || v === "" ? null : isFinite(Number(v)) ? stRound(Number(v)) : null;
+  const stFmt = (n) => n == null ? "\u2013" : stRound(n).toLocaleString("en-GB", { maximumFractionDigits:4 });
+  const stKey = (v) => catText(v).toLowerCase();
+  const stNow = () => { const d = new Date(), p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const stDay = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)(.*)$/.exec(String(s || "")); return m ? `${Number(m[3])} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m[2] - 1]} ${m[1]}${m[4]}` : String(s || ""); };
+  // typed numbers: plain, 0 or more; "1,250" is fine; anything else is refused, never guessed
+  const stTyped = (s) => { s = String(s).trim(); if(!s) return { v:null }; const t = s.replace(/,(?=\d{3}(\D|$))/g, ""); return /^\d+(\.\d+)?$/.test(t) ? { v:stRound(Number(t)) } : { bad:true }; };
+
+  function stParse(buf){
+    const wb = XLSX.read(new Uint8Array(buf), { type:"array" });
+    const rows = (n) => wb.Sheets[n] ? XLSX.utils.sheet_to_json(wb.Sheets[n], { defval:"", raw:true }) : [];
+    const str = (v) => String(v == null ? "" : v).trim();
+    const map = new Map(), batches = [], byNo = new Map();
+    rows("Stock").forEach(r => { const k = imKeyOf(r["Item Number"], r["Item Description"]); if(!k) return;
+      map.set(k, { id:str(r["Item Number"]), desc:str(r["Item Description"]), uom:str(r["UOM"]), onHand:stNum(r["On Hand"]) || 0, min:stNum(r["Min Level"]), loc:str(r["Location"]), upd:str(r["Last Updated"]), note:str(r["Notes"]) }); });
+    rows("Blocked for Production").forEach(r => { const no = str(r["Batch No"]); if(!no) return;
+      let b = byNo.get(no); if(!b){ b = { no, pn:str(r["Product"]), qty:stNum(r["Qty to Make"]) || 0, by:str(r["Needed By"]), ref:str(r["Reference"]), status:str(r["Status"]) || "Blocked", created:str(r["Created"]), closed:str(r["Closed"]), items:[] }; byNo.set(no, b); batches.push(b); }
+      const k = imKeyOf(r["Item Number"], r["Item Description"]); if(k) b.items.push({ k, id:str(r["Item Number"]), desc:str(r["Item Description"]), uom:str(r["UOM"]), qty:stNum(r["Qty Blocked"]) || 0 }); });
+    const hist = rows("Stock History").map(r => ({ t:str(r["Date"]), id:str(r["Item Number"]), desc:str(r["Item Description"]), act:str(r["Change"]), a:stNum(r["Before"]), b:stNum(r["After"]), note:str(r["Note"]) }));
+    return { map, batches, hist };
+  }
+  // "No file yet" only when it really isn't there. A folder that can't be read right now must never look like an empty stock file: the next save would overwrite every count.
+  async function stRead(){
+    let h = await stockHandle(false);
+    if(!h){ const dir = (appLayout === "modules" && moduleDirs.stores) || rootDirHandle; if(!dir) throw new Error("the Stores folder can't be opened");
+      try{ h = await dir.getFileHandle(STOCK_FILE); }catch(e){ if(e.name !== "NotFoundError") throw e; }
+      if(!h && stk.ready && stk.dir === rootDirHandle && stk.map.size) throw new Error(`${STOCK_FILE} is no longer in the Stores folder. Put it back, or press Refresh to start a new one`); }
+    return h ? stParse(await fsReadFile(h)) : { map:new Map(), batches:[], hist:[] };
+  }
+  function stEnsure(){
+    if(stk.ready && stk.dir === rootDirHandle) return Promise.resolve();
+    if(!stk.loading){ const dir = rootDirHandle; stk.loading = stRead().then(d => { if(stk.dir && stk.dir !== dir) stk.draft.clear(); Object.assign(stk, d, { ready:true, error:"", dir }); }).catch(e => { stk.error = e.message; }).finally(() => { stk.loading = null; }); }
+    return stk.loading;
+  }
+  const stBlocked = (d) => { const m = new Map(); d.batches.forEach(b => { if(b.status === "Blocked") b.items.forEach(x => m.set(x.k, stRound((m.get(x.k) || 0) + x.qty))); }); return m; };
+  async function stWrite(d, op){
+    const wb = new ExcelJS.Workbook(), bl = stBlocked(d);
+    const sheet = (name, cols) => { const ws = wb.addWorksheet(name, { views:[{ state:"frozen", ySplit:1 }] }); ws.columns = cols.map(([h, w]) => ({ header:h, width:w }));
+      ws.getRow(1).font = { bold:true, color:{ argb:"FFFFFFFF" } }; ws.getRow(1).eachCell(c => { c.fill = { type:"pattern", pattern:"solid", fgColor:{ argb:"FF0F2A44" } }; }); return ws; };
+    const s = sheet("Stock", [["Item Number",20],["Item Description",36],["UOM",9],["On Hand",11],...(ST_BLOCK ? [["Blocked",11],["Available",11]] : []),["Min Level",11],["Location",20],["Last Updated",18],["Notes",30]]);
+    [...d.map.entries()].sort(([, a], [, b]) => String(a.id || "~").localeCompare(String(b.id || "~"), undefined, { numeric:true })).forEach(([k, x]) => { const e = itemLib.map.get(k), q = bl.get(k) || 0;
+      s.addRow([x.id || null, (e && e.description) || x.desc || null, (e && e.uom) || x.uom || null, x.onHand, ...(ST_BLOCK ? [q, x.onHand == null ? null : stRound(x.onHand - q)] : []), x.min, x.loc || null, x.upd || null, x.note || null]); });
+    if(ST_BLOCK || d.batches.length){ const b = sheet("Blocked for Production", [["Batch No",10],["Product",20],["Qty to Make",12],["Needed By",12],["Reference",26],["Status",14],["Created",18],["Closed",18],["Item Number",20],["Item Description",36],["UOM",9],["Qty Blocked",12]]);
+    d.batches.forEach(x => (x.items.length ? x.items : [{}]).forEach(i => b.addRow([x.no, x.pn, x.qty, x.by || null, x.ref || null, x.status, x.created, x.closed || null, i.id || null, i.desc || null, i.uom || null, i.qty == null ? null : i.qty]))); }
+    const h = sheet("Stock History", [["Date",18],["Item Number",20],["Item Description",36],["Change",18],["Before",11],["After",11],["Note",44]]);
+    d.hist.forEach(x => h.addRow([x.t, x.id || null, x.desc || null, x.act, x.a, x.b, x.note || null]));
+    await bkSaveMaster(op, "", STOCK_FILE, stockHandle, await wb.xlsx.writeBuffer());
+  }
+  // Every change: read the file again, apply the change to what is in it now, back up + log, save. One at a time.
+  function stSave(msg, change){
+    const run = async () => {
+      const op = bkStart("Stock: " + msg);
+      try{
+        const d = await stRead(); change(d);
+        await stWrite(d, op); await bkFinish(op);
+        Object.assign(stk, d, { ready:true });
+      }catch(e){ if(op.files.length) await bkFinish(op, "", true); throw e; }
+    };
+    const p = stk.chain.then(run); stk.chain = p.catch(() => {}); return p;
+  }
+  /* An item got another Item Number (Master Item List or a process output), or was merged into another item: its stock goes along.
+     Part of the same log entry (op). Returns one sentence for the confirmation card, "" if the item has no stock record. */
+  function stMoveItem(op, oldK, e, merge, oldUom){
+    const newK = itemLibKey(e), to = e.itemNumber || e.description; if(!oldK || !newK || oldK === newK) return Promise.resolve("");
+    const run = async () => {
+      const d = await stRead(), s = d.map.get(oldK), dr = stk.draft.get(oldK); let msg = "";
+      const dropDraft = () => { if(!dr) return ""; stk.draft.delete(oldK); if(merge || stk.draft.has(newK)) return ` The unsaved count typed for ${(s && (s.id || s.desc)) || "the old number"} was dropped: check the stock of ${to}.`; stk.draft.set(newK, dr); return ""; };
+      if(s){
+        const from = s.id || s.desc, had = d.map.get(newK), t = had || { id:"", desc:"", uom:"", onHand:0, min:null, loc:"", upd:"", note:"" }, before = t.onHand, u1 = String(oldUom || s.uom || "").trim(), u2 = String(e.uom || t.uom || "").trim();
+        const differ = merge && s.onHand > 0 && u1 && u2 && u1.toLowerCase() !== u2.toLowerCase();   // 40 Kg can't be added to 40 Each
+        if(!differ) t.onHand = stRound(t.onHand + s.onHand);
+        if(t.min == null && !differ) t.min = s.min;
+        if(!t.loc) t.loc = s.loc; else if(s.loc && s.loc.toLowerCase() !== t.loc.toLowerCase()) t.loc += "; " + s.loc;
+        if(s.note) t.note = t.note ? t.note + "; " + s.note : s.note;
+        t.id = e.itemNumber || ""; t.desc = e.description || ""; t.uom = e.uom || s.uom; t.upd = stNow();
+        d.map.delete(oldK); d.map.set(newK, t);
+        if(merge){
+          d.hist.push({ t:t.upd, id:s.id, desc:s.desc, act:"Merged", a:s.onHand, b:0, note:`Merged into ${to}` });
+          d.hist.push({ t:t.upd, id:t.id, desc:t.desc, act:"Merged", a:before, b:t.onHand, note:differ ? `${from} merged in; its ${s.onHand} ${u1} not added, the unit differs` : `Stock of ${from} added` });
+          msg = differ ? `Stock: ${from} had ${stFmt(s.onHand)} ${u1}. That was not added to ${to}, which is counted in ${u2}. Please count ${to} again.` : `Stock: ${stFmt(s.onHand)} of ${from} added, ${to} now has ${stFmt(t.onHand)}.`;
+        } else {
+          d.hist.forEach(x => { if(imKeyOf(x.id, x.desc) === oldK){ x.id = t.id; x.desc = t.desc; } });
+          d.hist.push({ t:t.upd, id:t.id, desc:t.desc, act:"Item Number changed", a:t.onHand, b:t.onHand, note:`Was ${from}` });
+          msg = `Stock: ${stFmt(t.onHand)} on hand moved along.`;
+        }
+        d.batches.forEach(b => b.items.forEach(i => { if(i.k === oldK){ i.k = newK; i.id = t.id; i.desc = t.desc; } }));
+        await stWrite(d, op); if(stk.ready && stk.dir === rootDirHandle) Object.assign(stk, d);
+      }
+      return msg + dropDraft();
+    };
+    const p = stk.chain.then(run).catch(err => { throw new Error(`the stock couldn't be moved in ${STOCK_FILE} (is it open in Excel?): ${err.message}`); }); stk.chain = p.catch(() => {}); return p;
+  }
+  window.addEventListener("beforeunload", (e) => { if(stk.draft.size){ e.preventDefault(); e.returnValue = ""; } });   // typed counts that are not saved yet
+  function stRec(d, k){
+    let x = d.map.get(k); if(x) return x;
+    const e = itemLib.map.get(k) || {}; x = { id:e.itemNumber || "", desc:e.description || "", uom:e.uom || "", onHand:0, min:null, loc:"", upd:"", note:"" }; d.map.set(k, x); return x;
+  }
+  function stSetQty(d, k, v, act, note){ const x = stRec(d, k), a = x.onHand; x.onHand = v; x.upd = stNow(); d.hist.push({ t:x.upd, id:x.id, desc:x.desc, act, a, b:v, note }); }
+  const stSame = (d, k, seen) => { const x = d.map.get(k), now = x ? x.onHand : 0; if(now !== seen) throw new Error(`${(x && (x.id || x.desc)) || "This item"} was changed by someone else: on hand is now ${stFmt(now)}. Check it and try again.`); };
+
+  /* ---------- one line per item ---------- */
+  const ST_LABEL = { out:"Out of stock", short:"Short for production", low:"Low", ok:"OK" };
+  const stPill = (s) => `<span class="st-p ${s}">${ST_LABEL[s]}</span>`;
+  function stLines(all){
+    const bl = stBlocked(stk), out = [];
+    const line = (k, e, x) => { const on = x ? x.onHand : 0, b = bl.get(k) || 0, av = stRound(on - b),   // empty = 0 (Deeksha, Dec 31)
+        min = x ? x.min : null;
+      const st = on <= 0 ? "out" : av < 0 ? "short" : (min != null && av < min) ? "low" : "ok";
+      return { k, id:e ? e.itemNumber : x.id, desc:e ? e.description : x.desc, cat:catText(e && e.category), sub:catText(e && e.subcategory), uom:(e && e.uom) || (x && x.uom) || "", vendor:(e && e.vendor) || "", lead:e ? e.leadTime : "", mb:(e && e.makeBuy) || "", prods:e ? [...e.products] : [], on, b, av, min, loc:x ? x.loc : "", upd:x ? x.upd : "", tracked:!!x, st, gone:!e, sku:e ? skuVal(e.sku) : "Y" }; };
+    itemLib.map.forEach((e, k) => { const x = stk.map.get(k); if(all || skuVal(e.sku) === "Y" || x) out.push(line(k, e, x)); });
+    stk.map.forEach((x, k) => { if(!itemLib.map.has(k)) out.push(line(k, null, x)); });   // in the stock file but no longer in the Master Item List
+    return out.sort((a, b) => String(a.id || "~").localeCompare(String(b.id || "~"), undefined, { numeric:true }) || a.desc.localeCompare(b.desc));
+  }
+  const stFits = (l, st) => !st || (st === "short" ? l.av != null && l.av < 0 : st === "low" ? l.st === "low" || l.st === "short" : st === "blocked" ? l.b > 0 : st === "need" ? ["out","short","low"].includes(l.st) : l.st === st);
+  const ST_FILTERS = [["","All stock levels"],["need","Needs attention"],["out","Out of stock"],["low","Low in stock"],["short","Short for production"],["blocked","Blocked for production"],["ok","OK"]].filter(([k]) => ST_BLOCK || !["short","blocked"].includes(k));
+
+  /* ---------- what one unit of a product needs, from its BOM ----------
+     Goes down from the product; a stocked item is taken as it is, a non-stocked one is opened up to its parts.
+     all = also the parts inside stocked items (for the "Qty per product" column). */
+  // the rows of one BOM (a variant = its base with its changes) as { key, p: parent key, k: item, id, desc, uom, qty }
+  function stNodes(f){
+    const files = imState.files || [];
+    let nodes;   // { k, id, desc, uom, qty, p: parent node key or null }
+    if(f.kind === "variant"){
+      const base = files.find(r => r.kind === "bom" && normKey(r.product) === normKey(f.base)); const R = imVariantResolve(f, base);
+      const root = R.list.find(x => x.o && x.o.pi == null);
+      nodes = R.list.map(x => ({ key:x.o || x, p:x.po || (x.added && root ? root.o : null), k:x.k, id:x.added ? x.it.id : (x.rr && x.rr.id) || x.o.id, desc:x.added ? x.it.desc : (x.rr && x.rr.desc) || x.o.desc, uom:x.added ? x.it.uom : (x.rr && x.rr.uom) || x.o.uom, qty:x.added ? x.it.qty : (x.rr && x.rr.qty !== "" ? x.rr.qty : x.o.qty) }));
+    } else nodes = f.items.map((it, i) => it.snapshot ? null : ({ key:i, p:it.par, k:imKeyOf(it.id, it.desc), id:it.id, desc:it.desc, uom:it.uom, qty:it.qty })).filter(n => n && n.k);
+    const kids = new Map(); nodes.forEach(n => { if(n.p != null){ if(!kids.has(n.p)) kids.set(n.p, []); kids.get(n.p).push(n); } });
+    return { nodes, kids, byKey:new Map(nodes.map(n => [n.key, n])) };
+  }
+  function stNeed(pn, all, depth){
+    const need = new Map(), files = imState.files || [], f = files.find(r => normKey(r.product) === normKey(pn)); if(!f) return null;
+    const add = (k, q, w, id, desc, uom) => { const x = need.get(k); if(x){ x.q += q; x.w = ""; } else need.set(k, { q, w, id, desc, uom }); };
+    const { nodes, kids } = stNodes(f);
+    const down = (n, mult) => (kids.get(n.key) || []).forEach(c => {
+      const q = mult * qtyNum(c.qty === "" ? 1 : c.qty), e = itemLib.map.get(c.k), stocked = !e || skuVal(e.sku) === "Y";
+      if(stocked || all) add(c.k, q, mult === 1 ? String(c.qty) : "", c.id, c.desc.trim(), (e && e.uom) || c.uom);
+      if(stocked && !all) return;
+      if((kids.get(c.key) || []).length) down(c, q);
+      else if((depth || 0) < 6 && files.some(r => normKey(r.product) === normKey(c.id))){ const s = stNeed(c.id, all, (depth || 0) + 1); if(s) s.forEach((x, k) => add(k, q * x.q, "", x.id, x.desc, x.uom)); }
+    });
+    nodes.filter(n => n.p == null).forEach(r => down(r, 1));
+    return need;
+  }
+  const stProducts = () => [...new Set((imState.files || []).map(f => f.product))].sort((a, b) => a.localeCompare(b, undefined, { numeric:true }));
+
+  /* ---------- page ---------- */
+  function stPage(){ return currentModule === "stores" && currentSub("stores").key === "stock" && viewWorkspace.hidden; }
+  function stGo(tab, f){ if(f) Object.assign(stk.f, { pcat:"", psub:"", pn:"", cat:"", sub:"", id:"", ipc:"", ips:"", st:"" }, f); stk.tab = tab; libraryContent.scrollTop = 0; renderStockPage(); }
+  async function renderStockPage(){
+    const m = moduleByKey("stores"), ready = itemLib.ready && !itemLib.scanning;
+    if(!ready || !stk.ready || stk.dir !== rootDirHandle){
+      libraryContent.innerHTML = `<div class="mod-wrap">${heroHTML(m, "")}<div class="library-empty"><p>${stk.error ? `${esc(STOCK_FILE)} couldn't be read: ${esc(stk.error)}<br><br><button class="btn" id="st-retry">Try again</button>` : "Loading stock\u2026"}</p></div></div>`;
+      const r = document.getElementById("st-retry"); if(r) r.addEventListener("click", () => { stk.error = ""; renderStockPage(); });
+      if(!ready){ pollModule("stores", () => itemLib.ready && !itemLib.scanning); return; }
+      if(!stk.error) stEnsure().then(() => { if(stPage()) renderStockPage(); });
+      return;
+    }
+    // the BOMs and processes are read in the background; then the "used in" columns fill in. Never redraw over someone typing.
+    const late = () => { if(!stPage() || stk.tab === "list") return; const a = document.activeElement; if(document.querySelector(".ap-overlay") || (a && a.closest && a.closest("#st-body") && a.matches("input"))){ setTimeout(late, 1500); return; } if(stk.drawn !== stIndex()) stRefresh(); };
+    if(!imState.files) imEnsureScan().then(late).catch(() => {});
+    if(!semiState.ready) semiEnsure().then(late).catch(() => {});
+    stk.drawn = stIndex();
+    libraryContent.innerHTML = `<div class="mod-wrap stores-full">${heroHTML(m, `<button class="btn" id="st-log" title="Every save made since you opened the app">Change log (${imState.log.length})</button><button class="btn" id="st-export">Export stock to Excel</button>${ST_BLOCK ? `<button class="btn btn-accent" id="st-block">Block stock for production</button>` : ""}`)}
+      <div class="st-top"><span class="pv-mode" role="tablist">${[...(ST_DASH ? [["dash","Dashboard"]] : []),["manage","Manage Stock"],["list","Master Stock List"]].map(([k, l]) => `<button role="tab" data-st="${k}" class="${stk.tab === k ? "on" : ""}">${l}</button>`).join("")}</span></div>
+      <div id="st-body"></div></div>`;
+    libraryContent.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => stGo(b.dataset.st)));
+    if(ST_BLOCK) document.getElementById("st-block").addEventListener("click", () => stBlockDialog(stk.tab === "manage" && stk.f.mode === "product" ? stk.f.pn : ""));
+    document.getElementById("st-export").addEventListener("click", (e) => { if(!imDownloadBlocked()) exportMasterFile(e.currentTarget, stockHandle, STOCK_FILE); });
+    document.getElementById("st-log").addEventListener("click", () => imShowLog());
+    ({ dash:stDash, manage:stManage, list:stList })[stk.tab](document.getElementById("st-body"));
+  }
+  const stItemTd = (l, cat) => `<td><button class="st-link st-id" data-hist="${esc(l.k)}" title="Stock history">${esc(l.id || "(no number)")}</button><div class="st-sub">${esc(l.desc)}</div>${cat && l.cat ? `<div class="st-sub st-cat">${esc(l.cat)}${l.sub ? " \u203a " + esc(l.sub) : ""}</div>` : ""}${l.gone ? `<span class="st-p none">Not in Master Item List</span>` : ""}</td>`;
+  const stAv = (l) => l.av != null && l.av < 0 ? `<span class="st-neg">${stFmt(l.av)}</span>` : stFmt(l.av);
+  function stWire(el){
+    el.querySelectorAll("[data-hist]").forEach(b => b.addEventListener("click", () => stHistDialog(b.dataset.hist)));
+    el.querySelectorAll("[data-in]").forEach(b => b.addEventListener("click", () => stMoveDialog(b.dataset.in, 1)));
+    el.querySelectorAll("[data-out]").forEach(b => b.addEventListener("click", () => stMoveDialog(b.dataset.out, -1)));
+    el.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => stDelete(b.dataset.del)));
+    el.querySelectorAll("[data-batch]").forEach(b => b.addEventListener("click", () => stBatchDialog(b.dataset.batch)));
+  }
+
+  /* ---------- 1. Dashboard ---------- */
+  const BH = ST_BLOCK ? `<th class="n">Blocked</th><th class="n">Available</th>` : "";
+  function stDash(el){
+    const L = stLines(), cnt = (st) => L.filter(l => stFits(l, st)).length, open = stk.batches.filter(b => b.status === "Blocked");
+    const rank = { out:0, short:1, low:2 }, need = L.filter(l => stFits(l, "need")).sort((a, b) => rank[a.st] - rank[b.st] || (a.av - (a.min || 0)) - (b.av - (b.min || 0)));
+    const cats = new Map(); L.forEach(l => { const k = l.cat.toLowerCase(); if(!cats.has(k)) cats.set(k, { name:l.cat, n:0, out:0, low:0, b:0, none:0 }); const c = cats.get(k); c.n++; if(l.st === "out") c.out++; if(stFits(l, "low")) c.low++; if(l.b) c.b++; if(l.on == null) c.none++; });
+    const tile = (st, t, n, s) => `<button class="st-tile" data-tile="${st}"><span>${t}</span><b>${n}</b><small>${s}</small></button>`;
+    const z = (n) => n || `<span class="st-sub">0</span>`;
+    el.innerHTML = `<div class="st-tiles"${ST_BLOCK ? "" : ' style="grid-template-columns:repeat(4,minmax(0,1fr));"'}>
+        ${tile("out", "Out of stock", cnt("out"), "nothing on hand")}
+        ${tile("low", "Low in stock", cnt("low"), ST_BLOCK ? "available is below the minimum level" : "on hand is below the minimum level")}
+        ${!ST_BLOCK ? tile("ok", "OK", cnt("ok"), "at or above the minimum level") : tile("short", "Short for production", cnt("short"), "more is blocked than is on hand") + tile("blocked", "Blocked for production", cnt("blocked"), `items, in ${open.length} batch${open.length === 1 ? "" : "es"}`)}
+        </div>
+      <div class="st-grid"><div class="st-col">
+        <div class="st-card"><h3>What needs attention <small>${ST_BLOCK ? "out of stock, short or low" : "out of stock or low"}</small></h3><div class="st-scroll"><table class="st-t"><thead><tr><th>Item</th><th>Status</th><th class="n">On hand</th>${BH}<th class="n">Minimum</th><th class="n">To reach minimum</th><th>Vendor</th></tr></thead><tbody>
+          ${need.map(l => `<tr>${stItemTd(l)}<td>${stPill(l.st)}</td><td class="n">${stFmt(l.on)}</td>${ST_BLOCK ? `<td class="n">${z(l.b && stFmt(l.b))}</td><td class="n">${stAv(l)}</td>` : ""}<td class="n">${stFmt(l.min)}</td><td class="n"><b>${stFmt(Math.max(0, (l.min || 0) - l.av))}</b> ${esc(l.uom)}</td><td>${esc(l.vendor || (/make/i.test(l.mb) ? "Made in-house" : ""))}${l.lead ? `<div class="st-sub">${esc(l.lead)} days lead time</div>` : ""}</td></tr>`).join("") || `<tr><td colspan="8" class="empty">Nothing is low or out of stock.</td></tr>`}</tbody></table></div></div>
+        <div class="st-card"><h3>Stock by item category</h3><div class="st-scroll"><table class="st-t"><thead><tr><th>Item category</th><th class="n">Items</th><th class="n">Out</th><th class="n">Low</th>${ST_BLOCK ? `<th class="n">With blocked stock</th>` : ""}</tr></thead><tbody>
+          ${[...cats.values()].sort((a, b) => !a.name - !b.name || a.name.localeCompare(b.name)).map(c => `<tr><td><button class="st-link" data-cat="${esc(c.name || IM_NONE_KEY)}">${esc(c.name || IM_NONE_CAT)}</button></td><td class="n">${c.n}</td><td class="n">${z(c.out)}</td><td class="n">${z(c.low)}</td>${ST_BLOCK ? `<td class="n">${z(c.b)}</td>` : ""}</tr>`).join("")}</tbody></table></div></div>
+      </div><div class="st-col">
+        ${!ST_BLOCK ? "" : `<div class="st-card"><h3>Blocked for production</h3>${open.map(b => { const sh = b.items.filter(i => { const l = L.find(x => x.k === i.k); return !l || l.on == null || l.av < 0; }).length;
+          return `<div class="st-batch"><div class="r"><b class="st-id">${esc(b.pn)}</b><span>${stFmt(b.qty)} to make</span></div><div class="st-sub">${esc(b.no)}${b.by ? ` \u00b7 needed by ${esc(stDay(b.by))}` : ""}${b.ref ? ` \u00b7 ${esc(b.ref)}` : ""}</div>
+            <div style="margin-top:4px;">${b.items.length} items blocked ${sh ? `<span class="st-p short">${sh} short</span>` : `<span class="st-p ok">All in stock</span>`}</div><div class="acts"><button class="btn btn-sm" data-batch="${esc(b.no)}">Open batch</button></div></div>`; }).join("") || `<div class="st-batch st-sub">No stock is blocked. Use "Block stock for production" above.</div>`}</div>`}
+        <div class="st-card"><h3>Latest stock changes</h3><div class="st-scroll" style="max-height:340px;"><table class="st-t"><tbody>${stk.hist.slice(-12).reverse().map(h => `<tr><td><b class="st-id">${esc(h.id || h.desc)}</b><div class="st-sub">${esc(h.act)}${h.note ? ` \u00b7 ${esc(h.note)}` : ""}</div></td><td class="n">${stFmt(h.a)} to <b>${stFmt(h.b)}</b><div class="st-sub">${esc(stDay(h.t))}</div></td></tr>`).join("") || `<tr><td class="empty">No changes yet.</td></tr>`}</tbody></table></div></div>
+      </div></div>`;
+    el.querySelectorAll("[data-tile]").forEach(b => b.addEventListener("click", () => stGo("manage", { mode:"item", st:b.dataset.tile })));
+    el.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => stGo("manage", { mode:"item", cat:b.dataset.cat })));
+    stWire(el);
+  }
+
+  /* ---------- typing into rows (both parts): typed values are kept until Save changes, then saved together ---------- */
+  const ST_BAR = `<div class="st-save" data-bar hidden><b data-msg></b><span class="st-err" data-berr></span><button class="btn btn-ghost" data-undo style="margin-left:auto;">Discard</button><button class="btn btn-accent" data-save>Save changes</button></div>`;
+  const stOld = (l, c) => c === "on" ? l.on : c === "min" ? l.min : l.loc;
+  function stInp(l, c, mini){ const d = stk.draft.get(l.k), ch = d && c in d, o = stOld(l, c), lab = { on:"On hand", min:"Minimum level", loc:"Location" }[c];
+    return `<input class="input st-in${c === "loc" ? " loc" : ""}${mini ? " mini" : ""}${ch ? " chg" : ""}${ch && c !== "loc" && stTyped(d[c]).bad ? " bad" : ""}" data-k="${esc(l.k)}" data-c="${c}" value="${esc(ch ? d[c] : o == null ? "" : o)}" ${c === "loc" ? "" : 'inputmode="decimal"'} aria-label="${lab} of ${esc(l.id || l.desc)}" autocomplete="off">`; }
+  function stEditable(el, L, redraw){
+    const $ = (s) => el.querySelector(s), byK = new Map(L.map(l => [l.k, l])), err = (t) => { $("[data-berr]").textContent = t || ""; };
+    const bar = () => { $("[data-bar]").hidden = !stk.draft.size; $("[data-msg]").textContent = `${stk.draft.size} item${stk.draft.size === 1 ? "" : "s"} changed, not saved yet`; };
+    const box = $("[data-rows]");
+    box.addEventListener("input", (e) => { const t = e.target, k = t.dataset.k, c = t.dataset.c; if(!k || !c) return; const l = byK.get(k), old = stOld(l, c);
+      const p = c === "loc" ? { v:t.value.trim() } : stTyped(t.value); if(c === "on" && p.v === null) p.v = 0; const d = stk.draft.get(k) || { seen:l.on };
+      if(!p.bad && (p.v == null ? "" : p.v) === (old == null ? "" : old)) delete d[c]; else d[c] = t.value;
+      if("on" in d || "min" in d || "loc" in d) stk.draft.set(k, d); else stk.draft.delete(k);
+      box.querySelectorAll(`[data-c="${c}"]`).forEach(x => { if(x.dataset.k !== k) return; if(x !== t) x.value = t.value; x.classList.toggle("chg", c in d); x.classList.toggle("bad", !!p.bad); }); err(); bar(); });
+    box.addEventListener("focusout", (e) => { const t = e.target; if(t.dataset.c === "on" && !t.value.trim()){ t.value = "0"; t.dispatchEvent(new Event("input", { bubbles:true })); } });   // an emptied box is 0, and says so
+    box.addEventListener("keydown", (e) => { if(!["Enter","ArrowDown","ArrowUp"].includes(e.key) || !e.target.dataset.c) return; e.preventDefault();
+      const mini = e.target.classList.contains("mini"), col = [...box.querySelectorAll(`[data-c="${e.target.dataset.c}"]`)].filter(x => x.classList.contains("mini") === mini), n = col[col.indexOf(e.target) + (e.key === "ArrowUp" ? -1 : 1)]; if(n){ n.focus(); n.select(); } });
+    $("[data-undo]").addEventListener("click", () => { stk.draft.clear(); err(); bar(); redraw(); });
+    $("[data-save]").addEventListener("click", async () => {
+      const ch = [...stk.draft.entries()], name = (k) => { const e = itemLib.map.get(k) || stk.map.get(k) || {}; return e.itemNumber || e.id || e.description || e.desc || "item"; };
+      const bad = ch.filter(([, d]) => ("on" in d && stTyped(d.on).bad) || ("min" in d && stTyped(d.min).bad));
+      if(bad.length) return err(`Not saved. Type a plain number (0 or more) for: ${bad.map(([k]) => name(k)).join(", ")}`);
+      const b = $("[data-save]"), u = $("[data-undo]"); b.disabled = u.disabled = true; b.textContent = "Saving\u2026"; box.inert = true;
+      try{
+        await stSave(`${ch.length} item${ch.length === 1 ? "" : "s"} updated: ${ch.map(([k, d]) => `${name(k)}${"on" in d ? ` on hand ${stFmt(d.seen)} -> ${d.on.trim() || 0}` : ""}${"min" in d ? ` minimum -> ${d.min || "none"}` : ""}${"loc" in d ? ` location -> ${d.loc || "none"}` : ""}`).join("; ")}`, (d) => {
+          ch.forEach(([k, x]) => { if("on" in x) stSame(d, k, x.seen); });
+          ch.forEach(([k, x]) => { if("on" in x) stSetQty(d, k, stTyped(x.on).v || 0, "Stock count", "Typed in the list"); const r = stRec(d, k); if("min" in x) r.min = stTyped(x.min).v; if("loc" in x) r.loc = x.loc.trim(); r.upd = stNow(); }); });
+        stk.draft.clear(); showToast(`Saved ${ch.length} item${ch.length === 1 ? "" : "s"} to ${STOCK_FILE}`, "success"); if(stPage()) stRefresh();
+      }catch(e){ b.disabled = u.disabled = false; b.textContent = "Save changes"; box.inert = false; err(`Not saved. ${e.message}`); }
+    });
+    bar();
+  }
+  function stRefresh(){ const w = libraryContent.querySelector(".st-wrap"), t = w ? w.scrollTop : 0; renderStockPage(); const n = libraryContent.querySelector(".st-wrap"); if(n) n.scrollTop = t; }
+
+  /* ---------- where each item is used (Deeksha, Dec 31): parent items, stocked or not, and the products, from every BOM ----------
+     A part made in another product's BOM (e.g. a loose button) also counts for the products that use that button. */
+  function stIndex(){
+    const files = imState.files; if(!files) return null;
+    if(stk.ix && stk.ix.files === files && stk.ix.at === imState.at && stk.ix.semi === semiState.map) return stk.ix;
+    const byPn = new Map(), uses = new Map(), made = new Map(), shape = new Map(), names = new Map(); files.forEach(f => { if(!byPn.has(normKey(f.product))) byPn.set(normKey(f.product), f); });
+    const down = new Map(), dn = (pk, k, q) => { if(!pk || !k || pk === k) return; let m = down.get(pk); if(!m) down.set(pk, m = new Map()); if(!m.has(k)) m.set(k, new Set()); if(q !== "" && q != null) m.get(k).add(String(q)); };
+    const note = (k, pn, pk, pid, pdesc) => { if(!k || !pk || k === pk) return; let m = uses.get(k); if(!m) uses.set(k, m = new Map()); let u = m.get(pk); if(!u) m.set(pk, u = { pk, id:pid, desc:String(pdesc || "").trim(), pns:new Set() }); u.pns.add(pn);
+      const p = normKey(pn); if(!made.has(p)) made.set(p, new Set()); made.get(p).add(k); };
+    const walk = (pn, f, seen) => { if(!shape.has(f)) shape.set(f, stNodes(f)); const { nodes, kids, byKey } = shape.get(f);
+      nodes.forEach(n => { if(n.p == null) return; const p = byKey.get(n.p); if(!p) return; note(n.k, pn, p.k, p.id, p.desc); dn(p.k, n.k, n.qty); if(!names.has(n.k)) names.set(n.k, { id:n.id, desc:String(n.desc || "").trim(), uom:n.uom });
+        const own = !kids.has(n.key) && n.id ? byPn.get(normKey(n.id)) : null; if(own && !seen.has(own)){ if(!shape.has(own)) shape.set(own, stNodes(own)); const os = shape.get(own), rt = os.nodes.find(x => x.p == null); if(rt) (os.kids.get(rt.key) || []).forEach(c => dn(n.k, c.k, c.qty)); walk(pn, own, new Set(seen).add(own)); } }); };
+    byPn.forEach(f => walk(f.product, f, new Set([f])));
+    semiState.map.forEach(s => { if(s.stocked && !s.bomPns.size) s.makers.forEach(m => { if(m.next){ const p = semiLabel(m.next); note(s.k, m.pn, m.next, p.id, p.name || p.desc); dn(m.next, s.k, ""); } else { const q = normKey(m.pn); if(!made.has(q)) made.set(q, new Set()); made.get(q).add(s.k); } }); });
+    return (stk.ix = { files, at:imState.at, semi:semiState.map, uses, made, byPn, down, names, shape });
+  }
+  const ST_USES = 3;
+  function stUsesTd(k, hit){
+    const ix = stIndex(); if(!ix) return `<td class="st-sub">Reading the BOMs\u2026</td>`;
+    const us = [...(ix.uses.get(k) || new Map()).values()].map(u => { const pns = [...u.pns].sort((a, b) => (hit ? hit.has(normKey(b)) - hit.has(normKey(a)) : 0) || a.localeCompare(b, undefined, { numeric:true })); return { ...u, pns, h:hit ? pns.filter(p => hit.has(normKey(p))).length : 0 }; })
+      .sort((a, b) => b.h - a.h || String(a.id || a.desc).localeCompare(String(b.id || b.desc), undefined, { numeric:true }));
+    if(!us.length) return `<td class="st-sub">Not used in another item</td>`;
+    const pn = (p) => `<span class="st-pn${hit && hit.has(normKey(p)) ? " hit" : ""}">${esc(p)}</span>`;
+    const more = us.length > ST_USES || us.some(u => u.pns.length > ST_USES);
+    return `<td class="st-uses">${us.map((u, i) => { const e = itemLib.map.get(u.pk), st = !e || skuVal(e.sku) === "Y", d = e ? e.description : u.desc;
+      return `<div class="st-u${i >= ST_USES ? " x" : ""}"><div><b class="st-id">${esc(u.id || d)}</b> <span class="st-p ${st ? "ok" : "none"}">${st ? "Stocked" : "Not stocked"}</span>${u.id && d ? `<div class="st-sub">${esc(d)}</div>` : ""}</div><div>${u.pns.map((p, j) => j < ST_USES ? pn(p) : `<span class="x">${pn(p)}</span>`).join(" ")}${u.pns.length > ST_USES ? `<span class="st-sub m">+${u.pns.length - ST_USES} more</span>` : ""}</div></div>`; }).join("")}
+      ${more ? `<button class="st-link" data-more>Show all${us.length > ST_USES ? ` ${us.length} parent items` : " products"}</button>` : ""}</td>`;
+  }
+
+  /* ---------- tree view: product, then everything it is made from, BOM parts and stocked process items together ----------
+     Each part has what it is made from directly below it. A part with its own BOM (a loose button) opens into that BOM. */
+  function stTree(pn, ix){
+    const f0 = ix.byPn.get(normKey(pn)); if(!f0) return null;
+    const shape = (f) => { if(!ix.shape.has(f)) ix.shape.set(f, stNodes(f)); return ix.shape.get(f); };
+    const semis = (k, pns, seen) => [...semiState.map.values()].filter(s => s.stocked && !s.bomPns.size && !seen.has(s.k) && s.makers.some(m => m.next === k && pns.has(normKey(m.pn))))
+      .map(s => ({ k:s.k, id:s.code, desc:s.name, uom:"", qty:"", kind:"proc", kids:semis(s.k, pns, new Set(seen).add(s.k)) }));
+    const build = (n, f, pns, files) => { const sh = shape(f); let kids = (sh.kids.get(n.key) || []).map(c => build(c, f, pns, files)), ps = pns;
+      const own = !kids.length && n.p != null && n.id ? ix.byPn.get(normKey(n.id)) : null;
+      if(own && !files.has(own)){ const os = shape(own), r = os.nodes.find(x => x.p == null), nf = new Set(files).add(own); ps = new Set(pns).add(normKey(own.product)); if(r) kids = (os.kids.get(r.key) || []).map(c => build(c, own, ps, nf)); }
+      kids = semis(n.k, ps, new Set([n.k])).concat(kids);
+      return { k:n.k, id:n.id, desc:String(n.desc || "").trim(), uom:n.uom, qty:n.p == null ? "" : String(n.qty), kind:n.p == null ? "fin" : kids.length ? "par" : "kid", kids }; };
+    const pn0 = new Set([normKey(f0.product)]), r = shape(f0).nodes.find(x => x.p == null); if(!r) return null;
+    const t = build(r, f0, pn0, new Set([f0]));
+    semiState.map.forEach(s => { if(s.stocked && !s.bomPns.size && s.makers.some(m => !m.next && pn0.has(normKey(m.pn)))) t.kids.unshift({ k:s.k, id:s.code, desc:s.name, uom:"", qty:"", kind:"proc", kids:[] }); });
+    return t;
+  }
+  const ST_KIND = { fin:"Finished product", par:"Parent", kid:"Child", proc:"From process", both:"Parent & child", none:"No stocked links" };
+  const ST_ALL_MAX = 100;   // Open all works up to this many rows, so the page stays quick
+  function stIsOpen(path, dflt, all){ if(stk.open.has(path)) return stk.open.get(path); return all && stk.openAll != null ? stk.openAll : dflt; }
+  // one line of either tree. A stocked item has its stock boxes; the same item in two places is one stock count.
+  function stRow(t, o){
+    const l = o.byK.get(t.k), e = itemLib.map.get(t.k), d = o.d;
+    return `<tr class="st-tr${d ? "" : o.byItem && !o.open ? " root shut" : " root"}${l ? "" : " ns"}"><td><div class="st-tn" style="padding-left:${d * 24}px;">${o.has ? `<button class="st-tw" data-tw="${esc(o.path)}" data-open="${o.open ? 1 : ""}" aria-expanded="${o.open}" aria-label="${o.open ? "Close" : "Open"} ${esc(t.id || t.desc)}">${o.open ? "\u25be" : "\u25b8"}</button>` : `<span class="st-tw"></span>`}<div>${l ? `<button class="st-link st-id" data-hist="${esc(t.k)}" title="Stock history">${esc(t.id || "(no number)")}</button>` : `<span class="st-id">${esc(t.id || t.desc)}</span>`}<div class="st-sub">${esc(e ? e.description : t.desc)}</div>${o.sum || ""}${l && o.same && o.same.length ? `<div class="st-same" title="${esc(o.same.join(", "))}">Same stock, also under ${esc(o.same.slice(0, 2).join(", "))}${o.same.length > 2 ? ` +${o.same.length - 2} more` : ""}</div>` : ""}</div></div></td>
+      <td><span class="st-k ${t.kind}">${esc(ST_KIND[t.kind])}</span></td>${o.prods || `<td><span class="st-p ${l ? "ok" : "none"}">${l ? "Stocked" : "Not stocked"}</span></td>`}<td class="n">${esc(o.qty)}</td><td>${esc((e && e.uom) || t.uom)}</td>
+      ${l ? `<td class="n">${stInp(l, "on")}</td>${ST_BLOCK ? `<td class="n">${stFmt(l.b)}</td><td class="n">${stAv(l)}</td>` : ""}<td class="n">${stInp(l, "min")}</td><td>${stInp(l, "loc")}</td><td>${stPill(l.st)}</td><td class="st-act">${stActs(l)}</td>` : `<td colspan="${ST_BLOCK ? 7 : 5}"></td>`}</tr>`;
+  }
+  /* By item (Deeksha, Dec 31): based on STOCKED items, not on finished products. Each item opens to its stocked parents and
+     stocked children, all with their stock. A non-stocked item in between is passed over and named in a "via" note. */
+  function stNearest(k, dir, ix, byK){
+    const out = new Map(), nm = (x) => { const e = itemLib.map.get(x), n = ix.names.get(x); return (e && (e.itemNumber || e.description)) || (n && (n.id || n.desc)) || ""; };
+    const next = (x) => dir === "up" ? [...(ix.uses.get(x) || new Map()).keys()].map(p => [p, (ix.down.get(p) || new Map()).get(x)]) : [...(ix.down.get(x) || new Map())];
+    const walk = (x, mult, w, via, seen) => next(x).forEach(([y, qs]) => { if(seen.has(y)) return;
+      const list = qs && qs.size ? [...qs] : [""];
+      list.forEach(q => { const m = q === "" ? null : mult == null ? null : mult * qtyNum(q), t = q === "" ? "" : mult === 1 ? q : m == null ? "" : qtyNum(q) === 1 && w ? w : stFmt(m);
+        if(byK.has(y)){ let o = out.get(y); if(!o) out.set(y, o = { k:y, q:new Set(), via:new Set() }); if(t) o.q.add(t); if(via.length) o.via.add(via.join(" \u203a ")); }
+        else walk(y, m, t, via.concat(nm(y)), new Set(seen).add(y)); }); });
+    walk(k, 1, "", [], new Set([k]));
+    const id = (x) => { const l = byK.get(x.k); return l.id || l.desc; };
+    return [...out.values()].sort((a, b) => id(a).localeCompare(id(b), undefined, { numeric:true }));
+  }
+  function stItemRows(list, ix, byK, hit){
+    // the products an item is used in, directly or through another item; those of the chosen product category first
+    const prodTd = (k) => { const all = [...new Set([...(ix.uses.get(k) || new Map()).values()].flatMap(u => [...u.pns]))].sort((a, b) => (hit ? hit.has(normKey(b)) - hit.has(normKey(a)) : 0) || a.localeCompare(b, undefined, { numeric:true }));
+      return `<td class="st-uses st-prods">${all.length ? all.map((p, i) => `<span class="st-pn${hit && hit.has(normKey(p)) ? " hit" : ""}${i >= 4 ? " x" : ""}">${esc(p)}</span>`).join("") + (all.length > 4 ? `<button class="st-link" data-more>+${all.length - 4} more</button>` : "") : `<span class="st-sub">\u2013</span>`}</td>`; };
+    const out = [], few = list.length <= 3, all = list.length <= ST_ALL_MAX, MAX = 10, isProc = (k) => { const s = semiState.map.get(k); return !!(s && s.stocked && !s.bomPns.size); };
+    const wide = (h) => out.push(`<tr class="st-gh"><td colspan="${ST_BLOCK ? 12 : 10}">${h}</td></tr>`);
+    const group = (title, path, arr, kind, me) => { if(!arr.length) return; wide(`<b>${title}</b>`);
+      const open = arr.length <= MAX || stk.open.get(path);
+      (open ? arr : arr.slice(0, MAX)).forEach(x => { const l = byK.get(x.k), q = [...x.q].join(" or ");
+        out.push(stRow({ k:x.k, id:l.id, desc:l.desc, uom:l.uom, kind:kind === "kid" && isProc(x.k) ? "proc" : kind }, { d:1, byK, prods:prodTd(x.k), qty:q ? (kind === "par" ? `takes ${q}` : q) : "\u2013", sum:x.via.size ? `<div class="st-sub">via ${esc([...x.via].join(", "))} (not stocked)</div>` : "" })); });
+      if(arr.length > MAX) wide(`<button class="st-link" data-tw="${esc(path)}" data-open="${open ? 1 : ""}">${open ? "Show fewer" : `Show all ${arr.length}`}</button>`); };
+    list.forEach(l => { const path = "i|" + l.k, U = stNearest(l.k, "up", ix, byK), D = stNearest(l.k, "down", ix, byK), has = U.length + D.length > 0, open = has && stIsOpen(path, few, all), e = itemLib.map.get(l.k);
+      // closed line: the stock of its nearest parents and children can be typed right here (on hand only; each item is its own count)
+      const near = (t, a) => !a.length ? "" : `<div class="st-near"><span class="st-sub">${t}</span>${a.slice(0, 3).map(x => { const y = byK.get(x.k); return `<label title="${esc(y.desc)}${x.via.size ? esc(` (via ${[...x.via].join(", ")}, not stocked)`) : ""}"><span class="st-id">${esc(y.id || y.desc)}</span>${stInp(y, "on", true)}<span class="st-sub">${esc(y.uom)}</span>${y.st === "ok" ? "" : stPill(y.st)}</label>`; }).join("")}${a.length > 3 ? `<button class="st-link" data-tw="${esc(path)}" data-open="">Show all ${a.length}</button>` : ""}</div>`;
+      const sum = open ? "" : near("Stocked parents, on hand", U) + near("Stocked children, on hand", D);
+      const kind = isProc(l.k) ? "proc" : e && /finish/i.test(e.itemType || "") && !U.length ? "fin" : U.length && D.length ? "both" : D.length ? "par" : U.length ? "kid" : "none";
+      out.push(stRow({ k:l.k, id:l.id, desc:l.desc, uom:l.uom, kind }, { d:0, path, has, open, byK, qty:"", sum, byItem:true, prods:prodTd(l.k) }));
+      if(open){ group("Goes into: stocked parents", path + "^", U, "par"); group("Made from: stocked children", path + "_", D, "kid"); } });
+    return out.join("");
+  }
+  function stTreeRows(prods, ix, byK, st){
+    const out = [], many = prods.length > 3;
+    const fits = (t) => { const l = byK.get(t.k); return (l && stFits(l, st)) || t.kids.some(fits); };
+    const row = (t, path, d, par, pn) => {
+      const has = d === 0 || t.kids.length, open = has && stIsOpen(path, d > 0 || !many, d === 0 && prods.length <= ST_ALL_MAX);
+      const us = d ? [...(ix.uses.get(t.k) || new Map()).values()].filter(u => u.pk !== par).map(u => u.id || u.desc) : [];
+      out.push(stRow(t, { d, path, has, open, byK, qty:d ? t.qty || "\u2013" : "", same:us }));
+      if(open) t.kids.forEach((c, i) => { if(!st || fits(c)) row(c, path + "/" + i, d + 1, t.k, pn); });
+    };
+    prods.forEach(p => { const path = normKey(p), shut = !stIsOpen(path, !many, prods.length <= ST_ALL_MAX), f = ix.byPn.get(path);
+      let t; if(shut){ const r = stNodes1(ix, f); t = r && { k:r.k, id:r.id, desc:r.desc, uom:r.uom, qty:"", kind:"fin", kids:[] }; } else t = stTree(p, ix);
+      if(t) row(t, path, 0, "", p); });
+    return out.join("");
+  }
+  function stNodes1(ix, f){ if(!ix.shape.has(f)) ix.shape.set(f, stNodes(f)); return ix.shape.get(f).nodes.find(x => x.p == null); }
+  const stActs = (l) => `<button class="btn btn-sm" data-in="${esc(l.k)}">+ Add</button><button class="btn btn-sm" data-out="${esc(l.k)}">\u2212 Take out</button>${l.tracked ? `<button class="btn btn-sm btn-ghost" data-del="${esc(l.k)}">Delete</button>` : ""}`;
+
+  /* ---------- 2. Manage Stock ---------- */
+  const stUniq = (list) => { const m = new Map(); list.forEach(v => { const t = catText(v); if(t && !m.has(t.toLowerCase())) m.set(t.toLowerCase(), t); }); return [...m.values()].sort((a, b) => a.localeCompare(b, undefined, { numeric:true, sensitivity:"base" })); };
+  const stUniqN = (list) => { const m = new Map(); list.forEach(v => { const t = catText(v); if(t && !m.has(normKey(t))) m.set(normKey(t), t); }); return [...m.values()].sort((a, b) => a.localeCompare(b, undefined, { numeric:true, sensitivity:"base" })); };   // catalog spellings such as "Back Box" / "BackBox" are one
+  const stOpts = (label, vals, cur, none) => `<option value="">${label}</option>${vals.map(v => `<option value="${esc(v)}"${stKey(v) === stKey(cur) ? " selected" : ""}>${esc(v)}</option>`).join("")}${none ? `<option value="${IM_NONE_KEY}"${cur === IM_NONE_KEY ? " selected" : ""}>${esc(none)}</option>` : ""}`;
+  const stCatOk = (l, cat, sub) => (!cat || (cat === IM_NONE_KEY ? !l.cat : stKey(l.cat) === stKey(cat))) && (!sub || (sub === IM_NONE_KEY ? !l.sub : stKey(l.sub) === stKey(sub)));
+  // Product category here = the catalog's Product Family (Brackets, Exit Switches ...), as on the Product Catalog page
+  function stManage(el){
+    const f = stk.f, L = stLines(), rows = (catalogState && catalogState.rows) || [], byP = ST_BYPROD && f.mode === "product";
+    const inCat = rows.filter(r => !f.pcat || normKey(r.family) === normKey(f.pcat)), inSub = inCat.filter(r => !f.psub || normKey(r.subcat) === normKey(f.psub));
+    const lc = L.filter(l => stCatOk(l, f.cat, "")), ls = lc.filter(l => stCatOk(l, "", f.sub));
+    el.innerHTML = `<div class="st-f">${ST_BYPROD ? `<span class="pv-mode"><button data-mode="product" class="${byP ? "on" : ""}">By product</button><button data-mode="item" class="${byP ? "" : "on"}">By item</button></span>` : ""}<span class="pv-mode" title="Tree: open a line to see the chain. List: every item once, with where it is used."><button data-view="tree" class="${f.view === "tree" ? "on" : ""}">Tree</button><button data-view="list" class="${f.view === "tree" ? "" : "on"}">List</button></span>${f.view === "tree" ? `<button class="btn btn-sm" id="st-all"></button>` : ""}
+        ${byP ? `<select class="input" id="st-a" aria-label="Product category">${stOpts("All product categories", stUniqN(rows.map(r => r.family)), f.pcat)}</select><select class="input" id="st-b" aria-label="Product sub-category">${stOpts("All product sub-categories", stUniqN(inCat.map(r => r.subcat)), f.psub)}</select>
+          <input class="input" id="st-c" type="search" list="st-dl" placeholder="Product: type or pick" value="${esc(f.pn)}" autocomplete="off"><datalist id="st-dl">${stUniq(inSub.map(r => r.partNumber)).map(v => `<option value="${esc(v)}">`).join("")}</datalist>`
+        : `<select class="input" id="st-a" aria-label="Item category">${stOpts("All item categories", stUniq(L.map(l => l.cat)), f.cat, L.some(l => !l.cat) ? IM_NONE_CAT : "")}</select><select class="input" id="st-b" aria-label="Item sub-category">${stOpts("All item sub-categories", stUniq(lc.map(l => l.sub)), f.sub, lc.some(l => !l.sub) ? IM_NONE_SUB : "")}</select>
+          <input class="input" id="st-c" type="search" list="st-dl" placeholder="Item ID or description" value="${esc(f.id)}" autocomplete="off"><datalist id="st-dl">${ls.filter(l => l.id).map(l => `<option value="${esc(l.id)}">${esc(l.desc)}</option>`).join("")}</datalist>`}
+        <select class="input${f.st ? " flt-on" : ""}" id="st-s" aria-label="Stock level">${ST_FILTERS.map(([k, l]) => `<option value="${k}"${f.st === k ? " selected" : ""}>${l}</option>`).join("")}</select>
+        <button class="btn btn-ghost btn-sm" id="st-clear">Clear filters</button><span class="hint grow" id="st-count"></span></div>${byP ? "" : `<div class="st-f"><span class="pv-lbl">Used in products:</span><select class="input${f.ipc ? " flt-on" : ""}" id="st-pc" aria-label="Product category">${stOpts("All product categories", stUniqN(rows.map(r => r.family)), f.ipc)}</select><select class="input${f.ips ? " flt-on" : ""}" id="st-ps" aria-label="Product sub-category">${stOpts("All product sub-categories", stUniqN(rows.filter(r => !f.ipc || normKey(r.family) === normKey(f.ipc)).map(r => r.subcat)), f.ips)}</select><input class="input${f.pn ? " flt-on" : ""}" id="st-pn" type="search" list="st-pl" aria-label="Product" placeholder="Product: type or pick" value="${esc(f.pn)}" autocomplete="off"><datalist id="st-pl">${stUniq(rows.filter(r => (!f.ipc || normKey(r.family) === normKey(f.ipc)) && (!f.ips || normKey(r.subcat) === normKey(f.ips))).map(r => r.partNumber)).map(v => `<option value="${esc(v)}">`).join("")}</datalist><span class="hint">Shows only the items used to build these products</span></div>`}${ST_BAR}<div id="st-out" data-rows></div>`;
+    const $ = (i) => el.querySelector("#" + i); let late = 0;
+    el.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { f.mode = b.dataset.mode; stManage(el); }));
+    el.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => { f.view = b.dataset.view; stManage(el); }));
+    if($("st-all")) $("st-all").addEventListener("click", () => { stk.openAll = !$("st-all").dataset.open; stk.open.clear(); draw(); });
+    $("st-a").addEventListener("change", (e) => { if(byP) Object.assign(f, { pcat:e.target.value, psub:"", pn:"" }); else Object.assign(f, { cat:e.target.value, sub:"", id:"" }); stManage(el); });
+    $("st-b").addEventListener("change", (e) => { if(byP) Object.assign(f, { psub:e.target.value, pn:"" }); else Object.assign(f, { sub:e.target.value, id:"" }); stManage(el); });
+    if(!byP){ $("st-pc").addEventListener("change", (e) => { f.ipc = e.target.value; f.ips = ""; f.pn = ""; stManage(el); }); $("st-ps").addEventListener("change", (e) => { f.ips = e.target.value; f.pn = ""; stManage(el); });
+      $("st-pn").addEventListener("input", (e) => { f.pn = e.target.value; e.target.classList.toggle("flt-on", !!f.pn); clearTimeout(late); late = setTimeout(() => { if($("st-out")) draw(); }, 150); }); }
+    $("st-c").addEventListener("input", (e) => { f[byP ? "pn" : "id"] = e.target.value; clearTimeout(late); late = setTimeout(() => { if($("st-out")) draw(); }, 150); });
+    $("st-s").addEventListener("change", (e) => { f.st = e.target.value; e.target.classList.toggle("flt-on", !!f.st); draw(); });
+    $("st-clear").addEventListener("click", () => { Object.assign(f, { pcat:"", psub:"", pn:"", cat:"", sub:"", id:"", ipc:"", ips:"", st:"" }); stManage(el); });
+    const wireMore = () => $("st-out").querySelectorAll("[data-more]").forEach(b => b.addEventListener("click", () => { const on = b.closest("td").classList.toggle("open"); if(!b.dataset.t) b.dataset.t = b.textContent; b.textContent = on ? "Show less" : b.dataset.t; }));
+    const draw = () => {
+      const w0 = $("st-out").querySelector(".st-wrap"), top0 = w0 ? w0.scrollTop : 0;
+      let list = L, all = null, info = "", hit = null; const ix = stIndex(), tree = f.view === "tree";
+      const pc = byP ? f.pcat : f.ipc, ps = byP ? f.psub : f.ips, q = f.pn.trim(), pool = byP ? inSub : rows.filter(r => (!pc || normKey(r.family) === normKey(pc)) && (!ps || normKey(r.subcat) === normKey(ps)));
+      const exact = q && (pool.find(r => stKey(r.partNumber) === stKey(q)) || pool.find(r => normKey(r.partNumber) === normKey(q)));
+      if(q || pc || ps){
+        const pr = exact ? [exact] : pool.filter(r => stKey(r.partNumber).includes(stKey(q))); hit = new Set(pr.map(r => normKey(r.partNumber)));
+        // every stocked item used to make these products, at any level; the products themselves only if another one of them uses them
+        const need = new Set(); if(ix) hit.forEach(p => (ix.made.get(p) || new Set()).forEach(k => need.add(k)));
+        list = ix ? list.filter(l => need.has(l.k)) : [];
+        if(!ix) info = "Reading the BOMs\u2026";
+        else if(!exact){ const w = [...hit].filter(p => ix.byPn.has(p)).length, no = hit.size - w;
+          info = `<b>${list.length} stocked item${list.length === 1 ? "" : "s"}</b> used to make ${w} product${w === 1 ? "" : "s"}${ps || pc ? ` in <b>${esc([pc, ps].filter(Boolean).join(" \u203a "))}</b>` : ""}.${no ? ` ${no} other product${no === 1 ? " has" : "s have"} no BOM yet, so ${no === 1 ? "its" : "their"} items can't be listed.` : ""}`; }
+      }
+      if(exact && ix){
+          all = stNeed(exact.partNumber, true); const top = stNeed(exact.partNumber, false);
+          if(!top || !top.size) info = `<b>${esc(exact.partNumber)}</b> has no BOM yet, so its parts can't be listed.`;
+          else { let n = Infinity, who = null, un = []; top.forEach((x, k) => { const l = L.find(y => y.k === k); if(!l){ un.push(x.id || x.desc); return; } const c = x.q > 0 ? Math.max(0, Math.floor(l.av / x.q + 1e-9)) : Infinity; if(c < n){ n = c; who = x; } });
+            info = `${who ? `${ST_BLOCK ? "Stock that is not blocked" : "Stock on hand"} is enough to make <b>${stFmt(n)}${ST_BLOCK ? " more" : ""} \u00d7 ${esc(exact.partNumber)}</b>. First to run out: <b>${esc(who.id || who.desc)}</b>.` : `Can't work out how many <b>${esc(exact.partNumber)}</b> can be made yet.`}${un.length ? ` Not in the stock list, so not included: ${un.map(esc).join(", ")}.` : ""}`; }
+        }
+      if(!byP){ const w = f.id.toLowerCase().split(/\s+/).filter(Boolean); list = list.filter(l => stCatOk(l, f.cat, f.sub) && w.every(x => (l.id + " " + l.desc).toLowerCase().includes(x))); }
+      if(tree && ix){
+        const byK = new Map(L.map(l => [l.k, l])); let n = 0, body = "", cnt = "";
+        if(byP){ const seen = new Set(), prods = [];
+          inSub.forEach(r => { const p = normKey(r.partNumber); if(seen.has(p) || !ix.byPn.has(p) || (hit && !hit.has(p))) return; seen.add(p);
+            if(f.st){ const rt = stNodes1(ix, ix.byPn.get(p)), ks = [...(ix.made.get(p) || [])].concat(rt ? rt.k : []); if(!ks.some(k => byK.has(k) && stFits(byK.get(k), f.st))) return; }
+            prods.push(r.partNumber); });
+          n = prods.length; cnt = `${n} product${n === 1 ? "" : "s"} with a BOM`; body = stTreeRows(prods, ix, byK, f.st);
+        } else { list = list.filter(l => stFits(l, f.st)); n = list.length; cnt = `${n} of ${L.length} items`; body = stItemRows(list, ix, byK, hit); }
+        $("st-count").textContent = cnt;
+        $("st-out").innerHTML = `${info ? `<div class="st-info">${info}</div>` : ""}<div class="st-wrap"><table class="st-t st-big st-man st-tree"><thead><tr><th>${byP ? "Item, with what it is made from below it" : "Item (open it to see its stocked parents and children)"}</th><th>Type</th><th>${byP ? "Stocked?" : "Used in products"}</th><th class="n">Qty per parent</th><th>Unit</th><th class="n">On hand</th>${BH}<th class="n">Minimum</th><th>Location</th><th>Status</th><th>Change stock</th></tr></thead><tbody>${body || `<tr><td colspan="12" class="empty">${byP ? "No product with a BOM matches these filters." : "No item matches these filters."}</td></tr>`}</tbody></table></div>`;
+        const any = !!$("st-out").querySelector("tr.root [data-open='1']"), ab = $("st-all"); ab.dataset.open = any ? 1 : ""; ab.textContent = any ? "Close all" : "Open all"; ab.disabled = !any && n > ST_ALL_MAX; ab.title = ab.disabled ? `Filter to ${ST_ALL_MAX} lines or fewer to open them all` : "";
+        wireMore(); stWire($("st-out")); $("st-out").querySelector(".st-wrap").scrollTop = top0;
+        $("st-out").querySelectorAll("[data-tw]").forEach(b => b.addEventListener("click", () => { stk.open.set(b.dataset.tw, !b.dataset.open); draw(); const x = [...$("st-out").querySelectorAll("[data-tw]")].find(y => y.dataset.tw === b.dataset.tw); if(x) x.focus({ preventScroll:true }); }));
+        return;
+      }
+      list = list.filter(l => stFits(l, f.st));
+      $("st-count").textContent = `${list.length} of ${L.length} items`;
+      $("st-out").innerHTML = `${info ? `<div class="st-info">${info}</div>` : ""}<div class="st-wrap"><table class="st-t st-big st-man"><thead><tr><th>Item</th><th><div class="st-u"><span>Used in parent item</span><span>For products</span></div></th>${all ? `<th class="n">Qty per product</th>` : ""}<th>Unit</th><th class="n">On hand</th>${BH}<th class="n">Minimum</th><th>Location</th><th>Status</th><th>Change stock</th></tr></thead><tbody>
+        ${list.map(l => { const q = all && all.get(l.k); return `<tr>${stItemTd(l, true)}${stUsesTd(l.k, hit)}${all ? `<td class="n">${q ? esc(q.w || stFmt(q.q)) : "\u2013"}</td>` : ""}<td>${esc(l.uom)}</td><td class="n">${stInp(l, "on")}</td>${ST_BLOCK ? `<td class="n">${l.b ? `<button class="st-link" data-hist="${esc(l.k)}">${stFmt(l.b)}</button>` : `<span class="st-sub">0</span>`}</td><td class="n">${stAv(l)}</td>` : ""}<td class="n">${stInp(l, "min")}</td><td>${stInp(l, "loc")}</td><td>${stPill(l.st)}</td>
+          <td class="st-act">${stActs(l)}</td></tr>`; }).join("") || `<tr><td colspan="11" class="empty">${byP && !ix ? "Reading the BOMs\u2026" : "No item matches these filters."}</td></tr>`}</tbody></table></div>`;
+      stWire($("st-out"));
+      wireMore();
+    };
+    draw(); stEditable(el, L, draw);
+  }
+
+  /* ---------- 3. Master Stock List ---------- */
+  function stList(el){
+    const u = stk.m, L = stLines(u.sku !== "Y"), lc = L.filter(l => stCatOk(l, u.cat, ""));
+    el.innerHTML = `<div class="st-f"><input class="input" id="sl-q" type="search" placeholder="Search item, description, location" value="${esc(u.q)}" style="flex-basis:260px;">
+        <select class="input" id="sl-a" aria-label="Item category">${stOpts("All item categories", stUniq(L.map(l => l.cat)), u.cat, L.some(l => !l.cat) ? IM_NONE_CAT : "")}</select><select class="input" id="sl-b" aria-label="Item sub-category">${stOpts("All item sub-categories", stUniq(lc.map(l => l.sub)), u.sub, lc.some(l => !l.sub) ? IM_NONE_SUB : "")}</select>
+        <select class="input${u.st ? " flt-on" : ""}" id="sl-s" aria-label="Stock level">${ST_FILTERS.map(([k, l]) => `<option value="${k}"${u.st === k ? " selected" : ""}>${l}</option>`).join("")}</select>
+        <select class="input" id="sl-k" aria-label="SKU"><option value="Y">Stocked items (SKU)</option><option value="all"${u.sku === "all" ? " selected" : ""}>All items</option></select><span class="hint grow" id="sl-n"></span></div>
+      ${ST_BAR}<div class="st-wrap"><table class="st-t st-big"><thead><tr><th>Item</th><th>Item category</th><th>Unit</th><th class="n">On hand</th>${BH}<th class="n">Minimum level</th><th>Location</th><th>Status</th><th>Last updated</th></tr></thead><tbody id="sl-body" data-rows></tbody></table></div>`;
+    const $ = (i) => el.querySelector("#" + i), body = $("sl-body");
+    const draw = () => {
+      const w = u.q.toLowerCase().split(/\s+/).filter(Boolean), list = L.filter(l => stCatOk(l, u.cat, u.sub) && stFits(l, u.st) && w.every(x => (l.id + " " + l.desc + " " + l.loc).toLowerCase().includes(x)));
+      $("sl-n").textContent = `${list.length} of ${L.length} items`;
+      body.innerHTML = list.map(l => `<tr>${stItemTd(l)}<td>${esc(l.cat || "\u2013")}<div class="st-sub">${esc(l.sub)}</div></td><td>${esc(l.uom)}</td><td class="n">${stInp(l, "on")}</td>${ST_BLOCK ? `<td class="n">${l.b ? stFmt(l.b) : `<span class="st-sub">0</span>`}</td><td class="n">${stAv(l)}</td>` : ""}<td class="n">${stInp(l, "min")}</td><td>${stInp(l, "loc")}</td><td>${stPill(l.st)}</td><td class="st-sub">${esc(stDay(l.upd))}</td></tr>`).join("") || `<tr><td colspan="10" class="empty">No item matches these filters.</td></tr>`;
+      stWire(body);
+    };
+    $("sl-q").addEventListener("input", (e) => { u.q = e.target.value; draw(); });
+    $("sl-a").addEventListener("change", (e) => { u.cat = e.target.value; u.sub = ""; stList(el); });
+    $("sl-b").addEventListener("change", (e) => { u.sub = e.target.value; draw(); });
+    $("sl-s").addEventListener("change", (e) => { u.st = e.target.value; e.target.classList.toggle("flt-on", !!u.st); draw(); });
+    $("sl-k").addEventListener("change", (e) => { u.sku = e.target.value; stList(el); });
+    draw(); stEditable(el, L, draw);
+  }
+
+  /* ---------- dialogs ---------- */
+  function stDialog(title, html, okLabel, width){
+    const ov = document.createElement("div"); ov.className = "ap-overlay";
+    ov.innerHTML = `<div class="ap-modal" role="dialog" aria-label="${esc(title)}" style="width:min(${width || 560}px,100%);"><h3>${esc(title)}</h3>${html}<div class="st-err" data-err></div><div class="ap-actions"><button class="btn" data-x>${okLabel ? "Cancel" : "Close"}</button>${okLabel ? `<button class="btn btn-accent" data-ok>${esc(okLabel)}</button>` : ""}</div></div>`;
+    document.body.appendChild(ov);
+    const close = () => ov.remove(), $ = (s) => ov.querySelector(s), err = (t) => { $("[data-err]").textContent = t || ""; };
+    $("[data-x]").addEventListener("click", close); ov.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
+    const save = async (msg, change, done) => { const b = $("[data-ok]"), t = b ? b.textContent : ""; if(b){ if(b.disabled) return; b.disabled = true; b.textContent = "Saving\u2026"; }
+      try{ await stSave(msg, change); close(); showToast(done || "Stock saved", "success"); if(stPage()) stRefresh(); }
+      catch(e){ if(b){ b.disabled = false; b.textContent = t; } err(`Not saved. ${e.message}`); } };
+    const f = ov.querySelector("input,select"); (f || $("[data-x]")).focus();
+    return { ov, $, err, close, save };
+  }
+  const stLine = (k) => stLines(true).find(l => l.k === k);
+  const stHead = (l) => `<div class="ap-sub"><b class="st-id">${esc(l.id)}</b> ${esc(l.desc)}</div>`;
+  const stNow3 = (l) => `<div class="st-info" style="margin:12px 0 0;">On hand <b>${stFmt(l.on)}</b>${ST_BLOCK ? ` \u00b7 Blocked <b>${stFmt(l.b)}</b> \u00b7 Available <b>${stFmt(l.av)}</b>` : ""} ${esc(l.uom)}</div>`;
+  function stMoveDialog(k, dir){
+    if(stk.draft.has(k)){ showToast("You typed a new value for this item. Save or discard it first.", "error"); return; }
+    const l = stLine(k), why = dir > 0 ? ["Received from vendor","Made in-house","Returned to stores","Other"] : ["Issued to production","Dispatched","Scrap","Returned to vendor","Other"];
+    const D = stDialog(dir > 0 ? "Add stock" : "Take stock out", `${stHead(l)}${stNow3(l)}<div class="st-form"><label>Quantity (${esc(l.uom || "units")})<input class="input" data-q inputmode="decimal" autocomplete="off"></label><label>Reason<select class="input" data-r>${why.map(w => `<option>${w}</option>`).join("")}</select></label><label class="w">Note (optional)<input class="input" data-n placeholder="Challan, bill or order number" autocomplete="off"></label></div><div class="st-calc" data-calc>&nbsp;</div>`, dir > 0 ? "Add stock" : "Take out");
+    const calc = () => { const p = stTyped(D.$("[data-q]").value), c = D.$("[data-calc]"); D.err(""); if(p.bad || !p.v){ c.innerHTML = "&nbsp;"; return null; } const v = stRound(l.on + dir * p.v); c.innerHTML = `On hand will be <b>${stFmt(v)}</b>${dir < 0 && v >= 0 && v < l.b ? `. <span class="st-neg">This uses stock that is blocked for production.</span>` : ""}`; return p.v; };
+    D.$("[data-q]").addEventListener("input", calc);
+    D.$("[data-ok]").addEventListener("click", () => { const q = calc(); if(!q) return D.err("Type a quantity above 0.");
+      if(dir < 0 && q > l.on) return D.err(`Only ${stFmt(l.on)} on hand. If the count is wrong, correct On hand first.`);
+      const r = D.$("[data-r]").value, n = D.$("[data-n]").value.trim(), act = dir > 0 ? "Stock in" : "Stock out";
+      D.save(`${l.id || l.desc}: ${act} ${q} (${r}${n ? ", " + n : ""})`, (d) => { const x = stRec(d, k), v = stRound((x.onHand || 0) + dir * q); if(v < 0) throw new Error(`Only ${stFmt(x.onHand)} on hand now.`); stSetQty(d, k, v, act, r + (n ? ": " + n : "")); }, `${l.id || l.desc}: ${dir > 0 ? "added" : "took out"} ${stFmt(q)}`); });
+  }
+  function stDelete(k){
+    if(stk.draft.has(k)){ showToast("You typed a new value for this item. Save or discard it first.", "error"); return; }
+    const l = stLine(k);
+    if(l.b){ showToast(`${l.id || l.desc} has ${stFmt(l.b)} blocked for production. Release that batch first.`, "error"); return; }
+    const D = stDialog("Delete this stock record?", `${stHead(l)}<div class="st-form"><div class="w">On hand (${stFmt(l.on)}), minimum level and location are cleared, so the item shows 0 and Out of stock. The item itself stays in the Master Item List, and its history is kept.</div></div>`, "Delete stock record");
+    D.$("[data-ok]").addEventListener("click", () => D.save(`${l.id || l.desc}: stock record deleted (on hand was ${stFmt(l.on)})`, (d) => { stSame(d, k, l.on); if((stBlocked(d).get(k) || 0) > 0) throw new Error("It has just been blocked for production."); d.map.delete(k); d.hist.push({ t:stNow(), id:l.id, desc:l.desc, act:"Record deleted", a:l.on, b:0, note:"" }); }, `Stock record of ${l.id || l.desc} deleted`));
+  }
+  function stHistDialog(k){
+    const l = stLine(k), bs = stk.batches.filter(b => b.status === "Blocked" && b.items.some(i => i.k === k)), h = stk.hist.filter(x => imKeyOf(x.id, x.desc) === k).slice().reverse();
+    stDialog("Stock of " + (l.id || l.desc), `<div class="ap-sub">${esc(l.desc)}</div>${stNow3(l)}
+      ${!ST_BLOCK ? "" : `<h4 style="margin:16px 0 6px;">Blocked for production</h4>${bs.length ? `<table class="st-t"><thead><tr><th>Batch</th><th>Product</th><th class="n">To make</th><th>Needed by</th><th class="n">Blocked</th></tr></thead><tbody>${bs.map(b => `<tr><td>${esc(b.no)}</td><td class="st-id">${esc(b.pn)}</td><td class="n">${stFmt(b.qty)}</td><td>${esc(stDay(b.by))}</td><td class="n"><b>${stFmt(b.items.filter(i => i.k === k).reduce((a, i) => a + i.qty, 0))}</b></td></tr>`).join("")}</tbody></table>` : `<div class="st-sub">Nothing blocked.</div>`}`}
+      <h4 style="margin:16px 0 6px;">History</h4>${h.length ? `<div class="st-scroll" style="max-height:260px;"><table class="st-t"><thead><tr><th>Date</th><th>Change</th><th class="n">Before</th><th class="n">After</th><th>Note</th></tr></thead><tbody>${h.map(x => `<tr><td>${esc(stDay(x.t))}</td><td>${esc(x.act)}</td><td class="n">${stFmt(x.a)}</td><td class="n"><b>${stFmt(x.b)}</b></td><td>${esc(x.note)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="st-sub">No changes recorded yet.</div>`}`, "", 720);
+  }
+  // Until Orders and Production Planning are built, stock is blocked here: pick a product and a quantity, the BOM gives the parts.
+  async function stBlockDialog(pn){
+    const D = stDialog("Block stock for production", `<div class="ap-sub">Pick a product and how many you will make. Its BOM decides which stocked items are blocked, and how many.</div><div class="st-form"><label>Product<input class="input" data-p list="st-bp" value="${esc(pn || "")}" placeholder="Type or pick" autocomplete="off"><datalist id="st-bp"></datalist></label><label>Quantity to make<input class="input" data-q inputmode="decimal" autocomplete="off"></label><label>Needed by (optional)<input class="input" type="date" data-by></label><label>Order or note (optional)<input class="input" data-n autocomplete="off"></label></div><div data-t class="st-sub">Reading the BOMs\u2026</div>`, "Block stock", 820);
+    const T = D.$("[data-t]"), okB = D.$("[data-ok]"); okB.disabled = true;
+    try{ await imEnsureScan(); }catch(e){ T.textContent = "The BOMs could not be read: " + e.message; return; }
+    const ps = stProducts(); D.$("#st-bp").innerHTML = ps.map(p => `<option value="${esc(p)}">`).join(""); okB.disabled = false;
+    let cur = null;
+    const calc = () => { cur = null; D.err(""); const v = D.$("[data-p]").value.trim(), p = ps.find(x => normKey(x) === normKey(v)), q = stTyped(D.$("[data-q]").value);
+      if(!v){ T.textContent = "Choose a product to see its parts."; return; } if(!p){ T.textContent = "No product with a BOM has this number."; return; }
+      const need = stNeed(p, false); if(!need || !need.size){ T.textContent = "This BOM has no stocked items (SKU = Y)."; return; }
+      const n = q.bad || !q.v ? 0 : q.v, L = new Map(stLines(true).map(l => [l.k, l]));
+      const items = [...need.entries()].map(([k, x]) => { const l = L.get(k); return { k, id:x.id, desc:x.desc, uom:x.uom, w:x.w || stFmt(x.q), qty:stRound(x.q * n), av:l ? l.av : null }; });
+      const sh = items.filter(i => i.av == null || i.av < i.qty);
+      T.innerHTML = `<div class="st-scroll" style="max-height:290px;border:1px solid #D9DEE2;"><table class="st-t"><thead><tr><th>Item</th><th class="n">Qty per product</th><th class="n">To block</th><th class="n">Available now</th><th class="n">Left after</th><th></th></tr></thead><tbody>${items.map(i => `<tr><td><b class="st-id">${esc(i.id || i.desc)}</b><div class="st-sub">${esc(i.id ? i.desc : "")}</div></td><td class="n">${esc(i.w)}</td><td class="n"><b>${stFmt(i.qty)}</b> ${esc(i.uom)}</td><td class="n">${stFmt(i.av)}</td><td class="n">${i.av == null ? "\u2013" : i.av < i.qty ? `<span class="st-neg">${stFmt(i.av - i.qty)}</span>` : stFmt(i.av - i.qty)}</td><td>${!n ? "" : i.av == null ? stPill("none") : i.av < i.qty ? `<span class="st-p short">Short</span>` : `<span class="st-p ok">Enough</span>`}</td></tr>`).join("")}</tbody></table></div>${n && sh.length ? `<div class="st-calc" style="margin-top:8px;">${sh.length} item${sh.length === 1 ? " is" : "s are"} short. You can still block this batch.</div>` : ""}`;
+      if(n) cur = { p, n, items }; };
+    ["[data-p]","[data-q]"].forEach(s => D.$(s).addEventListener("input", calc)); calc();
+    okB.addEventListener("click", () => { if(!cur) return D.err("Choose a product and type a quantity above 0."); const c = cur, by = D.$("[data-by]").value, ref = D.$("[data-n]").value.trim();
+      D.save(`blocked for ${c.n} x ${c.p}: ${c.items.map(i => `${i.id || i.desc} ${i.qty}`).join(", ")}`, (d) => { const no = "B-" + String(Math.max(0, ...d.batches.map(b => Number(String(b.no).replace(/\D/g, "")) || 0)) + 1).padStart(3, "0");
+        d.batches.push({ no, pn:c.p, qty:c.n, by, ref, status:"Blocked", created:stNow(), closed:"", items:c.items.map(({ k, id, desc, uom, qty }) => ({ k, id, desc, uom, qty })) }); }, `Stock blocked for ${stFmt(c.n)} \u00d7 ${c.p}`); });
+  }
+  function stBatchDialog(no){
+    const b = stk.batches.find(x => x.no === no); if(!b) return; const L = new Map(stLines(true).map(l => [l.k, l]));
+    const lack = b.items.filter(i => { const l = L.get(i.k); return !l || l.on == null || l.on < i.qty; });
+    const D = stDialog(`${b.no}: ${stFmt(b.qty)} \u00d7 ${b.pn}`, `<div class="ap-sub">${b.by ? `Needed by ${esc(stDay(b.by))}. ` : ""}${esc(b.ref)}</div><div class="st-scroll" style="max-height:340px;border:1px solid #D9DEE2;margin:12px 0;"><table class="st-t"><thead><tr><th>Item</th><th class="n">Blocked</th><th class="n">On hand</th><th></th></tr></thead><tbody>${b.items.map(i => { const l = L.get(i.k) || {}; return `<tr><td><b class="st-id">${esc(i.id || i.desc)}</b><div class="st-sub">${esc(i.id ? i.desc : "")}</div></td><td class="n"><b>${stFmt(i.qty)}</b> ${esc(i.uom)}</td><td class="n">${stFmt(l.on)}</td><td>${l.on == null ? stPill("out") : l.on < i.qty ? `<span class="st-p short">Short by ${stFmt(i.qty - l.on)}</span>` : `<span class="st-p ok">Enough</span>`}</td></tr>`; }).join("")}</tbody></table></div>
+      <div class="st-sub"><b>Parts issued</b> takes these quantities out of stock and closes the batch. <b>Release</b> cancels the batch, so the stock is free again.</div>`, "Parts issued to production", 720);
+    const rel = document.createElement("button"); rel.className = "btn"; rel.textContent = "Release"; D.$("[data-ok]").before(rel);
+    const live = (d) => { const x = d.batches.find(y => y.no === no); if(!x || x.status !== "Blocked") throw new Error("This batch was already closed by someone else."); return x; };
+    rel.addEventListener("click", () => { rel.disabled = true; D.save(`${no} released (${b.qty} x ${b.pn})`, (d) => { const x = live(d); x.status = "Released"; x.closed = stNow(); }, `${no} released, stock is free again`).finally(() => { rel.disabled = false; }); });
+    D.$("[data-ok]").addEventListener("click", () => { if(lack.length) return D.err(`Not enough on hand for: ${lack.map(i => i.id || i.desc).join(", ")}. Add or count that stock first.`);
+      D.save(`${no} issued to production (${b.qty} x ${b.pn}): ${b.items.map(i => `${i.id || i.desc} -${i.qty}`).join(", ")}`, (d) => { const x = live(d); x.items.forEach(i => { const r = d.map.get(i.k); if(!r || r.onHand == null || r.onHand < i.qty) throw new Error(`Not enough ${i.id || i.desc} on hand now.`); });
+        x.items.forEach(i => stSetQty(d, i.k, stRound(d.map.get(i.k).onHand - i.qty), "Stock out", `Issued to production: ${no}, ${x.pn}`)); x.status = "Issued"; x.closed = stNow(); }, `${no}: parts taken out of stock`); });
+  }
+
   async function renderStoresPage(){
+    if(currentSub("stores").key === "stock") return renderStockPage();
     if(currentSub("stores").key !== "items") return renderPlannedSub("stores");
     const m = moduleByKey("stores");
     if(currentModule !== "stores" || currentSub("stores").key !== "items") return;
@@ -12265,6 +12843,9 @@
         varEdits.forEach(({ m, e }) => setProcChange(m.id, changeFromStep(Object.assign({}, m.step, { stockOut:e.stock ? "Y" : "", outputCode:e.code, outputName:e.name, goesInto:e.into || "" }), m.vstatus === "added" ? "Add" : "Replace")));
         if(!(await persistProcChanges())){ currentVariant.procChanges = was; throw new Error("the variant file couldn't be saved"); }
         detail.push({ folder:semiPn(currentProductName), name:VARIANT_FILE_NAME, kind:"variant", rows:varEdits.length, refs:0 }); vlState.dirty.add(currentProductName); }
+      const mv = edits.map(e => ({ e, from:e.o.k, to:imKeyOf(e.code, "") })).filter(x => x.e.stock && x.from && x.from !== x.to && semiItem(x.from));   // last step: if the stock can't be moved, the process files are put back
+      if(mv.some(x => mv.some(y => y.from === x.to))) throw new Error("one new number is still the number of another item in this list; renumber them one at a time");
+      for(const x of mv) await stMoveItem(op, x.from, { itemNumber:x.e.code, description:x.e.name, uom:x.e.uom || (itemLib.map.get(x.from) || {}).uom || "" }, itemLib.map.has(x.to), (itemLib.map.get(x.from) || {}).uom);
     }catch(err){
       if(err.undo) undo.push(err.undo); const stuck = [];
       for(const u of undo.reverse()){ const lf = op.files.find(f => f.name === u.log);
@@ -12391,9 +12972,13 @@
     Promise.resolve(buildItemLibrary()).then(() => { if(itemLib.ready && currentProductName === pn && !viewWorkspace.hidden && PROC_ORDER.length) procRedrawKeepSelection(); }).catch(() => {}); }
   // a step was added, edited or deleted in the normal step form
   async function semiStepSaved(before, after){
+    const had = !!(after && after.outputCode && itemLib.map.has(imKeyOf(after.outputCode, "")));
     if(!semiYes((before || {}).stockOut) && !semiYes((after || {}).stockOut)) return;
     if(before && before.outputCode) semiState.gone.add(imKeyOf(before.outputCode, "")); if(semiState.running) await semiState.running;
-    vlState.dirty.add(currentProductName); await semiEnsure(); if(!viewWorkspace.hidden && PROC_ORDER.length) procRedrawKeepSelection(); }
+    vlState.dirty.add(currentProductName); await semiEnsure();
+    if(semiYes((before || {}).stockOut) && semiYes((after || {}).stockOut) && before.outputCode && after.outputCode){ const a = imKeyOf(before.outputCode, ""), b = imKeyOf(after.outputCode, "");   // the step form renumbered it: stock goes along, unless another step still makes the old number
+      if(a !== b && !semiItem(a) && !itemLib.map.has(a)){ const op = bkStart(`Stock of ${before.outputCode} moved to ${after.outputCode}`); try{ const s = await stMoveItem(op, a, itemLib.map.get(b) || { itemNumber:after.outputCode, description:after.outputName || "" }, had); if(s) showToast(s, "success"); bkFinish(op, s); }catch(e){ bkFinish(op, "", true); showToast(e.message, "error"); } } }
+    if(!viewWorkspace.hidden && PROC_ORDER.length) procRedrawKeepSelection(); }
   document.getElementById("proc-canvas").addEventListener("click", e => { const t = e.target.closest(".sm-add,.sm-pill"); if(!t) return; const st = PROC_STEPS[t.closest(".pio-box").dataset.forStep]; const o = st && semiOfStep(st); if(o && imCanEdit()) semiOpenForm(o); });
   async function semiGoStep(folder, id){ if(folder !== currentProductName || viewWorkspace.hidden) await openOtherProduct(folder); if(currentProductName === folder) await vlGoToStep(folder, id); }
   /* ---------- Master Item List ---------- */
