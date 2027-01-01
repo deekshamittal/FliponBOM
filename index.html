@@ -1351,7 +1351,7 @@ body.flat table.or-t tr[data-row]:hover td{background:#EAF2FC;} .or-t .or-ed:hov
 body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell .input{min-width:0;width:100%;}
 .or-src{display:block;font-size:12.5px;color:#6B7580;margin:8px 0;}
 .or-t .or-up{padding:3px 10px;font-size:12px;} .or-t small .or-link{font-size:11.5px;font-weight:400;} .or-card.or-file{font-size:13px;padding:10px 14px;} .or-card.or-file details{margin-top:4px;} .or-card.or-file details summary{font-size:13px;font-weight:400;color:#1E6FD9;} .or-file .or-cols{margin-top:10px;}
-#or-sum{margin-left:auto;color:#0F2A44;} body.flat table.or-grid{table-layout:fixed;min-width:820px;} body.flat table.or-grid td{padding:5px 8px;vertical-align:top;} .or-grid td:first-child,.or-grid td:last-child{padding-top:13px !important;} .or-grid td:nth-child(3):not(:has(input)){padding-top:13px !important;} .or-grid .input{width:100%;padding:6px 8px;box-sizing:border-box;} .or-grid input.q{width:100% !important;} .or-grid .or-pn{font:600 12.5px/1.4 var(--font-mono);color:#0F2A44;} .or-note{font-size:12px;line-height:1.6;color:#2B3138;margin-top:4px;} .or-note .or-link{font-size:12px;} .or-note select.input{margin-top:4px;}
+#or-sum{margin-left:auto;color:#0F2A44;} body.flat table.or-grid{table-layout:fixed;min-width:980px;} .or-grid textarea.input{display:block;resize:none;overflow:hidden;field-sizing:content;min-height:33px;font-family:var(--font-ui);font-size:13px;line-height:1.45;} body.flat table.or-grid td{padding:5px 8px;vertical-align:top;} .or-grid td:first-child,.or-grid td:last-child{padding-top:13px !important;} .or-grid .input{width:100%;padding:6px 8px;box-sizing:border-box;} .or-grid input.q{width:100% !important;} .or-grid .or-pn{font:600 12.5px/1.4 var(--font-mono);color:#0F2A44;} .or-note{font-size:12px;line-height:1.6;color:#2B3138;margin-top:4px;} .or-note .or-link{font-size:12px;} .or-note select.input{margin-top:4px;}
 .or-ac{position:fixed;z-index:60;width:min(640px,90vw);max-height:300px;overflow:auto;background:#fff;border:1px solid #1E6FD9;border-radius:4px;box-shadow:0 6px 18px rgba(15,42,68,.18);} .or-ac div{display:flex;gap:10px;padding:7px 10px;cursor:pointer;font-size:12.5px;line-height:1.4;color:#2B3138;} .or-ac div+div{border-top:1px solid #E6EAED;} .or-ac div:hover,.or-ac div.on{background:#D3E4FB;} .or-ac .pn{flex:0 0 38%;font:600 12.5px/1.4 var(--font-mono);color:#1E6FD9;overflow-wrap:anywhere;}
 </style>
 </head>
@@ -1362,7 +1362,7 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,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" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2027.01.01-1</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2027.01.01-2</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -10090,16 +10090,15 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
   /* =========================================================
      ORDER MANAGEMENT, simple version (Deeksha, Jan 1 2027)
      A list of orders, and one page to create an order: type part numbers and quantities, or upload an Excel into the same rows.
-     Kept in the Orders folder: Orders.xlsx (sheets Orders, Order Lines, Order History); dockets, shipping invoices and the
-     uploaded Excel in Order Files / <order no>. Every save goes through bkSave(). Sheets and columns this page doesn't know
-     (from the earlier, larger version) are kept as they are.
+     Kept in month folders, see "where orders are kept" below. Every save goes through bkSave(). Sheets and columns this page
+     doesn't know (from the earlier, larger version) are kept as they are.
   ========================================================= */
   const ORD_FILE = "Orders.xlsx";
   const ORD_TYPES = ["Monthly order", "New special order", "Order addition to monthly order"], ORD_OLD = { "New monthly order":0, "Order addition":2 };   // names used before
   const ORD_DELIV = ["Air shipment", "Sea shipment"];
   const ORD_STATUS = ["Received", "Confirmed", "Dispatched"], ORD_PACKED = "Packed and ready for dispatch";   // packed: only on orders saved earlier
   const ORD_DOC = { docket:"Docket", invoice:"Shipping invoice" };
-  const ord = { ready:false, loading:null, error:"", dir:null, cat:null, list:[], hist:[], view:"list", no:"", draft:null, busy:false, chain:Promise.resolve(), f:{ q:"", type:"", st:"" } };
+  const ord = { ready:false, loading:null, error:"", dir:null, cat:null, list:[], hist:[], view:"list", no:"", draft:null, busy:false, note:"", move:"", moved:0, cache:new Map(), added:new Set(), chain:Promise.resolve(), f:{ q:"", type:"", st:"" } };
   const ordReset = () => { ord.ready = false; ord.view = "list"; };
   const ordTxt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
   const ordSnap = (list, v) => list.find(x => normKey(x) === normKey(v)) || ordTxt(v);
@@ -10141,7 +10140,7 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
     return ordCat;
   }
   const ordKey = (pn, desc) => { const k = normKey(pn) || "~" + ordTxt(pn).toLowerCase(); return ordCat.multi && ordCat.multi.has(k) ? k + "|" + normKey(desc) : k; };
-  const ordRow = (l) => ordCat().by.get(ordKey(l.pn, l.desc)) || null;
+  const ordRow = (l) => ordCat().by.get(ordKey(l.pn, l.cd || l.desc)) || null;   // l.cd = the catalog's description, kept when the order has its own (Deeksha, Jan 1 2027: editable, for this order only)
   /* ---- suggestions: like part numbers (typing slips, parts in another order, a missing suffix) and like descriptions ---- */
   function ordFeat(pn, desc){
     const base = String(pn || "").replace(/\([^)]*\)/g, " "), k = normKey(pn), kb = normKey(base) || k, toks = [...new Set(base.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean))].sort();
@@ -10165,62 +10164,166 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
     const c = ordCat(), q = ordFeat(name, desc), out = c.rows.map((r, i) => ({ r, s:ordScore(q, c.feat[i], c.idf) })).filter(x => x.s >= .5).sort((a, b) => b.s - a.s);
     return out.filter(x => x.s >= out[0].s * .7).slice(0, 5); }
 
-  /* ---- Orders.xlsx ---- */
-  const ordHandle = (create) => moduleFileHandle("orders", ORD_FILE, create);
+  /* ---- where orders are kept (Deeksha, Jan 1 2027): one folder per financial year (April to March), one per month inside it.
+     2026-2027 / November / Orders Created - November 2026.xlsx    the main record of the orders created that month (orders, products, history)
+                          / Orders to Dispatch - November 2026.xlsx every order with a target dispatch date in that month; always filled from the main records
+                          / Order Files / <order no>                docket, invoice and uploaded Excel, in the month the order was created
+     A month is "2026-11" here; o.home = the month whose file the order is in. ---- */
+  const ORD_MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const ORD_KIND = { main:"Orders Created", disp:"Orders to Dispatch" }, ORD_KEPT = "_Orders before month folders", ORD_NOAPP = "Not in the app";
+  const ordMonth = (iso) => /^\d{4}-\d\d/.test(iso || "") ? iso.slice(0, 7) : "";
+  const ordYear = (m) => { const y = Number(m.slice(0, 4)); return Number(m.slice(5)) >= 4 ? `${y}-${y + 1}` : `${y - 1}-${y}`; };
+  const ordMonthName = (m) => `${ORD_MON[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}`;
+  const ordBook = (kind, m) => `${ORD_KIND[kind]} - ${ordMonthName(m)}.xlsx`;
+  const ordHandle = (create) => moduleFileHandle("orders", ORD_FILE, create);   // the single file used before; only read to move it
   const ordDir = () => (appLayout === "modules" && moduleDirs.orders) || rootDirHandle;
-  const ORD_COLS = [["Order No","no",11],["Date Created","made",14,1],["Order Type","type",30],["Adds To Order","adds",14],["Delivery Type","deliv",15],["Order Status","status",28],["Target Dispatch Date","target",20,1],["Dispatched On","sent",14,1],["Docket File","docket",34],["Shipping Invoice File","invoice",34],["Customer File","file",34],["Reference","ref",28],["Notes","notes",40],["Last Updated","upd",18]];
-  const ORD_LCOLS = [["Order No","no",11],["Line","n",7],["Part Number","pn",28],["Description","desc",60],["Qty","qty",11],["Name In Customer File","cust",30]];
+  const ordGone = (e) => e.name === "NotFoundError";
+  const ordSub = async (dir, name, create) => { try{ return await dir.getDirectoryHandle(name, create ? { create:true } : undefined); }catch(e){ if(!create && ordGone(e)) return null; throw e; } };
+  const ordBase = async (create) => { const d = ordDir(); if(!d) throw new Error("the Orders folder can't be opened"); return appLayout === "modules" ? d : ordSub(d, "_Orders", create); };
+  const ordYearOf = (name) => { const r = /^(\d{4})\s*-\s*(\d{4}|\d\d)$/.exec(name.trim()); return r && (Number(r[1]) + 1) % 100 === Number(r[2]) % 100 ? Number(r[1]) : 0; };
+  const ordMonOf = (name) => { const r = /^([a-z]{3,9})\b/i.exec(name.trim()); return r ? ORD_MON.findIndex(x => x.toLowerCase().startsWith(r[1].toLowerCase()) || (/^sept$/i.test(r[1]) && x === "September")) : -1; };   // "Feb" and "february" are found too
+  async function ordSubs(dir, fresh){ if(!dir) return []; if(fresh && dir._drive && drive.lists) drive.lists.delete(dir.id); const out = []; for await (const [n, h] of dir.entries()) if(h.kind === "directory") out.push([n, h]); return out; }
+  async function ordMonthDirs(fresh){
+    const out = new Map();
+    for(const [yn, yd] of await ordSubs(await ordBase(false), fresh)){ const y = ordYearOf(yn); if(!y) continue;
+      for(const [mn, md] of await ordSubs(yd, fresh)){ const i = ordMonOf(mn); if(i < 0) continue; const m = `${i >= 3 ? y : y + 1}-${imP2(i + 1)}`;
+        if(out.has(m)) throw new Error(`there are two folders for ${ordMonthName(m)}: "${out.get(m).name}" and "${mn}". Keep one of them`); if(fresh && md._drive && drive.lists) drive.lists.delete(md.id); out.set(m, md); } }
+    return out; }
+  async function ordMonthDir(m, create){ const d = (await ordMonthDirs()).get(m); if(d || !create) return d || null;
+    const base = await ordBase(true), y = Number(ordYear(m).slice(0, 4)), yd = (await ordSubs(base)).find(([n]) => ordYearOf(n) === y); return ordSub(yd ? yd[1] : await ordSub(base, ordYear(m), true), ordMonthName(m).split(" ")[0], true); }
+
+  const ORD_COLS = [["Order No","no",11],["Date Created","made",14,1],["Order Type","type",30],["Adds To Order","adds",14],["Shipping Type","deliv",15],["Order Status","status",28],["Target Dispatch Date","target",20,1],["Actual Dispatch Date","sent",20,1],["Docket File","docket",34],["Shipping Invoice File","invoice",34],["Customer File","file",34],["Reference","ref",28],["Notes","notes",40],["Last Updated","upd",18]];
+  const ORD_LCOLS = [["Order No","no",11],["Line","n",7],["Part Number","pn",28],["Description","desc",60],["Qty","qty",11],["Comments","note",40],["In Catalog","cat",11],["Name In Customer File","cust",30],["Catalog Description","cd",40]];
   const ORD_HCOLS = [["Date","t",18],["Order No","no",11],["Change","msg",90]];
-  function ordParse(buf){
-    const wb = XLSX.read(new Uint8Array(buf), { type:"array", cellDates:false }), rows = (n) => wb.Sheets[n] ? XLSX.utils.sheet_to_json(wb.Sheets[n], { defval:"", raw:true }) : [];
-    if(!wb.Sheets.Orders) throw new Error(`${ORD_FILE} has no sheet named "Orders"`);
+  const ORD_WAS = { "Delivery Type":"Shipping Type", "Dispatched On":"Actual Dispatch Date" };   // column names used before
+  const ordRecs = (ws) => ws ? XLSX.utils.sheet_to_json(ws, { defval:"", raw:true }) : [];
+  function ordParse(buf, name){
+    const wb = XLSX.read(new Uint8Array(buf), { type:"array", cellDates:false }), rows = (n) => ordRecs(wb.Sheets[n]);
+    if(!wb.Sheets.Orders) throw new Error(`${name} has no sheet named "Orders"`);
     // what stands in columns this page doesn't use goes back into the file on the next save
     const more = (r, cols) => { const x = {}; Object.keys(r).forEach(h => { if(r[h] !== "" && !/^__EMPTY/.test(h) && !cols.some(c => c[0] === h)) x[h] = r[h]; }); return x; };
     const by = new Map(), list = [], hist = rows("Order History").map(r => ({ t:ordTxt(r.Date), no:ordTxt(r["Order No"]), msg:ordTxt(r.Change), x:more(r, ORD_HCOLS) }));
-    rows("Orders").forEach(r => { const o = { lines:[], x:more(r, ORD_COLS) }; ORD_COLS.forEach(([h, k, , d]) => { o[k] = d ? ordIso(r[h]) : ordTxt(r[h]); }); if(!o.no) return;
-      if(by.has(o.no)) throw new Error(`${o.no} is twice in the sheet "Orders" of ${ORD_FILE}. Correct it in Excel first`);
+    rows("Orders").forEach(r => { Object.entries(ORD_WAS).forEach(([a, b]) => { if(a in r && !(b in r)){ r[b] = r[a]; delete r[a]; } });
+      const o = { lines:[], x:more(r, ORD_COLS) }; ORD_COLS.forEach(([h, k, , d]) => { o[k] = d ? ordIso(r[h]) : ordTxt(r[h]); }); if(!o.no) return;
+      if(by.has(o.no)) throw new Error(`${o.no} is twice in the sheet "Orders" of ${name}. Correct it in Excel first`);
       o.type = ordSnap(ORD_TYPES, o.type); if(ORD_OLD[o.type] != null) o.type = ORD_TYPES[ORD_OLD[o.type]]; o.deliv = ordSnap(ORD_DELIV, o.deliv); o.status = ordSnap([...ORD_STATUS, ORD_PACKED], o.status);
       if(!o.made){ const h = hist.find(h => h.no === o.no && /^Order created/i.test(h.msg)); o.made = (h && ordIso(h.t)) || ordIso(r["Received Date"]); }
       by.set(o.no, o); list.push(o); });
-    const lost = []; rows("Order Lines").forEach(r => { const o = by.get(ordTxt(r["Order No"])), pn = ordTxt(r["Part Number"]); if(o && pn) o.lines.push({ pn, desc:ordTxt(r.Description), qty:Number(r.Qty) || 0, cust:ordTxt(r["Name In Customer File"]), x:more(r, ORD_LCOLS) }); else lost.push({ no:r["Order No"], n:r.Line, pn:r["Part Number"], desc:r.Description, qty:r.Qty, cust:r["Name In Customer File"], x:more(r, ORD_LCOLS) }); });
-    return { list, hist, lost, buf };
-  }
-  // A folder that can't be read is an error, never "no orders": the next save would wipe them.
-  async function ordRead(){
-    let h = await ordHandle(false);
-    if(!h){ const dir = ordDir(); if(!dir) throw new Error("the Orders folder can't be opened");
-      try{ h = await dir.getFileHandle(ORD_FILE); }catch(e){ if(e.name !== "NotFoundError") throw e; }
-      if(!h && ord.dir === rootDirHandle && ord.list.length) throw new Error(`${ORD_FILE} is no longer in the Orders folder. Put it back and press Refresh`); }
-    const buf = h ? await fsReadFile(h) : null;
-    return buf && buf.byteLength ? ordParse(buf) : { list:[], hist:[], lost:[], buf:null };
-  }
+    const lost = []; rows("Order Lines").forEach(r => { const o = by.get(ordTxt(r["Order No"])), pn = ordTxt(r["Part Number"]), x = more(r, ORD_LCOLS); if(o && pn) o.lines.push({ pn, desc:ordTxt(r.Description), qty:Number(r.Qty) || 0, cat:ordTxt(r["In Catalog"]), cust:ordTxt(r["Name In Customer File"]), note:ordTxt(r.Comments), cd:ordTxt(r["Catalog Description"]), x }); else lost.push({ no:r["Order No"], n:r.Line, pn:r["Part Number"], desc:r.Description, qty:r.Qty, cat:r["In Catalog"], cust:r["Name In Customer File"], note:r.Comments, cd:r["Catalog Description"], x }); });
+    const other = wb.SheetNames.filter(n => !["Orders", "Order Lines", "Order History"].includes(n)).map(n => ({ n, rows:ordRecs(wb.Sheets[n]) })).filter(s => s.rows.length);
+    return { list, hist, lost, other }; }
+
+  // what a file says, in one line of text: used to see whether it must be saved
+  // "In Catalog" is set when an order's month is saved, and right away in every month when a product is added to the catalog from these pages
+  function ordSetCat(d, was){ if(!ordCat().rows.length) return; const months = was && new Set(d.list.map(o => o.home).filter(m => ordMainSig(d, m) !== (was.get(m) || "")));
+    d.list.forEach(o => { if(!was || months.has(o.home)) o.lines.forEach(l => { l.cat = ordRow(l) ? "Yes" : "No"; }); else if(ord.added.size) o.lines.forEach(l => { if(ord.added.has(normKey(l.pn)) && ordRow(l)) l.cat = "Yes"; }); }); }
+  const ordPack = (o, all, free) => JSON.stringify([ORD_COLS.map(c => o[c[1]] || ""), all ? o.x || {} : 0, o.lines.map(l => [l.pn, l.desc || "", l.qty, l.cust || "", l.note || "", l.cd || "", free ? "" : l.cat || "", all ? l.x || {} : 0])]);
+  const ordMainSig = (d, m) => { const L = d.list.filter(o => o.home === m).map(o => ordPack(o, 1)), H = d.hist.filter(h => h.home === m).map(h => [h.t, h.no, h.msg, h.x || {}]), X = d.lost.filter(l => l.home === m).map(l => [l.no, l.pn, l.qty, l.desc]); return L.length || H.length || X.length ? JSON.stringify([L, H, X]) : ""; };
+  const ordDue = (d, m) => d.list.filter(o => ordMonth(o.target) === m).sort((a, b) => a.target.localeCompare(b.target) || a.no.localeCompare(b.no, undefined, { numeric:true }));
+  const ordDueSig = (L) => L.length ? JSON.stringify(L.map(o => ordPack(o))) : "";
+  const ordStale = (d) => [...new Set([...d.files.keys(), ...d.list.map(o => ordMonth(o.target))])].filter(m => m && ordDueSig(ordDue(d, m)) !== ((d.files.get(m) || {}).dueSig || ""));
+
+  // one month file; not read again while it is unchanged
+  async function ordLoad(dir, kind, m){
+    const name = ordBook(kind, m); let h; try{ h = rememberHandle(await dir.getFileHandle(name), dir, name); }catch(e){ if(ordGone(e)) return null; throw e; }
+    let tag; if(h._drive){ const i = await h._meta(); tag = i.headRevisionId || i.modifiedTime; } else { const f = await h.getFile(); tag = `${f.lastModified}:${f.size}`; }
+    const id = kind + m, c = ord.cache.get(id); if(c && c.tag === tag && c.root === rootDirHandle) return c;
+    const buf = await fsReadFile(h), r = { h, buf, tag, root:rootDirHandle, p:buf.byteLength ? ordParse(buf, name) : { list:[], hist:[], lost:[] } }; ord.cache.set(id, r); return r; }
+  // All months together. A folder or file that can't be read is an error, never "no orders".
+  async function ordRead(fresh){
+    const dirs = await ordMonthDirs(fresh), d = { list:[], hist:[], lost:[], files:new Map() }, todo = [...dirs].sort((a, b) => a[0].localeCompare(b[0]));
+    todo.forEach(([m, dir]) => d.files.set(m, { dir, main:null, disp:null, dueSig:"" }));
+    const jobs = todo.flatMap(([m, dir]) => ["main", "disp"].map(k => async () => { d.files.get(m)[k] = await ordLoad(dir, k, m); }));
+    await Promise.all(Array.from({ length:6 }, async () => { while(jobs.length) await jobs.shift()(); }));
+    const at = new Map();
+    for(const [m, f] of d.files){ if(f.disp) f.dueSig = ordDueSig(f.disp.p.list); if(!f.main) continue;
+      for(const k of ["list", "hist", "lost"]) for(const x of structuredClone(f.main.p[k])){ x.home = m; if(k === "list"){ if(at.has(x.no)) throw new Error(`${x.no} is in both "${ordBook("main", at.get(x.no))}" and "${ordBook("main", m)}". Correct it in Excel first`); at.set(x.no, m); } d[k].push(x); } }
+    if(ord.dir === rootDirHandle) for(const m of new Set(ord.list.filter(o => !o.old).map(o => o.home))) if(!(d.files.get(m) || {}).main) throw new Error(`"${ordBook("main", m)}" is no longer in its month folder. Put it back and press Refresh`);
+    return d; }
   function ordEnsure(){
-    if(!ord.loading){ const dir = rootDirHandle; ord.error = ""; if(ord.dir && ord.dir !== dir){ ord.list = []; ord.draft = null; }
-      ord.loading = ordRead().then(d => Object.assign(ord, { list:d.list, hist:d.hist, ready:true, dir, cat:catalogState })).catch(e => { ord.error = e.message; }).finally(() => { ord.loading = null; }); }
+    if(!ord.loading){ const dir = rootDirHandle; ord.error = ord.note = ""; if(ord.dir && ord.dir !== dir){ ord.list = []; ord.draft = null; ord.cache.clear(); }
+      ord.loading = (async () => { const can = imCanEdit(); if(can) await ordMove(); let d = await ordRead(true);
+        if(can && ordStale(d).length){ Object.assign(ord, { list:d.list, hist:d.hist, dir }); await ordSave("Orders to Dispatch filled again", () => {}); d = { list:ord.list, hist:ord.hist }; }
+        if(!can){ const old = await ordOld(); if(old) old.p.list.forEach(o => { if(!d.list.some(x => x.no === o.no)) d.list.push(Object.assign(o, { old:true, home:"" })); }); }
+        Object.assign(ord, { list:d.list, hist:d.hist, ready:true, dir, cat:catalogState }); })().catch(e => { console.error(e); ord.error = e.message; }).finally(() => { ord.loading = null; }); }
     return ord.loading; }
-  async function ordWrite(d, op){
+
+  // the content of a month file; the other sheets in it stay as they are
+  async function ordBuild(buf, d, L, hist, lost, other){
     const wb = new ExcelJS.Workbook(), day = (s) => { const m = /^(\d+)-(\d+)-(\d+)$/.exec(s || ""); return m ? new Date(Date.UTC(m[1], m[2] - 1, m[3])) : null; };
-    if(d.buf) await loadXlsx(wb, d.buf);   // the other sheets in the file stay as they are
+    if(buf && buf.byteLength) await loadXlsx(wb, buf);
     const sheet = (name, cols, recs) => { const old = wb.getWorksheet(name), at = old && old.orderNo; if(old) wb.removeWorksheet(old.id);
       const ex = [...new Set(recs.flatMap(r => Object.keys(r.x || {})))], isDay = (h) => /date|dispatched on/i.test(h), ws = wb.addWorksheet(name, { views:[{ state:"frozen", ySplit:1 }] }); if(old) ws.orderNo = at;
       ws.columns = [...cols.map(([h, , w, dt]) => ({ header:h, width:w, style:dt ? { numFmt:"dd/mm/yyyy" } : {} })), ...ex.map(h => ({ header:h, width:18, style:isDay(h) ? { numFmt:"dd/mm/yyyy" } : {} }))];
       ws.getRow(1).font = { bold:true, color:{ argb:"FFFFFFFF" } }; ws.getRow(1).eachCell(c => { c.fill = { type:"pattern", pattern:"solid", fgColor:{ argb:"FF0F2A44" } }; });
       recs.forEach(r => ws.addRow([...cols.map(([, k, , dt]) => dt ? day(r[k]) : r[k] == null || r[k] === "" ? null : r[k]), ...ex.map(h => r.x && r.x[h] != null ? r.x[h] : null)])); };
-    sheet("Orders", ORD_COLS, d.list);
-    sheet("Order Lines", ORD_LCOLS, [...d.list.flatMap(o => o.lines.map((l, i) => Object.assign({}, l, { no:o.no, n:i + 1 }))), ...d.lost]);   // lines of no known order are kept too
-    sheet("Order History", ORD_HCOLS, d.hist);
-    await bkSaveMaster(op, "", ORD_FILE, ordHandle, await wb.xlsx.writeBuffer());
-  }
-  // Read the file again, apply the change to what is in it now, back up + log, save. One at a time. before(op) saves files that belong to the change.
+    const lines = L.flatMap(o => o.lines.map((l, i) => Object.assign({}, l, { no:o.no, n:i + 1, x:hist ? l.x : {} })));
+    sheet("Orders", ORD_COLS, hist ? L : L.map(o => Object.assign({}, o, { x:{} }))); sheet("Order Lines", ORD_LCOLS, [...lines, ...lost || []]); if(hist) sheet("Order History", ORD_HCOLS, hist);
+    (other || []).forEach(s => { if(!wb.getWorksheet(s.n)) sheet(s.n, [], s.rows.map(x => ({ x }))); });
+    return wb.xlsx.writeBuffer(); }
+  /* Save what changed. was = ordMainSig of every month before the change. Everything is prepared first; when one file can't be saved,
+     the ones already saved are put back, so the month files never disagree. */
+  async function ordCommit(d, was, op, other){
+    const jobs = [], months = new Set([...was.keys(), ...d.list.map(o => o.home), ...d.hist.map(h => h.home), ...d.lost.map(l => l.home)]), changed = (m) => ordMainSig(d, m) !== (was.get(m) || "");
+    const job = async (kind, m, must, ...a) => { const f = d.files.get(m), old = f && f[kind]; jobs.push({ kind, m, must, old, data:await ordBuild(old && old.buf, d, ...a) }); };
+    for(const m of months) if(m && (changed(m) || (other && other.has(m)))) await job("main", m, true, d.list.filter(o => o.home === m), d.hist.filter(h => h.home === m), d.lost.filter(l => l.home === m), other && other.get(m));
+    const touched = new Set(d.list.concat(d.before || []).filter(o => changed(o.home)).map(o => ordMonth(o.target)));
+    for(const m of ordStale(d)) await job("disp", m, touched.has(m), ordDue(d, m));
+    const done = [], late = [];
+    for(const j of jobs){ const name = ordBook(j.kind, j.m); let n = op.files.length;
+      try{ const dir = await ordMonthDir(j.m, true); j.dir = dir; j.name = name; await bkSave(op, { name, handle:j.old && j.old.h, buf:j.old && j.old.buf, write:async () => { j.h = j.old ? j.old.h : await fsCreateFile(dir, name); await fsWriteFile(j.h, j.data); } }); done.push([j, op.files[n]]); }
+      catch(e){ ord.cache.delete(j.kind + j.m); if(!j.old && j.h) try{ await j.dir.removeEntry(name); }catch(_){}
+        if(!j.must){ late.push(name); continue; }
+        const stuck = []; for(const [q, lf] of done.reverse()){ ord.cache.delete(q.kind + q.m); try{ if(q.old) await fsWriteFile(q.h, q.old.buf); else await q.dir.removeEntry(q.name); lf.state = "PUT BACK as it was before"; }catch(x){ stuck.push(q.name); lf.state = "NOT PUT BACK, it still has the change"; lf.note = x.message; } }
+        throw new Error(`${e.message}${stuck.length ? `. ${stuck.join(" and ")} still ${stuck.length === 1 ? "has" : "have"} the change: press Refresh and check` : ""}`); } }
+    jobs.forEach(j => ord.cache.delete(j.kind + j.m));
+    ord.note = late.length ? `${late.join(" and ")} couldn't be updated. Close ${late.length === 1 ? "it" : "them"} in Excel and press Refresh.` : ""; }
+  // Read the files again, apply the change to what is in them now, back up + log, save. One at a time. before(op) saves files that belong to the change.
   function ordSave(msg, change, before){
     const run = async () => {
       const op = bkStart("Orders: " + msg);
-      try{ const d = await ordRead(); if(before) await before(op, d); change(d); await ordWrite(d, op); await bkFinish(op); Object.assign(ord, { list:d.list, hist:d.hist, ready:true, dir:rootDirHandle }); }
+      try{ const d = await ordRead(true), was = new Map([...d.files.keys()].map(m => [m, ordMainSig(d, m)])); d.before = structuredClone(d.list); if(before) await before(op, d); change(d); ordSetCat(d, was); d.list.concat(d.hist).forEach(x => { if(!x.home) throw new Error("an order has no month"); });
+        await ordCommit(d, was, op); await bkFinish(op); ord.added.clear(); Object.assign(ord, { list:d.list, hist:d.hist, ready:true, dir:rootDirHandle }); }
       catch(e){ if(op.files.length) await bkFinish(op, "", true); throw e; } };
     const p = ord.chain.then(run); ord.chain = p.catch(() => {}); return p; }
-  const ordLog = (d, no, msg) => d.hist.push({ t:stNow(), no, msg });
+
+  /* ---- once: orders in the single Orders.xlsx go to their month files. The old file and its Order Files are kept in "_Orders before month folders".
+     Nothing is taken away before every copy has been read back and compared. Safe to run again after an interruption. ---- */
+  const ordBytes = (a, b) => { a = new Uint8Array(a); b = new Uint8Array(b); return a.length === b.length && a.every((v, i) => v === b[i]); };
+  async function ordOld(){ let h = await ordHandle(false); if(!h) try{ h = rememberHandle(await ordDir().getFileHandle(ORD_FILE), ordDir(), ORD_FILE); }catch(e){ if(ordGone(e)) return null; throw e; }
+    const buf = await fsReadFile(h); return { buf, p:buf.byteLength ? ordParse(buf, ORD_FILE) : { list:[], hist:[], lost:[], other:[] } }; }
+  async function ordCopyFile(data, dir, name){ let h = null; try{ h = rememberHandle(await dir.getFileHandle(name), dir, name); }catch(e){ if(!ordGone(e)) throw e; }
+    if(h){ const was = await fsReadFile(h); if(ordBytes(was, data)) return; if(was.byteLength) throw new Error(`"${name}" is already in the new folder with other content`); } else h = await fsCreateFile(dir, name);
+    await fsWriteFile(h, data); if(!ordBytes(await fsReadFile(h), data)) throw new Error(`the copy of "${name}" isn't the same as the original`); }
+  async function ordCopyTree(from, to){ for await (const [n, h] of from.entries()){ if(h.kind === "directory") await ordCopyTree(h, await ordSub(to, n, true)); else await ordCopyFile(await fsReadFile(rememberHandle(h, from, n)), to, n); } }
+  async function ordMove(){
+    const old = await ordOld(); if(!old) return; const P = old.p, files = await ordSub(ordDir(), appLayout === "modules" ? "Order Files" : "_Order Files"), keep = await ordSub(await ordBase(true), ORD_KEPT, true); let moved = false;
+    // the copy kept earlier is never written over: a second old file is kept as "Orders (2).xlsx" with "Order Files (2)"
+    let n = 1, kept; const as = (s) => n > 1 ? s.replace(/(\.xlsx)?$/, ` (${n})$1`) : s;
+    for(;; n++){ kept = as(ORD_FILE); let h; try{ h = await keep.getFileHandle(kept); }catch(e){ if(ordGone(e)) break; throw e; } if(ordBytes(await fsReadFile(rememberHandle(h, keep, kept)), old.buf)){ moved = true; break; } }
+    if(!moved && (P.list.length || P.hist.length || P.lost.length || P.other.length)){
+      const op = bkStart(`Orders: ${ordN(P.list.length, "order")} moved from ${ORD_FILE} into month folders`);
+      try{
+        const d = await ordRead(true), was = new Map([...d.files.keys()].map(m => [m, ordMainSig(d, m)])), clash = P.list.filter(o => { const x = d.list.find(x => x.no === o.no); return x && ordPack(x, 1, 1) !== ordPack(o, 1, 1); });
+        if(clash.length){ ord.move = `${ORD_FILE} still has ${clash.map(o => o.no).join(", ")}, but ${clash.length === 1 ? "that number is" : "those numbers are"} also in the month files with other content. ${ORD_FILE} was left as it is. Was it changed with an older version of the app?`; return; }
+        d.before = structuredClone(d.list);
+        const home = new Map(P.list.map(o => [o.no, ordMonth(o.made) || ordMonth(ordIso(o.upd)) || ordMonth(o.target) || ordMonth(ordToday())])), last = [...home.values()].sort().pop() || ordMonth(ordToday()), other = new Map();
+        P.list.forEach(o => { o.home = home.get(o.no); if(!d.list.some(x => x.no === o.no)) d.list.push(o); }); ordSetCat({ list:P.list });
+        P.hist.forEach(h => { h.home = home.get(h.no) || ordMonth(ordIso(h.t)) || last; const k = JSON.stringify([h.t, h.no, h.msg]); if(!d.hist.some(x => x.home === h.home && JSON.stringify([x.t, x.no, x.msg]) === k)) d.hist.push(h); });
+        P.lost.forEach(l => { l.home = last; if(!d.lost.some(x => x.home === last && ordTxt(x.no) === ordTxt(l.no) && ordTxt(x.pn) === ordTxt(l.pn) && ordTxt(x.qty) === ordTxt(l.qty))) d.lost.push(l); });
+        P.other.forEach(s => s.rows.forEach(r => { const m = home.get(ordTxt(r["Order No"])) || last; if(!other.has(m)) other.set(m, []); const L = other.get(m); let t = L.find(x => x.n === s.n); if(!t) L.push(t = { n:s.n, rows:[] }); t.rows.push(r); }));
+        if(files) for(const o of P.list){ const from = await ordSub(files, safeFolderName(o.no)); if(from) await ordCopyTree(from, await ordFileDir(o, true)); }
+        await ordCommit(d, was, op, other);
+        const now = await ordRead(true); P.list.forEach(o => { const x = now.list.find(x => x.no === o.no); if(!x || x.home !== o.home || ordPack(x, 1, 1) !== ordPack(o, 1, 1)) throw new Error(`${o.no} isn't the same in its month file`); });
+        if(now.hist.length < P.hist.length || now.lost.length < P.lost.length) throw new Error("the history isn't complete in the month files");
+        await ordCopyFile(old.buf, keep, kept); await bkFinish(op, `The old file is kept in "${ORD_KEPT}"`); ord.moved = P.list.length;
+      }catch(e){ await bkFinish(op, "", true); throw new Error(`moving the orders from ${ORD_FILE} into month folders stopped: ${e.message}. ${ORD_FILE} is unchanged`); } }
+    else if(!moved) await ordCopyFile(old.buf, keep, kept);
+    try{ if(files) await ordCopyTree(files, await ordSub(keep, as("Order Files"), true)); if(files) await ordDir().removeEntry(files.name, { recursive:true }); await ordDir().removeEntry(ORD_FILE); }
+    catch(e){ console.warn(e); ord.move = `The orders are in their month folders, but the old ${ORD_FILE} couldn't be taken out of the folder (${e.message}). Close it in Excel and press Refresh.`; } }
+  const ordLog = (d, no, msg) => d.hist.push({ t:stNow(), no, msg, x:{}, home:(d.list.find(o => o.no === no) || d.before.find(o => o.no === no)).home });
   // the order as it is in the file now; refused when someone changed it since it was opened
-  function ordGet(d, no, upd){ const o = d.list.find(x => x.no === no); if(!o) throw new Error(`${no} is no longer in ${ORD_FILE}`);
+  function ordGet(d, no, upd){ const o = d.list.find(x => x.no === no); if(!o) throw new Error(`${no} is no longer in the month files`);
     if(o.upd !== upd) throw new Error(`${no} was changed by someone else meanwhile. Press Refresh to see their version`); return o; }
   const ordStamp = () => { const d = new Date(); return `${stNow()}:${imP2(d.getSeconds())}`; };
   async function ordDo(fn, ok){   // one action at a time, with a plain message at the end
@@ -10228,11 +10331,11 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
     try{ const m = await fn(); if(m || ok) showToast(m || ok, "success"); return true; }catch(e){ console.error(e); showToast("Not saved: " + e.message, "error"); return false; }
     finally{ ord.busy = false; libraryContent.classList.remove("or-busy"); } }
 
-  async function ordFileDir(no, create){ const top = await ordDir().getDirectoryHandle(appLayout === "modules" ? "Order Files" : "_Order Files", { create }); return top.getDirectoryHandle(safeFolderName(no), { create }); }
+  async function ordFileDir(o, create){ const md = await ordMonthDir(o.home, create); if(!md){ const e = new Error("not found"); e.name = "NotFoundError"; throw e; } return (await md.getDirectoryHandle("Order Files", { create })).getDirectoryHandle(safeFolderName(o.no), { create }); }
   function ordPickFile(accept){ return new Promise(ok => { const i = document.createElement("input"); i.type = "file"; i.accept = accept; i.hidden = true; document.body.appendChild(i);
     const end = (f) => { i.remove(); ok(f); }; i.addEventListener("change", () => end(i.files[0] || null)); i.addEventListener("cancel", () => end(null)); i.click(); }); }
-  async function ordPutFile(op, no, kind, file, old){
-    const dir = await ordFileDir(no, true), fn = safeFolderName(file.name), name = fn.toLowerCase().startsWith(kind.toLowerCase()) ? fn : `${kind} - ${fn}`; let h = null;
+  async function ordPutFile(op, o, kind, file, old){
+    const no = o.no, dir = await ordFileDir(o, true), fn = safeFolderName(file.name), name = fn.toLowerCase().startsWith(kind.toLowerCase()) ? fn : `${kind} - ${fn}`; let h = null;
     if(old && old !== name){ let oh = null; try{ oh = await dir.getFileHandle(old); }catch(e){} if(oh) await bkSave(op, { name:`${no} / ${old}`, handle:oh, write:async () => {} }); }   // the old file is copied before it goes
     try{ h = rememberHandle(await dir.getFileHandle(name), dir, name); }catch(e){ if(e.name !== "NotFoundError") throw e; }
     const data = await file.arrayBuffer();
@@ -10246,12 +10349,12 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
     const what = ORD_DOC[key], old = o[key], upd = o.upd; let name = "";
     const ok = await ordDo(async () => {
       await ordSave(`${no} ${what.toLowerCase()} uploaded`, d => { const x = ordGet(d, no, upd); x[key] = name; x.upd = ordStamp(); ordLog(d, no, `${what} ${old ? "replaced" : "uploaded"}: ${name}`); },
-        async (op, d) => { ordGet(d, no, upd); name = await ordPutFile(op, no, what, file, old); });
-      if(old && old !== name) try{ await (await ordFileDir(no, false)).removeEntry(old); }catch(e){ console.warn(e); }
+        async (op, d) => { ordGet(d, no, upd); name = await ordPutFile(op, o, what, file, old); });
+      if(old && old !== name) try{ await (await ordFileDir(o, false)).removeEntry(old); }catch(e){ console.warn(e); }
     }, `${what} saved for ${no}`);
     if(ok) ordDraw(); }
   async function ordOpenFile(no, name){
-    try{ const dir = await ordFileDir(no, false), h = rememberHandle(await dir.getFileHandle(name), dir, name); let t = 0; try{ t = (await h.getFile()).lastModified; }catch(e){} lblxView({ name, handle:h, t }, no); }
+    try{ const o = ordFind(no), dir = o.old ? await (await ordDir().getDirectoryHandle(appLayout === "modules" ? "Order Files" : "_Order Files")).getDirectoryHandle(safeFolderName(no)) : await ordFileDir(o, false), h = rememberHandle(await dir.getFileHandle(name), dir, name); let t = 0; try{ t = (await h.getFile()).lastModified; }catch(e){} lblxView({ name, handle:h, t }, no); }
     catch(e){ showToast(e.name === "NotFoundError" ? `${name} is no longer in the Order Files folder.` : "Couldn't open the file: " + e.message, "error"); } }
 
   /* ---- page frame ---- */
@@ -10265,22 +10368,27 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
   async function renderOrders(){
     if(currentSub("orders").key !== "orders") return renderPlannedSub("orders");
     if(ord.cat !== catalogState || ord.dir !== rootDirHandle) ord.ready = false;   // Refresh, or another folder
-    if(!ord.ready){ ordPage("Order Management", "", `<div class="library-empty"><p>Reading the orders&hellip;</p></div>`); await ordEnsure(); if(!ordHere()) return;
-      if(ord.error) return ordPage("Order Management", "", `<div class="or-warn">The orders couldn't be read: ${esc(ord.error)}. Nothing was changed. Press Refresh to try again.</div>`); }
+    if(!ord.ready){ ord.move = ""; ord.moved = 0; ordPage("Order Management", "", `<div class="library-empty"><p>Reading the orders&hellip;</p></div>`); await ordEnsure(); if(!ordHere()) return;
+      if(ord.error) return ordPage("Order Management", "", `<div class="or-warn">The orders couldn't be read: ${esc(ord.error)}. Press Refresh to try again.</div>`); }
     ordDraw(); }
   function ordDraw(){
     if(!ordHere()) return; ordCat();
     if(ord.view === "one" && !ordFind(ord.no)) ord.view = "list";
     if(ord.view === "edit" && !ord.draft) ord.view = "list";
     ({ list:ordList, one:ordOne, edit:ordEdit })[ord.view](); }
-  const ordFilled = (D) => D.lines.filter(l => ordTxt(l.pn) || ordTxt(l.desc) || ordTxt(l.qty));
+  // products of an order that the catalog doesn't have now (Deeksha, Jan 1 2027: a warning, never a stop). A part number shared by several products is in the catalog.
+  const ordUnknown = (o) => o.lines.filter(l => !ordRow(l) && !(ordCat().all.get(normKey(l.pn)) || []).length);
+  const ordFilled = (D) => D.lines.filter(l => ordTxt(l.pn) || ordTxt(l.desc) || ordTxt(l.qty) || ordTxt(l.note));
 
   /* ---- 1. all orders ---- */
   function ordList(){
-    const L = ord.list, can = imCanEdit(), miss = L.filter(ordNoDocket), f = ord.f, D = ord.draft;
+    const L = ord.list, can = imCanEdit(), miss = L.filter(ordNoDocket), unk = ordCat().rows.length ? L.map(o => [o.no, ordUnknown(o).length]).filter(x => x[1]).sort((a, b) => b[0].localeCompare(a[0], undefined, { numeric:true })) : [], f = ord.f, D = ord.draft;
     const el = ordPage("Order Management", can ? `<button class="btn btn-accent" id="or-new">+ Create order</button>` : "", `
       ${D ? `<div class="or-warn"><b>You have an unfinished ${D.no ? `change to ${esc(D.no)}` : "new order"}</b> with ${ordN(ordFilled(D).length, "product")}. It is not saved yet. <button class="or-link" id="or-cont">Continue</button> &nbsp; <button class="or-link" id="or-drop">Discard it</button></div>` : ""}
+      ${[ord.move, ord.note].filter(Boolean).map(t => `<div class="or-warn or-storage">${esc(t)}</div>`).join("")}
+      ${ord.moved ? `<div class="or-warn" id="or-moved">${ordN(ord.moved, "order")} moved from ${ORD_FILE} into month folders. The old file is kept in "${ORD_KEPT}".</div>` : ""}
       ${miss.length ? `<div class="or-warn" id="or-miss"><b>&#9888; Docket not uploaded</b> for ${ordN(miss.length, "dispatched order")}: ${miss.map(o => esc(o.no)).join(", ")}</div>` : ""}
+      ${unk.length ? `<div class="or-warn" id="or-nocat"><b>&#9888; Products not in the product catalog</b> in ${ordN(unk.length, "order")}: ${unk.slice(0, 8).map(([no, n]) => `<button class="or-link" data-o="${esc(no)}">${esc(no)}</button> (${n})`).join(", ")}${unk.length > 8 ? ` and ${unk.length - 8} more` : ""}. Please add them to the catalog.</div>` : ""}
       <div class="or-bar"><input class="input" type="search" id="or-q" placeholder="Search order number or part number" aria-label="Search orders" value="${esc(f.q)}">
         <select class="input" id="or-st" aria-label="Order status">${ordOpts(ORD_STATUS.concat(L.some(o => o.status === ORD_PACKED) ? ORD_PACKED : []), f.st, "All statuses")}</select><select class="input" id="or-type" aria-label="Order type">${ordOpts(ORD_TYPES, f.type, "All order types")}</select><span class="cnt" id="or-cnt"></span></div>
       <div class="mod-table-wrap or-wrap"><table class="mod-table or-t or-list"><thead><tr><th style="width:11%">Order number</th><th style="width:9.5%">Date created</th><th style="width:15%">Order type</th><th style="width:11.5%">Shipping type</th><th style="width:12%">Order status</th><th style="width:11%">Target dispatch date</th><th style="width:10%">Actual dispatch date</th><th style="width:10%">Docket</th><th style="width:10%">Shipping invoice</th></tr></thead><tbody id="or-body"></tbody></table></div>`);
@@ -10293,7 +10401,7 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
         const doc = (k) => o[k] ? `<button class="or-link" data-open="${esc(o[k])}" data-no="${no}" title="View ${esc(o[k])}">${esc(ordShort(k, o[k]))}</button>${can ? `<small><button class="or-link" data-up="${k}" data-no="${no}">Replace</button></small>` : ""}`
           : ordSent(o) ? `${k === "docket" ? `<span class="or-tag w">&#9888; Missing</span> ` : ""}${can ? `<button class="btn or-up" data-up="${k}" data-no="${no}" aria-label="Upload the ${ORD_DOC[k].toLowerCase()} of ${no}">Upload</button>` : ""}` : "";
         return `<tr data-row="${no}"><td><button class="or-link" data-o="${no}" title="Open this order">${no}</button><small>${ordN(o.lines.length, "product")}</small>${o.ref ? `<small>${esc(o.ref)}</small>` : ""}${hit.length ? `<small>Has ${hit.slice(0, 3).map(l => `${esc(l.pn)} (${l.qty.toLocaleString("en-GB")})`).join(", ")}${hit.length > 3 ? ` and ${hit.length - 3} more` : ""}</small>` : ""}</td>
-        <td>${esc(stDay(o.made))}</td><td>${ed("type", esc(o.type) || "Choose", "order type")}${o.type === ORD_TYPES[2] && o.adds ? `<small>Adds to ${esc(o.adds)}</small>` : ""}</td><td>${ed("deliv", esc(o.deliv) || "Choose", "shipping type")}</td><td>${ed("status", ordStTag(o.status), "status")}</td>
+        <td>${esc(stDay(o.made))}</td><td>${ed("type", esc(o.type) || "Choose", "order type")}${o.type === ORD_TYPES[2] ? `<small>${ed("adds", o.adds === ORD_NOAPP ? "Monthly order not in the app" : o.adds ? `Adds to ${esc(o.adds)}` : `<span class="or-tag w">Choose its monthly order</span>`, "monthly order")}</small>` : ""}</td><td>${ed("deliv", esc(o.deliv) || "Choose", "shipping type")}</td><td>${ed("status", ordStTag(o.status), "status")}</td>
         <td>${ed("target", esc(stDay(o.target)) || "Choose", "target dispatch date")}${ordLate(o) ? `<small><span class="or-tag w">Date passed</span></small>` : ""}</td><td>${ordSent(o) ? ed("sent", esc(stDay(o.sent)) || "Choose", "actual dispatch date") : ""}</td><td>${doc("docket")}</td><td>${doc("invoice")}</td></tr>`; }).join("")
         || `<tr><td class="empty" colspan="9">${L.length ? "No order matches." : "No orders yet. Press + Create order to add the first one."}</td></tr>`; };
     draw();
@@ -10309,12 +10417,14 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
     const n = ordNext, cell = n && libraryContent.querySelector(`.or-ed[data-no="${CSS.escape(n[0])}"][data-e="${n[1]}"]`); ordNext = null; if(cell) return ordCellEdit(cell);
     const r = no && libraryContent.querySelector(`tr[data-row="${CSS.escape(no)}"]`); if(r){ r.classList.add("or-saved"); r.scrollIntoView({ block:"nearest" }); } }
   const ordWith = (list, v) => !v || list.includes(v) ? list : [v, ...list];   // a value used by an earlier version stays choosable on that order
+  // an order addition always names its monthly order (agreed Jan 1 2027); "Not in the app" for one that was never entered
+  const ordMonthly = (no, cur) => [...(cur && cur !== ORD_NOAPP && !ord.list.some(o => o.no === cur && o.type === ORD_TYPES[0]) ? [[cur, cur]] : []), ...ord.list.filter(o => o.type === ORD_TYPES[0] && o.no !== no).sort((a, b) => b.no.localeCompare(a.no, undefined, { numeric:true })).map(o => [o.no, `${o.no} (target ${stDay(o.target) || "not set"})`]), [ORD_NOAPP, "Not in the app"]];
   function ordCellEdit(btn){
     const no = btn.dataset.no, k = btn.dataset.e, o = ordFind(no); if(!o || ord.busy) return; const date = k === "target" || k === "sent";
     if(ord.draft && ord.draft.no === no) return showToast(`You have an unfinished change to ${no}. Continue or discard it first.`, "error");
     const w = document.createElement("span"); w.className = "or-cell"; let done = false;
-    const list = { type:ORD_TYPES, deliv:ORD_DELIV, status:ORD_STATUS }[k];
-    w.innerHTML = list ? `<select class="input" aria-label="${esc(btn.getAttribute("aria-label"))}">${ordOpts(ordWith(list, o[k]), o[k], o[k] ? null : "Choose&hellip;")}</select>` : ordDateHTML(k, o[k], k === "sent" ? "Actual dispatch date" : "Target dispatch date");
+    const list = { type:ORD_TYPES, deliv:ORD_DELIV, status:ORD_STATUS, adds:k === "adds" ? ordMonthly(no, o.adds) : null }[k];
+    w.innerHTML = list ? `<select class="input" aria-label="${esc(btn.getAttribute("aria-label"))}">${ordOpts(k === "adds" ? list : ordWith(list, o[k]), o[k], o[k] ? null : "Choose&hellip;")}</select>` : ordDateHTML(k, o[k], k === "sent" ? "Actual dispatch date" : "Target dispatch date");
     btn.replaceWith(w); const f = w.querySelector("select,input"); f.focus(); if(f.select) f.select(); if(list) try{ f.showPicker(); }catch(e){}
     const stop = () => { if(done) return; done = true; ordRedrawList(); };
     const save = () => { if(done) return; const v = date ? ordIso(f.value) : f.value;
@@ -10326,7 +10436,8 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
     w.addEventListener("focusout", e => { if(done || w.contains(e.relatedTarget) || !document.hasFocus()) return; const v = date && ordIso(f.value); if(list || !v || (k === "sent" && v > ordToday())) stop(); else save(); }); }
   async function ordCellSave(o, k, v){
     if(k === "status"){ ordNext = null; await ordSetStatus(o, v); return ordRedrawList(o.no); }
-    const upd = o.upd; await ordDo(() => ordSave(`${o.no} edited in the list`, d => { const x = ordGet(d, o.no, upd), n = Object.assign({}, x, { [k]:v }); if(n.type !== ORD_TYPES[2]) n.adds = ""; ordLog(d, o.no, ordDiff(x, n)); Object.assign(x, n, { upd:ordStamp() }); }), `${o.no} saved`);
+    let adds = o.adds; if(k === "type" && v === ORD_TYPES[2] && !adds){ const a = await ordDialog(`Which monthly order does ${o.no} add to?`, `<div class="or-f"><label>Monthly order<select class="input" data-need="Choose the monthly order.">${ordOpts(ordMonthly(o.no), "", "Choose&hellip;")}</select></label></div>`, "Save"); if(!a) return ordRedrawList(); adds = a.v; }
+    const upd = o.upd; await ordDo(() => ordSave(`${o.no} edited in the list`, d => { const x = ordGet(d, o.no, upd), n = Object.assign({}, x, { adds }, { [k]:v }); if(n.type !== ORD_TYPES[2]) n.adds = ""; ordLog(d, o.no, ordDiff(x, n)); Object.assign(x, n, { upd:ordStamp() }); }), `${o.no} saved`);
     ordRedrawList(o.no); }
   async function ordDrop(){ const D = ord.draft, n = D ? ordFilled(D).length : 0;
     if(n && await choiceDialog(D.no ? `Discard your changes to ${D.no}?` : "Discard this order?", `${D.no ? "What you changed" : `What you entered (${ordN(n, "product")})`} is not saved and will be lost. Products you added to the catalog stay there.`, [{ v:1, label:"Discard", cls:"btn-accent" }, { v:null, label:"Keep it" }]) !== 1) return false;
@@ -10341,9 +10452,9 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
       ov.innerHTML = `<form class="ap-modal ${cls || ""}" role="dialog" aria-label="${esc(title)}" novalidate${cls ? "" : ' style="width:min(540px,100%)"'}><h3>${esc(title)}</h3>${html}<div class="ap-warn" data-w></div><div class="ap-actions"><div class="spacer"></div><button type="button" class="btn" data-x>Cancel</button><button class="btn btn-accent">${esc(okLabel)}</button></div></form>`;
       document.body.appendChild(ov); const end = (v) => { ov.remove(); res(v); };
       ov.addEventListener("click", e => { if(e.target.closest("[data-x]")) end(null); }); ov.addEventListener("keydown", e => { if(e.key === "Escape") end(null); });
-      ov.querySelector("form").addEventListener("submit", e => { e.preventDefault(); const b = e.target.querySelector("[data-date]"), d = b && ordIso(b.value); if(b && (!d || d > ordToday())){ b.classList.add("bad"); b.focus(); e.target.querySelector("[data-w]").textContent = d ? "This date is in the future." : "Type the date as day/month/year."; return; } end({ d }); }); ordDateWire(ov, () => {}); (ov.querySelector("input,select") || ov.querySelector(".btn-accent")).focus(); }); }
+      ov.querySelector("form").addEventListener("submit", e => { e.preventDefault(); const b = e.target.querySelector("[data-date]"), d = b && ordIso(b.value), s = e.target.querySelector("[data-need]"); if(s && !s.value){ s.classList.add("bad"); s.focus(); e.target.querySelector("[data-w]").textContent = s.dataset.need; return; } if(b && (!d || d > ordToday())){ b.classList.add("bad"); b.focus(); e.target.querySelector("[data-w]").textContent = d ? "This date is in the future." : "Type the date as day/month/year."; return; } end({ d, v:s && s.value }); }); ordDateWire(ov, () => {}); (ov.querySelector("input,select") || ov.querySelector(".btn-accent")).focus(); }); }
   function ordOne(){
-    const o = ordFind(ord.no), can = imCanEdit(), at = ordRank(o.status), sent = ordSent(o), adds = ord.list.filter(x => x.adds === o.no), H = ord.hist.filter(h => h.no === o.no).reverse();
+    const o = ordFind(ord.no), can = imCanEdit(), at = ordRank(o.status), sent = ordSent(o), unk = ordCat().rows.length ? ordUnknown(o) : [], adds = ord.list.filter(x => x.adds === o.no), H = ord.hist.filter(h => h.no === o.no).reverse();
     const doc = (k) => `<div class="or-doc${k === "docket" && !o.docket ? " miss" : ""}"><b>${ORD_DOC[k]}</b>${o[k] ? esc(o[k]) : k === "docket" ? "&#9888; Not uploaded yet" : "Not uploaded yet"}<div>${o[k] ? `<button class="btn" data-open="${esc(o[k])}">View</button>` : ""}${can ? `<button class="btn${o[k] ? "" : " btn-accent"}" data-up="${k}">${o[k] ? "Replace" : `Upload ${ORD_DOC[k].toLowerCase()}`}</button>` : ""}</div></div>`;
     const el = ordPage(o.no, `<button class="btn" id="or-back">&larr; All orders</button>${can && !sent ? `<button class="btn" id="or-edit">Edit order</button>` : ""}`, `
       <div class="or-steps">${ORD_STATUS.map((s, i) => `<button class="or-step${i < at ? " done" : i === at ? " now" : ""}" data-s="${esc(s)}"${can && i !== at ? "" : " disabled"}${i === at ? ' aria-current="step"' : ""}${can && i !== at ? ` title="Change the status to ${esc(s)}"` : ""}><i>${i < at ? "&#10003;" : ""}</i><span>${esc(s)}</span></button>`).join("")}</div>
@@ -10351,14 +10462,18 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
       ${sent || o.docket || o.invoice ? `<div class="or-card"><div class="or-docs">${doc("docket")}${doc("invoice")}</div></div>` : ""}
       <div class="or-card"><div class="or-facts"><div><span>Date created</span>${esc(stDay(o.made)) || "&ndash;"}</div><div><span>Order type</span>${esc(o.type)}</div>${o.adds ? `<div><span>Adds to</span>${ordFind(o.adds) ? `<button class="or-link" data-o="${esc(o.adds)}">${esc(o.adds)}</button>` : esc(o.adds)}</div>` : ""}<div><span>Shipping type</span>${esc(o.deliv)}</div><div><span>Target dispatch date</span>${esc(stDay(o.target)) || "&ndash;"} ${ordLate(o) ? `<b class="or-tag w">Date passed</b>` : ""}</div>${o.sent ? `<div><span>Actual dispatch date</span>${esc(stDay(o.sent))}</div>` : ""}
         ${o.file ? `<div><span>Uploaded Excel</span><button class="or-link" data-open="${esc(o.file)}">${esc(o.file)}</button></div>` : ""}${adds.length ? `<div><span>Additions to this order</span>${adds.map(x => `<button class="or-link" data-o="${esc(x.no)}">${esc(x.no)}</button>`).join(", ")}</div>` : ""}${o.ref ? `<div><span>Reference</span>${esc(o.ref)}</div>` : ""}${o.notes ? `<div><span>Notes</span>${esc(o.notes)}</div>` : ""}</div></div>
+      ${unk.length ? `<div class="or-warn" id="or-nocat"><b>&#9888; ${ordN(unk.length, "product")} not in the product catalog:</b> ${unk.slice(0, 12).map(l => esc(l.pn)).join(", ")}${unk.length > 12 ? ` and ${unk.length - 12} more` : ""}. Please add ${unk.length === 1 ? "it" : "them"} to the catalog.</div>` : ""}
       <div class="or-bar"><b>${ordN(o.lines.length, "product")}, ${ordPcs(o).toLocaleString("en-GB")} pieces</b><input class="input" type="search" id="or-lq" placeholder="Find a product in this order" aria-label="Find a product in this order"><span class="cnt" id="or-lc"></span></div>
-      <div class="mod-table-wrap or-wrap"><table class="mod-table or-t"><thead><tr><th class="r" style="width:46px">#</th><th style="width:30%">Part number</th><th>Description</th><th class="r" style="width:110px">Quantity</th></tr></thead><tbody>${o.lines.map((l, i) => { const r = ordRow(l); return `<tr data-k="${esc(`${l.pn} ${l.desc} ${l.cust}`.toLowerCase())}"><td class="r">${i + 1}</td><td><span class="pn">${esc(l.pn)}</span>${r ? "" : `<small><span class="or-tag w">Not in the catalog</span></small>`}${l.cust && normKey(l.cust) !== normKey(l.pn) ? `<small>In the Excel: ${esc(l.cust)}</small>` : ""}</td><td>${esc((r && r.description) || l.desc)}</td><td class="r">${Number(l.qty).toLocaleString("en-GB")}</td></tr>`; }).join("")}</tbody></table></div>
+      <div class="mod-table-wrap or-wrap"><table class="mod-table or-t"><thead><tr><th class="r" style="width:46px">#</th><th style="width:30%">Part number</th><th>Description</th><th class="r" style="width:110px">Quantity</th>${o.lines.some(l => l.note) ? `<th style="width:24%">Comments</th>` : ""}</tr></thead><tbody>${o.lines.map((l, i) => { const r = ordRow(l); return `<tr data-k="${esc(`${l.pn} ${l.desc} ${l.cust} ${l.note}`.toLowerCase())}"><td class="r">${i + 1}</td><td><span class="pn">${esc(l.pn)}</span>${unk.includes(l) ? `<small><span class="or-tag w">Not in the catalog</span>${can ? ` <button class="or-link" data-addcat="${i}">Add to catalog</button>` : ""}</small>` : r ? "" : `<small><span class="or-tag w">Several products have this part number</span></small>`}${l.cust && normKey(l.cust) !== normKey(l.pn) ? `<small>In the Excel: ${esc(l.cust)}</small>` : ""}</td><td>${esc(l.desc || (r && r.description) || "")}</td><td class="r">${Number(l.qty).toLocaleString("en-GB")}</td>${o.lines.some(l => l.note) ? `<td>${esc(l.note)}</td>` : ""}</tr>`; }).join("")}</tbody></table></div>
       <div class="or-card" style="margin-top:14px"><details><summary>History (${H.length})</summary><div class="or-hist">${H.map(h => `${esc(stDay(h.t))}: ${esc(h.msg)}`).join("<br>")}</div></details></div>
       ${can ? `<button class="btn" id="or-del">Delete this order</button>` : ""}`);
     el.querySelector("#or-lq").addEventListener("input", e => { const n = ordFilterRows(el, e.target.value); el.querySelector("#or-lc").textContent = e.target.value.trim() ? `${n} shown` : ""; });
     el.addEventListener("click", async e => { const t = (s) => e.target.closest(s); let x;
       if(t("#or-back")) return ordGo("list"); if(t("#or-edit")) return ordEditStart(o); if(t("#or-del")) return ordDelete(o);
-      if((x = t("[data-up]"))) return ordUpload(o.no, x.dataset.up); if((x = t("[data-open]"))) return ordOpenFile(o.no, x.dataset.open); if((x = t("[data-o]"))) return ordGo("one", x.dataset.o); if((x = t("[data-s]"))){ await ordSetStatus(o, x.dataset.s); ordDraw(); } }); }
+      if((x = t("[data-up]"))) return ordUpload(o.no, x.dataset.up); if((x = t("[data-open]"))) return ordOpenFile(o.no, x.dataset.open); if((x = t("[data-o]"))) return ordGo("one", x.dataset.o); if((x = t("[data-addcat]"))) return ordAddFrom(o, Number(x.dataset.addcat)); if((x = t("[data-s]"))){ await ordSetStatus(o, x.dataset.s); ordDraw(); } }); }
+  async function ordAddFrom(o, i){   // add a product of a saved order to the catalog; the order follows when its part number was changed while adding
+    const l = o.lines[i], pn = l.pn, upd = o.upd, p = await ordNewProduct({ name:pn, desc:l.desc }); if(!p) return; ord.added.add(normKey(p.pn));
+    await ordDo(() => ordSave(`${p.pn} added to the catalog`, d => { if(p.pn === pn) return; const x = ordGet(d, o.no, upd); x.lines[i].pn = p.pn; if(normKey(p.pn) !== normKey(pn) && o.file && !x.lines[i].cust) x.lines[i].cust = pn; x.upd = ordStamp(); ordLog(d, o.no, `Part number ${pn} \u2192 ${p.pn}, added to the catalog`); }), `${p.pn} is now in the catalog`); ordDraw(); }
   async function ordSetStatus(o, s){
     if(ord.draft && ord.draft.no === o.no) return showToast(`You have an unfinished change to ${o.no}. Continue or discard it first.`, "error");
     const upd = o.upd; let sent = "";
@@ -10366,13 +10481,13 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
     else if(ordSent(o) && await choiceDialog(`Move ${o.no} back to "${s}"?`, "The actual dispatch date is removed. Uploaded files are kept.", [{ v:1, label:"Move back", cls:"btn-accent" }, { v:null, label:"Cancel" }]) !== 1) return;
     await ordDo(() => ordSave(`${o.no} status ${o.status} -> ${s}`, d => { const x = ordGet(d, o.no, upd); ordLog(d, o.no, `Status: ${x.status} \u2192 ${s}`); x.status = s; x.sent = sent; x.upd = ordStamp(); }), `${o.no} is now "${s}"`); }
   async function ordDelete(o){
-    if(await choiceDialog(`Delete ${o.no}?`, `The order and its ${ordN(o.lines.length, "product")} are taken out of ${ORD_FILE}. A copy of the file is kept in the backup folder, and uploaded files stay in Order Files.`, [{ v:1, label:"Delete order", cls:"btn-accent" }, { v:null, label:"Cancel" }]) !== 1) return;
+    if(await choiceDialog(`Delete ${o.no}?`, `The order and its ${ordN(o.lines.length, "product")} are taken out of ${ordBook("main", o.home)}. A copy of the file is kept in the backup folder, and uploaded files stay in Order Files.`, [{ v:1, label:"Delete order", cls:"btn-accent" }, { v:null, label:"Cancel" }]) !== 1) return;
     if(await ordDo(() => ordSave(`${o.no} deleted`, d => { ordGet(d, o.no, o.upd); d.list = d.list.filter(x => x.no !== o.no); ordLog(d, o.no, "Order deleted"); }), `${o.no} deleted`)){ if(ord.draft && ord.draft.no === o.no) ord.draft = null; ordGo("list"); } }
-  const ordLineKey = (l) => ordKey(l.pn, l.desc);
+  const ordLineKey = (l) => ordKey(l.pn, l.cd || l.desc);
   function ordDiff(a, b){
     const out = [["type","type"],["deliv","shipping type"],["target","target dispatch date"],["sent","actual dispatch date"],["ref","reference"],["adds","adds to"],["notes","notes"]].filter(([k]) => k in b && (a[k] || "") !== (b[k] || "")).map(([k, l]) => `${l} ${stDay(a[k]) || "(empty)"} \u2192 ${stDay(b[k]) || "(empty)"}`);
     const by = (L) => { const m = new Map(); L.forEach(l => { let k = ordLineKey(l); while(m.has(k)) k += "|"; m.set(k, l); }); return m; }, A = by(a.lines), B = by(b.lines);
-    B.forEach((l, k) => { const o = A.get(k); if(!o) out.push(`added ${l.pn} (${l.qty})`); else if(o.qty !== l.qty) out.push(`${l.pn} ${o.qty} \u2192 ${l.qty}`); }); A.forEach((l, k) => { if(!B.has(k)) out.push(`removed ${l.pn} (${l.qty})`); });
+    B.forEach((l, k) => { const o = A.get(k); if(!o) out.push(`added ${l.pn} (${l.qty})`); else { if(o.qty !== l.qty) out.push(`${l.pn} ${o.qty} \u2192 ${l.qty}`); if((o.desc || "") !== (l.desc || "")) out.push(`${l.pn} description changed to "${l.desc}"`); if((o.note || "") !== (l.note || "")) out.push(`${l.pn} comment: ${l.note || "removed"}`); } }); A.forEach((l, k) => { if(!B.has(k)) out.push(`removed ${l.pn} (${l.qty})`); });
     return "Edited: " + (out.join("; ") || "no change"); }
 
   /* ---- a new row in the product catalog ---- */
@@ -10417,46 +10532,48 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
     if(cols.qty < 0){ let b = 0; for(let j = 0; j < width; j++){ if(j === cols.pn || j === cols.desc) continue; const v = rows.slice(head + 1).map(r => ordQty(r[j]).v).filter(x => x > 0); if(v.length > b && !v.every((x, i) => i === 0 || x === v[i - 1] + 1)){ b = v.length; cols.qty = j; } } }
     if(cols.desc < 0 && head >= 0) cols.desc = Array.from(rows[head]).findIndex((c, j) => j !== cols.pn && j !== cols.qty && /^(product|item|article|name|material)s?$/i.test(ordTxt(c)));
     if(cols.desc < 0){ let b = 14; for(let j = 0; j < width; j++){ if(j === cols.pn || j === cols.qty || (head >= 0 && /comment|remark|note/i.test(ordTxt(rows[head][j])))) continue; const v = rows.slice(head + 1).map(r => ordTxt(r[j])).filter(Boolean), a = v.length ? v.reduce((n, x) => n + x.length, 0) / v.length : 0; if(a > b){ b = a; cols.desc = j; } } }
+    cols.note = head < 0 ? -1 : Array.from(rows[head]).findIndex((c, j) => ![cols.pn, cols.desc, cols.qty].includes(j) && /comment|remark|^notes?$/i.test(ordTxt(c)));
     return { head, cols, width, score:hs + (hits[cols.pn] || 0) * 2 }; }
   // names the customer used before and what was chosen for them, newest order first
-  function ordBefore(){ const m = new Map(); ord.list.slice().reverse().forEach(o => o.lines.forEach(l => { const k = normKey(l.cust); if(k && k !== normKey(l.pn) && !m.has(k) && ordRow(l)) m.set(k, { pn:l.pn, desc:l.desc, no:o.no }); })); return m; }
+  function ordBefore(){ const m = new Map(); ord.list.slice().reverse().forEach(o => o.lines.forEach(l => { const k = normKey(l.cust); if(k && k !== normKey(l.pn) && !m.has(k) && ordRow(l)) m.set(k, { pn:l.pn, desc:l.cd || l.desc, no:o.no }); })); return m; }
   const ordCol = (s, j) => { const h = s.head >= 0 ? ordTxt(s.rows[s.head][j]) : ""; return `Column ${XLSX.utils.encode_col(s.at.c + j)}${h ? `: ${h}` : ""}`; };
   /* ---- 3. create / edit: one table of rows. Typed, pasted or read from an Excel, all rows work the same way.
      A row that isn't in the catalog can be saved as it is; adding it to the catalog is only offered (Deeksha, Jan 1 2027). ---- */
-  const ordBlank = () => ({ pn:"", desc:"", qty:"", cust:"" });
+  const ordBlank = () => ({ pn:"", desc:"", qty:"", cust:"", note:"", cd:"" });
   async function ordEditStart(o){
     if(ord.draft && ord.draft.no !== o.no && !(await ordDrop())) return;
-    if(!ord.draft) ord.draft = Object.assign({}, o, { lines:o.lines.map(l => Object.assign({}, l, { src:l.cust || (o.file && !ordRow(l) ? l.pn : "") })), file:null, up:null, seen:o.upd }); ordGo("edit"); }
+    if(!ord.draft) ord.draft = Object.assign({}, o, { lines:o.lines.map(l => Object.assign({}, l, { desc:l.desc || (!l.cd && ordRow(l) || {}).description || "", own:!!l.cd, src:l.cust || (o.file && !ordRow(l) ? l.pn : "") })), file:null, up:null, seen:o.upd }); ordGo("edit"); }
   // catalog rows with exactly this part number (spaces, punctuation and capitals don't matter); 1 = that is the product
   const ordSame = (l) => normKey(l.pn) ? ordCat().all.get(normKey(l.pn)) || [] : [];
-  function ordTake(l, r){ if(l.src && normKey(l.src) !== r.key) l.cust = l.src; l.pn = r.partNumber; l.desc = r.description; l.sug = null; }
+  function ordTake(l, r){ if(l.src && normKey(l.src) !== r.key) l.cust = l.src; l.pn = r.partNumber; l.cd = r.description; if(!l.own || !ordTxt(l.desc)) l.desc = r.description; l.sug = null; }   // a description the user typed stays
   function ordSettle(l){ const a = ordSame(l); if(a.length === 1) ordTake(l, a[0]); else if(a.length){ const r = ordRow(l); if(r) ordTake(l, r); } l.sug = null; }
+  const ordTwin = (l) => [ordLineKey(l), ordTxt(l.desc), ordTxt(l.note)].join("\n");   // only rows that say the same are added together
   function ordRowHTML(l, i, D){
-    const r = ordRow(l), any = !!(ordTxt(l.pn) || ordTxt(l.desc) || ordTxt(l.qty)), many = !r && ordSame(l), twin = any && ordTxt(l.pn) && !(many && many.length) ? D.lines.findIndex((x, j) => j !== i && ordTxt(x.pn) && ordLineKey(x) === ordLineKey(l)) : -1; let note = "";
+    const r = ordRow(l), any = !!(ordTxt(l.pn) || ordTxt(l.desc) || ordTxt(l.qty) || ordTxt(l.note)), many = !r && ordSame(l), twin = any && ordTxt(l.pn) && !(many && many.length) ? D.lines.findIndex((x, j) => j !== i && ordTxt(x.pn) && ordTwin(x) === ordTwin(l)) : -1; let note = "";
     if(!r && ordTxt(l.pn)){
       if(many.length) note = `<div class="or-note"><span class="or-tag w">${many.length} products have this part number</span> <select class="input" data-many="${i}" aria-label="Which ${esc(l.pn)}">${ordOpts(many.map((m, n) => [n, m.description || m.partNumber]), "", "Which one?")}</select></div>`;
       else { if(!l.sug) l.sug = ordSuggest(l.pn, l.desc).slice(0, 2); note = `<div class="or-note"><span class="or-tag w">Not in the catalog</span> <button type="button" class="or-link" data-addcat="${i}">Add to catalog</button>${l.sug.length ? `<div>Or did you mean ${l.sug.map((g, n) => `<button type="button" class="or-link" data-sug="${i}" data-n="${n}" title="${esc(g.r.description)}">${esc(g.r.partNumber)}</button>`).join(" or ")}?</div>` : ""}</div>`; } }
     if(l.cust && normKey(l.cust) !== normKey(l.pn)) note += `<div class="or-note">In the Excel: ${esc(l.cust)}</div>`;
     if(twin >= 0) note += `<div class="or-note"><span class="or-tag">Also in row ${twin + 1}</span> quantities are added together</div>`;
-    return `<td class="r">${i + 1}</td><td><input class="input or-pn" data-pn="${i}" value="${esc(l.pn)}" placeholder="${i ? "" : "Type a part number"}" autocomplete="off" spellcheck="false" aria-label="Part number, row ${i + 1}">${note}</td><td>${r || !any ? esc(r ? r.description : "") : `<input class="input" data-desc="${i}" value="${esc(l.desc)}" placeholder="Description (optional)" aria-label="Description, row ${i + 1}">`}</td><td class="q"><input class="input q${any && !(ordQty(l.qty).v > 0) && (l.qty !== "" || l.up || D.tried) ? " bad" : ""}" inputmode="numeric" data-q="${i}" value="${esc(l.qty)}" aria-label="Quantity, row ${i + 1}"></td><td>${any ? `<button type="button" class="or-link" data-rm="${i}" aria-label="Remove row ${i + 1}">Remove</button>` : ""}</td>`; }
+    return `<td class="r">${i + 1}</td><td><input class="input or-pn" data-pn="${i}" value="${esc(l.pn)}" placeholder="${i ? "" : "Type a part number"}" autocomplete="off" spellcheck="false" aria-label="Part number, row ${i + 1}">${note}</td><td><textarea class="input" rows="1" data-desc="${i}" placeholder="${esc(r ? r.description : "")}" aria-label="Description, row ${i + 1}">${esc(l.desc)}</textarea></td><td class="q"><input class="input q${any && !(ordQty(l.qty).v > 0) && (l.qty !== "" || l.up || D.tried) ? " bad" : ""}" inputmode="numeric" data-q="${i}" value="${esc(l.qty)}" aria-label="Quantity, row ${i + 1}"></td><td><textarea class="input" rows="1" data-note="${i}" aria-label="Comment, row ${i + 1}">${esc(l.note || "")}</textarea></td><td>${any ? `<button type="button" class="or-link" data-rm="${i}" aria-label="Remove row ${i + 1}">Remove</button>` : ""}</td>`; }
   function ordEdit(){
-    const D = ord.draft, par = ord.list.filter(o => o.type === ORD_TYPES[0] && o.no !== D.no).sort((a, b) => b.no.localeCompare(a.no, undefined, { numeric:true })).map(o => [o.no, `${o.no} (target ${stDay(o.target) || "not set"})`]), U = D.up, can = imCanEdit();
+    const D = ord.draft, U = D.up, can = imCanEdit();
     if(!can){ ord.view = "list"; return ordList(); }
     const grow = () => { const n = D.lines.length; if(n && !ordFilled({ lines:[D.lines[n - 1]] }).length) return false; D.lines.push(ordBlank()); return true; }; while(D.lines.length < (D.no || U ? 1 : 5)) D.lines.push(ordBlank()); grow();
     const s = U && U.sheets[U.sh], colOpts = s ? Array.from({ length:s.width }, (_, j) => [j, ordCol(s, j)]) : [];
     const el = ordPage(D.no ? `Edit ${D.no}` : "Create order", `<button class="btn" id="or-cancel">Cancel</button>`, `
       <div class="or-card"><div class="or-f">
         <label>Order type<select class="input" data-f="type">${ordOpts(ordWith(ORD_TYPES, D.type), D.type, "Choose&hellip;")}</select></label>
-        ${D.type === ORD_TYPES[2] ? `<label>Adds to (optional)<select class="input" data-f="adds">${ordOpts(par, D.adds, "Not linked")}</select></label>` : ""}
+        ${D.type === ORD_TYPES[2] ? `<label>Adds to which monthly order?<select class="input" data-f="adds">${ordOpts(ordMonthly(D.no, D.adds), D.adds, "Choose&hellip;")}</select></label>` : ""}
         <label>Shipping type<select class="input" data-f="deliv">${ordOpts(ordWith(ORD_DELIV, D.deliv), D.deliv, "Choose&hellip;")}</select></label>
         <label>Target dispatch date${ordDateHTML("target", D.target, "Target dispatch date")}</label>
         ${D.ref ? `<label>Reference<input class="input" data-f="ref" value="${esc(D.ref)}" maxlength="80"></label>` : ""}${D.notes ? `<label class="wide">Notes<input class="input" data-f="notes" value="${esc(D.notes)}" maxlength="400"></label>` : ""}</div></div>
       <div class="or-bar"><button class="btn" id="or-up">Upload Excel</button><span class="cnt">or type part numbers and quantities below</span><b id="or-sum"></b></div>
       ${s ? `<div class="or-card or-file"><b>${esc(U.file.name)}</b>: ${ordN(U.n, "row")} read${U.none ? `, ${ordN(U.none, "row")} without a quantity left out` : ""}.
         <details${s.cols.qty < 0 || s.cols.pn < 0 || !U.n ? " open" : ""}><summary>Part numbers from ${s.cols.pn < 0 ? "?" : esc(ordCol(s, s.cols.pn))}, quantities from ${s.cols.qty < 0 ? "?" : esc(ordCol(s, s.cols.qty))}. Change</summary><div class="or-cols">${U.sheets.length > 1 ? `<label>Sheet<select class="input" id="or-sh">${ordOpts(U.sheets.map((x, i) => [i, x.n]), U.sh)}</select></label>` : ""}
-        ${[["pn","Part number"],["desc","Description"],["qty","Quantity"]].map(([k, l]) => `<label>${l}<select class="input" data-c="${k}">${ordOpts(colOpts, s.cols[k], k === "desc" ? "No description" : "Choose&hellip;")}</select></label>`).join("")}</div></details></div>` : ""}
+        ${[["pn","Part number"],["desc","Description"],["qty","Quantity"],["note","Comments"]].map(([k, l]) => `<label>${l}<select class="input" data-c="${k}">${ordOpts(colOpts, s.cols[k], k === "desc" ? "No description" : k === "note" ? "No comments" : "Choose&hellip;")}</select></label>`).join("")}</div></details></div>` : ""}
       <div class="or-warn" id="or-unk" hidden></div>
-      <div class="mod-table-wrap or-wrap or-gridw"><table class="mod-table or-t or-grid"><thead><tr><th class="r" style="width:46px">#</th><th style="width:36%">Part number</th><th>Description</th><th style="width:120px">Quantity</th><th style="width:84px"></th></tr></thead><tbody id="or-rows"></tbody></table></div>
+      <div class="mod-table-wrap or-wrap or-gridw"><table class="mod-table or-t or-grid"><thead><tr><th class="r" style="width:46px">#</th><th style="width:25%">Part number</th><th>Description</th><th style="width:104px">Quantity</th><th style="width:23%">Comments</th><th style="width:78px"></th></tr></thead><tbody id="or-rows"></tbody></table></div>
       <div class="or-foot"><button class="btn btn-accent" id="or-save">${D.no ? "Save changes" : "Save order"}</button><span class="msg" id="or-msg" role="status"></span></div><div class="or-ac" id="or-ac" role="listbox" hidden></div>`);
     const body = el.querySelector("#or-rows"), ac = el.querySelector("#or-ac"); let acL = [], acI = -1, acBox = null, only = false;
     const sum = () => { const F = ordFilled(D), m = F.filter(l => !ordRow(l) && ordSame(l).length).length, u = F.filter(l => ordTxt(l.pn) && !ordRow(l)).length - m, w = el.querySelector("#or-unk"); el.querySelector("#or-sum").textContent = F.length ? `${ordN(F.length, "product")}, ${F.reduce((n, l) => n + (ordQty(l.qty).v || 0), 0).toLocaleString("en-GB")} pieces` : "";
@@ -10465,7 +10582,7 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
     const all = () => { body.innerHTML = D.lines.map((l, i) => `<tr data-i="${i}"${only && (ordRow(l) || !ordTxt(l.pn)) ? " hidden" : ""}>${ordRowHTML(l, i, D)}</tr>`).join(""); sum(); };
     const box = (k, i) => body.querySelector(`[data-${k}="${i}"]`);
     // redraw without losing the place: the box being used keeps its focus
-    const redraw = (k, i) => { const a = document.activeElement, d = body.contains(a) ? ["pn", "desc", "q"].map(x => a.dataset[x] != null && [x, a.dataset[x]]).find(Boolean) : null, y = libraryContent.scrollTop; grow(); all(); libraryContent.scrollTop = y; const t = k ? box(k, i) : d && box(d[0], d[1]); if(t){ t.focus({ preventScroll:!k }); if(k) t.select(); } };
+    const redraw = (k, i) => { const a = document.activeElement, d = body.contains(a) ? ["pn", "desc", "q", "note"].map(x => a.dataset[x] != null && [x, a.dataset[x]]).find(Boolean) : null, y = libraryContent.scrollTop; grow(); all(); libraryContent.scrollTop = y; const t = k ? box(k, i) : d && box(d[0], d[1]); if(t){ t.focus({ preventScroll:!k }); if(k) t.select(); } };
     const acEnd = () => { ac.hidden = true; acL = []; acI = -1; acBox = null; };
     const acShow = (t) => { const q = t.value.trim(), k = normKey(q), w = q.toLowerCase().split(/\s+/).filter(Boolean); if(!q) return acEnd();
       const seen = new Set(), R = ordCat().rows.filter(r => { const id = ordKey(r.partNumber, r.description); if(seen.has(id) || !((k && r.key.includes(k)) || w.every(x => `${r.partNumber} ${r.description}`.toLowerCase().includes(x)))) return false; seen.add(id); return true; });
@@ -10478,43 +10595,46 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
     const field = (e) => { const k = e.target.dataset.f; if(k){ D[k] = e.target.value; e.target.classList.remove("bad"); } };
     ordDateWire(el, (k, v) => { D[k] = v; });
     el.addEventListener("input", e => { field(e); const t = e.target, d = t.dataset;
-      if(d.pn != null){ const l = D.lines[d.pn]; if(ordRow(l)) l.desc = ""; l.pn = t.value; l.dirty = true; acShow(t); } else if(d.desc != null){ D.lines[d.desc].desc = t.value; } else if(d.q != null){ D.lines[d.q].qty = t.value; t.classList.toggle("bad", !!t.value.trim() && !(ordQty(t.value).v > 0)); if(grow()) body.insertAdjacentHTML("beforeend", `<tr data-i="${D.lines.length - 1}">${ordRowHTML(D.lines[D.lines.length - 1], D.lines.length - 1, D)}</tr>`); sum(); } });
+      if(d.pn != null){ const l = D.lines[d.pn]; if(ordRow(l)){ l.desc = l.cd = ""; l.own = false; } l.pn = t.value; l.dirty = true; acShow(t); }
+      else if(d.desc != null){ const l = D.lines[d.desc], r = ordRow(l); if(r) l.cd = r.description; l.desc = t.value; l.own = true; } else if(d.note != null) D.lines[d.note].note = t.value;
+      else if(d.q != null){ D.lines[d.q].qty = t.value; t.classList.toggle("bad", !!t.value.trim() && !(ordQty(t.value).v > 0)); }
+      if(d.q != null || d.desc != null || d.note != null){ if(grow()) body.insertAdjacentHTML("beforeend", `<tr data-i="${D.lines.length - 1}">${ordRowHTML(D.lines[D.lines.length - 1], D.lines.length - 1, D)}</tr>`); sum(); } });
     el.addEventListener("change", e => { field(e); const t = e.target, d = t.dataset;
       if(d.f === "type"){ if(D.type !== ORD_TYPES[2]) D.adds = ""; ordEdit(); libraryContent.querySelector('[data-f="type"]').focus(); }
       else if(d.many != null){ if(t.value !== ""){ const l = D.lines[d.many]; ordTake(l, ordSame(l)[t.value]); redraw("q", d.many); } }
       else if(t.id === "or-sh" || d.c){ if(t.id === "or-sh") U.sh = Number(t.value); else s.cols[d.c] = t.value === "" ? -1 : Number(t.value); ordReadRows(); ordEdit(); } });
-    body.addEventListener("focusout", e => { const t = e.target; if(t.dataset.pn == null && t.dataset.desc == null) return; setTimeout(() => { if(!body.isConnected || acBox === t && document.activeElement === t) return; if(acBox === t) acEnd(); if(t.dataset.pn != null ? commit(t.dataset.pn) : t.isConnected) redraw(); }, 0); });
+    body.addEventListener("focusout", e => { const t = e.target; if(t.dataset.pn == null && t.dataset.desc == null && t.dataset.note == null) return; setTimeout(() => { if(!body.isConnected || acBox === t && document.activeElement === t) return; if(acBox === t) acEnd(); if(t.dataset.pn != null ? commit(t.dataset.pn) : t.isConnected) redraw(); }, 0); });
     ac.addEventListener("mousedown", e => { e.preventDefault(); const x = e.target.closest("[data-ac]"); if(x) acPick(Number(x.dataset.ac)); });
     libraryContent.onscroll = () => { if(!ac.hidden) acEnd(); };
     el.addEventListener("keydown", e => { const t = e.target, d = t.dataset;
       if(!ac.hidden && t === acBox){ if(e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); acI = (acI + (e.key === "ArrowDown" ? 1 : -1) + acL.length + (acI < 0 && e.key === "ArrowUp" ? 1 : 0)) % acL.length; [...ac.children].forEach((c, n) => c.classList.toggle("on", n === acI)); return; }
         if(e.key === "Escape") return acEnd(); if(e.key === "Enter" && acI >= 0){ e.preventDefault(); return acPick(acI); } }
-      if(e.key !== "Enter" || t.tagName !== "INPUT") return; const i = Number(d.pn != null ? d.pn : d.desc != null ? d.desc : d.q); if(isNaN(i)) return; e.preventDefault();
-      if(d.q == null){ acEnd(); commit(i); redraw("q", i); } else { redraw(); let n = i + 1; while(box("pn", n) && box("pn", n).closest("tr").hidden) n++; const l = D.lines[n], x = l && box(ordTxt(l.pn) ? "q" : "pn", n); if(x){ x.focus(); x.select(); } } });
+      if(e.key !== "Enter" || e.shiftKey || !/^(INPUT|TEXTAREA)$/.test(t.tagName)) return; const i = Number(d.pn != null ? d.pn : d.desc != null ? d.desc : d.q != null ? d.q : d.note); if(isNaN(i)) return; e.preventDefault();
+      if(d.q == null && d.note == null){ acEnd(); commit(i); redraw("q", i); } else { redraw(); let n = i + 1; while(box("pn", n) && box("pn", n).closest("tr").hidden) n++; const l = D.lines[n], x = l && box(ordTxt(l.pn) ? "q" : "pn", n); if(x){ x.focus(); x.select(); } } });
     // rows copied from Excel: part number, [description,] quantity
     el.addEventListener("paste", e => { const t = e.target, txt = e.clipboardData.getData("text"); if(t.dataset.pn == null || !/[\t\n]/.test(txt.trim())) return; e.preventDefault(); acEnd();
       const rows = txt.replace(/\r/g, "").split("\n").map(r => r.split("\t").map(ordTxt)).filter(r => r.some(Boolean)); let i = Number(t.dataset.pn);
-      const add = rows.map(r => { const c = r.slice(1), q = c.length ? c.reduceRight((a, x, j) => a >= 0 ? a : x && ordQty(x).v != null ? j : -1, -1) : -1, l = { pn:r[0], desc:c.filter((x, j) => x && j !== q).join(" "), qty:q >= 0 ? c[q] : "", cust:"" }; ordSettle(l); return l; }); D.lines.splice(i, 1, ...add); redraw("q", i); });
+      const add = rows.map(r => { const c = r.slice(1), q = c.length ? c.reduceRight((a, x, j) => a >= 0 ? a : x && ordQty(x).v != null ? j : -1, -1) : -1, l = Object.assign(ordBlank(), { pn:r[0], desc:c.filter((x, j) => x && (q < 0 || j < q)).join(" "), qty:q >= 0 ? c[q] : "", note:q >= 0 ? c.slice(q + 1).filter(Boolean).join(" ") : "" }); ordSettle(l); return l; }); D.lines.splice(i, 1, ...add); redraw("q", i); });
     el.addEventListener("click", async e => { const t = (q) => e.target.closest(q); let x;
       if(t("#or-cancel")) return ordDrop(); if(t("#or-save")) return ordSubmit(el, all); if(t("#or-up")) return ordUploadOrder(); if(t("#or-only")){ only = !only; return all(); }
       if((x = t("[data-rm]"))){ D.lines.splice(Number(x.dataset.rm), 1); return redraw(); }
       if((x = t("[data-sug]"))){ const l = D.lines[x.dataset.sug]; ordTake(l, l.sug[x.dataset.n].r); return redraw("q", x.dataset.sug); }
-      if((x = t("[data-addcat]"))){ const l = D.lines[x.dataset.addcat], p = await ordNewProduct({ name:ordTxt(l.pn), desc:ordTxt(l.desc) }); if(!p || ord.draft !== D) return; ordTake(l, { partNumber:p.pn, description:p.desc, key:normKey(p.pn) }); D.lines.forEach(z => { if(z !== l && normKey(z.pn) === normKey(p.pn)) ordSettle(z); z.sug = null; }); showToast(`${p.pn} is now in the catalog`, "success"); if(ordHere()) redraw("q", D.lines.indexOf(l)); } }); }
+      if((x = t("[data-addcat]"))){ const l = D.lines[x.dataset.addcat], p = await ordNewProduct({ name:ordTxt(l.pn), desc:ordTxt(l.desc) }); if(!p || ord.draft !== D) return; ordTake(l, { partNumber:p.pn, description:p.desc, key:normKey(p.pn) }); D.lines.forEach(z => { if(z !== l && normKey(z.pn) === normKey(p.pn)) ordSettle(z); z.sug = null; }); ord.added.add(normKey(p.pn)); showToast(`${p.pn} is now in the catalog`, "success"); if(ordHere()) redraw("q", D.lines.indexOf(l)); } }); }
   async function ordSubmit(el, all){
     const D = ord.draft; D.lines.forEach(l => { if(l.dirty){ l.dirty = false; ordSettle(l); } }); D.tried = true; all();
-    const F = ordFilled(D), miss = [["type","order type"],["deliv","shipping type"],["target","target dispatch date"]].filter(([k]) => !D[k]), bad = F.filter(l => !(ordQty(l.qty).v > 0)), nopn = F.filter(l => !ordTxt(l.pn)), msg = el.querySelector("#or-msg"), at = (l) => D.lines.indexOf(l);
+    const F = ordFilled(D), miss = [["type","order type"],["deliv","shipping type"],["target","target dispatch date"],["adds","the monthly order it adds to"]].filter(([k]) => !D[k] && (k !== "adds" || D.type === ORD_TYPES[2])), bad = F.filter(l => !(ordQty(l.qty).v > 0)), nopn = F.filter(l => !ordTxt(l.pn)), msg = el.querySelector("#or-msg"), at = (l) => D.lines.indexOf(l);
     const box = (k) => el.querySelector(`[data-f="${k}"],[data-date="${k}"]`); miss.forEach(([k]) => box(k).classList.add("bad")); msg.textContent = "";
     if(miss.length || !F.length || bad.length || nopn.length){ msg.textContent = [miss.length ? `Fill in: ${miss.map(x => x[1]).join(", ")}.` : "", !F.length ? "Add at least one product." : "", nopn.length ? `Row ${at(nopn[0]) + 1} has no part number.` : "", bad.length ? `${ordN(bad.length, "product")} need${bad.length === 1 ? "s" : ""} a whole-number quantity above 0 (row ${bad.slice(0, 5).map(l => at(l) + 1).join(", ")}${bad.length > 5 ? "\u2026" : ""}).` : ""].filter(Boolean).join(" ");
       const q = miss.length ? box(miss[0][0]) : el.querySelector(nopn.length ? `[data-pn="${at(nopn[0])}"]` : bad.length ? `[data-q="${at(bad[0])}"]` : '[data-pn="0"]'); if(q){ q.closest("tr") && (q.closest("tr").hidden = false); q.focus(); q.scrollIntoView({ block:"center" }); } return; }
-    let no = D.no, fname = ""; const by = new Map(); F.forEach(l => { const k = ordLineKey(l), open = !ordRow(l) && ordSame(l).length, h = open ? null : by.get(k), q = ordQty(l.qty).v; if(h) h.qty += q; else by.set(open ? l : k, {   // a part number on several catalog rows, not chosen yet: never added together
-       pn:ordTxt(l.pn), desc:ordTxt(l.desc), qty:q, cust:l.cust || "", x:l.x || {} }); }); const lines = [...by.values()];
+    let no = D.no, fname = ""; const made = ordToday(), home = D.no ? D.home : ordMonth(made); const by = new Map(); F.forEach(l => { const k = ordTwin(l), open = !ordRow(l) && ordSame(l).length, desc = ordTxt(l.desc) || (ordRow(l) || {}).description || "", h = open ? null : by.get(k), q = ordQty(l.qty).v; if(h) h.qty += q; else by.set(open ? l : k, {   // a part number on several catalog rows, not chosen yet: never added together
+       pn:ordTxt(l.pn), desc, qty:q, cust:l.cust || "", note:ordTxt(l.note), cd:ordRow(l) && ordRow(l).description !== desc ? ordRow(l).description : "", x:l.x || {} }); }); const lines = [...by.values()];
     const next = (d) => `ORD-${String(1 + Math.max(0, ...d.list.map(o => o.no).concat(d.hist.map(h => h.no)).map(s => Number((/^ORD-(\d+)$/i.exec(s) || [])[1]) || 0))).padStart(3, "0")}`;
     const ok = await ordDo(async () => {
       await ordSave(D.no ? `${D.no} edited` : `new ${D.type.replace(/^New /, "").toLowerCase()} with ${ordN(lines.length, "product")}`, d => {
         const v = { ref:ordTxt(D.ref), type:D.type, adds:D.adds || "", deliv:D.deliv, target:D.target, notes:ordTxt(D.notes), lines, upd:ordStamp() };
         if(D.no){ const o = ordGet(d, D.no, D.seen); ordLog(d, no, ordDiff(o, v)); Object.assign(o, v); if(fname) o.file = fname; }
-        else { d.list.push(Object.assign({ no, made:ordToday(), status:ORD_STATUS[0], sent:"", docket:"", invoice:"", file:fname, x:{} }, v)); ordLog(d, no, `Order created: ${ordN(lines.length, "product")}, ${lines.reduce((s, l) => s + l.qty, 0).toLocaleString("en-GB")} pieces${fname ? `, from ${fname}` : ""}`); }
-      }, async (op, d) => { if(D.no) ordGet(d, D.no, D.seen); else no = next(d); if(D.file) fname = await ordPutFile(op, no, "Customer order", D.file, ""); });
+        else { d.list.push(Object.assign({ no, home, made, status:ORD_STATUS[0], sent:"", docket:"", invoice:"", file:fname, x:{} }, v)); ordLog(d, no, `Order created: ${ordN(lines.length, "product")}, ${lines.reduce((s, l) => s + l.qty, 0).toLocaleString("en-GB")} pieces${fname ? `, from ${fname}` : ""}`); }
+      }, async (op, d) => { if(D.no) ordGet(d, D.no, D.seen); else no = next(d); if(D.file) fname = await ordPutFile(op, { no, home }, "Customer order", D.file, ""); });
       return D.no ? `${no} saved` : `${no} created`; });
     if(ok){ ord.draft = null; if(D.no) ordGo("one", no); else { ordGo("list"); ordRedrawList(no); } } }
 
@@ -10534,7 +10654,7 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
     s.rows.forEach((r, i) => { if(i <= s.head) return; const name = pn >= 0 ? ordTxt(r[pn]) : "", d = desc >= 0 ? ordTxt(r[desc]) : "", raw = qty >= 0 ? r[qty] : "", q = ordQty(raw);
       if((!name && !d) || /^(grand |sub ?)?total\b/i.test(name || d) || (!name && /\btotal\b/i.test(r.map(ordTxt).join(" ")))) return;
       if(!q.bad && !(q.v > 0)){ if(qty >= 0){ U.none++; return; } }
-      const l = { pn:name || d, desc:name ? d : "", qty:q.v > 0 ? q.v : ordTxt(raw), cust:"", up:true, src:name || d }, b = before.get(normKey(l.pn)); ordSettle(l);
+      const l = { pn:name || d, desc:name ? d : "", qty:q.v > 0 ? q.v : ordTxt(raw), cust:"", cd:"", note:s.cols.note >= 0 ? ordTxt(r[s.cols.note]) : "", up:true, src:name || d }, b = before.get(normKey(l.pn)); ordSettle(l);
       if(!ordRow(l) && !ordSame(l).length && b){ l.cust = l.pn; l.pn = b.pn; l.desc = b.desc; } out.push(l); });
     U.n = out.length; D.lines = [...ordFilled(D).filter(l => !l.up), ...out]; }
   window.addEventListener("beforeunload", (e) => { if(ord.draft && ordFilled(ord.draft).length){ e.preventDefault(); e.returnValue = ""; } });
@@ -10549,7 +10669,7 @@ body.flat table.or-list{table-layout:fixed;min-width:1000px;} .or-list .or-cell 
       vendors: vendorLib.ready ? `<b>${vendorLib.list.length}</b> vendors` : `<span class="hint">Loading Vendor Master&hellip;</span>`,
       stores: itemLib.ready ? `<b>${itemLib.map.size}</b> items in the Item Master` : itemLib.scanning ? `<span class="hint">Building Item Master&hellip; ${itemLib.done} of ${itemLib.total}</span>` : `<span class="hint">Loading Item Master&hellip;</span>`,
       product: st && st.rows ? `<b>${st.rows.length}</b> products in the catalog` : st && st.folders ? `<b>${st.folders.length}</b> product folders` : "",
-      orders: files.orders ? `<b>${files.orders.length}</b> file${files.orders.length === 1 ? "" : "s"}` : "",
+      orders: (n => n ? `<b>${n}</b> financial year${n === 1 ? "" : "s"}` : "")((files.orders || []).filter(f => f.kind === "directory" && ordYearOf(f.name)).length),
       hr: files.hr ? `<b>${files.hr.length}</b> file${files.hr.length === 1 ? "" : "s"}` : "",
       team: files.team ? `<b>${files.team.length}</b> file${files.team.length === 1 ? "" : "s"}` : "",
       facilities: files.facilities ? `<b>${files.facilities.length}</b> file${files.facilities.length === 1 ? "" : "s"}` : "",
