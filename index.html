@@ -1372,6 +1372,25 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
 .or-t small .or-link{font-size:12px;font-weight:600;}
 .ap-modal.or-match{width:min(760px,96vw);} .or-match h3 .pn{font-family:var(--font-mono);font-size:.95em;overflow-wrap:anywhere;} .or-match>.input{width:100%;box-sizing:border-box;margin:10px 0 0;} .or-mh{font-size:12.5px;color:#2B3138;margin:12px 0 6px;} .ap-actions .or-mh{margin:0;} .or-ml{height:min(44vh,330px);overflow:auto;}
 .or-sug{display:flex;gap:10px;align-items:baseline;width:100%;font:inherit;text-align:left;background:#fff;border:1px solid #D9DEE2;border-radius:4px;padding:8px 10px;margin-bottom:5px;cursor:pointer;color:#2B3138;} .or-sug:hover,.or-sug:focus-visible{border-color:#1E6FD9;background:#EAF2FC;} .or-sug .pn{font:600 12.5px/1.4 var(--font-mono);color:#1E6FD9;flex:0 0 36%;overflow-wrap:anywhere;} .or-sug .d{flex:1;font-size:12.5px;}
+
+  /* View only folders (Deeksha, Jan 2 2027) */
+  .acc-ic{width:12px;height:12px;flex:none;vertical-align:-1px;margin-right:5px;color:#6B7580;}
+  .acc-lock,.btn.acc-lock{background:#fff !important;color:#6B7580 !important;border:1px dashed #B9C2C9 !important;cursor:not-allowed;box-shadow:none !important;opacity:1;}
+  .acc-lock::before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;background:#6B7580;-webkit-mask:var(--acc-m) center/contain no-repeat;mask:var(--acc-m) center/contain no-repeat;
+    --acc-m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm1.5 0h4V5a2 2 0 0 0-4 0z'/%3E%3C/svg%3E");}
+  #acc-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;border:1px solid #BFD3EE;background:#EEF5FD;color:#0F2A44;border-radius:4px;font-size:13px;line-height:1.45;margin:0 0 12px;}
+  #acc-bar .acc-ic{width:14px;height:14px;color:#1E6FD9;} #acc-bar button{margin-left:6px;background:none;border:0;color:#1E6FD9;font:600 13px var(--font-ui);cursor:pointer;text-decoration:underline;padding:0;}
+  #view-workspace > #acc-bar{border-radius:0;border-width:0 0 1px;margin:0;padding:8px 20px;}
+  .ap-sub.acc-p{font-size:13.5px;line-height:1.5;margin:10px 0;}
+  .acc-need{list-style:none;margin:0;padding:0;border:1px solid #D9DEE2;border-radius:4px;} .acc-need li{display:flex;align-items:center;padding:9px 12px;font-size:13.5px;color:#0F2A44;} .acc-need li+li{border-top:1px solid #D9DEE2;} .acc-need li span{margin-left:auto;font-size:12px;color:#6B7580;}
+  .acc-msg{display:block;} .acc-msg span{display:block;font-size:12px;font-weight:600;color:#2B3138;margin-bottom:4px;} .acc-msg textarea{width:100%;box-sizing:border-box;font:13px/1.5 var(--font-ui);padding:8px 10px;border:1px solid #D9DEE2;border-radius:4px;color:#2B3138;resize:vertical;}
+  .acc-t{width:100%;border-collapse:collapse;font-size:13.5px;} .acc-t td{padding:8px 4px;border-bottom:1px solid #D9DEE2;color:#0F2A44;} .acc-t td:last-child{text-align:right;white-space:nowrap;} .acc-t small{display:block;font-size:11.5px;color:#6B7580;}
+  .acc-tag{display:inline-flex;align-items:center;font-size:12px;font-weight:600;border-radius:4px;padding:2px 8px;} .acc-tag.e{background:#E6F8EE;color:#008A40;} .acc-tag.v{background:#fff;color:#6B7580;border:1px solid #D9DEE2;}
+  .hc-foot .acc-tag{font-family:var(--font-ui);font-size:10.5px;padding:1px 6px;white-space:nowrap;flex:none;} button.drive-role{border:0;cursor:pointer;font:inherit;text-decoration:underline;}
+.lbl-note{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;background:#E8F1FC;border:1px solid #BCD6F5;border-radius:4px;padding:10px 14px;margin:0 0 12px;font-size:13px;line-height:1.45;color:#0F2A44;} .lbl-note span{flex:1 1 320px;}
+.lbl-mv{width:min(860px,100%) !important;} .lbl-mv progress{width:100%;height:10px;accent-color:#008A40;margin:10px 0 4px;}
+.lbl-list{max-height:44vh;overflow:auto;border:1px solid #D9DEE2;border-radius:4px;margin:10px 0;} .lbl-list table{width:100%;margin:0;} .lbl-list th{position:sticky;top:0;background:#0F2A44;color:#fff;text-align:left;padding:7px 10px;font-size:12px;} .lbl-list td{vertical-align:top;padding:7px 10px;font-size:12.5px;overflow-wrap:anywhere;text-align:left !important;}
+.fs-arch-h{padding:12px 14px 5px;font-size:12px;font-weight:700;color:#0F2A44;}
 </style>
 </head>
 <body class="flat">
@@ -1381,7 +1400,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPkAAABICAYAAAA02VNAAAAjBklEQVR4nO2deZwdVZn3f885VXfr7ixIwuY+gtoB9ZWMr/qK3Q0EAjqAYnVMIIBBOyhEXF7UV4G6BYw6KoOgwKQ1LCYIuVfEEcUkgOkGXl9HwOXVtOOG+0QSIEv33arOOc/8UXU7ndB9t76dvsL95nM/naSrTp265zxnebZDaFM7DAKBAQD3v3spYvZ7SAev54BSIkZ/ZsGbOF9ci9Pu2Y6MI9Gf1bNc4zZtQGDQbFdiUsrCVCv1vEe9ZU8s/3trYjL29E3GplVsEShQYAZIWoAtAGX+wmOli3Fa9tttQW/TCohIzFvvUy8zWTYAwCUQQNYzd/AhyVXsa4O80giYoZi5FBge9TUzv5A6Yv+OB5edgv6sRsaRjT2vTZvmQHT/8m9C0uGsDGO2J3Vig6RlUV49zKfc9TGwK0CeqXiP6wp4nsGWs29AIvmPKCkFJjFp2XHLQjH4MU7ZePH4fbWwtcdC37DClhUraX7ia7y74AMcm/RaZoWEZcHXf8JY/lic+e2x8PmNDi5t2kwPC2Teio7ECxBMXFUyQLPQJw2ATgtc8EcBANmR6qNOGoAHAHIxOq03AgyI8m0UFUqAYaBTAL6pf2btHdZgJnpwxRoEJQPw1GUQWShqhS77xUKnzjSEDdjaYwHDqu7ntmnTBCwYGuV8MA+BCdVKs4uG1BKEfP23cg7FQKOkNECTCaGGIAkjc3UV60ariS3LjyTibs5DoLxDrzwOshG6F8CGup7Xpk2TESAIALKlPpMtt6tCtb5HfWWno58KhzJTB5clu5KAU7T7JxwGANi5sL1UbzNriJbsfQ2I+IyRDn8k4mIPwMWa1jocKfhY7AYAODNVuTZtqtNK4rSP2tRhBwfPYzCoKI7+K8g8QbYwVK2GDICIBMT/AwAM7ZjtbVCb5zGtKeStBWOoR6LPUwSxjpIxwYypbd/MBjEhaEztMqb4DQCE3qG2rbzNrNEW8lroHdZwXfEiK3ETdhf+g+bFY2D4YDbg6A9gwKwgCEjZgqE/glPv2YGMI0CzYapo0yakfiFnNgD0jH7CZ7QOBAY8/LHv9mKiZM6i0eARmhePIWkLWESQRLCFQFfcophk7M5/FCdvvK3t8damFbDqupoBJGwBi6qZjxrDsESHDeRKnTNQ+vTwYOBC5N+e/Rvcnj5xwuEXsZTngvkYMiYOtneC9SOsgutxavbRyJGnLeBtZp3ahZzBkERUDH4M8I7Q9NbkZSizgYBk4IcAgG3drbXM9WBC09iwMsCXAXwZDzkLWKs44kc9jTdfVwAAZBzZFvA2rULtQk4wiEvJOXUZTs1+fwbrtI9a3U4PJqETDGGoR6J3WIOyO8d/t7XHws6FjP7s7NabQUi7hDT29xrc1s1Ie9Pw328zIzAIcGm/tnK6GWhOW9W3XAcAFilkHImXzxc4/oiZma3SaE0BD4ni0SI31XJ0GoHRN4uuq+wKDA0J9Paa0N/f49Dd9wA87Bukdi5kOFnTokJPTsYRO7Z108JFI5wNB04GANd1xciiRZR1HDOu1GQmJ9svurd1EwDjtW7/ifqME+rDKKsjnc/UbbC1x0LvQgYaa6v6hVywiaKrgMWDrftFzhQMQhqE9AFf9sRQ1zQIHhgzo7k44JmOCDuKZwAYYBi49fwEXiwPgxo9FBZ1wJCwtMiLBHb5VvJvoFtG9/Ol39pjhauSFhB2ZupJp+Ww56nsFErLSQWYiLPYz7RJTsYREweHWYddgewIgbIamPBu9zkLbBk/jOHPVYyYRfDJiN0B6x04Pbtzv8kj40g43Vw1cGsC9Qv585EoWcRrNp/b8YsH/U2mTywQW5iZCFxWS5R/MmkstW28Ra/Fkjv/dcY07BlH7tdZHuh/Pcg+hWDeClPsZqbDEZNxCAsEhjYME2gFnX8KD674DRg/hNCb8ZR5GH1ZP6y7I0GzJxROxpFZIj0MqKVr1sSPXCh7BPSZRimJfOmyWz63bgxEfJ530WnxRPwCP1/8+O3e2j8AwPKrLjg6Jbo8UvQbw+LeW7wvPlYeJBzHkdnsLFo5GISss08Re5+zQMSskwzMEhJ0PBt+iWYzj2M2iMORigINgHbTA+/+IxMeg6AHUFAP4vRoe5hxZK2rsLaQ10GpIyZQ9I9F3JrHYDAhis6d8D1rAEkLKKgjAAALmuztxkxIpwn9nkbGSYpD4ysAXMhk3sSpGEgrmEABygABMShgBgAmYkEWhDgctjgcljiBlLiMFqhfYeu5G0yR14Hu2B4+o4YQ3ybiuq7w0h5nKauXf2Tg0OS85IUCfJ60qDuV6oLvByhKXA+iXwKAYHHR3Pnzz3jaf/ohADcCgNTJvvkL5i8PCgFy+dyVq66+ZNiwGLzt59s3ZrNZ7WQcOSuz+oTB2N684nUqJt8Po9/BSXsBBIN9DSgDow1QAoOYwSAmIkg5jy0xDzH5WjBfKAzv5K0rvsmmcDNOyv5svPwqk0jbGaZeCHkUtOFAafiBQVEZFPW+jzI+isqA4Tf92RlHgojheUY8uGIFHWY/zinrqxyjN0EzMFpQplDSCIyBpiiqkARAIgqaYQSGUVAae0sKBWVYWq/klHW1SOBn4sEV/wfXL42DPHOwkl04jiM9zzMg8Crvkg90zE893tWR/Gyi0+4OfH97bvfYLc/kR5euu+Lm/+xxeywAYFCxUCwpEbkXu65rLZiTWP/0kzvfuze3517DQaGjs6MnkYzdseq4BY+scgdOiWZ1dl334PX5sgDet/SFeGjZV5SNRykuBwAsQM7XNBooFJWBCsfh8fYiCicGxYyiMtjrK4wG2pBYgJS1mmT8URo6ZxDfOuPIWhKTtGfyemEICAgwMQQ9e5ZmCBAJEDd5Bo9mhIxzFB1qf9kk5VnwDbC3qAEmEAkA1vjyYvKnl4OJJSha55XCgYotsQCd9qfx2kPehU3O+7E0+6PxZ84QPa5rZT1PnfepgX+wEsmbY8nYEgnCWH5sG5P+smX0Nwa9G58CALjAQieM5iNiIvB+ffe6j15XALAOwLrlV60+WufyF0iW7+vs6HxjIV/YfH764i+Dxy7zPK8448v3sracPC22OMs5Zl/HcXkYlwLwWFERQ7JAKJiTdKFxQqEnlCdjZZj3+BoEG13yfZjX8U/ie+++1Jx2Vwbsiqm08e2ZfIagZi52t/ZYoKzGA2efIA6zf4hk7CyMBuFKgiAjAS8/ud6aChAsKMPYXVSQ4vWUjD2ETe9eBcrqMOFF8+lxXWvY89S5V6xeYifijyQ7k0v8YrA3l8994knlv+GWy2/+t0Fv8Ckn40jHOXCmYoiy3+WEF+lxXct1XXHnlWt/c/vlX/pUoMziwt7COiOBVFf8Eou6vj/w8YEXZ7NZ/ewym0RZMUueoc3LP89dya8DdJjYEyhiAAIWywbzNhAIFE3Me0oKTIfzHHsj3b/isyDPIO1OmrOxPZO3OuXUU5veeRbF7btgKE57S4plNJM1a4dJIBBZKCjNgmKYE1uHTcsXou/Oz47XoUmUBfycy9e8Kx7HHYlELFbIjT2qSLz3a1fe+P/Hr0l7OjvFSoIJkHK/OYqHPU8NI9zjDwFivef9CcB7z7vqA5tYm5uSnR1vKhG2nnP5qtPvuOaWXzV9Ri/P4GmP6a3L13NX/FzsKWkwCwiyYDiKUGzCswRZCLRhZRjzEx/HlmVH4BTvfCxyJHh/hVwDdnJIbO2xUBiV2NrThOr2AkMwLWwXbwhuxhop40j0ZZX87rLTTMrOIlCWUVpDRO3W5B0BAIAgYQwj5yuaH/sMbzlboe/uLzRL0EMFmKfOv+L9b5M2vh6Lx+xCPn+Pv2d05YZrN+Rc17U8z9PDnqcmtfPvqyf0FBG/kYnNRPtv4V3pfeMcd80I5/L3JDvjx6gx872V7gd713s3/Ml1XdEkmzqVoxXxwLLbeF7sXOwqBADZIIB5QgrFpg3M0QpuVzEQ8xPn0eZ3Kn1q9sID043VJ+QEwOjdUWM3aWQfbk4xzzXKvu/3vuNYTlkbWRsplDFMIlzsjav2Z0BZTERgSB4NFDqTn5ebnT/ovuw3pmsOdF1XeP2evuDyi4+TtrgzlrTtQi73jdv4sGW49mbjZBzp9XtV+xUzouCJylUpC/vAwIA96H1pZKU7sKQwRvd3dHQeM5Ybvdu51nnryA9H/LKJtNH3AgBkHIG+rKLNy9I8J3U+nskHILKnVWbt2LzbD/iQuavElmVPmL6N/zxxUK7Hd13AN4Al/zfud84mYwsQT7OHCY2UZfNY4ZtYmtl6sE03LUt5X/UDJ0lFcZexZRfli9qQkNHvxy+cogADjrQCZVXbvrxVYv89/BQQCMYIlMiYmLUO9y37CU7b+MQ02ohGRkZowB1IBcQbEh2Jrtxo4aHYf5kVvDbNaUB4/bX7+xNTNRkfZ3BwMOhxXWu95/3pnMsvOoMK5uHOzs7F2I0v3p69ebWTdWQW01i2lwe/7604GSnhYm9RgahW2YrClLF/jsV9/xaoYYHPYAt7iooT9jX43rL/i76NQ+V61eO7TggMqDNxBiQ3Zz2qGZgfA/LF7QC2YmhIoLXywjQMmWnMsVlHoN/TuN+5GnNji2hXSbEUVvUC2QDEsKVE3AobyDDADMhIUetroKCiHPRVhJ1IIDAaXbE5UMFaEJYgU0MG3UmIvM/0Su+SK+d0pl6Tz49tj/vxFWsHvxzs2rWrzr0x1/3dDnueirYCv7rgioELS9K/J55KDlzorrlnXf+XNjW8P2cQ0t2MzAc6ydo9yMwMY/aZwSrfqyEgkbQlZJRR2ETZhgWF8lFQgGENQjVFYTgoQ4BsfIW//fbX4vHuIhg1jzblYsA5X0ejTDNQkLAAbiA763OUcPQ12Np/LJG4lMf8MMtstV7NrBGzJdkSyJf+yH7pQUHiMTL4Cwia2Sw0Aq+FlH2Usl8LAnFeVe88BMljvqLO2El0/7J+s2TjxnpNa9Ey3bzHXd1NUlyqAgWt8KG1n77ur5Hg1b/1YwBV+/3+eJ6nBgYG7MGrB+89L33RV+bMnX/RaKHwhTXXr9l6yDOHBGhk/5N1BDxPiy3LP4K58Zfx7kL1WZyjFXBXXIqc73POH2aihwTj10TYq7WeCymOIcJbmdCDrriN0VJkS68weBAJFJTC/MQrRIAPGc/7NHp7rEa0640aAJ5NWG2rseysrc00FzoMRS53xS3sLanonJtKV2vMiUvK699SXl1jLH03+rJjky6JXFeIE39/stH+FeiKvQU538BAVGxTZsGBZga7+IVzD5CtSyBGRkaiBPjik10dqcTe3Xs2f827OdPToIATlZ0Q6p94B9euVe4RR4gnYk9dPjY6dlbHnNSiPbtGV3zJ824ta/1rLoxBoKzuvM9ZkJf8IZMr8RTpwPdhmGELIksAOXWr5csv+KffMQI8ewnLAPDg2YtQoI9RMnYeBxoI9OT+GWUECR4LGDY+goffdjNO+O7u55xw/V3DrkB/VmPT8ldB0pkY8xkkKs/iDIWumEQh+DrrjsVmyR23oy87BnZCK0jGkchEf9/aY8HzjO752hY+8a4TkA88iluCBOmKK2AigaI26Ii9Gtvpn0BgbO2paRp1XVdks1m9/KoPHk1Snl3IF0xg4SoAWLhopMEdjWAjGNyIToiIhwCx/pM3Pm2MuUFICyD6YGiyS2vUY+AaCr+DMQvnoys2n5TRFc8uMMyISYKgUVHks/nkr6/yT79jBOwKbO2xwAe0FbsCJ929DSfedb4ooF9IMUYxSTAV31tAGY058RdYuc5zgAO8htrMMpFOQgp1nkklbd7rK1CFNmJodNkWxkprsWTjRQAmRJRVWE7vi2RK0+blO7jDvhEFX6PS+pcAgJhYXMjA3ejtNbVYRoZCxZGJK6zoOKQjMbZr99YN3toflDXtVQuYBIYRACvmCifZVKAXMMMA+SV5S24097FkPPW6l+d2/K9houHIx722evUORy6ltNL4qrKOnsGwBUOggLx+mz5t48N4bMDGvUdMiCA8kOHwcI8jvyP1Keuz8v6zdyKe+B5ilg0VDnOTPotA7DNrIc4F843tmXyGaMjjrW9YY2uPZUieyb5GlUW/RoclKVf6PpZsvAgZR8J1BfqGVVVzUH9WAx7jsQHbnHrnTTzmX4/OmETFLLQQKCgCUQ8eOO8okGdQgx/4sOdpx3EkCXWmYQYsaz0wLvwNwkEilrSIrfpOw4nwPM84Tkbc9ZkbnhSa700lkyws6x0AEMWj11AFN9xEzaFjYdFxKGjAVFiqEwwStkAx+ABO2/gwMk4MiweDqv4hnmew+vEAGSeml9w9ZIrBGiSkBFVUUEsUA2Li12PLykVtIW8V2A2PX8Jhr2LLeiV8jQrabwaRoEDnWPHq8f+tx6mDwDh+UCHjSMS3fwL50m8pYYkpk2gSCJo1d1gpoHgCAKB3qGL/iZxReH73YUcLS7wmNzZayMM8AISzac11jchkMgYAKGB39OndF83vjGcBwPPqXxHs6N5GAMiAvx0EARkEJzoZR0Y6guqCPhS9u8W9SMUITLrCXRopS4qx4v04NXs7tvZY6M/WF8DUn/WxtcfCKZmvYtQfQsqWqKSUYGgkLVuQOrmBbK0T//D0PojKEM+9lMV1K96iTiNgLUbSkjBVGrDTJvbNBizN/jbqNPUvfQmMBTsIfcNFGHweMUFV8vZxZIp7Uy3FD0WztWJzfLKjU4Lx041X3PxnANSIlxlFWWBuu2btb9Z+6vq11152bXkmr7v/9IaDDCuoH+VyYyUi61X2tkNfAgCu61YX8t7o6Ctt3oBqqgFmgmEYFp8Fgxo+NmvnwjAMFeazkWm0aj0J/Ob6hdwSBLv8kdP7CLIRKhLauoEIY3BcOaFRhcskippB4vZpdRog3FcChIL4Jkb93bBITqmEIxAUg5gWAQCGeisKam/00wg6VlgWwPKnANDjutMKDnFdV7iua2EaXuCeF6ZbKo7s+itY/jaRTNgxwUcDwMiiWnwBojx+FDsa4dw/xT1sELcECuoJ7NGPgICGvQb7I590+8lh5Et/Dn0hpkpfzgTN0ODu+oScAGjzDJTZjsD8DUpvn9bH8F9Q0k8CvLehl34uEQkqKfNSGA2Qock39mwQE0S++usRhdGfgRDmaWsUAsN1CWfc+RQbPI64hSn3e8wEbQDCkcg4MtoeTCkQI5H2nGBeCmYQid8A+4S/UTzPM9GyejorQC5r/pnweytmg4heAtSwLy+r2O5bGifCQhjGlIEETAYxAiQ/iv6sj4wznS0yh/EMw0VAPgZbYtyz8VlQ2Fagw+uZQTUSlkQ+eB/Y3gxRsmA1YKicyE4A+TzhhYcXAWBWEyE2mbo93iJBJYEXmCgmcfICiGEJIDBPbD/jO3kw07RPaOkdEvDAJPg/WdJJUzs7EUEz2GA+OmMdAPZWiqrqLqfUZrFA6wBEvAMAhqZV2eYxhNCawQh2kBCAsRbUVYA5JAVQRxRdNsVcHjkWKvyegelnCirfb/j3VVSXFA4+1FX/MtmYPJZuaEir2aY6xugUuEpcgyAweCz8R7pZUSrMxuyu4SoQsdU1z7eqLb/KS2IhKAkQgkC12CDeC2AYYJEHABIUq+t2EVjMljUhD9gkRCHeJIrTquoBMOkCiCMzzhTSzgCIrUYUbxIMCo310RtM9/McpGGPN8FUVZEDgGoPgKgdaWJVxwsiMIj3JlPVtwhRUZq1ARhSHJSMUvXDUgKA+HuKmxDl3Up18am/K0oKRXPnwmaJ+HNOs94Q420VWdKmItoXM3AEXDQnaq+sD2D7RRVj1IkZRCBGDtvnFKoV66ZDLbUB7YEAhGU6pl3XJjLucSfMXGaGYv13tEI14UxSQ06Btp28JanQLEQE34CIXoGTnRcCQC1OKRUg9IdpnoTB6xFogKZYhzCiaDbsxOlfKgEVfbzKe15IYLskCdb0YmD6irdmkXEiuzvRUdooaNL/BbSOzqAytTd5W8hniIZzvBme2ioSFQ3NGh12EgGdBqCqU0pFMo4Agyx15D9yTByNouIww+ukjzawCCD+3fi9FekFABiIXzMbZjavBoCRkUZ91psKERGf+9GPdjDT0UGphLjAEwCwsK76tf6Rd20hbzkIouoSjIl9A9LiEmQcWXaSaOhxC3YQCKzZfJjjggCq3GuJwMyPjd9bgfJymNn6me/7xITFS9esiUdx27Oqiyk7vFidxVfatjwyKOhdHCR/DQDZyLOuNmbrNdoz+awznVDTqjJOJFBUmjvtYzEXl6I/q5F16k81tPZ4G33DSm52ThQJ+S6R1wZUMVuQRCFgKH4YAKo54WSj5XAA8WO/UNwdi8VfvvAQ67UAyHGmZS+eNkPlvi/Qm+xMsQA/us677hnXdcW0TZIHQmHyl+ZSe3ltIW81BPYdvVQJgkBBa0rGPo0tTg/6sz4eG7BrntHXDthY/XiAe52j2Ja3MwuYiqYgNohLgq9/g0Of+AnCvXzlnkbEruuKO71/fcpoHk52JFlI9Q4AvKO7xkCQGWI4lBIibRwYkAbui35Vp0zM1s6jLeR/59TULIRAC9YcR9z+Fr6/7CQsHgyiWO8wFnmiwDMIbhS37EJg9WCAB5f9A3XGNhvbfqEpBRyFcE7+NCaDhAWSYiMWPx5E8eRVe/jQ+MvIu1RJEzHOWfUvl3UNpdN6tsynjuNIeB6vvGLgjTJhvSG/dzSnWd4T/brOKbeGtuJ95yM0j/ZyfdaZQcXbPgQRAm1gMA9SbMJw/+XYfG5HGG7q7X8YHoHheQZ9wwoeDB4451wi6wewaBGKvoaokJ2HwZAQNKoKHPAtAKr6rZcZDiPESI/tubc4Nvb7jq7Ei3Sx8B4i4p709HzYG8YBALBN1mWpVKcoQn9rvXfDn6IotDpbrvVN620hbzlqUbxNvJwEfM0IYCEev5os9RN8f/mncP/K/4GtTuf4dbeen8D9y47B95cN4MFlP6CEWM/ghVzwDahKDjmGRkdMsFG34rSNf5jgt14L3OO6csO1G3Ka1HUGGkLgYxe6Hz6kd19u9INGOSnEue5FJ9pJ64xCblRZgr4AAMg2UmJb8fa8ZUYVbwciKEwJtDfQbImjKSWvgdA/Ftr6FW3p/5nYtPwndJT/SwJto2RsLWL2mzjvG2jNEEJUXnSzQUwI5Pxd0P41YBDKPuk1Mux52nVdkd/T8dX83uIvOzpSRykqft7zPLN9+/aDN5szE7KAc+2HkxbRDXYiIQOlbr/98pt+6mRm8Hy0tuKtzX7Uqng7kPCcLAlfG96rFIwBW+JITtivMR3ydRyjl0KQhVGlqRAYiOj0TK42F5FGyhJQfBlOu2d7lJ203h7LIyMjlL3uugIxf7CYL3Ainli1Mv2BlYODg8HAwMBBOYRgYPVqK5vN6q49pRs6OjsX5fYWtheLsU+5riuydQ5c+2gr3p63TG8RNy0HNlE2g7GvwqNvC4FBoA1rZiaWTBTO3uXjFqYqijnA3IRNe/y7cOrGddM5QSU8Izwjb/VufsAP1BesmAXbkjef5w689SAIOg0MDNiDg4PByisvuiyWir/X9wMESq2+6zM3PDkyMkKNH9PVVrw9f5mG4o1qVbxVgyg80pgmnFFeez0UdcVtGi09ymy9F+yKacWtA8j29xsn48iXYeEncqNjm1LJZIdlxb/5nqs/8JbBwcFguokgJiNKMEGDg4PBBZe//9J4zP4cpESp5F+x4eqb7+1xXWt6y/S24q1N3VDTjzavG+YAc2MWCqWfsyq+HaduyCENNCGYiLu3dbOXTrNIdvbnR3OPJJLxF0jI+y5IX7KsnAiix23CcckMig5uMJ7nmfekL/1nO5X4YiwWRy5fvP5r3k3X1J1nfVJaX/HWTrs0QxxUxVuz4OiYpXlxG2P+I1zc806cvmlnM8+o8zzPuIDwvM+PnuOe8zYao2y8K3kKSsW7Vnlr/ifGcu4t3i2jQHh8cS9g6jBrkeu6NASIYfKUB09dcNUHjxbA9bFk/DQYhWK+8Ln16Rs/7jiOzDaQALIhZlnx1hbyVqNmjzcC2JgwpHiaJ9AwMxgaCcuCLYCcvxbF3Zfi9E2lmTiE0vM8Ex0ZvNd13bf9Obf7i1Y8dnEsYX24wHrpBe7F1/wev8iUzxtnZkqn03IIYfBId/c+JdnIohHasa2bgCEMe8MqSlRhzvrExS84pEOuBuijqa6OQwpjuZxWxY/ell67Njr3zKApWrPWV7xZ4dUcOU5UnEMMmKllM6uG2WNN5Eky2XuE9ecGTt2YCHHl74vIgNlQQ8d7IGo7gYrRTQSAuYSYFYckIB8YgEwYIlqjwIchLeEgEZMSSctCIfgtiuYTOPGuuwGEIawzdMqs53mGmYmINIBLLkhf+rAK9GdSc7tebXz/jqPzx37kFdccd5sKgu8Q0R9Qy1HZDFp19ZrXadIODM5NpeIvMkwo7s0/pLX68G3e2h87mYzM9vc3bwYnUUN/gKmSBbd+yv2dUO7zU2EsACnELAEylbcXhgUSFlBUrZneQyCOhCXgs4CYpJ+P11/Hp/Ucpuj74snzO2iOIWEBY6pBbXGoeKvQIzRStsSo/6As+l81CeuTnLQWw5ICJQUEJnRe2VezUN02MQMrsYAlBBKWBAFUMH/gnPo37M3dhLO+PRqesJI1M32MdJRimZyMI2/rv37jyk+sfECaQz/CpN+bmNd5PAHH50Zz/3LBVZf8h2DxQ2P0LyD0n42hPRIppXQuLmxzCDj2cgHzOnj8ZpJ43Zy5c6AChWLeH2Ey16278kvrAHDoCNNEAS8ogkUpxGICagpbpOYY4haAUnOtByRtJCyBgo5BVhBcZmGR4V+iqPfAaMPEtG9DX27f6DRhFoYKymI2o02t7HRJRz+VeELkgsNZacWkny3lDIMiWcT4XaND6u5O36AoR1DUC6HZTK6tJkUFbRPUkwxgPD93zYSKt6o3CbBekr0HLv4dJ7z7JCi9DAYnkqSXcdKWKGd+K68niMY7IfkaHPBOKvIjzME3eLRwL876dtiu0zCTNQhn+7PayThyff/6pwF8apV78Y25fGE5G+63Sb6hoyvRJ6Ts00ojCHwYZWCMQjweg7Ql4nYckAIqUCjkCvnc3twQGbrjyb8Uv/WdwcE8MH6yanPfq8NSIGxDycyBVpOnciRWKEobxtoBoIH+cADj99OTKOrfQnMAbaJt96QnfxtCxpHYtoOwqIaHb9tBSA/rlkzZxK5AekhUfI9tOwjp3unNUBlHYsEOQu9CRhZlP+h9ZBHGWfcOmylTG09OKJab+x+lVGwxF9VUZ5NpdNgSOf+72GXOBLAvj/fW8xPQhW4IcRwZvIoNHwlgTpSYLQdJTwrQ74zgXyCR+jnevO6Z8VLZkUDWzGrbMsjJhueYl//rgqsuPg5GvZkgFwN0DCQfAS06QZBgDgi0G4Q/sxQjis2PbMR/eMsV1/6xfH9dZ5s1wsT+MBVDOwhDvaZxW/wkuK5A75DAzoX8rD44kewsB+632Y9QyO/vfxRJezEKurqQL9n49vDAvYh6OzO7AhihWRfuA2Bm6k2n5WTmrR63x1qIRQkUlSwkEHzHGyzggE2T67piZNEIZfubpVz7+6YR54NW/tJqeZfp1r/6M8Ikmo09pxbF24GUhZtBgEvj53QB+yd2KGdy2bmQD8aeu1GivboCQoEdAsTCRSOccTKGiBQwPDbx+vI1ANBbn8mtKdWtesV0+kPlcmtyb7LQ2kJbLwfjXWrIlzy94qso3io9lwFvJoyys0YksGHCxfCLDb/dCdmIJ15T/TDlpjPD/aFiuTV1k7advOWoUfH2/CX8atobzZppu7W2ILPt1drmuUVbyFuNRkNN27SZgraQtxoG03N8b9PmANq9qeXgOs3rbdpUpi3kLUcLhJq2eU7RFvIWpC3jbZpJ24TWahAzgzkKKJlMAxf+rtmnfLR5ztIW8laDyIZlEYSxICaZ0g1bsET4s02bGmh3lJaDn4RvdsBwAMOT+677ygbwFADAaTTLaJvnC/8N18nkIQIiO34AAAAASUVORK5CYII=" alt="Flipon">
-      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2027.01.01-12</span></div>
+      <div><span class="brand-sub">Product Workspace</span><span class="app-version" title="App version: check this matches the latest build">v2027.01.02-2</span></div>
     </div>
     <div class="spacer"></div>
     <span id="folder-status" class="hint" style="color:var(--text-faint);"></span>
@@ -1903,17 +1922,17 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   const DRIVE_API = "https://www.googleapis.com/drive/v3";
   const DRIVE_UPLOAD = "https://www.googleapis.com/upload/drive/v3";
   const DRIVE_FOLDER_MIME = "application/vnd.google-apps.folder";
-  const DRIVE_FILE_FIELDS = "id,name,mimeType,modifiedTime,size,headRevisionId,parents,properties,lastModifyingUser(displayName,emailAddress),capabilities(canEdit)";
+  const DRIVE_FILE_FIELDS = "id,name,mimeType,modifiedTime,size,headRevisionId,parents,properties,lastModifyingUser(displayName,emailAddress),capabilities(canEdit,canAddChildren)";
   const LOCK_BEAT_MS = 60 * 1000, LOCK_DEAD_MS = 3 * 60 * 1000, LOCK_IDLE_MS = 15 * 60 * 1000;
   const drive = {
-    on:false, root:null, readOnly:false, user:null, token:null, tokenExp:0, driveId:null,
+    on:false, root:null, user:null, owner:null, token:null, tokenExp:0, driveId:null,
     session: Math.random().toString(36).slice(2, 10) + Date.now().toString(36),
     lists:new Map(),        // folder id -> { t, entries:[meta], promise }
     reg:new Map(),          // id -> handle (one object per Drive item, so === comparisons work)
     seen:new Map(),         // file id -> headRevisionId this session last read or wrote
     prefetchQ:[], prefetchWait:new Map(), prefetchRunning:0,
   };
-  const LIST_TTL_MS = 3 * 60 * 1000;
+  const LIST_TTL_MS = 3 * 60 * 1000, DRIVE_REMOVED = "_Removed files";
   const driveClientId = () => DRIVE_CLIENT_ID || (localStorage.getItem("flipon-drive-client") || "").trim();
   const driveSaved = () => { try{ return JSON.parse(localStorage.getItem("flipon-drive") || "null"); }catch(e){ return null; } };
   const isDriveHandle = (h) => !!(h && h._drive);
@@ -2012,7 +2031,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     }
     if(!res.ok){
       let msg = ""; try{ const j = await res.json(); msg = (j.error && j.error.message) || ""; }catch(e){}
-      if(res.status === 403 && /insufficient|permission/i.test(msg)) throw driveErr("Google Drive refused: you have view-only access to this folder. Ask the folder owner to make you an Editor.", "NotAllowedError");
+      if(res.status === 403 && /insufficient|permission/i.test(msg)) throw driveErr("Google Drive refused: you can view this folder but not change it. Ask the folder owner to make you an Editor of it, then press Refresh.", "NotAllowedError");
       if(res.status === 404) throw driveErr("Not found on Google Drive (it may have been moved, deleted or not shared with you).", "NotFoundError");
       throw driveErr("Google Drive error " + res.status + (msg ? ": " + msg : ""));
     }
@@ -2113,7 +2132,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   }
   function driveCacheClear(){ drive.lists.clear(); }
   function notFound(name){ const e = new Error(`"${name}" was not found in this Google Drive folder.`); e.name = "NotFoundError"; return e; }
-  function driveViewOnlyErr(){ return driveErr("View only: this Google Drive folder is shared with you as Viewer, so the app can't save or create files. Ask the folder owner to make you an Editor.", "NotAllowedError"); }
+  function driveViewOnlyErr(h){ const d = h && h.kind === "file" && h.parent ? h.parent : h; return driveErr(`View only: you can't change "${d ? d.name : "this folder"}". Ask the folder owner to make you an Editor of it`, "NotAllowedError"); }
 
   class DriveDir {
     constructor(meta, parent){ this._drive = true; this.kind = "directory"; this.meta = meta; this.id = meta.id; this.name = meta.name; this.parent = parent || null; }
@@ -2129,7 +2148,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       const m = await this._find(name);
       if(m){ if(m.mimeType !== DRIVE_FOLDER_MIME){ const e = new Error(name + " is a file, not a folder"); e.name = "TypeMismatchError"; throw e; } return driveHandleFor(m, this); }
       if(!(opts && opts.create)) throw notFound(name);
-      if(drive.readOnly) throw driveViewOnlyErr();
+      if(!canWrite(this)) throw driveViewOnlyErr(this);
       const meta = await driveJSON(DRIVE_API + "/files?" + qs({ supportsAllDrives:true, fields:DRIVE_FILE_FIELDS }),
         { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ name, mimeType:DRIVE_FOLDER_MIME, parents:[this.id] }) });
       driveCacheAdd(this.id, meta);
@@ -2140,7 +2159,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       const m = await this._find(name);
       if(m){ if(m.mimeType === DRIVE_FOLDER_MIME){ const e = new Error(name + " is a folder, not a file"); e.name = "TypeMismatchError"; throw e; } return driveHandleFor(m, this); }
       if(!(opts && opts.create)) throw notFound(name);
-      if(drive.readOnly) throw driveViewOnlyErr();
+      if(!canWrite(this)) throw driveViewOnlyErr(this);
       const meta = await driveJSON(DRIVE_API + "/files?" + qs({ supportsAllDrives:true, fields:DRIVE_FILE_FIELDS }),
         { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ name, mimeType:driveMimeFor(name), parents:[this.id] }) });
       driveCacheAdd(this.id, meta);
@@ -2151,13 +2170,19 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     async removeEntry(name, opts){
       const m = await this._find(name);
       if(!m) throw notFound(name);
-      if(drive.readOnly) throw driveViewOnlyErr();
+      if(!canWrite(this)) throw driveViewOnlyErr(this);
       if(m.mimeType === DRIVE_FOLDER_MIME && !(opts && opts.recursive)){
         const kids = await driveListFolder(driveHandleFor(m, this), true);
         if(kids.length){ const e = new Error(name + " is not empty"); e.name = "InvalidModificationError"; throw e; }
       }
-      // moved to the Drive bin (can be restored from Drive for 30 days), never deleted for good
-      await driveFetch(DRIVE_API + "/files/" + m.id + "?" + qs({ supportsAllDrives:true }),
+      // moved to the Drive bin (can be restored from Drive for 30 days), never deleted for good.
+      // In My Drive only a file's owner may bin it: a file someone else made goes into "_Removed files" in the same folder.
+      const cap = (await driveJSON(DRIVE_API + "/files/" + m.id + "?" + qs({ supportsAllDrives:true, fields:"id,capabilities(canTrash)" }))).capabilities || {};
+      if(cap.canTrash === false){
+        const bin = await this.getDirectoryHandle(DRIVE_REMOVED, { create:true });
+        await driveFetch(DRIVE_API + "/files/" + m.id + "?" + qs({ supportsAllDrives:true, addParents:bin.id, removeParents:this.id, fields:"id" }), { method:"PATCH", headers:{ "Content-Type":"application/json" }, body:"{}" });
+        drive.lists.delete(bin.id);
+      } else await driveFetch(DRIVE_API + "/files/" + m.id + "?" + qs({ supportsAllDrives:true }),
         { method:"PATCH", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ trashed:true }) });
       driveCacheRemove(this.id, m.id);
       drive.reg.delete(m.id);
@@ -2199,12 +2224,19 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     async requestPermission(){ return "granted"; }
   }
 
+  // Move the file itself (it keeps its id, dates and version history)
+  async function driveMoveFile(h, from, to, name){
+    if(!canWrite(h)) throw driveViewOnlyErr(h); if(!canWrite(to)) throw driveViewOnlyErr(to);
+    const meta = await driveJSON(DRIVE_API + "/files/" + h.id + "?" + qs({ supportsAllDrives:true, addParents:to.id, removeParents:from.id, fields:DRIVE_FILE_FIELDS }), { method:"PATCH", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(name === h.name ? {} : { name }) });
+    driveCacheRemove(from.id, h.id); driveCacheAdd(to.id, meta); rememberHandle(driveHandleFor(meta, to), to, meta.name);
+  }
+
   /* ---------- saving: lock check + change check ---------- */
   function driveWho(u){ return u ? (u.displayName || u.emailAddress || "someone") : "someone"; }
   const isMe = (u) => !!(u && drive.user && u.emailAddress && drive.user.emailAddress && u.emailAddress.toLowerCase() === drive.user.emailAddress.toLowerCase());
   const fmtTime = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString([], { day:"numeric", month:"short", hour:"numeric", minute:"2-digit" }); };
   async function driveSaveFile(fh, blob){
-    if(drive.readOnly) throw driveViewOnlyErr();
+    if(!canWrite(fh)) throw driveViewOnlyErr(fh);
     // 1. lock: is someone else editing this product's BOM Tree / Production Process?
     const sec = lockSectionOf(fh);
     if(sec){
@@ -2347,9 +2379,9 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   }
   async function lockEnterSection(key){
     if(!drive.on || !currentProductHandle || !isDriveHandle(currentProductHandle)) return;
-    if(drive.readOnly){ wsLocks.product = currentProductHandle; renderLockBar(); return; }
     const dir = await lockSectionDir(key);
     if(!dir || !isDriveHandle(dir)) return;
+    if(!canWrite(dir)) return lockPeekSection(key);   // a viewer takes no lock, but sees who is editing
     wsLocks.product = currentProductHandle;
     try{
       const r = await lockEnsureMine(dir, key);
@@ -2362,7 +2394,6 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   async function lockPeekSection(key){
     if(!drive.on || !currentProductHandle || !isDriveHandle(currentProductHandle)) return;
     wsLocks.product = currentProductHandle;
-    if(drive.readOnly){ renderLockBar(); return; }
     const dir = await lockSectionDir(key);
     if(!dir || !isDriveHandle(dir)) return;
     try{
@@ -2413,18 +2444,17 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   function renderLockBar(){
     const el = lockBarEl();
     const entries = Object.entries(wsLocks.keys).filter(([, k]) => k.state !== "none");
-    if(!drive.on || !wsLocks.product || (!entries.length && !lockPaused && !drive.readOnly)){ el.hidden = true; el.innerHTML = ""; return; }
+    if(!drive.on || !wsLocks.product || (!entries.length && !lockPaused)){ el.hidden = true; el.innerHTML = ""; return; }
     el.hidden = false;
     const rows = [];
-    if(drive.readOnly) rows.push(`<div class="dl-row dl-other"><span><b>View only.</b> This Google Drive folder is shared with you as Viewer, so nothing can be saved. Ask the folder owner to make you an Editor if you need to change things.</span></div>`);
     if(lockPaused && !held.size){
       rows.push(`<div class="dl-row dl-other"><span><b>Editing paused.</b> Nothing happened for 15 minutes, so others can edit this product now. Your unsaved changes are still on screen.</span><button class="btn btn-sm btn-accent" data-resume>Resume editing</button></div>`);
     }
     for(const [key, k] of entries){
       const label = SECTION_BY_KEY[key].label;
       if(k.state === "mine" && !lockPaused) rows.push(`<div class="dl-row dl-mine"><span><b>You're editing the ${esc(label)}.</b> Others can only view it until you ${key === "bom" ? "save or click Stop editing" : "leave this product"} (or after 15 minutes without activity).</span></div>`);
-      else if(k.state === "other") rows.push(`<div class="dl-row dl-other"><span><b>${esc(k.lock.name)} is editing the ${esc(label)}</b> (since ${esc(fmtTime(k.lock.since))}, active ${esc(ago(k.lock.beat))}). You can look, but saving is switched off until they're done. The app checks every 30 seconds.</span><button class="btn btn-sm" data-take="${key}">Take over editing</button></div>`);
-      else if(k.state === "free") rows.push(`<div class="dl-row dl-free"><span><b>${esc(k.lock ? k.lock.name : "The other person")} has finished with the ${esc(label)}.</b></span><button class="btn btn-sm btn-accent" data-reload="${key}">Load latest${key === "bom" ? " and edit" : " and start editing"}</button></div>`);
+      else if(k.state === "other") rows.push(`<div class="dl-row dl-other"><span><b>${esc(k.lock.name)} is editing the ${esc(label)}</b> (since ${esc(fmtTime(k.lock.since))}, active ${esc(ago(k.lock.beat))}). You can look, but saving is switched off until they're done. The app checks every 30 seconds.</span>${canWrite(k.dir) ? `<button class="btn btn-sm" data-take="${key}">Take over editing</button>` : ""}</div>`);
+      else if(k.state === "free" && canWrite(k.dir)) rows.push(`<div class="dl-row dl-free"><span><b>${esc(k.lock ? k.lock.name : "The other person")} has finished with the ${esc(label)}.</b></span><button class="btn btn-sm btn-accent" data-reload="${key}">Load latest${key === "bom" ? " and edit" : " and start editing"}</button></div>`);
     }
     el.innerHTML = rows.join("");
     el.querySelectorAll("[data-take]").forEach(b => b.addEventListener("click", async () => {
@@ -2472,12 +2502,12 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
 
   /* ---------- opening a Drive folder ---------- */
   async function driveOpenFolder(folderId){
-    const meta = await driveJSON(DRIVE_API + "/files/" + folderId + "?" + qs({ supportsAllDrives:true, fields:"id,name,mimeType,driveId,capabilities(canEdit,canAddChildren)" }));
+    const meta = await driveJSON(DRIVE_API + "/files/" + folderId + "?" + qs({ supportsAllDrives:true, fields:"id,name,mimeType,driveId,owners(displayName,emailAddress),capabilities(canEdit,canAddChildren)" }));
     if(meta.mimeType !== DRIVE_FOLDER_MIME) throw driveErr(`"${meta.name}" is a file, not a folder. Copy the link of the folder itself.`);
     const about = await driveJSON(DRIVE_API + "/about?fields=user(displayName,emailAddress)");
     drive.user = about.user || null;
     drive.driveId = meta.driveId || null;
-    drive.readOnly = !(meta.capabilities && (meta.capabilities.canEdit || meta.capabilities.canAddChildren));
+    drive.owner = (meta.owners || [])[0] || null;
     drive.lists.clear(); drive.reg.clear(); drive.seen.clear();
     drive.root = driveHandleFor(meta, null);
     drive.on = true;
@@ -2491,7 +2521,9 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     const st = document.getElementById("folder-status");
     if(!st) return;
     if(!drive.on){ return; }
-    st.innerHTML = `<span class="drive-chip" title="${esc(drive.user ? drive.user.emailAddress : "")}">Google Drive: <b>${esc(drive.root.name)}</b> <span class="drive-role ${drive.readOnly ? "ro" : ""}">${drive.readOnly ? "View only" : "Can edit"}</span></span>`;
+    const some = accAnyEdit(), all = canWrite(drive.root) && APP_MODULES.every(m => appLayout !== "modules" || accArea(m.key).ok) && accLabels().ok;
+    st.innerHTML = `<span class="drive-chip" title="${esc(drive.user ? drive.user.emailAddress : "")}">Google Drive: <b>${esc(drive.root.name)}</b> <button type="button" class="drive-role ${some ? "" : "ro"}" title="See what you can edit">${!some ? "View only" : all ? "Can edit" : "Can edit some folders"}</button></span>`;
+    st.querySelector(".drive-role").addEventListener("click", accListDialog);
   }
   function driveOpenDialog(){
     const saved = driveSaved();
@@ -2536,7 +2568,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
           await lockLeaveProduct();
           catalogState = null;
           setModule("home");
-          showToast(`Opened "${drive.root.name}" from Google Drive` + (drive.readOnly ? " (view only)" : ""), "success");
+          showToast(`Opened "${drive.root.name}" from Google Drive` + (accAnyEdit() ? "" : " (view only)"), "success");
         })
         .catch(e => { err.hidden = false; err.textContent = e.message; go.disabled = false; go.textContent = "Sign in and open"; });
     });
@@ -2568,6 +2600,156 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   }
 
   /* =========================================================
+     WHO MAY EDIT WHAT (Deeksha, Jan 2 2027): "some people will edit some sub-folders but view only others".
+     Google Drive decides: every folder carries the signed-in person's own access, and the app follows it folder by folder
+     (main folder shared as Viewer, chosen sub-folders as Editor). Nothing is kept in the app.
+       canWrite(h)   may this person change this file, or add to this folder?
+       accArea(key)  a module folder      accSec(key)  a section of the open product
+     Buttons the person can't use get a lock and explain themselves when clicked (ACC_RULES); drawing and clicks are
+     only looked at when something is really view only, so owners and local folders are not slowed down.
+  ========================================================= */
+  const accDemo = () => window.__flAccessDemo || null;   // only the clickable demo sets this
+  const accOn = () => drive.on || !!accDemo();
+  function canWrite(h){
+    if(!h) return true;
+    if(h._drive){ const c = h.meta && h.meta.capabilities; if(!c) return true; return h.kind === "directory" && c.canAddChildren !== undefined ? !!c.canAddChildren : c.canEdit !== false; }
+    return typeof h._canEdit === "function" ? h._canEdit() : true;
+  }
+  const accUser = () => drive.on ? drive.user : accDemo() ? accDemo().user : null;
+  const accOwner = () => (drive.on ? drive.owner : accDemo() && accDemo().owner) || null;
+  function accArea(key){
+    const m = moduleByKey(key);
+    if(appLayout !== "modules") return { ok:canWrite(rootDirHandle), label:rootDirHandle ? rootDirHandle.name : "", key };
+    const d = key === "product" ? rootDirHandle : moduleDirs[key];
+    return { ok:!!d && canWrite(d), label:d ? d.name : m.folder, key };
+  }
+  const accOk = (key) => !accOn() || accArea(key).ok;
+  // one product's folder or section folder; when the whole Product Info folder is view only, that is the folder to ask for
+  function accProd(handle, section){
+    const area = accArea("product"); let d = handle;
+    if(section && handle === currentProductHandle && currentProductFiles && currentProductFiles.sections && currentProductFiles.sections[section]) d = currentProductFiles.sections[section];
+    return canWrite(d) ? { ok:true, label:"", key:"product" } : area.ok ? { ok:false, label:`${handle.name} / ${d === handle ? "" : d.name}`.replace(/ \/ $/, ""), key:"product" } : area;
+  }
+  const accSec = (section) => section === "labels" ? accLabels(currentProductHandle ? currentProductHandle.name : "") : currentProductHandle ? accProd(currentProductHandle, section) : accArea("product");
+  const accProc = () => accSec(currentVariant ? "bom" : "process");   // a variant's step changes are kept in its own file in BOM Tree
+  const accAnyProduct = () => accOk("product") || !!(catalogState && catalogState.folders && catalogState.folders.some(f => canWrite(f.handle)));
+  const accAnyEdit = () => !accOn() || canWrite(appDirHandle) || APP_MODULES.some(m => accArea(m.key).ok) || accAnyProduct() || accLabels().ok;
+  // Master Item List: one change goes to the BOMs, Item Master and stock, so both folders are needed
+  const accItems = () => [accArea("stores"), accAnyProduct() ? { ok:true } : accArea("product")];
+  const accBlocked = (needs) => accOn() ? [].concat(needs).filter(n => n && !n.ok).filter((n, i, a) => a.findIndex(x => x.label === n.label) === i) : [];
+  const accNames = (L) => L.map(n => `"${n.label}"`).join(" and ");
+  const accOwnerName = () => { const o = accOwner(); return o ? (o.displayName || o.emailAddress) : "the folder owner"; };
+
+  // Before a change that touches several files: every one must be allowed, or none is touched
+  function accFiles(recs){
+    const bad = [...new Set(recs.filter(r => !canWrite(r.handle)).map(r => r.product || r.folder))];
+    if(bad.length) throw driveErr(`this change also has to be saved in ${bad.length === 1 ? "a BOM or process" : `${bad.length} BOMs or processes`} you can only view: ${bad.slice(0, 6).join(", ")}${bad.length > 6 ? ` and ${bad.length - 6} more` : ""}. Nothing was changed`, "NotAllowedError");
+  }
+
+  // "You can view this, but not change it": what is needed, who can give it, and a ready-made message. Returns true when blocked.
+  function accStop(needs, what){
+    const L = accBlocked(needs); if(!L.length) return false;
+    if(document.getElementById("acc-dlg")) return true;
+    const u = accUser(), who = accOwnerName(), one = L.length === 1, root = appDirHandle ? appDirHandle.name : "the app folder";
+    const msg = `Hi${accOwner() ? " " + String(who).split(/[\s@]/)[0] : ""}, can you please make me an Editor of the ${accNames(L)} folder${one ? "" : "s"} in "${root}" on Google Drive? I want to ${what}${currentProductName && !viewWorkspace.hidden ? ` (${currentProductName})` : ""}.${u && u.emailAddress ? ` My Google account is ${u.emailAddress}.` : ""}`;
+    const ov = document.createElement("div"); ov.className = "ap-overlay"; ov.id = "acc-dlg";
+    ov.innerHTML = `<div class="ap-modal" role="dialog" aria-labelledby="acc-h" style="width:min(540px,100%);"><h3 id="acc-h">You can view this, but not change it</h3>
+      <div class="ap-sub acc-p">To ${esc(what)}, you need edit access to ${one ? "this folder" : "these folders"} in Google Drive:</div>
+      <ul class="acc-need">${L.map(n => `<li>${ACC_LOCK}<b>${esc(n.label)}</b><span>View only</span></li>`).join("")}</ul>
+      <div class="ap-sub acc-p">Ask <b>${esc(who)}</b> to make you an Editor there, then press Refresh. Nothing was changed.</div>
+      <label class="acc-msg"><span>Message you can send</span><textarea rows="4" readonly>${esc(msg)}</textarea></label>
+      <div class="ap-actions"><button class="btn btn-ghost" data-acc-list>See what I can edit</button><div class="spacer"></div><button class="btn" data-acc-copy>Copy message</button><button class="btn btn-accent" data-acc-ok>OK</button></div></div>`;
+    document.body.appendChild(ov);
+    const close = () => ov.remove(), ta = ov.querySelector("textarea"), cp = ov.querySelector("[data-acc-copy]");
+    ov.querySelector("[data-acc-ok]").addEventListener("click", close);
+    ov.querySelector("[data-acc-list]").addEventListener("click", () => { close(); accListDialog(); });
+    ov.addEventListener("click", e => { if(e.target === ov) close(); }); ov.addEventListener("keydown", e => { if(e.key === "Escape"){ e.stopPropagation(); close(); } });
+    cp.addEventListener("click", async () => { let ok = false; try{ await navigator.clipboard.writeText(msg); ok = true; }catch(e){ ta.focus(); ta.select(); try{ ok = document.execCommand("copy"); }catch(_){} } cp.textContent = ok ? "Copied" : "Press Ctrl+C to copy"; });
+    ov.querySelector("[data-acc-ok]").focus();
+    return true;
+  }
+  function accListDialog(){
+    const u = accUser(), ov = document.createElement("div"); ov.className = "ap-overlay"; ov.id = "acc-list";
+    const mods = appLayout === "modules" ? APP_MODULES : [moduleByKey("product")], own = catalogState && catalogState.folders && !accOk("product") ? catalogState.folders.filter(f => canWrite(f.handle)).map(f => f.name) : [];
+    ov.innerHTML = `<div class="ap-modal" role="dialog" style="width:min(560px,100%);"><h3>What you can edit</h3>
+      <div class="ap-sub acc-p">${u && u.emailAddress ? `Signed in as ${esc(u.emailAddress)}. ` : ""}This comes from how each folder is shared with you in Google Drive.</div>
+      <table class="acc-t"><tbody>${mods.flatMap(m => m.key === "product" ? [m, { key:"labels", label:"Labels" }] : [m]).map(m => { const a = m.key === "labels" ? accLabels() : accArea(m.key); return `<tr><td>${esc(m.label)}<small>${esc(a.label)}</small></td><td>${a.ok ? `<span class="acc-tag e">Can edit</span>` : `<span class="acc-tag v">${ACC_LOCK}View only</span>`}</td></tr>`; }).join("")}</tbody></table>
+      ${own.length ? `<div class="ap-sub acc-p">In Product Info you can edit these products: <b>${esc(own.slice(0, 12).join(", "))}</b>${own.length > 12 ? ` and ${own.length - 12} more` : ""}.</div>` : ""}
+      <div class="ap-sub acc-p">To change this, ask <b>${esc(accOwnerName())}</b>, then press Refresh.</div>
+      <div class="ap-actions"><div class="spacer"></div><button class="btn btn-accent" data-acc-ok>OK</button></div></div>`;
+    document.body.appendChild(ov); const close = () => ov.remove();
+    ov.querySelector("[data-acc-ok]").addEventListener("click", close); ov.addEventListener("click", e => { if(e.target === ov) close(); }); ov.addEventListener("keydown", e => { if(e.key === "Escape") close(); });
+    ov.querySelector("[data-acc-ok]").focus();
+  }
+  const ACC_LOCK = `<svg class="acc-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm1.5 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>`;
+  function accLabelNeed(el){ const s = lblx.slots[Number(el.dataset.s)]; if(!s) return accLabels(); return [s.r ? accLabels(lblRowName(s.r)) : accLabels("", true), s.f && s.f.old ? s.r && s.r.folder ? accProd(s.r.folder.handle) : accArea("product") : null]; }
+  // [buttons, what the person wants to do, what it needs]
+  const ACC_RULES = [
+    ["#cat-add-product", "add a product to the catalog", () => accArea("product")],
+    ["#library-content [data-create]", "create a product folder", () => accArea("product")],
+    ["#btn-edit-bom", "change a BOM", () => accSec("bom")],
+    ["#btn-make-variant", "make a variant", () => accSec("bom")],
+    ["#btn-add-root, #btn-save", "change a BOM", () => accSec("bom")],
+    [`#proc-variant-bar [data-act="add-step"], #proc-variant-bar [data-act="add-link"], #btn-proc-replace, #btn-proc-choose, #btn-proc-new, [data-sact], [data-lact]:not([data-lact="open"]), #proc-variant-bar [data-restore]`, "change the production process", () => accProc()],
+    ["#btn-proc-lane-reset", "change the swimlane order", () => accSec("process")],
+    ["#btn-upload-media", "add photos or videos", () => accSec("media")],
+    [`.fs-list-head [data-act="add"], .fs-list-head [data-act="note"], [data-act="save-note"], [data-act="delete-note"]`, "change these files", (el) => accSec(el.closest(".tab-panel").id.replace("tab-", ""))],
+    [".lb-wrap button[data-s]", "change a label", accLabelNeed],
+    ["[data-lblmove]", "move the labels to the Labels folder", () => [accArea("product"), accLabels()]],
+    ["#s-rebuild, #btn-rebuild-items", "rebuild the item and vendor lists", () => [accArea("stores"), accArea("vendors")]],
+    ["#st-block", "block stock", () => accArea("stores")],
+    ["#v-add, [data-acc=vendors]", "change the vendor list", () => accArea("vendors")],
+    ["#or-new, #or-edit, #or-del, .or-up", "change orders", () => accArea("orders")],
+    ["[data-addcat]", "create a product in the catalog", () => accArea("product")],
+    ["#home-make-folders", "create the module folders", () => ({ ok:canWrite(appDirHandle), label:appDirHandle ? appDirHandle.name : "" })],
+  ];
+  window.addEventListener("click", (e) => {
+    if(!accOn() || !e.target.closest) return;
+    for(const [sel, what, need] of ACC_RULES){ const el = e.target.closest(sel); if(el && accStop(need(el), what)){ e.preventDefault(); e.stopImmediatePropagation(); return; } }
+    // a cell of a list that would open for editing if the person had access
+    const td = e.target.closest("#s-body td[data-f], #s-pwrap td[data-pe], #s-body td.us-q, #s-body td.us-u"), b = !td && e.target.closest("#or-body td");
+    if(td && !e.target.closest("button,a") && accBlocked(accItems()).length) accHint("item list", accItems());
+    else if(b && !e.target.closest("button,a") && b.cellIndex > 1 && !accOk("orders")) accHint("orders", accArea("orders"));
+  }, true);
+  const accHint = (what, needs) => showToast(`View only: you can't change the ${what}. You need edit access to ${accNames(accBlocked(needs))}.`);
+  // what the page on screen needs to be edited, for the line under its title
+  function accPage(){
+    if(!viewWorkspace.hidden){
+      const t = document.querySelector(".tab-btn.active"), k = t ? t.dataset.tab : "bom"; if(!currentProductHandle) return null;
+      return { host:viewWorkspace, needs:k === "process" ? accProc() : accSec(k), what:k === "process" ? "this production process" : k === "bom" ? "this BOM" : `this product's ${SECTION_BY_KEY[k].label}`, ask:k === "process" ? "change the production process" : k === "bom" ? "change a BOM" : "change these files" };
+    }
+    if(!rootDirHandle || currentModule === "home") return null;
+    const sub = SUBMODULES[currentModule] ? currentSub(currentModule) : null; if(sub && !sub.ready) return null;
+    if(currentModule === "product" && sub && sub.key === "labels") return { host:libraryContent, needs:accLabels("", lblx.view === "other"), what:"the labels", ask:"change labels" };
+    const items = currentModule === "stores" && sub && sub.key !== "stock";
+    return { host:libraryContent, needs:items ? accItems() : accArea(currentModule), what:items ? "the item list" : currentModule === "stores" ? "the stock" : currentModule === "vendors" ? "the vendor list" : currentModule === "orders" ? "orders" : "products here", ask:items ? "change the item list" : currentModule === "stores" ? "change stock" : currentModule === "vendors" ? "change the vendor list" : currentModule === "orders" ? "change orders" : "change products" };
+  }
+  let accQueued = false, accWas = false;
+  function accPaint(){
+    accQueued = false; const on = accOn(); if(!on && !accWas) return; accWas = on;
+    const memo = new Map();
+    ACC_RULES.forEach(([sel, , need]) => document.querySelectorAll(sel).forEach(el => {
+      const k = need.length ? el : need; if(!memo.has(k)) memo.set(k, accBlocked(need(el)));
+      const bad = memo.get(k), lock = bad.length > 0;
+      if(el.classList.contains("acc-lock") !== lock){ el.classList.toggle("acc-lock", lock); if(lock){ el.dataset.accTitle = el.title; el.title = `View only. Needs edit access to ${accNames(bad)}`; } else { el.title = el.dataset.accTitle || ""; delete el.dataset.accTitle; } } }));
+    const p = accPage(), bad = p ? accBlocked(p.needs) : []; let bar = document.getElementById("acc-bar");
+    const sig = bad.length ? p.what + "|" + accNames(bad) : "";
+    if(bar && (!sig || bar.dataset.sig !== sig || bar.dataset.host !== p.host.id)){ bar.remove(); bar = null; }
+    if(sig && !bar){
+      bar = document.createElement("div"); bar.id = "acc-bar"; bar.dataset.sig = sig; bar.dataset.host = p.host.id;
+      bar.innerHTML = `${ACC_LOCK}<span><b>View only.</b> You can look at ${esc(p.what)} but not make changes. Needs edit access to ${esc(accNames(bad))}.</span><button type="button" class="or-link" data-a>Ask for access</button>`;
+      bar.querySelector("[data-a]").addEventListener("click", () => { const q = accPage(); if(q) accStop(q.needs, q.ask); });
+      const hero = p.host === libraryContent ? libraryContent.querySelector(".mod-hero, .cat-hero") : viewWorkspace.querySelector("header");
+      if(hero) hero.insertAdjacentElement("afterend", bar); else p.host.prepend(bar);
+      if(p.host === libraryContent) window.dispatchEvent(new Event("resize"));   // full-height tables fit again under the line
+    }
+  }
+  const accQueue = () => { if(accQueued || (!accOn() && !accWas)) return; accQueued = true; setTimeout(accPaint, 40); };
+  // after the person's access changed
+  async function accRefresh(){ if(!viewWorkspace.hidden){ if(bomEdit.mode) await bomStopEdit(); applyBomMode(); procRedrawKeepSelection(); accQueue(); } else renderLibrary(); }
+  window.addEventListener("flipon-access", () => accRefresh());
+
+  /* =========================================================
      FILE SYSTEM ACCESS LAYER
      (swap the inside of these functions later to move to Dropbox
       or any other backend -- nothing outside this block should
@@ -2581,7 +2763,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     try{
       const picked = await window.showDirectoryPicker({ mode:"readwrite" });
       await lockLeaveProduct();
-      drive.on = false; drive.readOnly = false;
+      drive.on = false;
       localStorage.setItem("flipon-source", "local");
       appDirHandle = picked;
       await idbSet("productsFolder", appDirHandle);
@@ -2616,7 +2798,8 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
        Vendor Management/                          Vendor Master.xlsx + vendor files
        Orders, Dispatch and Production Planning/   orders, dispatch plan, production plan
        Stores and Inventory/                       Item Master.xlsx + stock files
-       BOM and Production Process/                 catalog Excel + one folder per product (each with its eight sections)
+       BOM and Production Process/                 catalog Excel + one folder per product (each with its section folders)
+       Labels/                                     every label, a folder per product (see THE MAIN LABELS FOLDER)
        HR/
        Flipon Management Team Activities/          task and activity tracker
        Facilities/                                 facility issues, contact numbers, supplies
@@ -2659,12 +2842,13 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     if(productDirUsed){
       appLayout = "modules";
       for(const m of APP_MODULES){
-        if(!found[m.key]){ try{ found[m.key] = await appDirHandle.getDirectoryHandle(m.folder, { create:true }); }catch(e){ console.warn("Couldn't create module folder", m.folder, e); } }
+        if(!found[m.key] && canWrite(appDirHandle)){ try{ found[m.key] = await appDirHandle.getDirectoryHandle(m.folder, { create:true }); }catch(e){ console.warn("Couldn't create module folder", m.folder, e); } }
       }
       moduleDirs = found; rootDirHandle = found.product;
     } else {
       appLayout = "old"; rootDirHandle = appDirHandle;
     }
+    await lblOpen();
   }
   // Create the module folders in an older-layout app folder (nothing is moved).
   async function createModuleFolders(){
@@ -2673,6 +2857,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       for await (const [name, h] of appDirHandle.entries()){ if(h.kind === "directory" && moduleFolderKey(name) === m){ exists = true; break; } }
       if(!exists) await appDirHandle.getDirectoryHandle(m.folder, { create:true });
     }
+    await lblMake();
   }
   // A module's file (e.g. Vendor Master.xlsx in Vendor Management). In the modules layout a copy left in the
   // app folder or the BOM folder (older layout) is moved into the module folder the first time it is needed.
@@ -2680,6 +2865,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   async function moduleFileHandle(key, fileName, create){
     if(!rootDirHandle) return null;
     const dir = appLayout === "modules" ? moduleDirs[key] : null;
+    if(!dir && appLayout === "modules") return null;   // that module's folder isn't shared with this person
     if(!dir){
       try{ return rememberHandle(await rootDirHandle.getFileHandle(fileName, create ? { create:true } : undefined), rootDirHandle, fileName); }catch(e){ return null; }
     }
@@ -2690,6 +2876,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
         if(!old || old === dir) continue;
         let oh = null; try{ oh = rememberHandle(await old.getFileHandle(fileName), old, fileName); }catch(e){}
         if(!oh) continue;
+        if(!canWrite(dir) || !canWrite(old)) return oh;   // someone with access moves it later
         try{
           const buf = await fsReadFile(oh);
           const nh = await fsCreateFile(dir, fileName);
@@ -2824,13 +3011,16 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     return null;
   }
   // Map of section key -> FileSystemDirectoryHandle for the sub-folders that exist in a product folder
-  async function findSectionFolders(productHandle){
+  // labels = the product's folder in the main Labels folder; labelsOld = a "Latest Labels" folder still inside the product (not moved yet)
+  async function findSectionFolders(productHandle, noMain){
     const map = {};
     for await (const [name, handle] of productHandle.entries()){ rememberHandle(handle, productHandle, name);
       if(handle.kind !== "directory") continue;
       const key = sectionKeyForFolderName(name);
-      if(key && !map[key]) map[key] = handle;
+      if(key === "labels"){ if(!map.labelsOld) map.labelsOld = handle; }
+      else if(key && !map[key]) map[key] = handle;
     }
+    if(!noMain) try{ const L = await lblDirs(productHandle.name); if(L.length){ map.labels = L[0]; map.labelsAll = L; } }catch(e){ console.warn("The Labels folder couldn't be read", e); }   // never stops a BOM from opening
     return map;
   }
   // Get (optionally creating) one section folder inside the open product
@@ -2842,25 +3032,27 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       if(found && currentProductFiles){ currentProductFiles.sections = currentProductFiles.sections || {}; currentProductFiles.sections[key] = found; }
       return found || null;
     }
-    const h = await currentProductHandle.getDirectoryHandle(SECTION_BY_KEY[key].folder, { create:true });
+    const h = key === "labels" ? (await lblDirs(currentProductHandle.name, true))[0] : await currentProductHandle.getDirectoryHandle(SECTION_BY_KEY[key].folder, { create:true });
     if(currentProductFiles){ currentProductFiles.sections = currentProductFiles.sections || {}; currentProductFiles.sections[key] = h; }
     return h;
   }
   async function createProductFolderWithSections(name){
     const handle = await rootDirHandle.getDirectoryHandle(safeFolderName(name), { create:true });
-    for(const s of SECTIONS) await handle.getDirectoryHandle(s.folder, { create:true });
+    for(const s of SECTIONS) if(s.key !== "labels") await handle.getDirectoryHandle(s.folder, { create:true });   // labels live in the main Labels folder
     return handle;
   }
   // Fast per-folder status for the landing page: how many files sit in each section folder.
   async function sectionFileCounts(productHandle){
     const counts = {};
     const present = {};
-    let variantOf = "", variantProcChanges = 0, locks = [];
+    let variantOf = "", variantProcChanges = 0, locks = [], oldLabels = 0;
     try{
       const map = await findSectionFolders(productHandle);
       if(drive.on) locks = driveLocksIn(map);
+      oldLabels = map.labelsOld ? await lblCount([map.labelsOld]) : 0;
+      if(map.labels || oldLabels){ present.labels = true; counts.labels = oldLabels + await lblCount(map.labelsAll || []); }
       for(const s of SECTIONS){
-        if(!map[s.key]) continue;
+        if(!map[s.key] || s.key === "labels") continue;
         present[s.key] = true;
         let n = 0;
         for await (const [nm, h] of map[s.key].entries()){ rememberHandle(h, map[s.key], nm);
@@ -2897,14 +3089,14 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
         else if(MEDIA_IMAGE_RE.test(nm) || MEDIA_VIDEO_RE.test(nm)){ counts.media = (counts.media||0) + 1; }
       }
     }catch(e){ /* unreadable -- leave empty */ }
-    return { counts, present, variantOf, variantProcChanges, locks };
+    return { counts, present, variantOf, variantProcChanges, locks, oldLabels };
   }
 
   async function fsListProductFolders(){
     const folders = [];
     for await (const [name, handle] of rootDirHandle.entries()){ rememberHandle(handle, rootDirHandle, name);
       // folders starting with "_" or "." (e.g. "_Catalog Backups") are not products
-      if(handle.kind === "directory" && !/^[_.]/.test(name) && normKey(name) !== "otherlabels" && !(rootDirHandle === appDirHandle && moduleFolderKey(name))) folders.push({ name, handle });
+      if(handle.kind === "directory" && !/^[_.]/.test(name) && !["otherlabels", "labels"].includes(normKey(name)) && !(rootDirHandle === appDirHandle && moduleFolderKey(name))) folders.push({ name, handle });
     }
     folders.sort((a,b)=> a.name.localeCompare(b.name));
     return folders;
@@ -3289,8 +3481,8 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
      sub-folder per product. Each catalog row is matched to its product
      folder by PART NUMBER (case, spaces and punctuation ignored, so
      "PBB02/GN" matches a folder called "PBB02_GN"). Each product folder
-     holds eight section folders: BOM Tree, Production Process, Released Drawings,
-     Latest Labels, Media, Founders Notes, Archived Product Info (older folders:
+     holds its section folders: BOM Tree, Production Process, Released Drawings, Media,
+     (labels: see THE MAIN LABELS FOLDER) Founders Notes, Archived Product Info (older folders:
      "Archived BOMs"), Original Factory BOM.
   ========================================================= */
   let catalogState = null;
@@ -3379,7 +3571,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     renderModuleBar();
     if(!rootDirHandle){
       libraryContent.innerHTML = `<div class="library-empty"><h2>Choose your app folder</h2>
-        <p>Pick the app folder: the parent folder that holds the module folders (${APP_MODULES.map(m => `<b>${esc(m.folder)}</b>`).join(", ")}). The product catalog and one folder per product live in <b>BOM and Production Process</b>.</p>
+        <p>Pick the app folder: the parent folder that holds the module folders (${APP_MODULES.map(m => `<b>${esc(m.folder)}</b>`).join(", ")}, <b>Labels</b>). The product catalog and one folder per product live in <b>BOM and Production Process</b>.</p>
         <p class="hint">A folder in the older layout (catalog and product folders straight inside) also works; the Home page shows how to move it.</p>
         <p class="hint">You only need to do this once. Chrome or Edge will ask you to allow access again on later visits.</p>
         ${driveReconnectCardHTML()}
@@ -3567,10 +3759,10 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
 
   const catFiltersOn = () => !!(catUI.q.trim() || catUI.category || catUI.family || catUI.subcat || catUI.status !== "all" || catUI.sort !== "excel");
   const catOrderFileOk = () => /\.(xlsx|xlsm)$/i.test(catalogState.file.name);
-  const catCanDrag = () => !catOrd.busy && !catFiltersOn() && catOrderFileOk() && !(drive.on && drive.readOnly);
+  const catCanDrag = () => !catOrd.busy && !catFiltersOn() && catOrderFileOk() && accOk("product");
   function renderCatOrderHint(){
     const el = document.getElementById("cat-order-hint"); if(!el) return;
-    if(drive.on && drive.readOnly) el.textContent = "";
+    if(!accOk("product")) el.textContent = "";
     else if(!catOrderFileOk()) el.textContent = "To change the order here, save the catalog as .xlsx in Excel.";
     else if(catOrd.busy) el.textContent = "Saving the order…";
     else if(catFiltersOn()){
@@ -3805,7 +3997,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
         return `<a href="#" class="sec-link on inh" data-section="${x.key}" title="${esc(tip)}">${esc(x.label)}<span class="n">${inh.changes ? "base + " + inh.changes : "base"}</span></a>`;
       }
       const cls = n ? "on" : "";
-      const tip = !r.folder ? x.label + ": no product folder yet (click to create it)"
+      const tip = !r.folder && x.key === "labels" ? "Latest Labels: open on the Labels page" : !r.folder ? x.label + ": no product folder yet (click to create it)"
         : !s ? x.label : x.label + ": " + (n ? n + " item" + (n>1?"s":"") : "nothing yet");
       return `<a href="#" class="sec-link ${cls}" data-section="${x.key}" title="${esc(tip)}">${esc(x.label)}${n ? `<span class="n">${n}</span>` : ""}</a>`;
     }).join("");
@@ -3920,7 +4112,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
           ${f.list ? `<datalist id="ap-list-${f.k}"></datalist>` : ""}</label>`).join("")}
       </div>
       <div class="ap-warn" data-warn></div>
-      <label class="ap-check"><input type="checkbox" data-f="mkfolder" checked> Also create the product folder with its eight section folders</label>
+      <label class="ap-check"><input type="checkbox" data-f="mkfolder" checked> Also create the product folder with its section folders</label>
       <div class="ap-actions">
         <span class="hint" style="margin:0;">A backup of the catalog is saved in "${CATALOG_BACKUP_FOLDER}" first. Close the file in Excel before saving.</span>
         <div class="spacer"></div>
@@ -4059,10 +4251,13 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     if(tr){ tr.scrollIntoView({ block:"center" }); tr.classList.add("flash"); setTimeout(() => tr.classList.remove("flash"), 2600); }
   }
 
+  function setSubLabels(row){ goSub("product", "labels"); Object.assign(lblx.f, { q:row.partNumber, fam:"", sub:"", miss:"" }); lblxGo("product"); }
   async function openCatalogRow(row, fromCreateButton, sectionKey){
+    if(!row.folder && sectionKey === "labels"){ setSubLabels(row); return; }   // labels don't need a product folder
+    if(!row.folder && accStop(accArea("product"), "create a product folder")) return;
     if(!row.folder){
       const name = safeFolderName(row.partNumber);
-      if(!fromCreateButton && !confirm(`"${row.partNumber}" doesn't have a product folder yet.\n\nCreate the folder "${name}" with its eight section folders?`)) return;
+      if(!fromCreateButton && !confirm(`"${row.partNumber}" doesn't have a product folder yet.\n\nCreate the folder "${name}" with its section folders?`)) return;
       try{
         const handle = await createProductFolderWithSections(name);
         const f = { name, handle };
@@ -4278,6 +4473,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       updateCatalogDots(r.folder.name);
       if(++n % 20 === 0) renderCatalogStats();
     }
+    const hl = document.getElementById("home-lbl"); if(hl) hl.innerHTML = lblMoveNote(lblOldCount());
     renderCatalogStats();
     if(catUI.status !== "all" || catUI.sort === "sections") renderCatalogRows();
   }
@@ -4385,8 +4581,8 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       currentProductFiles = { bom:null, process:null, media:[], mediaFolderHandle:null };
     }
     currentMediaFolderHandle = currentProductFiles.mediaFolderHandle;
-    // a catalog product folder should always have its eight section folders
-    try{ for(const s of SECTIONS) await getSectionFolder(s.key, true); }catch(e){ /* read-only folder -- carry on */ }
+    // a catalog product folder should always have its section folders (not labels: their folder is made with the first label)
+    try{ for(const s of SECTIONS) if(s.key !== "labels") await getSectionFolder(s.key, true); }catch(e){ /* read-only folder -- carry on */ }
     if(!currentMediaFolderHandle && currentProductFiles.sections && currentProductFiles.sections.media) currentMediaFolderHandle = currentProductFiles.sections.media;
 
     await loadBomTab();
@@ -4549,8 +4745,6 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     tab.classList.toggle("bom-ro", !bomEdit.mode);
     const edit = document.getElementById("btn-edit-bom"), stop = document.getElementById("btn-stop-edit"), lab = document.getElementById("bom-mode-label");
     edit.hidden = !!bomEdit.mode;
-    edit.disabled = !!(drive.on && drive.readOnly);
-    edit.title = drive.on && drive.readOnly ? "View only: this Google Drive folder is shared with you as Viewer" : "Make changes to this BOM";
     stop.hidden = !bomEdit.mode || bomEdit.mode === "new";
     lab.className = "bom-mode " + (bomEdit.mode ? "on" : "ro");
     lab.textContent = !bomEdit.mode ? "Read only" : bomEdit.mode === "change" ? "Editing: production change (you'll describe it when you save)" : bomEdit.mode === "new" ? "New BOM: not saved yet" : "Editing: correcting an error";
@@ -4599,11 +4793,12 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   }
   async function bomStartEdit(){
     if(!currentBOM) return;
-    if(drive.on && drive.readOnly){ showToast("View only: this Google Drive folder is shared with you as Viewer.", "error"); return; }
+    if(accStop(accSec("bom"), "change a BOM")) return;
     const reason = await choiceDialog("Why are you editing this BOM?",
       "Correcting an error: fix the mistake and save as usual.\n\nSomething changed in how we produce it: make your changes; when you save, you'll describe what changed and why. The current BOM is archived with a date stamp, your edits are saved as a new BOM file, and a dated note is added to Founders Notes.",
       [{ label:"Cancel", v:null }, { label:"Correcting an error in the BOM", v:"error" }, { label:"Something changed in how we produce it", v:"change", cls:"btn-accent" }]);
     if(!reason) return;
+    if(reason === "change" && accStop([accSec("bom"), accSec("archived"), accSec("founders")], "save a production change")) return;   // it also writes the archive and a note
     if(drive.on){
       let r;
       try{ r = await bomTakeLock(); }catch(e){ showToast("Couldn't check who is editing: " + e.message, "error"); return; }
@@ -5800,6 +5995,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     if(sel && PROC_STEPS[sel]) selectProcessStep(sel);
   }
   async function procMoveLane(from, to){
+    if(accStop(accSec("process"), "change the swimlane order")) return;
     const labels = PROC_LANE_GEOM.map(g => g.label);
     if(from === to || from < 0 || to < 0 || from >= labels.length || to >= labels.length) return;
     const [m] = labels.splice(from, 1);
@@ -6960,9 +7156,9 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     drawings: { canWrite:false, empty:"No released drawings yet",
       intro:"The current released drawings for this product (PDF, DWG, images). Move superseded drawings to Archived Product Info." },
     labels:   { canWrite:false, empty:"No labels yet",
-      intro:"The latest product labels, carton labels and artwork in use. Move old versions to Archived Product Info." },
+      intro:"The latest product labels, carton labels and artwork in use. Replaced labels go to Archived Labels." },
     archived: { canWrite:false, empty:"No archived product info yet",
-      intro:"Earlier versions kept for reference: old BOMs, superseded drawings, previous labels and other retired product information." },
+      intro:"Earlier versions kept for reference: old BOMs, superseded drawings and other retired product information." },
     factory:  { canWrite:false, empty:"No original factory BOM yet",
       intro:"The BOM exactly as the factory first supplied it (Excel, PDF or scans)." },
   };
@@ -6973,7 +7169,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
 
   async function listFilesDeep(dirHandle, prefix, depth, out){
     for await (const [name, h] of dirHandle.entries()){ rememberHandle(h, dirHandle, name);
-      if(name.startsWith(".") || name.startsWith("~$")) continue;
+      if(name.startsWith(".") || name.startsWith("~$") || name === DRIVE_REMOVED) continue;
       if(h.kind === "file") out.push({ name, path:prefix + name, handle:h });
       else if(depth < 3) await listFilesDeep(h, prefix + name + "/", depth + 1, out);
     }
@@ -6984,7 +7180,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
 
   async function renderFileSection(tab, selectPath){
     const cfg = FILE_SECTION_TABS[tab], sec = SECTION_BY_KEY[tab];
-    const panel = document.getElementById("tab-" + tab);
+    const panel = document.getElementById("tab-" + tab), labels = tab === "labels", where = labels ? lblPath(LBL_PROD, currentProductName) : sec.folder;
     fsNoteDirty = false;
     document.body.classList.remove("fs-full-open");
     panel.innerHTML = `<div class="fs-panel">
@@ -6993,7 +7189,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
           <button class="btn btn-sm btn-accent" data-act="add">+ Add files</button>
           ${cfg.canWrite ? '<button class="btn btn-sm" data-act="note">+ New note</button>' : ""}
           <input type="file" multiple style="display:none" data-act="input">
-          <div class="fs-path">${esc(currentProductName)} / ${esc(sec.folder)}</div>
+          <div class="fs-path">${esc(labels ? where : `${currentProductName} / ${sec.folder}`)}</div>
         </div>
         <div class="fs-items"></div>
       </div>
@@ -7007,6 +7203,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       const picked = Array.from(input.files || []);
       if(!picked.length) return;
       try{
+        if(labels){ await lblxAddFiles(currentProductHandle, picked); showToast(`Added ${picked.length} file${picked.length>1?"s":""} to ${where}`, "success"); return await renderFileSection(tab, picked[0].name); }
         const folder = await getSectionFolder(tab, true);
         for(const file of picked){
           const h = await fsCreateFile(folder, file.name);
@@ -7033,18 +7230,23 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     let files = [];
     try{
       const folder = await getSectionFolder(tab, false);
-      if(folder) files = await listFilesDeep(folder, "", 0, []);
+      if(labels){
+        const m = await findSectionFolders(currentProductHandle), old = m.labelsOld ? await listFilesDeep(m.labelsOld, "", 0, []) : [];
+        for(const d of m.labelsAll || []) await listFilesDeep(d, "", 0, files);
+        files.forEach(f => { f.arch = normKey(f.path.split("/")[0]) === normKey(LB_ARCH) && f.path.includes("/"); });
+        files.push(...old); if(old.length) panel.querySelector(".fs-panel").insertAdjacentHTML("beforebegin", lblMoveNote(old.length));
+      } else if(folder) files = await listFilesDeep(folder, "", 0, []);
       for(const f of files){ try{ f.file = await f.handle.getFile(); }catch(e){ f.file = null; } }
     }catch(e){ showToast("Couldn't read " + sec.folder + ": " + e.message, "error"); }
-    files.sort((a,b) => ((b.file && b.file.lastModified) || 0) - ((a.file && a.file.lastModified) || 0));
+    files.sort((a,b) => (a.arch ? 1 : 0) - (b.arch ? 1 : 0) || ((b.file && b.file.lastModified) || 0) - ((a.file && a.file.lastModified) || 0));
 
     if(!files.length){
       itemsEl.innerHTML = "";
       previewEl.innerHTML = `<div class="fs-preview-body"><div class="fs-empty"><h2>${esc(cfg.empty)}</h2><p>${esc(cfg.intro)}</p>
-        <p class="hint">Files go in the <b>${esc(sec.folder)}</b> folder inside this product's folder.</p></div></div>`;
+        <p class="hint">Files go in ${labels ? `<b>${esc(where)}</b>, in the app folder` : `the <b>${esc(sec.folder)}</b> folder inside this product's folder`}.</p></div></div>`;
       return;
     }
-    itemsEl.innerHTML = files.map((f,i) => `<div class="fs-item" data-i="${i}">
+    itemsEl.innerHTML = files.map((f,i) => `${f.arch && !(files[i-1] || {}).arch ? `<div class="fs-arch-h">${LB_ARCH}</div>` : ""}<div class="fs-item" data-i="${i}">
       <div class="fs-item-name">${esc(f.path)}</div>
       <div class="fs-item-meta">${f.file ? fmtSize(f.file.size) + " &middot; " + fmtDate(f.file.lastModified) : ""}</div></div>`).join("");
     const select = (i) => {
@@ -7192,7 +7394,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
         show(wb.SheetNames[0]);
       } else {
         body.innerHTML = `<div class="fs-empty"><h2>No preview for this file type</h2>
-          <p>Use <b>Download copy</b>, or open it from the <b>${esc(SECTION_BY_KEY[tab].folder)}</b> folder on your computer.</p></div>`;
+          <p>Use <b>Download copy</b>, or open it from the <b>${esc(tab === "labels" ? lblPath(LBL_PROD, currentProductName) : SECTION_BY_KEY[tab].folder)}</b> folder on your computer.</p></div>`;
       }
     }catch(e){
       body.innerHTML = `<div class="fs-empty"><h2>Couldn't preview this file</h2><p>${esc(e.message)}</p></div>`;
@@ -8439,7 +8641,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       if(gen !== vendorLib.gen) return;
       if(f){
         vendorLib.list = f.list; vendorLib.extraCols = f.extraCols; vendorLib.ready = true;
-        if(f.repaired){   // rows without a usable Vendor ID (blank, a note, or a duplicate) get the next V-number, saved back to the file
+        if(f.repaired && accOk("vendors")){   // rows without a usable Vendor ID (blank, a note, or a duplicate) get the next V-number, saved back to the file
           try{ await writeVendorMaster(f.list, f.extraCols, null, `Opening the app: ${f.repaired} vendor${f.repaired === 1 ? "" : "s"} without a usable Vendor ID repaired`); showToast(`${VENDOR_MASTER_FILE}: gave ${f.repaired} vendor${f.repaired === 1 ? "" : "s"} a new Vendor ID`, "success"); }
           catch(e){ console.warn("Vendor Master ID repair not saved:", e); }
         }
@@ -8449,7 +8651,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
         if(gen !== vendorLib.gen || !itemLib.ready) return;
         const list = vendorMergeItems([], [...itemLib.map.values()]);
         vendorLib.list = list; vendorLib.extraCols = []; vendorLib.ready = true;
-        try{ await writeVendorMaster(list, [], null, `${VENDOR_MASTER_FILE} created from the BOMs`); showToast(`Created ${VENDOR_MASTER_FILE} with ${list.length} vendors from your BOMs`, "success"); }
+        if(accOk("vendors")) try{ await writeVendorMaster(list, [], null, `${VENDOR_MASTER_FILE} created from the BOMs`); showToast(`Created ${VENDOR_MASTER_FILE} with ${list.length} vendors from your BOMs`, "success"); }
         catch(e){ showToast("Couldn't create " + VENDOR_MASTER_FILE + ": " + e.message, "error"); }
       }
       renderVendorStatus(); updateVendorSuggest();
@@ -8474,8 +8676,9 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       if(pn) list.forEach(v => v.products.delete(pn));
       vendorMergeItems(list, items, pn ? [pn] : []);
       vendorLib.list = list; vendorLib.extraCols = extraCols; vendorLib.ready = true;
-      if(!f || vendorSig(list) !== before) await writeVendorMaster(list, extraCols, op);
-      renderVendorStatus();
+      const vh = await vendorMasterHandle(false), may = vh ? canWrite(vh) : accOk("vendors"), due = !f || vendorSig(list) !== before;
+      if(due && may) await writeVendorMaster(list, extraCols, op);
+      renderVendorStatus(); if(due && !may) return "view";
     }catch(e){ showToast(`BOM saved, but ${VENDOR_MASTER_FILE} couldn't be updated (is it open in Excel?): ${e.message}`, "error"); }
   }
   // Rebuild (after the Item Master rebuild): Used In comes from the BOMs again; vendors and details typed in the file are kept.
@@ -8499,6 +8702,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   }
   // "+ Add vendor" dialog. Re-reads the file, appends the vendor, writes it back. Resolves to the vendor or null.
   function openAddVendorDialog(prefill){
+    if(accStop(accArea("vendors"), "add a vendor")) return Promise.resolve(null);
     return new Promise(resolve => {
       const ov = document.createElement("div");
       ov.className = "ap-overlay";
@@ -8789,8 +8993,8 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
         const ok = await scanAllBOMs(m, gen);
         itemLib.scanning = false;
         if(!ok || gen !== itemLib.gen) return;
-        itemLib.map = m; itemLib.ready = true;
-        try{ await writeItemMaster(m, null, `${ITEM_MASTER_FILE} created from the BOMs`); itemLib.source = "file"; showToast(`Created ${ITEM_MASTER_FILE} with ${m.size} items from your BOMs`, "success"); }
+        itemLib.map = m; itemLib.ready = true; itemLib.source = "memory";
+        if(accOk("stores")) try{ await writeItemMaster(m, null, `${ITEM_MASTER_FILE} created from the BOMs`); itemLib.source = "file"; showToast(`Created ${ITEM_MASTER_FILE} with ${m.size} items from your BOMs`, "success"); }
         catch(e){ itemLib.source = "memory"; showToast("Couldn't create " + ITEM_MASTER_FILE + ": " + e.message, "error"); }
       }
       updateItemSuggest(); renderItemLibStatus();
@@ -8802,8 +9006,15 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     const row = catalogState && catalogState.byFolderKey ? catalogState.byFolderKey.get(normKey(currentProductName || "")) : null;
     return row ? row.partNumber : ((currentBOM && currentBOM.header.partNumber) || currentProductName);
   }
+  // The BOM is saved; the lists it feeds are in folders this person can only view. Said once per visit, then as a short line.
+  let accNoted = false;
+  function accMastersNote(pn, lists){
+    const t = `The BOM of ${pn} is saved. The ${lists.join(" and the ")} ${lists.length > 1 ? "were" : "was"} not updated, because you can only view ${lists.length > 1 ? "them" : "it"}.`;
+    if(accNoted) return showToast(t, "success"); accNoted = true;
+    choiceDialog("BOM saved", `${t}\n\nNew items or vendors in this BOM appear there after someone with edit access presses "Rebuild Item & Vendor Masters" on the Master Item List page.`, [{ v:1, label:"OK", cls:"btn-accent" }]);
+  }
   async function itemMasterSaveTree(tree, pn){
-    const op = bkStart(`BOM of ${pn} saved: its items and vendors updated in the masters`);
+    const op = bkStart(`BOM of ${pn} saved: its items and vendors updated in the masters`), skipped = [];
     try{
       if(itemLib.building) await itemLib.building;
       let m = null;
@@ -8812,11 +9023,12 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       itemLibAddTree(tree, pn, m);
       if(typeof imState !== "undefined") imState.stale = true;
       itemLib.map = m; itemLib.ready = true;
-      await writeItemMaster(m, op);
+      const ih = await itemMasterHandle(false); if(ih ? canWrite(ih) : accOk("stores")) await writeItemMaster(m, op); else skipped.push("Master Item List");
       renderItemLibStatus();
     }catch(e){ showToast(`BOM saved, but ${ITEM_MASTER_FILE} couldn't be updated (is it open in Excel?): ${e.message}`, "error"); }
-    await vendorMasterSaveTree(tree, pn, op);
+    if(await vendorMasterSaveTree(tree, pn, op) === "view") skipped.push("Vendor Master List");
     bkFinish(op);
+    if(skipped.length) accMastersNote(pn, skipped);
   }
   // Rebuild: scan every BOM again. Values typed into the Excel file win; items only in the file are kept; Used In is refreshed.
   async function rebuildItemMaster(){
@@ -9854,13 +10066,173 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
 
   /* ---------- Product Info sub-modules ---------- */
   /* =========================================================
+     THE MAIN LABELS FOLDER (Deeksha, Jan 2 2027): "I can edit product labels but cannot edit boms". Google Drive can't take access
+     away deeper down, so labels have their own folder in the app folder, beside the module folders:
+       Labels / Product Labels / <product folder name> / (label files), Instructions, Archived Labels
+       Labels / Other Labels / (files), Archived Labels
+     A product's label folder is made with its first label, so people without label access can still add products.
+     Files still in the old places (<product> / Latest Labels, BOM folder / Other Labels) keep showing, marked old, until
+     they are moved with the one-time step on the Labels page (lblMoveDialog). New files only go to the main folder.
+  ========================================================= */
+  const LBL_ROOT = "Labels", LBL_PROD = "Product Labels";
+  const lbl = { root:null, prod:null, other:null, idx:null, map:null, t:0 };
+  const lblPath = (...a) => [lbl.root ? lbl.root.name : LBL_ROOT, ...a].join(" / ");
+  async function lblSub(dir, name, create){
+    for await (const [n, h] of dir.entries()) if(h.kind === "directory" && normKey(n) === normKey(name)) return h;
+    return create ? dir.getDirectoryHandle(name, { create:true }) : null; }
+  // on opening the app folder; the three folders are made for whoever may add folders there
+  async function lblOpen(){
+    Object.assign(lbl, { root:null, prod:null, other:null, idx:null, map:null, t:0 });
+    if(!appDirHandle) return;
+    try{ lbl.root = await lblSub(appDirHandle, LBL_ROOT, false);
+      if(appLayout === "modules" && canWrite(lbl.root || appDirHandle)) await lblMake();
+      else if(lbl.root){ lbl.prod = await lblSub(lbl.root, LBL_PROD, false); lbl.other = await lblSub(lbl.root, LB_OTHER, false); }
+    }catch(e){ console.warn("The Labels folder couldn't be opened", e); }
+  }
+  async function lblMake(){
+    if(!lbl.root) lbl.root = await lblSub(appDirHandle, LBL_ROOT, true);
+    if(!lbl.prod){ lbl.prod = await lblSub(lbl.root, LBL_PROD, true); lbl.idx = null; }
+    if(!lbl.other) lbl.other = await lblSub(lbl.root, LB_OTHER, true);
+  }
+  // product key -> its label folders. A list, because two people can make the same folder on Google Drive: all are read, the first is saved to.
+  function lblIndex(fresh){
+    if(!lbl.prod) return Promise.resolve(new Map());
+    if(!lbl.idx || fresh || Date.now() - lbl.t > 15000){ const dir = lbl.prod; lbl.t = Date.now();
+      const p = lbl.idx = (async () => { const m = new Map();
+        for await (const [n, h] of dir.entries()) if(h.kind === "directory" && !/^[_.]/.test(n)){ const k = normKey(n); if(m.has(k)) m.get(k).push(h); else m.set(k, [h]); }
+        if(lbl.prod === dir) lbl.map = m; return m; })();
+      p.catch(() => { if(lbl.idx === p) lbl.idx = null; }); }
+    return lbl.idx;
+  }
+  async function lblDirs(name, create){
+    const k = normKey(name), m = await lblIndex(); if(m.has(k)) return m.get(k);
+    if(!create) return [];
+    await lblMake(); const now = await lblIndex(true); if(now.has(k)) return now.get(k);
+    const L = [await lbl.prod.getDirectoryHandle(safeFolderName(name), { create:true })]; now.set(k, L); return L;
+  }
+  const lblRowName = (r) => r.folder ? r.folder.name : safeFolderName(r.partNumber);
+  const lblKey = (r) => normKey(lblRowName(r));
+  // may this person change this product's labels (no name: any product's; other = Other Labels)?
+  function accLabels(name, other){
+    if(!accOn()) return { ok:true };
+    const d = other ? lbl.other || lbl.root : lbl.prod || lbl.root;
+    if(!lbl.root) return { ok:canWrite(appDirHandle), label:LBL_ROOT, key:"labels" };
+    const own = other || !lbl.map ? [] : name ? lbl.map.get(normKey(name)) || [] : [...lbl.map.values()].flat();
+    return { ok:canWrite(d) || own.some(canWrite), label:lbl.root.name, key:"labels" };
+  }
+  // what the app counts as "in this section": label files and instructions, not the archive
+  async function lblCount(dirs){ let n = 0;
+    for(const d of dirs) for await (const [nm, h] of d.entries()){ if(/^[_.~]/.test(nm) || LBL_JUNK.test(nm) || normKey(nm) === normKey(LB_ARCH)) continue;
+      if(h.kind === "file") n++; else if(normKey(nm) === normKey(LB_INSTR)){ for await (const [x, f] of h.entries()) if(f.kind === "file" && !/^[.~]/.test(x) && !LBL_JUNK.test(x)) n++; } else n++; }
+    return n; }
+  const LBL_JUNK = /^(desktop\.ini|thumbs\.db|\.ds_store)$/i;
+
+  /* ---- the one-time step: move label files from the product folders to the main Labels folder ----
+     Shows the list first. A file is never overwritten: a taken name becomes "name (2)". On a PC each file is copied, the copy is
+     compared byte for byte, and only then is the old one removed; on Google Drive the file itself is moved and keeps its history.
+     It can be stopped or fail half way: pressing it again carries on with what is left. */
+  const LBL_ARCH_NAME = / - archived \d{4}-\d\d-\d\d \d{4}( \(\d+\))?\.[^.]+$/i;   // the name the app gives an archived label
+  async function lblPlan(onStep){
+    const jobs = [], dirs = [], bad = [], folders = (catalogState && catalogState.folders || []).slice(); let n = 0;
+    const walk = async (dir, parent, from, to, who) => {
+      const files = [], subs = [];
+      for await (const [name, h] of dir.entries()){ if(h.kind === "directory") subs.push([name, h]); else if(!/^~\$/.test(name) && !LBL_JUNK.test(name)){ rememberHandle(h, dir, name); let t = 0; try{ t = (h._drive ? Date.parse(h.meta.modifiedTime) : (await h.getFile()).lastModified) || 0; }catch(e){} files.push({ name, h, dir, from, to, who, t }); } }
+      for(const [name, h] of subs) await walk(h, dir, `${from} / ${name}`, [...to, normKey(name) === normKey(LB_INSTR) ? LB_INSTR : normKey(name) === normKey(LB_ARCH) ? LB_ARCH : name], who);
+      jobs.push(...files.sort((a, b) => a.t - b.t));   // oldest first, so the newest file stays the newest
+      if(parent) dirs.push({ parent, dir });           // deepest first
+    };
+    const one = async (f) => { const m = await findSectionFolders(f.handle, true), to = [LBL_PROD, f.name];
+      if(m.labelsOld) await walk(m.labelsOld, f.handle, `${f.name} / ${m.labelsOld.name}`, to, f.name);
+      if(m.archived) for await (const [name, h] of m.archived.entries()) if(h.kind === "file" && LBL_ARCH_NAME.test(name) && LB_OK.test(name)){ rememberHandle(h, m.archived, name); jobs.push({ name, h, dir:m.archived, from:`${f.name} / ${m.archived.name}`, to:[...to, LB_ARCH], who:f.name, t:0 }); } };
+    const total = folders.length;
+    await Promise.all([1,2,3,4,5,6].map(async () => { while(folders.length){ const f = folders.pop(); try{ await one(f); }catch(e){ bad.push(`${f.name}: ${e.message}`); } onStep(++n, total); } }));
+    try{ const o = await lblOldOther(); if(o) await walk(o, rootDirHandle, `${rootDirHandle.name} / ${o.name}`, [LB_OTHER], LB_OTHER); }catch(e){ bad.push(`${LB_OTHER}: ${e.message}`); }
+    return { jobs, dirs, bad };
+  }
+  const lblOldOther = async () => { if(!rootDirHandle) return null; const o = await lblSub(rootDirHandle, LB_OTHER, false); return o || null; };
+  const lblSame = (a, b) => { if(a.byteLength !== b.byteLength) return false; const x = new Uint8Array(a), y = new Uint8Array(b); for(let i = 0; i < x.length; i++) if(x[i] !== y[i]) return false; return true; };
+  async function lblDest(to, cache){ const k = to.map(normKey).join("/"); if(cache.has(k)) return cache.get(k);
+    await lblMake(); let d = to[0] === LB_OTHER ? lbl.other : (await lblDirs(to[1], true))[0];
+    for(const s of to.slice(to[0] === LB_OTHER ? 1 : 2)) d = await lblSub(d, s, true);
+    cache.set(k, d); return d; }
+  async function lblMoveOne(j, cache){
+    const dest = await lblDest(j.to, cache), names = new Map(); for await (const [n, h] of dest.entries()) names.set(n.toLowerCase(), h);
+    const m = j.name.match(/^(.*?)(\.[^.]+)?$/); let name = j.name, src = null;
+    for(let n = 2; names.has(name.toLowerCase()); n++){
+      const there = names.get(name.toLowerCase());
+      if(there.kind === "file"){ src = src || await bkRead(j.h); if(lblSame(src, await bkRead(there))){ await j.dir.removeEntry(j.name); return "the same file was already there"; } }   // moved earlier, old copy left behind
+      name = `${m[1]} (${n})${m[2] || ""}`; }
+    if(j.h._drive) await driveMoveFile(j.h, j.dir, dest, name);
+    else {
+      src = src || await bkRead(j.h); const nh = await fsCreateFile(dest, name);
+      try{ await fsWriteFile(nh, src); if(!lblSame(src, await bkRead(nh))) throw new Error("the copy is not the same as the original"); }catch(e){ try{ await dest.removeEntry(name); }catch(_){} throw e; }
+      try{ await j.dir.removeEntry(j.name); }catch(e){ throw new Error(`copied, but the old file couldn't be removed (${e.message}). It may be open in another program`); }
+    }
+    return name === j.name ? "" : `named "${name}", because that name was taken`;
+  }
+  // Remove the old "Latest Labels" folders, only when nothing at all is left in them
+  async function lblDropEmpty(x){
+    if(x.dir._drive){   // Google Docs and Sheets are not shown in the app, so ask Drive itself; only the owner may bin a folder
+      const j = await driveJSON(DRIVE_API + "/files?" + driveListParams(`'${x.dir.id}' in parents and trashed=false`)); if((j.files || []).length || j.nextPageToken) return false;
+      const c = (await driveJSON(DRIVE_API + "/files/" + x.dir.id + "?" + qs({ supportsAllDrives:true, fields:"id,capabilities(canTrash)" }))).capabilities || {}; if(c.canTrash === false) return false;
+      driveCacheRemove(x.dir.id, "");
+    } else for await (const [n] of x.dir.entries()) return !n;
+    await x.parent.removeEntry(x.dir.name); return true;
+  }
+  const lblOldCount = () => catalogState && catalogState.status ? [...catalogState.status.values()].reduce((n, s) => n + (s && s.oldLabels || 0), 0) : 0;
+  async function lblMoveDialog(){
+    if(!rootDirHandle || !catalogState || !catalogState.folders || accStop([accArea("product"), accLabels()], "move the labels to the Labels folder")) return;
+    const ov = document.createElement("div"); ov.className = "ap-overlay"; ov.id = "lbl-move"; let busy = true, stop = false, moved = false;
+    ov.innerHTML = `<div class="ap-modal lbl-mv" role="dialog" aria-labelledby="lbl-h"><h3 id="lbl-h">Move labels to the main Labels folder</h3><div class="lbl-b" aria-live="polite"></div><div class="ap-actions"></div></div>`;
+    document.body.appendChild(ov); const body = ov.querySelector(".lbl-b"), act = ov.querySelector(".ap-actions"), pl = (n, a) => `${n} ${a}${n === 1 ? "" : "s"}`;
+    const end = () => { if(busy) return; ov.remove(); if(moved && currentModule === "product" && currentSub("product").key === "labels" && !viewLibrary.hidden) renderLabels(); };
+    ov.tabIndex = -1; ov.focus(); ov.addEventListener("keydown", e => { if(e.key === "Escape") end(); });
+    const prog = (t, n, total) => { body.innerHTML = `<div class="ap-sub acc-p">${esc(t)}</div><progress max="${total || 1}" value="${n}"></progress><div class="hint">${n} of ${total}</div>`; };
+    prog("Looking for label files in the product folders\u2026", 0, catalogState.folders.length);
+    let plan; try{ plan = await lblPlan((n, t) => { if(n % 10 === 0 || n === t) prog("Looking for label files in the product folders\u2026", n, t); }); }
+    catch(e){ plan = { jobs:[], dirs:[], bad:[e.message] }; }
+    busy = false;
+    const J = plan.jobs, by = new Map(); J.forEach(j => { if(!by.has(j.who)) by.set(j.who, []); by.get(j.who).push(j); });
+    const who = [...by].sort((a, b) => (a[0] === LB_OTHER) - (b[0] === LB_OTHER) || a[0].localeCompare(b[0], undefined, { numeric:true })), np = who.filter(x => x[0] !== LB_OTHER).length;
+    const badHTML = plan.bad.length ? `<p class="lb-note"><b>Couldn't be read, so not in this list:</b> ${esc(plan.bad.join("; "))}</p>` : "";
+    if(!J.length){ body.innerHTML = `<div class="ap-sub acc-p">There are no label files left to move.</div>${badHTML}`; act.innerHTML = `<button class="btn btn-accent" data-x>Close</button>`; act.firstChild.addEventListener("click", end); return act.firstChild.focus(); }
+    body.innerHTML = `<div class="ap-sub acc-p"><b>${pl(J.length, "file")}</b> will move${np ? ` from ${pl(np, "product folder")}` : ""}. Nothing has been moved yet.</div>
+      <div class="lbl-list"><table class="acc-t"><thead><tr><th>Files</th><th>From</th><th>To</th></tr></thead><tbody>${who.map(([, L]) => { const g = new Map(); L.forEach(j => { const k = j.from; if(!g.has(k)) g.set(k, []); g.get(k).push(j); });
+        return [...g].map(([from, a]) => `<tr><td>${a.map(j => `<div>${esc(j.name)}</div>`).join("")}</td><td>${esc(from)}</td><td>${esc(lblPath(...a[0].to))}</td></tr>`).join(""); }).join("")}</tbody></table></div>${badHTML}
+      <div class="ap-sub acc-p">No file is deleted or overwritten. If a name is already taken, "(2)" is added; an exact copy of the same file is kept only once. The old Latest Labels folders are removed only when they are empty. Please don't add or change labels until it has finished.</div>`;
+    act.innerHTML = `<button class="btn" data-x>Not now</button><button class="btn btn-accent" data-go>Move ${pl(J.length, "file")}</button>`;
+    act.querySelector("[data-x]").addEventListener("click", end); act.querySelector("[data-go]").focus();
+    act.querySelector("[data-go]").addEventListener("click", async () => {
+      busy = moved = true; const keep = (e) => { e.preventDefault(); e.returnValue = ""; }; window.addEventListener("beforeunload", keep);
+      act.innerHTML = `<button class="btn" data-stop>Stop</button>`; act.firstChild.addEventListener("click", (e) => { stop = true; e.target.disabled = true; e.target.textContent = "Stopping\u2026"; });
+      const op = bkStart(`Labels moved to the main ${LBL_ROOT} folder`), bad = [], notes = [], cache = new Map(); let done = 0, n = 0;
+      op.files = []; imState.log.push(op);
+      for(const j of J){ if(stop) break; prog("Moving\u2026 Please keep this window open.", n++, J.length);
+        const f = { name:`${j.from} / ${j.name}`, at:new Date().toLocaleTimeString(), state:"saved", note:`moved to ${lblPath(...j.to)}`, copy:"", where:"", isNew:false };
+        try{ const x = await lblMoveOne(j, cache); if(x){ f.note += `, ${x}`; notes.push(`${j.name}: ${x}`); } done++; }
+        catch(e){ f.state = "NOT MOVED"; f.note = e.message; bad.push(`${j.from} / ${j.name}: ${e.message}`); console.warn(e); }
+        op.files.push(f); if(op.files.length % 25 === 0) bkLogSave().catch(() => {});
+      }
+      if(!stop) for(const d of plan.dirs) try{ await lblDropEmpty(d); }catch(e){ console.warn("Old label folder kept", e); }
+      lbl.idx = null; lblx.files = null; if(currentProductFiles) currentProductFiles.sections = Object.assign({}, currentProductFiles.sections, { labels:null, labelsOld:null });
+      const left = J.length - done; await bkFinish(op, `${done} of ${J.length} files moved${stop ? ", stopped" : ""}`, left > 0);
+      for(const f of catalogState.folders) if(by.has(f.name)) try{ catalogState.status.set(f.name, await sectionFileCounts(f.handle)); }catch(e){}
+      window.removeEventListener("beforeunload", keep); busy = false;
+      body.innerHTML = `<div class="ap-sub acc-p"><b>${left ? `${done} of ${J.length} files moved.` : `All ${J.length} files moved.`}</b> Labels are now in the main ${esc(lblPath())} folder.${left ? ` The other ${left} are still in their old place and still show in the app. Open this step again to carry on.` : ""}</div>
+        ${notes.length ? `<p class="lb-note">${notes.map(esc).join("<br>")}</p>` : ""}${bad.length ? `<p class="lb-note"><b>Not moved:</b><br>${bad.map(esc).join("<br>")}</p>` : ""}`;
+      act.innerHTML = `<button class="btn btn-accent" data-x>Done</button>`; act.firstChild.addEventListener("click", end); act.firstChild.focus();
+    });
+  }
+  const lblMoveNote = (n) => n ? `<div class="lbl-note"><span><b>Labels now have their own main folder.</b> Some label files are still in the old place, in the BOM and Production Process folder. They keep showing in the app until you move them.</span><button class="btn btn-accent btn-sm" data-lblmove>See what will move</button></div>` : "";
+  document.addEventListener("click", (e) => { if(e.target.closest && e.target.closest("[data-lblmove]")) lblMoveDialog(); });
+
+  /* =========================================================
      PRODUCT LABELS & INSTRUCTIONS (Deeksha, Dec 31)
      Landing: two boxes, Product Labels and Other Labels. The item numbers come from the Master Item List by
      Item Sub-category (or Item Category): "Product Label", "...Installation Instructions", "Other Labels".
-     Files: product labels in the product's Latest Labels folder, its instructions in Latest Labels / Instructions.
-     Other labels belong to no single product: "Other Labels" beside the product folders.
+     Files: in the main Labels folder (see THE MAIN LABELS FOLDER). Other labels belong to no single product.
      A file belongs to an item when its name holds the item number. Nothing is ever erased: a replaced or removed
-     file is first copied to Archived Product Info (product) or Other Labels / Archived Labels.
+     file is first copied to Archived Labels beside it.
   ========================================================= */
   const LB_OTHER = "Other Labels", LB_ARCH = "Archived Labels", LB_INSTR = "Instructions";
   const LB_TYPES = [["product", "Product labels"], ["instr", "Instructions"]];
@@ -9891,21 +10263,22 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     for await (const [name, h] of dir.entries()){ rememberHandle(h, dir, name); if(h.kind === "file" && !/^[.~]/.test(name) && !/^(desktop\.ini|thumbs\.db)$/i.test(name)) out.push({ name, handle:h, dir, instr }); }
     for(const f of out) try{ f.t = (await f.handle.getFile()).lastModified; }catch(e){ f.t = 0; }
     return out.sort((a, b) => b.t - a.t); }
-  const lblxDir = async (dir, name) => { try{ return await dir.getDirectoryHandle(name); }catch(e){ if(e.name === "NotFoundError") return null; throw e; } };
-  async function lblxReadProduct(handle){
-    const d = (await findSectionFolders(handle)).labels; if(!d) return [];
-    const ins = await lblxDir(d, LB_INSTR);
-    return [...await lblxList(d, false), ...(ins ? await lblxList(ins, true) : [])];
+  // f.here: in the folder new files go to. f.old: still in the old place.
+  async function lblxReadDir(d, where, mark){ const ins = await lblSub(d, LB_INSTR, false), L = [...await lblxList(d, false), ...(ins ? await lblxList(ins, true) : [])];
+    L.forEach(f => Object.assign(f, mark, { where:where + (f.instr ? " / " + LB_INSTR : "") })); return L; }
+  async function lblxReadProduct(name, folder){
+    const out = [], D = await lblDirs(name);
+    for(const d of D) out.push(...await lblxReadDir(d, lblPath(LBL_PROD, d.name), { here:d === D[0] }));
+    const o = folder ? (await findSectionFolders(folder.handle, true)).labelsOld : null; if(o) out.push(...await lblxReadDir(o, `${name} / ${o.name}`, { old:true }));
+    return out.sort((a, b) => b.t - a.t);
   }
-  // the folder may have been made by hand with other capitals ("other labels"): use it as it is. fsListProductFolders skips it, so it is never a product.
-  async function lblxOtherDir(create){
-    for await (const [name, h] of rootDirHandle.entries()) if(h.kind === "directory" && normKey(name) === normKey(LB_OTHER)) return h;
-    return create ? rootDirHandle.getDirectoryHandle(LB_OTHER, { create:true }) : null; }
-  async function lblxReadOther(){ const d = await lblxOtherDir(false); return d ? lblxList(d, false) : []; }
+  async function lblxReadOther(){ const o = await lblOldOther(), L = lbl.other ? await lblxList(lbl.other, false) : []; L.forEach(f => Object.assign(f, { here:true, where:lblPath(LB_OTHER) }));
+    return [...L, ...(o ? await lblxList(o, false) : []).map(f => Object.assign(f, { old:true, where:`${rootDirHandle.name} / ${o.name}` }))].sort((a, b) => b.t - a.t); }
   async function lblxScan(){
-    const st = catalogState, res = { prod:new Map(), other:[], bad:[] }, todo = [...new Set((st && st.rows || []).map(r => r.folder).filter(Boolean))];
+    const st = catalogState, res = { prod:new Map(), other:[], bad:[] }, todo = [...new Map((st && st.rows || []).map(r => [lblKey(r), r])).values()];
+    await lblIndex(true);
     res.other = await lblxReadOther();
-    await Promise.all([1,2,3,4,5,6,7,8].map(async () => { while(todo.length){ const f = todo.pop(); try{ res.prod.set(f.name, await lblxReadProduct(f.handle)); }catch(e){ res.bad.push(f.name); } } }));
+    await Promise.all([1,2,3,4,5,6,7,8].map(async () => { while(todo.length){ const x = todo.pop(); try{ res.prod.set(lblKey(x), await lblxReadProduct(lblRowName(x), x.folder)); }catch(e){ res.bad.push(x.partNumber); } } }));
     return res;
   }
   // newest file first; the longest item number wins, so ...RTR-11 never takes the file of ...RTR-11-Label
@@ -9915,7 +10288,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     return { at, left };
   }
   function lblxRow(r, I){
-    const items = I.by.get(r.key) || [], files = (r.folder && lblx.files.prod.get(r.folder.name)) || [], m = lblxMatch(items, files), cells = { product:[], instr:[] };
+    const items = I.by.get(r.key) || [], files = lblx.files.prod.get(lblKey(r)) || [], m = lblxMatch(items, files), cells = { product:[], instr:[] };
     items.forEach(it => cells[it.type].push({ it, f:m.at.get(it) || null }));
     m.left.forEach(f => cells[f.instr ? "instr" : lblxType(f.name)].push({ it:null, f }));
     const lab = cells.product;
@@ -9978,8 +10351,8 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   // place: { read() -> files now, dir() -> folder to save in, arch() -> archive folder, path, archPath }
   async function lblxStore(op, place, find, newName, data){
     const now = await place.read(), olds = [], cur = find(now); if(cur) olds.push(cur);
-    let name = newName;
-    if(data){ const same = now.find(f => f.instr === place.instr && f.name.toLowerCase() === newName.toLowerCase());
+    let name = newName, same = null;
+    if(data){ same = now.find(f => f.here && f.instr === place.instr && f.name.toLowerCase() === newName.toLowerCase());
       if(same){ name = same.name; if(!olds.includes(same)) olds.push(same); } }   // Windows treats A.PNG and a.png as one file
     if(!data && !cur) throw new Error("the file is not in the folder any more. Press Refresh.");
     const dir = data ? await place.dir() : null, kept = [];
@@ -9988,24 +10361,24 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
         write:async () => { if(!data) await o.dir.removeEntry(o.name); } }); op.files[op.files.length - 1].note = data ? "copied to the archive before the change" : "moved to the archive"; }
     if(data){
       await bkSave(op, { name:`${place.path} / ${name}`, handle:null, write:async () => { const h = await fsCreateFile(dir, name);
-        try{ await fsWriteFile(h, data); }catch(e){ if(!olds.some(o => o.instr === place.instr && o.name === name)) try{ await dir.removeEntry(name); }catch(_){} throw e; } } });
-      for(const o of olds) if(!(o.instr === place.instr && o.name === name)) await o.dir.removeEntry(o.name);
+        try{ await fsWriteFile(h, data); }catch(e){ if(!same) try{ await dir.removeEntry(name); }catch(_){} throw e; } } });
+      for(const o of olds) if(o !== same) await o.dir.removeEntry(o.name);
     }
     return kept;
   }
-  async function lblxProductFolder(r){
-    if(r.folder) return r.folder;
-    const name = safeFolderName(r.partNumber), handle = await createProductFolderWithSections(name), f = { name, handle };
-    catalogState.folders.push(f); catalogState.folderByKey.set(normKey(name), f); catalogState.rows.forEach(x => { if(x.key === r.key) x.folder = f; });
-    return f;
-  }
   function lblxProductPlace(r, instr){
-    const h = () => r.folder.handle, sec = async (k) => (await findSectionFolders(h()))[k] || h().getDirectoryHandle(SECTION_BY_KEY[k].folder, { create:true });
-    return { instr, path:`${r.partNumber} / Latest Labels${instr ? " / " + LB_INSTR : ""}`, archPath:`${r.partNumber} / Archived Product Info`, read:() => lblxReadProduct(h()), arch:() => sec("archived"),
-      dir:async () => { const d = await sec("labels"); return instr ? d.getDirectoryHandle(LB_INSTR, { create:true }) : d; } };
+    const name = lblRowName(r), base = async () => (await lblDirs(name, true))[0];
+    return { instr, path:lblPath(LBL_PROD, name) + (instr ? " / " + LB_INSTR : ""), archPath:lblPath(LBL_PROD, name, LB_ARCH), read:() => lblxReadProduct(name, r.folder), arch:async () => lblSub(await base(), LB_ARCH, true),
+      dir:async () => instr ? lblSub(await base(), LB_INSTR, true) : base() };
   }
-  const lblxOtherPlace = () => { const d = () => lblxOtherDir(true);
-    return { instr:false, path:LB_OTHER, archPath:`${LB_OTHER} / ${LB_ARCH}`, read:lblxReadOther, dir:d, arch:async () => (await d()).getDirectoryHandle(LB_ARCH, { create:true }) }; };
+  const lblxOtherPlace = () => { const d = async () => { await lblMake(); return lbl.other; };
+    return { instr:false, path:lblPath(LB_OTHER), archPath:lblPath(LB_OTHER, LB_ARCH), read:lblxReadOther, dir:d, arch:async () => lblSub(await d(), LB_ARCH, true) }; };
+  // "+ Add files" on a product's Latest Labels tab: a file with the same name goes to the archive first
+  async function lblxAddFiles(handle, files){
+    const op = bkStart(`Labels: ${files.length} file${files.length === 1 ? "" : "s"} added to ${handle.name}`), place = lblxProductPlace({ folder:{ name:handle.name, handle } }, false);
+    try{ for(const f of files) await lblxStore(op, place, () => null, f.name, await f.arrayBuffer()); }catch(e){ await bkFinish(op, e.message, true); throw e; }
+    await bkFinish(op);
+  }
   function lblxPick(){ return new Promise(ok => { const i = document.createElement("input"); i.type = "file"; i.id = "lb-file"; i.accept = "image/*,.pdf"; i.hidden = true; document.body.appendChild(i);
     const end = (f) => { i.remove(); ok(f); }; i.addEventListener("change", () => end(i.files[0] || null)); i.addEventListener("cancel", () => end(null)); i.click(); }); }
   // s: { it, f, type, r } ; r = product row, or null for Other Labels
@@ -10023,6 +10396,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
         if(!a) return; if(a === "all") rows = all; }
       else if(remove && await lblxAsk(label, s) !== "yes") return;
     } else if(remove && await lblxAsk(label, s) !== "yes") return;
+    if(accStop([...(rows.length ? rows.map(r => accLabels(lblRowName(r))) : [accLabels("", true)]), s.f && s.f.old ? s.r && s.r.folder ? accProd(s.r.folder.handle) : accArea("product") : null], "change this label")) return;
     lblx.busy = true; libraryContent.classList.add("lb-busy"); showToast(remove ? "Moving to the archive\u2026" : "Saving\u2026");
     const op = bkStart(`Labels: ${label} ${remove ? "moved to the archive" : `updated from "${file.name}"`}`), bad = []; let kept = 0, done = 0, data = null;
     try{
@@ -10031,21 +10405,20 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       const name = (s.it ? safeFolderName(s.it.id) : s.f ? s.f.name.replace(/\.[^.]+$/, "") : `${safeFolderName(s.r.partNumber)} - ${LB_SAVE[s.type]}`) + ext;
       for(const r of rows.length ? rows : [null]){
         try{
-          if(r && data) await lblxProductFolder(r);
           const I = lblxItems(), items = r ? I.by.get(r.key) || [] : I.other, me = s.it && items.find(x => x.id === s.it.id);
           const place = r ? lblxProductPlace(r, s.f && !s.it ? s.f.instr : instr) : lblxOtherPlace();
           kept += (await lblxStore(op, place, now => me ? lblxMatch(items, now).at.get(me) : s.f ? now.find(f => f.name === s.f.name && f.instr === s.f.instr) : null, name, data)).length; done++;
         }catch(e){ console.error(e); bad.push(`${r ? r.partNumber : label}: ${e.message}`); }
-        try{ if(r){ if(r.folder){ lblx.files.prod.set(r.folder.name, await lblxReadProduct(r.folder.handle)); catalogState.status.set(r.folder.name, await sectionFileCounts(r.folder.handle)); } } else lblx.files.other = await lblxReadOther(); }catch(e){ bad.push("The folder couldn't be read again: " + e.message); }
+        try{ if(r){ lblx.files.prod.set(lblKey(r), await lblxReadProduct(lblRowName(r), r.folder)); if(r.folder) catalogState.status.set(r.folder.name, await sectionFileCounts(r.folder.handle)); } else lblx.files.other = await lblxReadOther(); }catch(e){ bad.push("The folder couldn't be read again: " + e.message); }
       }
     }catch(e){ bad.push(e.message); }
     await bkFinish(op, bad.length ? bad.join("; ") : "", !!bad.length);
     lblx.busy = false; libraryContent.classList.remove("lb-busy");
     if(currentModule === "product" && currentSub("product").key === "labels" && !viewLibrary.hidden) lblxRedraw();
     if(bad.length) await choiceDialog(done ? "Some labels were not changed" : "Nothing was changed", bad.join("\n"), [{ v:1, label:"OK", cls:"btn-accent" }]);
-    else showToast(remove ? `${label} moved to ${s.r ? "Archived Product Info" : LB_ARCH}` : `${label} saved${rows.length > 1 ? ` in ${rows.length} products` : ""}${kept ? `. The old label is in ${s.r ? "Archived Product Info" : LB_ARCH}` : ""}`, "success");
+    else showToast(remove ? `${label} moved to ${LB_ARCH}` : `${label} saved${rows.length > 1 ? ` in ${rows.length} products` : ""}${kept ? `. The old label is in ${LB_ARCH}` : ""}`, "success");
   }
-  const lblxAsk = (label, s) => choiceDialog(`Delete the label for ${label}?`, `It is taken off this page and kept in ${s.r ? `${s.r.partNumber} / Archived Product Info` : `${LB_OTHER} / ${LB_ARCH}`}. Nothing is erased, so you can bring it back.`, [{ v:"yes", label:"Move to archive", cls:"btn-accent" }, { v:null, label:"Cancel" }]);
+  const lblxAsk = (label, s) => choiceDialog(`Delete the label for ${label}?`, `It is taken off this page and kept in ${s.r ? lblPath(LBL_PROD, lblRowName(s.r), LB_ARCH) : lblPath(LB_OTHER, LB_ARCH)}. Nothing is erased, so you can bring it back.`, [{ v:"yes", label:"Move to archive", cls:"btn-accent" }, { v:null, label:"Cancel" }]);
 
   /* ---- screens ---- */
   let lblxRedraw = () => {};
@@ -10053,7 +10426,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   const lblxUniq = (a) => { const m = new Map(); a.forEach(v => { v = String(v || "").trim().replace(/\s+/g, " "); if(v && !m.has(normKey(v))) m.set(normKey(v), v); }); return [...m]; };
   async function renderLabels(){
     const m = moduleByKey("product"), sub = currentSub("product"), rows = catalogState && catalogState.rows;
-    const page = (title, tools, body, extra) => { libraryContent.innerHTML = `<div class="mod-wrap${lblx.view === "home" ? "" : " stores-full"}">${heroHTML(m, `${extra || ""}<button class="btn" id="lb-log" title="Every save made since you opened the app">Change log (${imState.log.length})</button>`).replace(esc(sub.label), esc(title))}${subbarHTML("product")}${tools}${body}</div>`;
+    const page = (title, tools, body, extra) => { libraryContent.innerHTML = `<div class="mod-wrap${lblx.view === "home" ? "" : " stores-full"}">${heroHTML(m, `${extra || ""}<button class="btn" id="lb-log" title="Every save made since you opened the app">Change log (${imState.log.length})</button>`).replace(esc(sub.label), esc(title)).replace(/(<div class="mod-path">)[^<]*/, (_, a) => a + "Folder: " + esc(`${appDirHandle ? appDirHandle.name + " / " : ""}${lblPath(...(lblx.view === "product" ? [LBL_PROD] : lblx.view === "other" ? [LB_OTHER] : []))}`))}${subbarHTML("product")}${lblx.files ? lblMoveNote(lblxOld()) : ""}${tools}${body}</div>`;
       wireSubbar("product"); document.getElementById("lb-log").addEventListener("click", imShowLog); };
     const wait = (t) => page(sub.label, "", `<div class="library-empty"><p>${t}</p></div>`);
     if(!rows) return wait(`No product catalog found in ${esc(rootDirHandle ? rootDirHandle.name : "")}. Open Product Catalog, BOMs &amp; Production Process for details.`);
@@ -10086,12 +10459,13 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     let t; document.getElementById("lb-q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { set(e.target.value); wrap.scrollTop = 0; go(); }, 150); });
     body.addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return;
       if(b.dataset.f) return lblxView(lblx.reg[Number(b.dataset.f)], lblxWhere(lblx.reg[Number(b.dataset.f)]));
-      if(b.dataset.pn){ const r = catalogState.rows.find(x => x.key === b.dataset.pn); if(r) (async () => { if(!r.folder && await choiceDialog(`${r.partNumber} has no product folder yet`, "Create it with its eight section folders?", [{ v:"yes", label:"Create folder", cls:"btn-accent" }, { v:null, label:"Cancel" }]) !== "yes") return; lblx.files = null; openCatalogRow(r, true, "labels"); })(); return; }
+      if(b.dataset.pn){ const r = catalogState.rows.find(x => x.key === b.dataset.pn); if(r) (async () => { if(!r.folder && await choiceDialog(`${r.partNumber} has no product folder yet`, "Create it with its section folders?", [{ v:"yes", label:"Create folder", cls:"btn-accent" }, { v:null, label:"Cancel" }]) !== "yes") return; lblx.files = null; openCatalogRow(r, true, "labels"); })(); return; }
       if(b.dataset.more){ const k = b.dataset.more; lblx.open.has(k) ? lblx.open.delete(k) : lblx.open.add(k); return go(); }
       if(b.dataset.s) lblxChange(lblx.slots[Number(b.dataset.s)], b.classList.contains("del")); });
     return go;
   }
-  const lblxWhere = (f) => { for(const [k, a] of lblx.files.prod) if(a.includes(f)) return `${k} / Latest Labels${f.instr ? " / " + LB_INSTR : ""}`; return LB_OTHER; };
+  const lblxWhere = (f) => f.where || lblPath(LB_OTHER);
+  const lblxOld = () => Math.max([...lblx.files.prod.values(), lblx.files.other].reduce((n, a) => n + a.filter(f => f.old).length, 0), lblOldCount());
   function lblxSlotHTML(s){
     lblx.slots.push(s); const i = lblx.slots.length - 1;
     return `<div class="lb-slot">${s.f ? lblxThHTML(s.f) : `<span class="lb-none">No picture</span>`}<div>${s.r ? (s.it ? `<span class="id">${esc(s.it.id)}</span>${esc(s.it.e.description)}` : `<span class="id">${esc(s.f.name)}</span>`) : s.f ? `<span class="id">${esc(s.f.name)}</span>${esc(fmtDate(s.f.t))}` : ""}
@@ -10103,7 +10477,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     page("Product Labels", `<div class="lb-tools">${lblxBack}<input class="input" type="search" id="lb-q" placeholder="Search product, description or label item number&hellip;" value="${esc(f.q)}">
         <select class="input${f.fam ? " flt-on" : ""}" id="lb-fam" aria-label="Product category">${lblxOpts("All product categories", fams, f.fam)}</select><select class="input${f.sub ? " flt-on" : ""}" id="lb-sub" aria-label="Product sub-category">${lblxOpts("All product sub-categories", subs, f.sub)}</select>
         <select class="input${f.miss ? " flt-on" : ""}" id="lb-miss" aria-label="What is missing">${lblxOpts("Labels: show all", [["none", "Products with no label"], ["gap", "Some label pictures missing"], ["ins", "Products with no instructions"]], f.miss)}</select><button class="btn btn-ghost btn-sm" id="lb-clear">Clear filters</button><span class="hint" id="lb-count"></span></div>
-      ${lblx.files.bad.length ? `<p class="lb-note"><b>These product folders couldn't be read, so their labels are not shown:</b> ${esc(lblx.files.bad.join(", "))}. Press Refresh to try again.</p>` : ""}
+      ${lblx.files.bad.length ? `<p class="lb-note"><b>The label folders of these products couldn't be read, so their labels are not shown:</b> ${esc(lblx.files.bad.join(", "))}. Press Refresh to try again.</p>` : ""}
       ${lost.length ? `<details class="lb-note"><summary>${lost.length} label or instruction item${lost.length === 1 ? " is" : "s are"} used in a product that is not in the catalog, so not in this list</summary><div>${lost.map(it => `<b>${esc(it.id)}</b> (${esc(it.used.join(", ") || "not used in any product")})`).join("; ")}</div></details>` : ""}`,
       `<div class="mod-table-wrap lb-wrap"><table class="mod-table lb-t"><colgroup><col style="width:34%"><col style="width:36%"><col style="width:30%"></colgroup><thead><tr><th>Product</th>${LB_TYPES.map(t => `<th>${t[1]}</th>`).join("")}</tr></thead><tbody id="lb-body"></tbody></table></div>`);
     lblxTable(() => {
@@ -10137,11 +10511,11 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     document.getElementById("lb-arch").addEventListener("click", lblxShowArchive);
   }
   async function lblxShowArchive(){
-    let L = []; try{ const d = await lblxOtherDir(false), a = d && await lblxDir(d, LB_ARCH); if(a) L = await lblxList(a, false); }catch(e){ return showToast("The archive couldn't be read: " + e.message, "error"); }
+    let L = []; try{ for(const d of [lbl.other, await lblOldOther()]){ const a = d && await lblSub(d, LB_ARCH, false); if(a) L.push(...await lblxList(a, false)); } L.sort((a, b) => b.t - a.t); }catch(e){ return showToast("The archive couldn't be read: " + e.message, "error"); }
     const ov = document.createElement("div"); ov.className = "ap-overlay";
-    ov.innerHTML = `<div class="ap-modal lb-view" role="dialog" aria-label="Archived labels"><h3>Archived labels</h3><div class="ap-sub">Earlier versions of other labels, newest first. Kept in ${LB_OTHER} / ${LB_ARCH}.</div><div class="lb-arch">${L.map(f => `<div>${lblxThHTML(f)}${esc(f.name)}</div>`).join("") || "Nothing archived yet."}</div><div class="ap-actions"><button class="btn btn-accent" data-x>Close</button></div></div>`;
+    ov.innerHTML = `<div class="ap-modal lb-view" role="dialog" aria-label="Archived labels"><h3>Archived labels</h3><div class="ap-sub">Earlier versions of other labels, newest first. Kept in ${esc(lblPath(LB_OTHER, LB_ARCH))}.</div><div class="lb-arch">${L.map(f => `<div>${lblxThHTML(f)}${esc(f.name)}</div>`).join("") || "Nothing archived yet."}</div><div class="ap-actions"><button class="btn btn-accent" data-x>Close</button></div></div>`;
     document.body.appendChild(ov); lblxWatch(ov); ov.querySelector("[data-x]").focus();
-    ov.addEventListener("click", e => { const t = e.target.closest(".lb-th"); if(t) return lblxView(lblx.reg[Number(t.dataset.f)], `${LB_OTHER} / ${LB_ARCH}`); if(e.target === ov || e.target.closest("[data-x]")) ov.remove(); });
+    ov.addEventListener("click", e => { const t = e.target.closest(".lb-th"); if(t) return lblxView(lblx.reg[Number(t.dataset.f)], lblPath(LB_OTHER, LB_ARCH)); if(e.target === ov || e.target.closest("[data-x]")) ov.remove(); });
     ov.addEventListener("keydown", e => { if(e.key === "Escape") ov.remove(); });
   }
 
@@ -10244,6 +10618,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   const ordBook = (kind, m) => `${ORD_KIND[kind]} - ${ordMonthName(m)}.xlsx`;
   const ordHandle = (create) => moduleFileHandle("orders", ORD_FILE, create);   // the single file used before; only read to move it
   const ordDir = () => (appLayout === "modules" && moduleDirs.orders) || rootDirHandle;
+  const ordCan = () => accOk("orders");
   const ordGone = (e) => e.name === "NotFoundError";
   const ordSub = async (dir, name, create) => { try{ return await dir.getDirectoryHandle(name, create ? { create:true } : undefined); }catch(e){ if(!create && ordGone(e)) return null; throw e; } };
   const ordBase = async (create) => { const d = ordDir(); if(!d) throw new Error("the Orders folder can't be opened"); return appLayout === "modules" ? d : ordSub(d, "_Orders", create); };
@@ -10309,7 +10684,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     return d; }
   function ordEnsure(){
     if(!ord.loading){ const dir = rootDirHandle; ord.error = ord.note = ""; if(ord.dir && ord.dir !== dir){ ord.list = []; ord.draft = null; ord.cache.clear(); }
-      ord.loading = (async () => { const can = imCanEdit(); if(can) await ordMove(); let d = await ordRead(true);
+      ord.loading = (async () => { const can = ordCan(); if(can) await ordMove(); let d = await ordRead(true);
         if(can && ordStale(d).length){ Object.assign(ord, { list:d.list, hist:d.hist, dir }); await ordSave("Orders to Dispatch filled again", () => {}); d = { list:ord.list, hist:ord.hist }; }
         if(!can){ const old = await ordOld(); if(old) old.p.list.forEach(o => { if(!d.list.some(x => x.no === o.no)) d.list.push(Object.assign(o, { old:true, home:"" })); }); }
         Object.assign(ord, { list:d.list, hist:d.hist, ready:true, dir, cat:catalogState }); })().catch(e => { console.error(e); ord.error = e.message; }).finally(() => { ord.loading = null; }); }
@@ -10449,8 +10824,8 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
 
   /* ---- 1. all orders ---- */
   function ordList(){
-    const L = ord.list, can = imCanEdit(), miss = L.filter(ordNoDocket), unk = ordCat().rows.length ? L.map(o => [o.no, ordUnknown(o).length]).filter(x => x[1]).sort((a, b) => b[0].localeCompare(a[0], undefined, { numeric:true })) : [], chks = L.map(o => [o.no, ordToCheck(o.lines).length]).filter(x => x[1]).sort((a, b) => b[0].localeCompare(a[0], undefined, { numeric:true })), f = ord.f, D = ord.draft;
-    const el = ordPage("Order Management", can ? `<button class="btn btn-accent" id="or-new">+ Create order</button>` : "", `
+    const L = ord.list, can = ordCan(), miss = L.filter(ordNoDocket), unk = ordCat().rows.length ? L.map(o => [o.no, ordUnknown(o).length]).filter(x => x[1]).sort((a, b) => b[0].localeCompare(a[0], undefined, { numeric:true })) : [], chks = L.map(o => [o.no, ordToCheck(o.lines).length]).filter(x => x[1]).sort((a, b) => b[0].localeCompare(a[0], undefined, { numeric:true })), f = ord.f, D = ord.draft;
+    const el = ordPage("Order Management", `<button class="btn btn-accent" id="or-new">+ Create order</button>`, `
       ${D ? `<div class="or-warn"><b>You have an unfinished ${D.no ? `change to ${esc(D.no)}` : "new order"}</b> with ${ordN(ordFilled(D).length, "product")}. It is not saved yet. <button class="or-link" id="or-cont">Continue</button> &nbsp; <button class="or-link" id="or-drop">Discard it</button></div>` : ""}
       ${[ord.move, ord.note].filter(Boolean).map(t => `<div class="or-warn or-storage">${esc(t)}</div>`).join("")}
       ${ord.moved ? `<div class="or-warn" id="or-moved">${ordN(ord.moved, "order")} moved from ${ORD_FILE} into month folders. The old file is kept in "${ORD_KEPT}".</div>` : ""}
@@ -10522,9 +10897,9 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       ov.addEventListener("click", e => { if(e.target.closest("[data-x]")) end(null); }); ov.addEventListener("keydown", e => { if(e.key === "Escape") end(null); });
       ov.querySelector("form").addEventListener("submit", e => { e.preventDefault(); const b = e.target.querySelector("[data-date]"), d = b && ordIso(b.value), s = e.target.querySelector("[data-need]"); if(s && !s.value){ s.classList.add("bad"); s.focus(); e.target.querySelector("[data-w]").textContent = s.dataset.need; return; } if(b && (!d || d > ordToday())){ b.classList.add("bad"); b.focus(); e.target.querySelector("[data-w]").textContent = d ? "This date is in the future." : "Type the date as day/month/year."; return; } end({ d, v:s && s.value }); }); ordDateWire(ov, () => {}); (ov.querySelector("input,select") || ov.querySelector(".btn-accent")).focus(); }); }
   function ordOne(){
-    const o = ordFind(ord.no), can = imCanEdit(), at = ordRank(o.status), sent = ordSent(o), unk = ordCat().rows.length ? ordUnknown(o) : [], chk = ordToCheck(o.lines), adds = ord.list.filter(x => x.adds === o.no), H = ord.hist.filter(h => h.no === o.no).reverse();
+    const o = ordFind(ord.no), can = ordCan(), at = ordRank(o.status), sent = ordSent(o), unk = ordCat().rows.length ? ordUnknown(o) : [], chk = ordToCheck(o.lines), adds = ord.list.filter(x => x.adds === o.no), H = ord.hist.filter(h => h.no === o.no).reverse();
     const doc = (k) => `<div class="or-doc${k === "docket" && !o.docket ? " miss" : ""}"><b>${ORD_DOC[k]}</b>${o[k] ? esc(o[k]) : k === "docket" ? "&#9888; Not uploaded yet" : "Not uploaded yet"}<div>${o[k] ? `<button class="btn" data-open="${esc(o[k])}">View</button>` : ""}${can ? `<button class="btn${o[k] ? "" : " btn-accent"}" data-up="${k}">${o[k] ? "Replace" : `Upload ${ORD_DOC[k].toLowerCase()}`}</button>` : ""}</div></div>`;
-    const el = ordPage(o.no, `<button class="btn" id="or-back">&larr; All orders</button>${can && !sent ? `<button class="btn" id="or-edit">Edit order</button>` : ""}`, `
+    const el = ordPage(o.no, `<button class="btn" id="or-back">&larr; All orders</button>${!sent ? `<button class="btn" id="or-edit">Edit order</button>` : ""}`, `
       <div class="or-steps">${ORD_STATUS.map((s, i) => `<button class="or-step${i < at ? " done" : i === at ? " now" : ""}" data-s="${esc(s)}"${can && i !== at ? "" : " disabled"}${i === at ? ' aria-current="step"' : ""}${can && i !== at ? ` title="Change the status to ${esc(s)}"` : ""}><i>${i < at ? "&#10003;" : ""}</i><span>${esc(s)}</span></button>`).join("")}</div>
       ${o.status === ORD_PACKED ? `<p class="or-src">This order was saved earlier as "${ORD_PACKED}". It is kept until you change it.</p>` : ""}
       ${sent || o.docket || o.invoice ? `<div class="or-card"><div class="or-docs">${doc("docket")}${doc("invoice")}</div></div>` : ""}
@@ -10596,6 +10971,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   /* ---- a new row in the product catalog ---- */
   let ordLastNew = {};
   function ordNewProduct(pre){
+    if(accStop(accArea("product"), "create a product in the catalog")) return Promise.resolve(null);
     return new Promise(res => {
       const st = catalogState; if(!st || !st.rows){ showToast("The product catalog isn't loaded.", "error"); return res(null); }
       const F = CAT_FIELDS.filter(f => f.k !== "sl" && (f.k === "partNumber" || st.idx[f.k] >= 0)), v0 = { partNumber:pre.name || "", description:pre.desc || "", category:ordLastNew.category || "", family:ordLastNew.family || "", subcat:ordLastNew.subcat || "" };
@@ -10603,7 +10979,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       const ov = document.createElement("div"); ov.className = "ap-overlay";
       ov.innerHTML = `<form class="ap-modal" role="dialog" aria-label="Add a new product to the catalog" novalidate><h3>Add a new product to the catalog</h3><div class="ap-sub">This adds a row to <b>${esc(st.file.name)}</b> straight away.</div>
         <div class="ap-grid">${F.map(f => `<label class="${f.area || f.k === "partNumber" ? "ap-wide" : ""}"><span>${esc(f.label)}${f.required ? ' <span class="ap-req">*</span>' : ""}</span>${f.area ? `<textarea class="input" rows="2" name="${f.k}">${esc(v0[f.k])}</textarea>` : `<input class="input${f.k === "partNumber" ? " input-mono" : ""}" name="${f.k}" value="${esc(v0[f.k])}" autocomplete="off"${f.list ? ` list="or-l-${f.k}"` : ""}>`}${f.list ? `<datalist id="or-l-${f.k}">${csOpts([...new Set(st.rows.map(r => r[f.k]).filter(Boolean))].sort())}</datalist>` : ""}</label>`).join("")}</div>
-        <div class="ap-warn" data-w></div><label class="ap-check"><input type="checkbox" name="mk" checked> Also create the product folder with its eight section folders</label>
+        <div class="ap-warn" data-w></div><label class="ap-check"><input type="checkbox" name="mk" checked> Also create the product folder with its section folders</label>
         <div class="ap-actions"><span class="hint" style="margin:0">A backup of the catalog is made first. Close it in Excel before saving.</span><div class="spacer"></div><button type="button" class="btn" data-x>Cancel</button><button class="btn btn-accent">Add product</button></div></form>`;
       document.body.appendChild(ov); const fm = ov.querySelector("form"), warn = ov.querySelector("[data-w]"), end = (v) => { ov.remove(); res(v); }; let busy = false;
       ov.addEventListener("click", e => { if(e.target.closest("[data-x]") && !busy) end(null); }); ov.addEventListener("keydown", e => { if(e.key === "Escape" && !busy) end(null); }); fm.elements.partNumber.focus();
@@ -10667,7 +11043,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     return `${ordN(U.n, "product")} read.${n ? ` ${n} ${n === 1 ? "has" : "have"} no order quantity - out of which ${H.length} ${H.length === 1 ? "is a hidden row" : "are hidden rows"} and ${V.length} ${V.length === 1 ? "is" : "are"} non-hidden: <button type="button" class="or-link" id="or-see" aria-expanded="false">see them</button>
       <div class="mod-table-wrap or-none" id="or-none" hidden><table class="mod-table or-t"><thead><tr><th class="r" style="width:80px">Excel row</th><th style="width:30%">Part number</th><th>Description</th><th class="r" style="width:120px">Order quantity</th></tr></thead><tbody>${part("Non-hidden rows", V)}${part("Hidden rows", H)}</tbody></table></div>` : ""}`; }
   function ordEdit(){
-    const D = ord.draft, U = D.up, can = imCanEdit();
+    const D = ord.draft, U = D.up, can = ordCan();
     if(!can){ ord.view = "list"; return ordList(); }
     const grow = () => { const n = D.lines.length; if(n && !ordFilled({ lines:[D.lines[n - 1]] }).length) return false; D.lines.push(ordBlank()); return true; }; while(D.lines.length < (D.no || U ? 1 : 5)) D.lines.push(ordBlank()); grow();
     const s = U && U.sheets[U.sh], colOpts = s ? Array.from({ length:s.width }, (_, j) => [j, ordCol(s, j)]) : [];
@@ -10797,10 +11173,10 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       <button class="btn btn-accent" id="home-make-folders">Create the module folders</button></div>` : "";
     libraryContent.innerHTML = `<div class="mod-wrap">
       <div class="mod-hero"><div><h1>Flipon Workspace</h1><div class="mod-path">App folder: ${esc((appDirHandle || rootDirHandle).name)}</div></div></div>
-      ${note}
+      ${note}<div id="home-lbl">${lblMoveNote(lblOldCount())}</div>
       <div class="home-grid">${APP_MODULES.map(m => `<div class="home-card${ready[m.key] ? "" : " soon"}" data-go="${m.key}" style="--mc:${m.color}" tabindex="0">
         <h2>${esc(m.label)}</h2>${SUBMODULES[m.key] ? `<ul class="hc-subs">${SUBMODULES[m.key].map(x => `<li class="${x.ready ? "" : "soon"}"><a ${x.off ? "data-off" : `data-gosub="${x.key}"`}>${esc(x.label)}</a></li>`).join("")}</ul>` : `<p>${esc(m.blurb)}</p>`}<div class="hc-num">${num[m.key] || ""}</div>
-        <div class="hc-foot"><span class="mtag ${ready[m.key] ? "ready" : "next"}">${ready[m.key] ? "In use" : "Coming soon"}</span><span>${esc(m.folder)}</span></div></div>`).join("")}</div></div>`;
+        <div class="hc-foot"><span class="mtag ${ready[m.key] ? "ready" : "next"}">${ready[m.key] ? "In use" : "Coming soon"}</span>${accOk(m.key) || !ready[m.key] ? "" : m.key === "product" && accLabels().ok ? `<span class="acc-tag e">Can edit labels</span>` : `<span class="acc-tag v">${ACC_LOCK}View only</span>`}<span>${esc(m.folder)}</span></div></div>`).join("")}</div></div>`;
     libraryContent.querySelectorAll("[data-go]").forEach(c => {
       c.querySelectorAll("[data-gosub]").forEach(a => a.addEventListener("click", (e) => { e.stopPropagation(); goSub(c.dataset.go, a.dataset.gosub); }));
       c.addEventListener("click", (e) => { if(!e.target.closest("[data-off]")) setModule(c.dataset.go); });
@@ -10827,7 +11203,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       ${heroHTML(m, `<button class="btn" id="v-log">Change log (${imState.log.length})</button><button class="btn" id="v-export">Export Vendor Master</button><button class="btn btn-accent" id="v-add">+ Add Vendor</button>`)}${subbarHTML("vendors")}
       ${vendorLib.ready ? `<div class="mod-tools"><input class="input" type="search" id="v-search" placeholder="Search vendor name, ID, city, contact, item, service, product&hellip;" value="${esc(vendorUI.q)}">
         <select class="input vl-ftype" id="v-type" title="Show one vendor type"><option value="">All vendor types</option><option value="item">Item vendors</option><option value="svc">Service providers</option><option value="itemsvc">Both</option><option value="none">Not used</option></select>
-        <span class="hint" id="v-count" style="margin:0;"></span><span class="hint" style="margin:0;">Click a vendor to edit, rename, merge or delete it.</span><span class="vl-sync" id="v-sync"></span></div>
+        <span class="hint" id="v-count" style="margin:0;"></span><span class="hint" style="margin:0;">${accOk("vendors") ? "Click a vendor to edit, rename, merge or delete it." : "Click a vendor to see its details."}</span><span class="vl-sync" id="v-sync"></span></div>
         <div class="mod-table-wrap vendors-table-wrap" id="v-wrap"><table class="mod-table vl-t"><thead><tr><th>Vendor ID</th><th>Vendor Name</th><th>Vendor Type</th><th>Items / Services Provided</th><th>Contact Person</th><th>Phone</th><th>Email</th><th>City</th><th>Notes</th><th>Used In</th></tr></thead><tbody id="v-body"></tbody></table></div>`
         : `<div class="library-empty"><p>Loading ${esc(VENDOR_MASTER_FILE)}&hellip;</p></div>`}</div>`;
     wireSubbar("vendors");
@@ -10875,15 +11251,15 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   // Edit a vendor: contact details, and its name. A new name renames it everywhere; another vendor's name merges the two.
   function openEditVendorDialog(id){
     const cur = vendorLib.list.find(v => v.id === id); if(!cur) return;
-    const ov = document.createElement("div"), canName = imCanEdit();
+    const ov = document.createElement("div"), canSave = accOk("vendors"), canName = canSave && imCanEdit();
     ov.className = "ap-overlay";
     const F = [["contact","Contact Person"],["phone","Phone"],["email","Email"],["city","City"],["notes","Notes",true]];
     ov.innerHTML = `<div class="ap-modal" role="dialog" style="width:min(560px,100%);"><h3>${esc(cur.name)}</h3>
-      <div class="ap-sub">Vendor ID ${esc(cur.id)}. A new name changes it in every BOM, production process and the Item Master. To merge this vendor into another one, type or pick that vendor's name.</div>
-      <div class="ap-grid"><label class="ap-wide"><span>Vendor Name</span><input class="input" data-f="name" list="v-names" autocomplete="off" value="${esc(cur.name)}"${canName ? "" : " disabled"}></label>${F.map(([k, label, wide]) => `<label class="${wide ? "ap-wide" : ""}"><span>${esc(label)}</span><input class="input" data-f="${k}" autocomplete="off" value="${esc(cur[k])}"></label>`).join("")}</div>
+      <div class="ap-sub">Vendor ID ${esc(cur.id)}. ${canName ? "A new name changes it in every BOM, production process and the Item Master. To merge this vendor into another one, type or pick that vendor's name." : canSave ? "You can change the contact details. Renaming, merging or deleting also changes BOMs and the item list, so it needs edit access to those folders too." : "View only."}</div>
+      <div class="ap-grid"><label class="ap-wide"><span>Vendor Name</span><input class="input" data-f="name" list="v-names" autocomplete="off" value="${esc(cur.name)}"${canName ? "" : " disabled"}></label>${F.map(([k, label, wide]) => `<label class="${wide ? "ap-wide" : ""}"><span>${esc(label)}</span><input class="input" data-f="${k}" autocomplete="off" value="${esc(cur[k])}"${canSave ? "" : " disabled"}></label>`).join("")}</div>
       <datalist id="v-names">${vendorLib.list.filter(v => v !== cur).map(v => `<option value="${esc(v.name)}"></option>`).join("")}</datalist>
       <div class="vl-merge" data-merge hidden></div><div class="ap-warn" data-warn></div>
-      <div class="ap-actions">${canName ? `<button class="btn btn-danger" data-act="del">Delete vendor\u2026</button>` : ""}<div class="spacer"></div><button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok">Save</button></div></div>`;
+      <div class="ap-actions">${canName ? `<button class="btn btn-danger" data-act="del">Delete vendor\u2026</button>` : ""}<div class="spacer"></div><button class="btn" data-act="cancel">Cancel</button><button class="btn btn-accent" data-act="ok"${canSave ? "" : ` data-acc="vendors"`}>Save</button></div></div>`;
     document.body.appendChild(ov);
     if(canName) ov.querySelector('[data-act="del"]').addEventListener("click", () => { ov.remove(); vlDeleteDialog(id); });
     const close = () => ov.remove(), okBtn = ov.querySelector('[data-act="ok"]'), warn = ov.querySelector("[data-warn]"), nameIn = ov.querySelector('[data-f="name"]');
@@ -11174,7 +11550,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     const r = vlCompute(), ov = document.createElement("div"); ov.className = "ap-overlay";
     const names = (set) => { const a = [...set].map(vlPN).sort(); return a.slice(0, 6).map(esc).join(", ") + (a.length > 6 ? ` <span title="${esc(a.join(", "))}">+${a.length - 6} more</span>` : ""); };
     ov.innerHTML = `<div class="ap-modal vl-modal" role="dialog"><h3>Names not in the Vendor Master List</h3><div class="ap-sub">These names are typed in BOMs or on Outsourced production steps, but no vendor in the list has that name, so what they provide isn't shown. If it is another spelling of a listed vendor, add it, then click it in the list and type the right vendor's name to merge the two.</div>
-      <div class="vl-body"><table><tr><th>Name</th><th>In BOMs of</th><th>In production processes of</th><th></th></tr>${r.missing.map((m, i) => `<tr><td><b>${esc(m.name)}</b></td><td>${names(m.bom)}</td><td>${names(m.proc)}</td><td>${imCanEdit() ? `<button class="btn btn-sm" data-add="${i}">Add vendor</button>` : ""}</td></tr>`).join("")}</table></div>
+      <div class="vl-body"><table><tr><th>Name</th><th>In BOMs of</th><th>In production processes of</th><th></th></tr>${r.missing.map((m, i) => `<tr><td><b>${esc(m.name)}</b></td><td>${names(m.bom)}</td><td>${names(m.proc)}</td><td>${accOk("vendors") ? `<button class="btn btn-sm" data-add="${i}">Add vendor</button>` : ""}</td></tr>`).join("")}</table></div>
       <div class="ap-actions"><div class="spacer"></div><button class="btn" data-close>Close</button></div></div>`;
     document.body.appendChild(ov);
     ov.addEventListener("keydown", e => { if(e.key === "Escape") ov.remove(); });
@@ -11313,6 +11689,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       Object.assign(src, edits || {});
       plan = vlPlan(src, tgt, name);
       if(del && !tgt && plan.files.length) throw new Error(`${src0.name} is used in ${plan.files.map(f => `${f.folder}/${f.name}`).slice(0, 5).join(", ")}. Pick a replacement, or remove the items or steps first`);
+      accFiles(plan.files);
       const idTo = del && !tgt ? { id:"" } : tgt;
       const xls = plan.files.filter(f => !/\.(xlsx|xlsm)$/i.test(f.name));
       if(xls.length) throw new Error(`${xls[0].folder}/${xls[0].name} is an old .xls file, which the app can't change. Save it as .xlsx in Excel first`);
@@ -11627,7 +12004,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     itemLib.map.forEach((e, k) => { if(!e.products) return; const s = g.usedIn.get(k) || new Set(), keep = new Set([...s].map(normKey));
       [...e.products].forEach(pn => { if(vpn.has(normKey(pn)) && !keep.has(normKey(pn))){ e.products.delete(pn); changed++; } }); });
     imState.usedSynced = true;
-    if(changed && imState.writeAfterSync){ imState.writeAfterSync = false;
+    if(changed && imState.writeAfterSync && accOk("stores")){ imState.writeAfterSync = false;
       writeItemMaster(itemLib.map, null, "Used In column refreshed after the rebuild").catch(err => showToast("Couldn't update the Used In column in " + ITEM_MASTER_FILE + ": " + err.message, "error")); }
     return changed;
   }
@@ -12105,7 +12482,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   async function imSetRowFields(rows, key, set, masterOk, op){
     const main = Object.keys(set)[0];
     const byFile = new Map(); rows.forEach(u => { const r = u.rec; if(!byFile.has(r)) byFile.set(r, []); byFile.get(r).push(u); });
-    const detail = [], errors = [];
+    const detail = [], errors = []; try{ accFiles([...byFile.keys()]); }catch(e){ return { detail, errors:[e.message], master:false }; }
     for(const [rec, us] of byFile){
       try{
         const buf = await fsReadFile(rec.handle);
@@ -12367,8 +12744,13 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     for(let n = 1; ; n++){ const x = `${m[1]} - ${tag}${n > 1 ? ` (${n})` : ""}${m[2] || ""}`; if(!bkNames.has(x.toLowerCase())){ bkNames.add(x.toLowerCase()); return x; } }
   }
   function bkForget(){ imState.backupDir = null; imState.logHandle = null; imState.stamp = ""; }
+  // Copies and the change log go to Stores. Someone who can only view Stores keeps them in a folder they can edit, so their saves work too.
+  function bkBase(){
+    const std = (appLayout === "modules" && moduleDirs.stores) || rootDirHandle; if(canWrite(std)) return std;
+    return [rootDirHandle, ...["orders", "vendors", "hr", "team", "facilities"].map(k => moduleDirs[k]), lbl.root, lbl.prod, currentProductHandle].find(d => d && canWrite(d)) || std;
+  }
   function imBackupDir(){
-    const base = (appLayout === "modules" && moduleDirs.stores) || rootDirHandle, day = imStampNow().slice(0, 10);
+    const base = bkBase(), day = imStampNow().slice(0, 10);
     // another app folder, or a new day: a new backup folder, with its own log from here on
     if(imState.backupDir && (imState.backupBase !== base || imState.backupDay !== day)){ bkForget(); const i = imState.log.findIndex(o => !o.done); imState.logFrom = i < 0 ? imState.log.length : i; }
     if(imState.backupDir) return imState.backupDir;
@@ -12422,11 +12804,12 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     if(!op.files.length && !err) return Promise.resolve();   // nothing had to be saved
     if(!imState.log.includes(op)) imState.log.push(op);
     bkCount();
-    return bkLogSave().catch(e => { console.warn("Change log not written:", e); if(!(drive && drive.on && drive.readOnly)) showToast(`The last lines of the change log couldn't be written: ${e.message}`, "error"); });
+    return bkLogSave().catch(e => { console.warn("Change log not written:", e); if(accAnyEdit()) showToast(`The last lines of the change log couldn't be written: ${e.message}`, "error"); });
   }
   /* o: name (shown in the log), handle (null = new file), write() does the save.
      Optional: buf (the file as just read; otherwise it is read here), copyName, copy(name, buf), where (folder of the copy) */
   async function bkSave(op, o){
+    if(o.handle && !canWrite(o.handle)) throw driveErr(`you can only view ${o.name}`, "NotAllowedError");   // before any copy is made
     const f = { name:o.name, at:new Date().toLocaleTimeString(), state:"saving", note:"", copy:"", where:"", isNew:false };
     op.files.push(f); if(!imState.log.includes(op)) imState.log.push(op);
     try{
@@ -12448,7 +12831,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   // Item Master / Vendor Master: every write goes through here. Without op the save gets its own log entry (why).
   async function bkSaveMaster(op, why, fileName, getHandle, data){
     const own = !op; if(own) op = bkStart(why || `${fileName} updated`);
-    try{ await bkSave(op, { name:fileName, handle:await getHandle(false), write:async () => { await fsWriteFile(await getHandle(true), data); } }); }
+    try{ await bkSave(op, { name:fileName, handle:await getHandle(false), write:async () => { const h = await getHandle(true); if(!h) throw new Error(`${fileName} can't be created: you don't have edit access to its folder`); await fsWriteFile(h, data); } }); }
     catch(e){ if(own) bkFinish(op, "", true); throw e; }
     if(own) bkFinish(op);
   }
@@ -12501,7 +12884,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     return out;
   }
   const imColsCustom = () => { const d = imDefaultCols(); return Object.keys(imWidths).length > 0 || imCols().some((c, i) => c !== d[i]); };
-  const imCanEdit = () => !(drive && drive.on && drive.readOnly);
+  const imCanEdit = () => !accBlocked(accItems()).length;
   function imSyncStatus(){
     const el = document.getElementById("s-sync"); if(!el) return;
     const st = [...imState.status.values()];
@@ -12510,7 +12893,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     if(saving){ t = `Saving to BOMs… ${saving} item${saving > 1 ? "s" : ""}`; cls = "busy"; }
     else if(errs){ t = `${errs} change${errs > 1 ? "s" : ""} not saved: click the red cell`; cls = "err"; }
     else if(imState.scanning){ t = `Reading BOMs… ${imState.done} of ${imState.total}`; cls = "busy"; }
-    else if(!imCanEdit()) { t = "View only"; cls = "busy"; }
+    else if(!imCanEdit()) t = "";   // the line under the title says it
     else if(imState.files){ t = `Click any cell to edit · ${imState.files.length} BOM files linked`; }
     el.innerHTML = (cls === "busy" && !imState.scanning && saving ? `<span class="im-st im-spin"></span>` : cls === "busy" && imState.scanning ? `<span class="im-st im-spin"></span>` : "") + esc(t); el.className = "s-sync " + cls; el.hidden = !t;
   }
@@ -12521,7 +12904,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     const card = document.createElement("div");
     card.className = "im-confirm" + (isErr ? " err" : "");
     card.innerHTML = `<button class="im-x" title="Close">×</button><div class="im-title">${isErr ? "" : "✓ "}${esc(title)}</div>
-      <div class="im-sum">${detail.length ? `${detail.length} ${noun || "BOM file"}${detail.length > 1 ? "s" : ""} updated, ${total} ${noun ? "row" : "item row"}${total === 1 ? "" : "s"} in all` : noun ? (isErr ? "" : "Not used in any BOM or production process") : "Not used in any BOM, so no BOM files changed"}</div>
+      <div class="im-sum">${detail.length ? `${detail.length} ${noun || "BOM file"}${detail.length > 1 ? "s" : ""} updated, ${total} ${noun ? "row" : "item row"}${total === 1 ? "" : "s"} in all` : noun ? (isErr ? "" : "Not used in any BOM or production process") : isErr ? "" : "Not used in any BOM, so no BOM files changed"}</div>
       ${detail.length ? `<div class="im-tablewrap"><table><thead><tr><th>Product</th><th>File</th><th class="n">Rows</th></tr></thead><tbody>${detail.map(d => `<tr><td>${esc(d.folder)}</td><td>${esc(d.name)}${d.kind === "variant" ? " <i>(variant)</i>" : ""}</td><td class="n">${d.rows}${d.refs ? ` + ${d.refs} link${d.refs > 1 ? "s" : ""}` : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}
       ${extra ? `<div class="im-extra">${esc(extra)}</div>` : ""}`;
     card.querySelector(".im-x").addEventListener("click", () => card.remove());
@@ -12544,7 +12927,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       descRename:(f === "description" && before.description && v !== before.description && descCount <= 1) ? { from:before.description, to:v } : null };
     const detail = [], errors = [], op = bkStart(`${label}: ${f === "itemNumber" ? "Item Number" : IM_LABEL[f]} "${before[f] == null ? "" : before[f]}" \u2192 "${v == null ? "" : v}"`);
     try{
-      const files = await imEnsureScan();
+      const files = await imEnsureScan(); accFiles(imFilesForJob(files, job));
       for(const rec of imFilesForJob(files, job)){
         try{
           const res = await imApplyToFile(rec, job, op);
@@ -12598,7 +12981,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
     const job = { matcher:imMatcher(before.itemNumber, before.description), set, newId:tgt.itemNumber, descRename:null };
     const detail = [], errors = [], op = bkStart(`Merge ${label} into ${tgt.itemNumber}`);
     try{
-      const files = await imEnsureScan();
+      const files = await imEnsureScan(); accFiles(imFilesForJob(files, job));
       for(const rec of imFilesForJob(files, job)){
         try{
           const res = await imApplyToFile(rec, job, op);
@@ -12891,7 +13274,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       pg.set("Reading the BOMs…", 0);
       const files = await imEnsureScan();
       const jobs = items.map(([k, e]) => ({ key:k, matcher:imMatcher(e.itemNumber, e.description), set:Object.assign({ category:cat }, sub != null ? { subcategory:sub } : {}), newId:null, descRename:null }));
-      const targets = files.filter(f => jobs.some(j => imFilesForJob([f], j).length));
+      const targets = files.filter(f => jobs.some(j => imFilesForJob([f], j).length)); accFiles(targets);
       for(let i = 0; i < targets.length; i++){
         const rec = targets[i];
         pg.set(`Updating BOM files: ${i + 1} of ${targets.length} (${rec.folder})`, i / (targets.length + 1));
@@ -14128,7 +14511,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
       if(complete) lib.forEach((e, k) => { if(e._madeIn && !semiItem(k)){ e._madeIn = ""; changed = true; } });
       return changed; };
     if(!apply(itemLib.map)) return;
-    if(imCanEdit()){
+    if(accOk("stores")){
       let m = null; try{ m = await readItemMaster(); }catch(e){ m = null; }   // the file as it is now: values typed in Excel win
       if(m){ apply(m); itemLib.map = m; imState.graph = null; imSyncUsedIn(); }
       await writeItemMaster(itemLib.map, op, "Items made in the production process updated");
@@ -14339,6 +14722,7 @@ body.flat .or-none{max-height:340px;overflow:auto;margin:8px 0;} body.flat .or-n
   /* =========================================================
      INIT
   ========================================================= */
+  new MutationObserver(accQueue).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:["hidden", "class"] });
   (async function init(){
     if(localStorage.getItem("flipon-source") === "drive") loadGis().catch(()=>{});
     await fsTryRestoreFolder();
